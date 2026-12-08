@@ -108,7 +108,7 @@ window.ITEMS = [
     title: "水の地名は今も低いか", sub: "沼と潟の町は田の上に、沢と滝の町は谷の底にある",
     text: "水の字を持つ全国24,569の町を、標高と1976年の土地利用で答え合わせ。ひとまとめにすると何も言えないが、字ごとに分けると、沼・潟・江・溝は平らな低地の田と水辺に、沢・滝は山の谷底に、はっきり寄っていた。",
     url: "https://unnameable-lab.github.io/mizu-chimei/kotae/", repo: "mizu-chimei",
-    thumb: "img/mizu-kotae.jpg?v=2",
+    thumb: "img/mizu-kotae-art.jpg",
     tags: ["地名", "標高", "土地利用"], note: "地図の澱 肆「水の地名」の答え合わせ①"
   },
   {
