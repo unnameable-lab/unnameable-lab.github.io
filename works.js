@@ -92,7 +92,7 @@ window.ITEMS = [
     title: "不等流計算", sub: "標準逐次法（常流・射流・跳水）・分割断面法",
     text: "横断面と流量を入れると、水面形を計算して縦断図に描く。常流は下流から、射流は上流から追い、比力で跳水の位置を決める。粗度の違う高水敷も分けて扱い、天端との余裕まで出す。",
     url: "https://unnameable-lab.github.io/futouryu/",
-    thumb: "img/futouryu.jpg",
+    thumb: "img/futouryu-art.jpg",
     tags: ["河川", "水理", "ブラウザで動く"]
   },
   {
