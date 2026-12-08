@@ -26,7 +26,7 @@
   --line:light-dark(rgb(120 100 70/.16),rgb(255 255 255/.09));--card:light-dark(rgb(255 253 248/.78),rgb(30 34 38/.72));
   --glass:light-dark(rgb(255 253 248/.72),rgb(26 30 34/.72));--water:light-dark(#9fc3cf,#2d4a55);
   --shadow:light-dark(0 10px 30px -12px rgb(80 60 30/.22),0 10px 30px -12px rgb(0 0 0/.6));
-  --k-map:#f0642a;--k-art:#3567e6;--k-manga:#8b4fd8;--k-study:#0fa58c;--k-about:#5f7a4a;
+  --k-map:#f0642a;--k-art:#3567e6;--k-manga:#8b4fd8;--k-study:#0fa58c;--k-tool:#e3a21a;--k-about:#5f7a4a;
   --grad:linear-gradient(100deg,#13a6bf,#3567e6 38%,#e8507e 72%,#ff8a2f)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
   <div>
     <p class="pill"><i></i>自由研究ノート ── 水と土のかたわらで</p>
     <h1>調べたものが、<br><span class="g">積もっていく。</span></h1>
-    <p class="sub">MAPS ・ ART ・ MANGA ・ STUDY</p>
+    <p class="sub">MAPS ・ ART ・ MANGA ・ STUDY ・ TOOLS</p>
     <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
     <div class="btns">
       <a class="btn p" href="#list">積もったものを見る</a>
@@ -184,6 +184,7 @@ const KINDS = {
   art:   {label:"作品", color:"var(--k-art)"},
   manga: {label:"漫画", color:"var(--k-manga)"},
   study: {label:"研究", color:"var(--k-study)"},
+  tool:  {label:"道具", color:"var(--k-tool)"},
   about: {label:"経歴", color:"var(--k-about)"}
 };
 const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));

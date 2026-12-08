@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liquid Life — 流れる生命</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな美術館の暗室。説明は最小限
+   IDEA: LED柱の油膜流体に、ライフゲームの細胞が色を流し込む
+   PICTURE: 全画面のWebGL。細胞＝輝点、流れ＝虹色の膜、渦＝黒い穴
+   COLOUR and TYPE: 黒地＋油膜の干渉色。Shippori Mincho＋Zen Kaku Gothic New
+   LAYOUT: 全画面キャンバス、下に細い操作帯、没入で全部消す */
+:root{color-scheme:dark;--ink:#e9e6df;--dim:#8d8a84;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:14px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(20,20,30,.55),rgba(0,0,0,.85));cursor:pointer;z-index:5;text-align:center;padding:24px}
+#start h1{font:500 clamp(30px,7vw,52px)/1.1 "Shippori Mincho",serif;margin:0 0 8px;letter-spacing:.04em}
+#start p{margin:4px 0;color:var(--dim)}
+#start .go{margin-top:22px;display:inline-block;border:1px solid var(--line);padding:12px 26px;border-radius:999px;color:var(--ink)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.75));transition:opacity .4s;z-index:3}
+#bar.off{opacity:0;pointer-events:none}
+#bar .ttl{font-family:"Shippori Mincho",serif;font-size:15px;margin-right:auto;white-space:nowrap}
+button{font:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.rec{color:#ff6b6b}
+label{display:flex;align-items:center;gap:8px;color:var(--dim);white-space:nowrap}
+input[type=range]{width:96px;accent-color:#ddd}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:6;padding:20px}
+#modal.on{display:grid}
+#modal div{max-width:min(520px,100%);text-align:center}
+#modal video{max-width:100%;max-height:65vh;border:1px solid var(--line)}
+#modal p{color:var(--dim)}
+#msg{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:var(--dim);font-size:13px;pointer-events:none;transition:opacity .6s;opacity:0;z-index:4}
+@media(max-width:600px){#bar .ttl{width:100%}input[type=range]{width:72px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="start">
+  <div>
+    <h1>Liquid Life</h1>
+    <p>流れる生命 ／ 生成の習作</p>
+    <p>コンウェイのライフゲーム（B3/S23）が、油膜の流れに色を流し込む</p>
+    <span class="go">タップで開始（音が出ます）</span>
+  </div>
+</div>
+<div id="bar">
+  <span class="ttl">Liquid Life — 流れる生命</span>
+  <button id="bPlay">❚❚ 音</button>
+  <label>世代<input id="sSpd" type="range" min="1" max="30" value="9"></label>
+  <label>流れ<input id="sFlow" type="range" min="0" max="250" value="100"></label>
+  <button id="bSeed">種まき</button>
+  <button id="bReset">リセット</button>
+  <button id="bRec">● 録画</button>
+  <button id="bImm">没入</button>
+</div>
+<div id="msg"></div>
+<div id="modal"><div><video id="vid" controls playsinline></video><p>長押し／右クリックで保存できます</p><button id="bClose">閉じる</button></div></div>
+<audio id="au" src="music.mp3" loop preload="auto" crossorigin="anonymous"></audio>
+
+<script>
+{
+const cv=document.getElementById('cv');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+const msg=t=>{const m=document.getElementById('msg');m.textContent=t;m.style.opacity=1;clearTimeout(msg.h);msg.h=setTimeout(()=>m.style.opacity=0,2200)};
+if(!gl){document.getElementById('start').innerHTML='<div><h1>Liquid Life</h1><p>このブラウザはWebGL2に対応していません</p></div>';throw 0}
+const canFloat=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
+gl.getExtension('OES_texture_float_linear');
+
+const VS=`#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0,1);}`;
+const COMMON=`#version 300 es
+precision highp float;
+out vec4 o;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}
+`;
+const LIFE=COMMON+`
+uniform sampler2D uS;uniform vec2 uRes;uniform vec4 uSeed;uniform float uT,uAsp;uniform int uStep;
+void main(){
+ vec2 px=1./uRes;vec2 uv=gl_FragCoord.xy*px;
+ vec4 c=texture(uS,uv);float a=step(.5,c.r);vec4 r=c;
+ if(uStep==1){
+  int n=0;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){if(i==0&&j==0)continue;n+=int(step(.5,texture(uS,uv+vec2(i,j)*px).r));}
+  float na=(n==3||(a>.5&&n==2))?1.:0.;
+  float age=na>.5?(a>.5?min(c.g+1./48.,1.):0.):c.g;
+  r=vec4(na,age,na>a?1.:0.,a>na?1.:0.);
+ }
+ vec2 d=(uv-uSeed.xy)*vec2(uAsp,1.);
+ if(uSeed.z>0.&&length(d)<uSeed.z&&hash(gl_FragCoord.xy+fract(uT*7.13)*97.)<uSeed.w)r=vec4(1.,0.,1.,0.);
+ o=r;
+}`;
+const FIELD=COMMON+`
+uniform sampler2D uF,uL;uniform vec2 uFRes;uniform float uT,uDt,uFlow,uBass,uAsp;uniform vec3 uV[4];
+float psi(vec2 p){float t=uT;
+ float s=.50*sin(dot(p,vec2(1.3,.4))*2.0+t*.21)+.35*sin(dot(p,vec2(-.5,1.1))*3.1+t*.17)
+        +.25*sin(dot(p,vec2(.8,-.9))*4.7+t*.29)+.18*sin(dot(p,vec2(.2,1.7))*6.3+t*.37);
+ s+=.7*fbm(p*2.6+vec2(t*.03,-t*.021));
+ return s*.022;}
+vec2 vel(vec2 p){float e=.003;
+ float dx=(psi(p+vec2(e,0))-psi(p-vec2(e,0)))/(2.*e),dy=(psi(p+vec2(0,e))-psi(p-vec2(0,e)))/(2.*e);
+ vec2 v=vec2(dy,-dx);
+ for(int i=0;i<4;i++){vec2 d=p-uV[i].xy;float r2=dot(d,d)+.003;v+=uV[i].z*vec2(-d.y,d.x)/r2*.0045*(1.+1.5*uBass);}
+ return v*uFlow;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uFRes;vec2 p=vec2(uv.x*uAsp,uv.y);
+ vec2 v=vel(p);vec2 b=uv-v*vec2(1./uAsp,1.)*uDt;
+ vec2 px=1./uFRes;
+ vec4 f=texture(uF,b);
+ vec4 n=(texture(uF,b+vec2(px.x,0))+texture(uF,b-vec2(px.x,0))+texture(uF,b+vec2(0,px.y))+texture(uF,b-vec2(0,px.y)))*.25;
+ f=mix(f,n,.18);
+ vec4 L=texture(uL,uv);
+ float k=uDt*60.;
+ f.r=f.r*pow(.986,k)+L.r*.028*k+L.b*.025*k;
+ f.r=min(f.r,1.6);
+ f.g=mix(f.g,fract(L.g*.8+uT*.013),clamp(L.r*.07*k,0.,1.));
+ f.b=f.b*pow(.95,k)+L.a*.3*k;
+ for(int i=0;i<4;i++){float d=length(p-uV[i].xy);f.r*=mix(1.,smoothstep(0.,.045*abs(uV[i].z),d),.25*k);}
+ o=f;
+}`;
+const RENDER=COMMON+`
+uniform sampler2D uF,uL;uniform vec2 uRes,uFRes,uLRes;uniform float uT,uHigh,uBass,uAsp,uHue;uniform vec3 uV[4];
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes;vec2 px=1./uFRes;
+ vec4 F=texture(uF,uv);
+ float hx=texture(uF,uv+vec2(px.x,0)).r-texture(uF,uv-vec2(px.x,0)).r;
+ float hy=texture(uF,uv+vec2(0,px.y)).r-texture(uF,uv-vec2(0,px.y)).r;
+ vec3 n=normalize(vec3(-hx*7.,-hy*7.,1.));
+ float th=F.r*1.5+F.g*1.1+n.x*.35-n.y*.2+uHue;
+ vec3 film=.5+.5*cos(6.2831*(th*vec3(1.,.9,.8)+vec3(0.,.33,.67)));
+ film=pow(film,vec3(1.5))*1.25;
+ float cover=smoothstep(.015,.4,F.r);
+ vec3 Ld=normalize(vec3(.45,.6,.65));
+ float diff=max(dot(n,Ld),0.);
+ float spec=pow(max(dot(reflect(-Ld,n),vec3(0,0,1)),0.),70.);
+ float fres=pow(1.-n.z,2.)*3.5;
+ vec3 col=vec3(.004,.005,.011)+film*cover*(.25+.8*diff)+spec*cover*.9+fres*film*.55*cover;
+ col+=F.b*.18*film;
+ vec2 p=vec2(uv.x*uAsp,uv.y);
+ for(int i=0;i<4;i++){float d=length(p-uV[i].xy);float r=.028*abs(uV[i].z)*(1.+uBass*.5);
+  col*=smoothstep(r*.5,r*1.7,d);col+=film*exp(-pow((d-r*1.9)/(r*.35),2.))*.3;}
+ vec2 g=uv*uLRes;vec2 fc=fract(g)-.5;vec4 C=texture(uL,(floor(g)+.5)/uLRes);
+ float dm=exp(-dot(fc,fc)*16.);
+ col+=C.r*dm*(.12+.7*uHigh)*mix(vec3(1.),film,.45);
+ col+=C.b*dm*.45*vec3(1.,.96,.9);
+ vec2 q=uv-.5;col*=1.-.55*dot(q,q);
+ col=col/(1.+col*.55);col=pow(col,vec3(.4545));
+ col+=(hash(gl_FragCoord.xy+uT)-.5)*.018;
+ o=vec4(col,1.);
+}`;
+function prog(fs){const p=gl.createProgram();
+ for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);}
+ gl.linkProgram(p);p.u={};return p;}
+const P={life:prog(LIFE),field:prog(FIELD),render:prog(RENDER)};
+function U(p,n){return n in p.u?p.u[n]:(p.u[n]=gl.getUniformLocation(p,n));}
+function tex(w,h,fl,lin){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ if(fl)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);
+ else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ const f=lin?gl.LINEAR:gl.NEAREST;
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+ const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ return ok?{t,fb,w,h}:null;}
+let life,field,asp=1,LW,LH,FW,FH,pendingSeed=null;
+function build(){
+ const W=innerWidth,H=innerHeight;asp=W/H;
+ LW=Math.round(asp>=1?200:200*asp*1.25);LH=Math.round(LW/asp);
+ if(asp<1){LH=Math.round(Math.min(260,200/asp));LW=Math.round(LH*asp);}
+ const FS=640;if(asp>=1){FW=FS;FH=Math.round(FS/asp)}else{FH=FS;FW=Math.round(FS*asp)}
+ life=[tex(LW,LH,false,false),tex(LW,LH,false,false)];
+ let a=canFloat&&tex(FW,FH,true,true),b=canFloat&&tex(FW,FH,true,true);
+ if(!a||!b){a=tex(FW,FH,false,true);b=tex(FW,FH,false,true);}
+ field=[a,b];pendingSeed=[.5,.5,3,.2];
+}
+function resize(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);}
+resize();build();
+let rt;addEventListener('resize',()=>{resize();clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth/innerHeight-asp)/asp>.08)build();},250)});
+
+/* vortices: orbiting black holes */
+const VX=[{c:[.35,.62],r:.18,w:.07,s:1.2,ph:0},{c:[.68,.35],r:.14,w:-.09,s:-1,ph:2},{c:[.5,.5],r:.3,w:.04,s:.8,ph:4},{c:[.25,.25],r:.1,w:-.05,s:-.7,ph:1}];
+const vArr=new Float32Array(12);
+function vortices(t,bass){VX.forEach((v,i)=>{const a=v.ph+t*v.w;
+ vArr[i*3]=(v.c[0]+v.r*Math.cos(a))*asp;vArr[i*3+1]=v.c[1]+v.r*Math.sin(a*1.3);
+ vArr[i*3+2]=v.s*(1+.35*Math.sin(t*.4+i*1.7))*(1+bass*.6);});}
+
+/* audio */
+const au=document.getElementById('au');let actx,an,fbin,recDest,bass=0,high=0,avg=.2,lastBeat=0;
+function initAudio(){if(actx)return;try{actx=new (window.AudioContext||window.webkitAudioContext)();
+ const src=actx.createMediaElementSource(au);an=actx.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;
+ recDest=actx.createMediaStreamDestination();src.connect(an);an.connect(actx.destination);src.connect(recDest);
+ fbin=new Uint8Array(an.frequencyBinCount);}catch(e){actx=null}}
+function readAudio(){if(!an||au.paused){bass*=.95;high*=.95;return}
+ an.getByteFrequencyData(fbin);let b=0,h=0;for(let i=1;i<8;i++)b+=fbin[i];for(let i=40;i<120;i++)h+=fbin[i];
+ bass=bass*.6+(b/7/255)*.4;high=high*.7+(h/80/255)*.3;}
+
+/* input */
+let ptr=null;
+cv.addEventListener('pointerdown',e=>{ptr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(ptr)ptr=[e.clientX,e.clientY]});
+const up=()=>ptr=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+/* ui */
+const $=id=>document.getElementById(id);
+const sSpd=$('sSpd'),sFlow=$('sFlow'),bar=$('bar');
+function setPlayLabel(){$('bPlay').textContent=au.paused?'▶ 音':'❚❚ 音'}
+$('start').addEventListener('click',async()=>{$('start').remove();initAudio();try{if(actx)await actx.resume();await au.play()}catch(e){msg('音の再生が許可されませんでした')}setPlayLabel();});
+$('bPlay').onclick=async()=>{initAudio();try{if(actx)await actx.resume();au.paused?await au.play():au.pause()}catch(e){}setPlayLabel()};
+$('bSeed').onclick=()=>{pendingSeed=[Math.random(),Math.random(),.12,.45]};
+$('bReset').onclick=()=>{build()};
+$('bImm').onclick=()=>{bar.classList.add('off');msg('ダブルタップ／Escで戻ります')};
+const show=()=>bar.classList.remove('off');
+cv.addEventListener('dblclick',show);addEventListener('keydown',e=>{if(e.key==='Escape')show()});
+let lastTap=0;cv.addEventListener('pointerup',()=>{const n=performance.now();if(n-lastTap<300)show();lastTap=n});
+
+let rec=null,chunks=[];
+$('bRec').onclick=()=>{
+ if(rec){rec.stop();return}
+ if(!window.MediaRecorder||!cv.captureStream){msg('このブラウザは録画に対応していません');return}
+ const st=cv.captureStream(30);if(recDest)recDest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+ const types=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+ const mt=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+ try{rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:8e6}:{})}catch(e){msg('録画を開始できませんでした');rec=null;return}
+ chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ rec.onstop=()=>{const v=$('vid');v.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'video/webm'}));$('modal').classList.add('on');rec=null;$('bRec').textContent='● 録画';$('bRec').classList.remove('rec')};
+ rec.start(500);$('bRec').textContent='■ 停止';$('bRec').classList.add('rec');
+};
+$('bClose').onclick=()=>{$('modal').classList.remove('on');$('vid').pause()};
+
+/* loop */
+let last=performance.now(),acc=0,T=0,autoSeed=0;
+function pass(p,target){gl.bindFramebuffer(gl.FRAMEBUFFER,target?target.fb:null);
+ gl.viewport(0,0,target?target.w:cv.width,target?target.h:cv.height);gl.useProgram(p);}
+function bindTex(p,name,unit,t){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U(p,name),unit);}
+function frame(now){
+ const dt=Math.min((now-last)/1000,.05);last=now;T+=dt;
+ readAudio();vortices(T,bass);
+ const rate=+sSpd.value*(1+high*.8);acc+=dt*rate;let step=0;if(acc>=1){acc-=1;if(acc>2)acc=0;step=1}
+ avg=avg*.97+bass*.03;
+ if(!au.paused&&bass>avg*1.22&&bass>.3&&T-lastBeat>.4){lastBeat=T;if(!pendingSeed)pendingSeed=[Math.random(),Math.random(),.04+bass*.07,.42]}
+ autoSeed+=dt;if(autoSeed>(au.paused?3.5:7)){autoSeed=0;if(!pendingSeed)pendingSeed=[Math.random(),Math.random(),.07,.4]}
+ let seed=[0,0,0,0];
+ if(ptr){seed=[ptr[0]/innerWidth,1-ptr[1]/innerHeight,.028,.55]}else if(pendingSeed){seed=pendingSeed;pendingSeed=null}
+ if(step||seed[2]>0){const p=P.life;pass(p,life[1]);bindTex(p,'uS',0,life[0].t);
+  gl.uniform2f(U(p,'uRes'),LW,LH);gl.uniform4fv(U(p,'uSeed'),seed);gl.uniform1f(U(p,'uT'),T);gl.uniform1f(U(p,'uAsp'),asp);gl.uniform1i(U(p,'uStep'),step);
+  gl.drawArrays(gl.TRIANGLES,0,3);life.reverse();}
+ {const p=P.field;pass(p,field[1]);bindTex(p,'uF',0,field[0].t);bindTex(p,'uL',1,life[0].t);
+  gl.uniform2f(U(p,'uFRes'),FW,FH);gl.uniform1f(U(p,'uT'),T);gl.uniform1f(U(p,'uDt'),dt);
+  gl.uniform1f(U(p,'uFlow'),+sFlow.value/100);gl.uniform1f(U(p,'uBass'),bass);gl.uniform1f(U(p,'uAsp'),asp);gl.uniform3fv(U(p,'uV'),vArr);
+  gl.drawArrays(gl.TRIANGLES,0,3);field.reverse();}
+ {const p=P.render;pass(p,null);bindTex(p,'uF',0,field[0].t);bindTex(p,'uL',1,life[0].t);
+  gl.uniform2f(U(p,'uRes'),cv.width,cv.height);gl.uniform2f(U(p,'uFRes'),FW,FH);gl.uniform2f(U(p,'uLRes'),LW,LH);
+  gl.uniform1f(U(p,'uT'),T);gl.uniform1f(U(p,'uHigh'),high);gl.uniform1f(U(p,'uBass'),bass);gl.uniform1f(U(p,'uAsp'),asp);
+  gl.uniform1f(U(p,'uHue'),T*.012+.15*Math.sin(T*.05));gl.uniform3fv(U(p,'uV'),vArr);
+  gl.drawArrays(gl.TRIANGLES,0,3);}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+au.addEventListener('play',setPlayLabel);au.addEventListener('pause',setPlayLabel);
+}
+</script>
+</body>
+</html>

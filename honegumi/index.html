@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平面骨組み解析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* レイアウト: 左に入力表（タブ）、右に図と結果。計算書の体裁で、数値は等幅 */
+:root{
+  --bg:#f1f4f4; --surface:#ffffff; --ink:#16242b; --muted:#5a6a72; --line:#d2dadc; --accent:#0b6e8f; --accent-ink:#ffffff;
+  --m:#c0392b; --q:#1c7a4c; --n:#2a5db0; --d:#a96400; --load:#6b3fa0; --warn:#a3470a; --warn-bg:#fdf1e3;
+  --sans:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f171b; --surface:#172228; --ink:#e3ebee; --muted:#90a2a9; --line:#2c3b42; --accent:#4fb6d6; --accent-ink:#06222c;
+    --m:#f0806c; --q:#5fc592; --n:#7aa7f0; --d:#e3b25a; --load:#b99be6; --warn:#f0b070; --warn-bg:#33251a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#172228; --ink:#e3ebee; --muted:#90a2a9; --line:#2c3b42; --accent:#4fb6d6; --accent-ink:#06222c;
+  --m:#f0806c; --q:#5fc592; --n:#7aa7f0; --d:#e3b25a; --load:#b99be6; --warn:#f0b070; --warn-bg:#33251a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:12.5px}
+.head-tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{display:grid;grid-template-columns:minmax(340px,470px) minmax(0,1fr);gap:16px;padding:16px 20px 32px}
+@media (max-width:920px){main{grid-template-columns:minmax(0,1fr);padding:12px 16px 24px}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{font-size:13px;font-weight:600;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;border-bottom:2px solid transparent;padding:9px 12px;color:var(--muted);background:none}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.tabs .count{font-family:var(--mono);font-size:11px;margin-left:4px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:11.5px;color:var(--muted);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{padding-left:14px}
+.in td input[type="text"]{width:100%;min-width:56px;border:1px solid transparent;border-radius:3px;background:none;padding:4px 6px;text-align:right;font-family:var(--mono);font-size:13px}
+.in td input[type="text"]:hover{border-color:var(--line)}
+.in td input.txt{text-align:left;font-family:var(--sans);min-width:190px}
+.in td select{border-color:transparent;padding:4px 2px;font-size:13px}
+.in td.c,.in th.c{text-align:center}
+.del{border:0;color:var(--muted);padding:2px 8px;background:none}
+.del:hover{color:var(--m)}
+.tabfoot{display:flex;gap:12px;align-items:center;padding:8px 14px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.out td,.out th{padding:5px 10px;font-family:var(--mono);font-size:12.5px}
+.out th{font-family:var(--sans)}
+.out td:first-child,.out th:first-child{text-align:left}
+.out .sub{color:var(--muted);font-size:11px}
+.figbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:5px 12px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.figbar label{display:flex;gap:5px;align-items:center;color:var(--muted);font-size:12.5px}
+.figbar select{color:var(--ink);max-width:260px}
+svg#fig{display:block;width:100%;height:auto;max-height:640px}
+svg text{font-family:var(--mono);font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.member{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.node{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.hinge{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.sup{stroke:var(--muted);stroke-width:1.5;fill:none}
+.supf{fill:var(--muted);stroke:none}
+.ld{stroke:var(--load);fill:var(--load);stroke-width:1.3}
+.ldt{fill:var(--load)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.tile{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile b{display:block;font-family:var(--mono);font-size:17px;font-weight:500}
+.tile span{color:var(--muted);font-size:11.5px}
+.tile small{color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+.msg{margin:0;padding:10px 14px;background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--line)}
+.note{padding:10px 14px;color:var(--muted);font-size:12px;margin:0}
+details{padding:0}
+summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+textarea{width:100%;height:150px;font-family:var(--mono);font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px}
+.io{padding:0 14px 12px;display:flex;flex-direction:column;gap:8px}
+.io div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#toast{color:var(--q);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>平面骨組み解析</h1>
+    <p>直接剛性法・微小変形。単位は kN / m / kN·m、変位は mm。</p>
+  </div>
+  <div class="head-tools">
+    <button id="newmodel">新規作成</button>
+    <label for="sample">例題</label>
+    <select id="sample"><option value="">選ぶと読み込みます</option></select>
+    <button id="copyres" class="primary">結果をコピー（Excel貼付用）</button>
+    <span id="toast" role="status"></span>
+  </div>
+</header>
+<main>
+  <div class="col">
+    <section>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="scroll"><table class="in" id="intable"></table></div>
+      <div class="tabfoot"><button id="addrow">行を追加</button><span id="tabhint"></span></div>
+    </section>
+    <section>
+      <details id="iobox">
+        <summary>データの保存と読み込み</summary>
+        <div class="io">
+          <textarea id="json" spellcheck="false" aria-label="モデルデータ（JSON）"></textarea>
+          <div><button id="jcopy">データをコピー</button><button id="jload">この内容を読み込む</button><input type="file" id="jfile" accept=".json,.txt" aria-label="ファイルから読み込む"></div>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2>符号と前提</h2>
+      <p class="note">座標は X 右向き・Y 上向き。荷重は座標の正方向が正（下向きの荷重は負）。モーメントは反時計回りが正。<br>
+      曲げモーメントは、部材を i 端から j 端へ見て右手側（水平材なら下側）が引張のとき正。図は引張側に描きます。軸力は引張が正。<br>
+      部材荷重の a・b は i 端からの距離。b を空欄にすると j 端まで。w2 を空欄にすると等分布。全体X・全体Y の分布荷重は部材長あたりの値です。<br>
+      分布ばねは弾性（線形）で、押し引き両方向に効きます。塑性化や片効きは扱いません。地盤反力は「ばね反力 p」の図で確認できます。<br>
+      荷重のケース欄が空欄ならケース 1 として扱います。組合せごとに支点を無効にできます（段の架設前、引張で離れる切梁など）。圧縮のみ有効の自動判定はしません。<br>
+      せん断変形と幾何学的非線形は考えていません。</p>
+    </section>
+  </div>
+  <div class="col">
+    <section>
+      <div class="figbar">
+        <label for="casesel">表示ケース<select id="casesel"></select></label>
+        <div class="seg" id="modes" role="group" aria-label="表示する図"></div>
+        <label><input type="checkbox" id="showload" checked>荷重</label>
+        <label><input type="checkbox" id="showno" checked>番号</label>
+        <label><input type="checkbox" id="showval" checked>数値</label>
+        <label for="mag">図の倍率<input type="range" id="mag" min="0.25" max="3" step="0.05" value="1"></label>
+      </div>
+      <p class="msg" id="msg" hidden></p>
+      <svg id="fig" viewBox="0 0 900 600" role="img" aria-label="骨組み図"></svg>
+    </section>
+    <section>
+      <h2>結果の要約</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+    <section><h2>ケース別の最大値</h2><div class="scroll"><table class="out" id="tenv"></table></div></section>
+    <section><h2 id="hmem">部材断面力</h2><div class="scroll"><table class="out" id="tmem"></table></div></section>
+    <section><h2>節点変位</h2><div class="scroll"><table class="out" id="tdisp"></table></div></section>
+    <section><h2>反力</h2><div class="scroll"><table class="out" id="treac"></table></div></section>
+  </div>
+</main>
+<script>
+/* 平面骨組み解析（直接剛性法）。単位系: kN, m。E[N/mm2], A[cm2], I[cm4] を内部で換算 */
+function solveFrame(model, factors, offs) {
+  const TOL = 1e-9, S = v => String(v).trim();
+  const num = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+  const fail = msg => ({ ok: false, error: msg });
+  const lf = l => { if (!factors) return 1; const c = l.case == null ? '' : S(l.case); return factors[c === '' ? '1' : c] || 0; };
+  const nodes = model.nodes || [];
+  if (!nodes.length) return fail('節点がありません。');
+  const nmap = new Map();
+  for (let k = 0; k < nodes.length; k++) {
+    if (nmap.has(S(nodes[k].id))) return fail('節点番号 ' + nodes[k].id + ' が重複しています。');
+    nmap.set(S(nodes[k].id), k);
+  }
+  const secmap = new Map((model.sections || []).map(s => [S(s.id), s]));
+  const coords = nodes.map(n => [num(n.x), num(n.y)]);
+  const warnings = [], elems = [], mems = [], extra = [];
+  let sumFx = 0, sumFy = 0;
+
+  for (const m of model.members || []) {
+    const i = nmap.get(S(m.i)), j = nmap.get(S(m.j)), sec = secmap.get(S(m.sec));
+    if (i === undefined || j === undefined) return fail('部材 ' + m.id + ' の節点番号が節点表にありません。');
+    if (!sec) return fail('部材 ' + m.id + ' の断面番号 ' + m.sec + ' が断面表にありません。');
+    const dx = coords[j][0] - coords[i][0], dy = coords[j][1] - coords[i][1], L = Math.hypot(dx, dy);
+    if (L < TOL) return fail('部材 ' + m.id + ' の長さが 0 です。');
+    const c = dx / L, s = dy / L;
+    const EA = num(sec.E) * 1e3 * num(sec.A) * 1e-4, EI = num(sec.E) * 1e3 * num(sec.I) * 1e-8;
+    if (!(EA > 0) || !(EI > 0)) return fail('断面 ' + sec.id + ' の E・A・I は正の値にしてください。');
+    const bps = [0, L], dists = [], pts = [];
+    for (const l of model.mloads || []) {
+      if (S(l.member) !== S(m.id)) continue;
+      const f = lf(l); if (!f) continue;
+      const a = Math.min(Math.max(num(l.a), 0), L), w1 = num(l.w1) * f;
+      if (l.type === 'point') {
+        if (!w1) continue;
+        const g = l.dir === 'ly' ? [-s * w1, c * w1] : l.dir === 'lx' ? [c * w1, s * w1] : l.dir === 'gx' ? [w1, 0] : [0, w1];
+        pts.push({ a, g }); bps.push(a);
+      } else {
+        const b = (l.b === '' || l.b == null || num(l.b) <= 0) ? L : Math.min(num(l.b), L);
+        const w2 = (l.w2 === '' || l.w2 == null) ? w1 : num(l.w2) * f;
+        if (b - a < TOL || (!w1 && !w2)) continue;
+        const loc = w => l.dir === 'ly' ? [0, w] : l.dir === 'lx' ? [w, 0] : l.dir === 'gx' ? [w * c, -w * s] : [w * s, w * c];
+        dists.push({ a, b, p1: loc(w1), p2: loc(w2) }); bps.push(a, b);
+      }
+    }
+    const kw = Math.max(num(m.ks), 0);
+    if (kw > 0) { // 分布ばね: 特性長 1/β に対して十分細かく分割
+      const beta = Math.pow(kw / (4 * EI), 0.25), n = Math.min(Math.ceil(L / Math.min(0.3 / beta, L / 8)), 80);
+      for (let k = 1; k < n; k++) bps.push(L * k / n);
+    }
+    bps.sort((p, q) => p - q);
+    const xs = bps.filter((x, k) => k === 0 || x - bps[k - 1] > 1e-7 * L);
+    xs[xs.length - 1] = L;
+    const ids = xs.map((x, k) => {
+      if (k === 0) return i; if (k === xs.length - 1) return j;
+      coords.push([coords[i][0] + c * x, coords[i][1] + s * x]); return coords.length - 1;
+    });
+    for (const p of pts) {
+      let best = 0; xs.forEach((x, k) => { if (Math.abs(x - p.a) < Math.abs(xs[best] - p.a)) best = k; });
+      extra.push({ n: ids[best], px: p.g[0], py: p.g[1] }); sumFx += p.g[0]; sumFy += p.g[1];
+    }
+    const mi = mems.length;
+    mems.push({ id: m.id, i: m.i, j: m.j, L, c, s, el: [] });
+    for (let k = 0; k < xs.length - 1; k++) {
+      const x1 = xs[k], x2 = xs[k + 1], q = [0, 0, 0, 0];
+      for (const d of dists) {
+        if (d.a > x1 + 1e-7 * L || d.b < x2 - 1e-7 * L) continue;
+        const t1 = (x1 - d.a) / (d.b - d.a), t2 = (x2 - d.a) / (d.b - d.a);
+        q[0] += d.p1[0] + (d.p2[0] - d.p1[0]) * t1; q[1] += d.p1[1] + (d.p2[1] - d.p1[1]) * t1;
+        q[2] += d.p1[0] + (d.p2[0] - d.p1[0]) * t2; q[3] += d.p1[1] + (d.p2[1] - d.p1[1]) * t2;
+      }
+      const Ls = x2 - x1, rx = (q[0] + q[2]) / 2 * Ls, ry = (q[1] + q[3]) / 2 * Ls;
+      sumFx += c * rx - s * ry; sumFy += s * rx + c * ry;
+      const rel = [];
+      if (k === 0 && m.hi) rel.push(2);
+      if (k === xs.length - 2 && m.hj) rel.push(5);
+      elems.push({ n1: ids[k], n2: ids[k + 1], L: Ls, c, s, EA, EI, q, rel, x0: x1, kw });
+      mems[mi].el.push(elems.length - 1);
+    }
+  }
+  if (!elems.length) return fail('部材がありません。');
+
+  const kLocal = e => {
+    const L = e.L, a = e.EA / L, b = 12 * e.EI / L ** 3, g = 6 * e.EI / L ** 2, d4 = 4 * e.EI / L, d2 = 2 * e.EI / L;
+    const k = [[a, 0, 0, -a, 0, 0], [0, b, g, 0, -b, g], [0, g, d4, 0, -g, d2], [-a, 0, 0, a, 0, 0], [0, -b, -g, 0, b, -g], [0, g, d2, 0, -g, d4]];
+    if (e.kw > 0) { const w = kWink(e); for (let p = 0; p < 6; p++) for (let q = 0; q < 6; q++) k[p][q] += w[p][q]; }
+    return k;
+  };
+  const kWink = e => { // Winkler ばねの整合剛性
+    const L = e.L, t = e.kw * L / 420, ix = [1, 2, 4, 5], m4 = [[156, 22 * L, 54, -13 * L], [22 * L, 4 * L * L, 13 * L, -3 * L * L], [54, 13 * L, 156, -22 * L], [-13 * L, -3 * L * L, -22 * L, 4 * L * L]];
+    const w = Array.from({ length: 6 }, () => [0, 0, 0, 0, 0, 0]);
+    for (let p = 0; p < 4; p++) for (let q = 0; q < 4; q++) w[ix[p]][ix[q]] = t * m4[p][q];
+    return w;
+  };
+  const fLocal = e => {
+    const L = e.L, [x1, y1, x2, y2] = e.q;
+    return [L * (2 * x1 + x2) / 6, L * (7 * y1 + 3 * y2) / 20, L * L * (3 * y1 + 2 * y2) / 60,
+            L * (x1 + 2 * x2) / 6, L * (3 * y1 + 7 * y2) / 20, -L * L * (2 * y1 + 3 * y2) / 60];
+  };
+  const toLocal = (e, v) => [e.c * v[0] + e.s * v[1], -e.s * v[0] + e.c * v[1], v[2], e.c * v[3] + e.s * v[4], -e.s * v[3] + e.c * v[4], v[5]];
+  const toGlobal = (e, v) => [e.c * v[0] - e.s * v[1], e.s * v[0] + e.c * v[1], v[2], e.c * v[3] - e.s * v[4], e.s * v[3] + e.c * v[4], v[5]];
+
+  const N = coords.length * 3;
+  const diag = new Float64Array(N), F = new Float64Array(N);
+  for (const e of elems) {
+    const k = kLocal(e), f = fLocal(e);
+    e.k0 = k.map(r => r.slice()); e.f0 = f.slice();
+    for (const r of e.rel) {
+      const p = k[r][r], col = k.map(row => row[r]), row = k[r].slice(), fr = f[r];
+      for (let a = 0; a < 6; a++) { for (let b = 0; b < 6; b++) k[a][b] -= col[a] * row[b] / p; f[a] -= col[a] * fr / p; }
+      for (let a = 0; a < 6; a++) { k[a][r] = 0; k[r][a] = 0; } f[r] = 0;
+    }
+    e.dof = [e.n1 * 3, e.n1 * 3 + 1, e.n1 * 3 + 2, e.n2 * 3, e.n2 * 3 + 1, e.n2 * 3 + 2];
+    const cols = []; // Kg = T^t k T
+    for (let b = 0; b < 6; b++) { const unit = [0, 0, 0, 0, 0, 0]; unit[b] = 1; const ul = toLocal(e, unit); cols.push(toGlobal(e, k.map(row => row.reduce((t, v, q) => t + v * ul[q], 0)))); }
+    e.kg = cols;
+    const fg = toGlobal(e, f);
+    for (let a = 0; a < 6; a++) { diag[e.dof[a]] += cols[a][a]; F[e.dof[a]] += fg[a]; }
+  }
+  const P = new Float64Array(N);
+  for (const l of model.nloads || []) {
+    const n = nmap.get(S(l.node)); if (n === undefined) { if (S(l.node)) warnings.push('節点荷重の節点 ' + l.node + ' が見つかりません。'); continue; }
+    const f = lf(l);
+    P[n * 3] += num(l.px) * f; P[n * 3 + 1] += num(l.py) * f; P[n * 3 + 2] += num(l.m) * f;
+    sumFx += num(l.px) * f; sumFy += num(l.py) * f;
+  }
+  for (const x of extra) { P[x.n * 3] += x.px; P[x.n * 3 + 1] += x.py; }
+  for (let a = 0; a < N; a++) F[a] += P[a];
+
+  const fixed = new Uint8Array(N), spring = new Float64Array(N);
+  (model.supports || []).forEach((sp, si) => {
+    if (offs && offs.has(S(sp.id === '' || sp.id == null ? si + 1 : sp.id))) return;
+    const n = nmap.get(S(sp.node)); if (n === undefined) { if (S(sp.node)) warnings.push('支点の節点 ' + sp.node + ' が見つかりません。'); return; }
+    if (sp.fx) fixed[n * 3] = 1; if (sp.fy) fixed[n * 3 + 1] = 1; if (sp.fr) fixed[n * 3 + 2] = 1;
+    spring[n * 3] += Math.max(num(sp.kx), 0); spring[n * 3 + 1] += Math.max(num(sp.ky), 0); spring[n * 3 + 2] += Math.max(num(sp.kr), 0);
+  });
+  let maxd = 0; for (let a = 0; a < N; a++) maxd = Math.max(maxd, diag[a]);
+  const auto = new Uint8Array(N);
+  for (let a = 0; a < N; a++) if (!fixed[a] && diag[a] + spring[a] < 1e-12 * maxd) {
+    auto[a] = 1;
+    if (a % 3 !== 2 && a < nodes.length * 3) warnings.push('節点 ' + nodes[(a / 3) | 0].id + ' は部材につながっていません。');
+  }
+  // 節点の並べ替え（逆 Cuthill-McKee）で帯幅を詰め、対称帯行列として解く
+  const nN = coords.length, adj = Array.from({ length: nN }, () => []);
+  for (const e of elems) { adj[e.n1].push(e.n2); adj[e.n2].push(e.n1); }
+  const order = [], seen = new Uint8Array(nN), byDeg = Array.from({ length: nN }, (_, k) => k).sort((p, q) => adj[p].length - adj[q].length);
+  for (const s0 of byDeg) {
+    if (seen[s0]) continue; seen[s0] = 1; const q = [s0];
+    for (let h = 0; h < q.length; h++) for (const v of adj[q[h]].slice().sort((p, r) => adj[p].length - adj[r].length)) if (!seen[v]) { seen[v] = 1; q.push(v); }
+    for (const v of q) order.push(v);
+  }
+  order.reverse();
+  const pos = new Int32Array(N).fill(-1); let nf = 0;
+  for (const n of order) for (let d = 0; d < 3; d++) { const a = n * 3 + d; if (!fixed[a] && !auto[a]) pos[a] = nf++; }
+  let bw = 0;
+  for (const e of elems) { const ps = e.dof.map(d => pos[d]).filter(p => p >= 0); if (ps.length) bw = Math.max(bw, Math.max(...ps) - Math.min(...ps)); }
+  const B = Array.from({ length: nf }, () => new Float64Array(bw + 1)), rhs = new Float64Array(nf);
+  for (const e of elems) for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) { const pa = pos[e.dof[a]], pb = pos[e.dof[b]]; if (pa >= 0 && pb >= pa) B[pa][pb - pa] += e.kg[b][a]; }
+  for (let a = 0; a < N; a++) if (pos[a] >= 0) { B[pos[a]][0] += spring[a]; rhs[pos[a]] = F[a]; }
+  for (let i = 0; i < nf; i++) {
+    const d = B[i][0], lim = Math.min(bw, nf - 1 - i);
+    if (!(d > 1e-11 * maxd)) return fail('不安定な構造です。支点の拘束が足りないか、ヒンジの入れ方で機構になっています。');
+    for (let j = 1; j <= lim; j++) { const v = B[i][j]; if (!v) continue; const t = v / d, row = B[i + j]; for (let k = j; k <= lim; k++) row[k - j] -= t * B[i][k]; rhs[i + j] -= t * rhs[i]; }
+  }
+  const xsol = new Float64Array(nf);
+  for (let i = nf - 1; i >= 0; i--) { let t = rhs[i]; const lim = Math.min(bw, nf - 1 - i); for (let j = 1; j <= lim; j++) t -= B[i][j] * xsol[i + j]; xsol[i] = t / B[i][0]; }
+  const U = new Float64Array(N);
+  for (let a = 0; a < N; a++) if (pos[a] >= 0) U[a] = xsol[pos[a]];
+
+  // 後処理
+  const R = new Float64Array(N); let sprX = 0, sprY = 0;
+  for (const e of elems) {
+    const dof = e.dof;
+    const ul = toLocal(e, dof.map(d => U[d]));
+    if (e.rel.length) { // 解放した回転角を復元
+      const rhs = e.rel.map(r => e.f0[r] - e.k0[r].reduce((t, v, q) => t + (e.rel.includes(q) ? 0 : v * ul[q]), 0));
+      if (e.rel.length === 1) ul[e.rel[0]] = rhs[0] / e.k0[e.rel[0]][e.rel[0]];
+      else { const [a, b] = e.rel, m11 = e.k0[a][a], m12 = e.k0[a][b], m22 = e.k0[b][b], det = m11 * m22 - m12 * m12; ul[a] = (rhs[0] * m22 - rhs[1] * m12) / det; ul[b] = (rhs[1] * m11 - rhs[0] * m12) / det; }
+    }
+    e.ul = ul; e.fe = e.k0.map((row, a) => row.reduce((t, v, q) => t + v * ul[q], 0) - e.f0[a]);
+    const fg = toGlobal(e, e.fe); for (let a = 0; a < 6; a++) R[dof[a]] += fg[a];
+    e.qt = e.q.slice();
+    if (e.kw > 0) { // ばね反力を区間内直線分布として断面力の積分に入れる
+      e.qt[1] -= e.kw * ul[1]; e.qt[3] -= e.kw * ul[4];
+      const w = kWink(e), fy = -[1, 4].reduce((t, r) => t + w[r].reduce((u, v, q) => u + v * ul[q], 0), 0);
+      sprX += -e.s * fy; sprY += e.c * fy;
+    }
+  }
+  const at = (e, x) => {
+    const L = e.L, [x1, y1, x2, y2] = e.qt, [Fx, V, M1] = e.fe, dx = (x2 - x1) / L, dy = (y2 - y1) / L;
+    const u = e.ul[0] - (Fx * x + x1 * x * x / 2 + dx * x ** 3 / 6) / e.EA;
+    const v = e.ul[1] + e.ul[2] * x + (-M1 * x * x / 2 + V * x ** 3 / 6 + y1 * x ** 4 / 24 + dy * x ** 5 / 120) / e.EI;
+    return { x: e.x0 + x, N: -(Fx + x1 * x + dx * x * x / 2), Q: V + y1 * x + dy * x * x / 2, M: -M1 + V * x + y1 * x * x / 2 + dy * x ** 3 / 6, ux: e.c * u - e.s * v, uy: e.s * u + e.c * v, v, pr: -e.kw * v };
+  };
+  const members = mems.map(m => {
+    const st = [];
+    for (const ei of m.el) {
+      const e = elems[ei], n = Math.max(2, Math.ceil(40 * e.L / m.L)), xsl = [];
+      for (let k = 0; k <= n; k++) xsl.push(e.L * k / n);
+      const [, y1, , y2] = e.qt, a2 = (y2 - y1) / (2 * e.L), V = e.fe[1]; // Q=0 の位置（M の極値）
+      const roots = Math.abs(a2) < 1e-12 ? (Math.abs(y1) > 1e-12 ? [-V / y1] : []) : (() => { const D = y1 * y1 - 4 * a2 * V; return D < 0 ? [] : [(-y1 + Math.sqrt(D)) / (2 * a2), (-y1 - Math.sqrt(D)) / (2 * a2)]; })();
+      for (const r of roots) if (r > 1e-9 * e.L && r < e.L * (1 - 1e-9)) xsl.push(r);
+      xsl.sort((p, q) => p - q);
+      for (const x of xsl) st.push(at(e, x));
+    }
+    const a = st[0], b = st[st.length - 1], pick = (f, cmp) => st.reduce((p, q) => cmp(f(q), f(p)) ? q : p);
+    const mx = pick(q => q.M, (p, q) => p > q), mn = pick(q => q.M, (p, q) => p < q);
+    const chord = q => q.v - (a.v + (b.v - a.v) * q.x / m.L), dm = pick(q => Math.abs(chord(q)), (p, q) => p > q);
+    return { id: m.id, i: m.i, j: m.j, L: m.L, c: m.c, s: m.s, st, Ni: a.N, Qi: a.Q, Mi: a.M, Nj: b.N, Qj: b.Q, Mj: b.M,
+      Mmax: mx.M, xMmax: mx.x, Mmin: mn.M, xMmin: mn.x, Qabs: Math.max(...st.map(q => Math.abs(q.Q))), Nmax: Math.max(...st.map(q => q.N)), Nmin: Math.min(...st.map(q => q.N)), dmax: chord(dm), xdmax: dm.x, pmax: Math.max(...st.map(q => Math.abs(q.pr))) };
+  });
+  const disp = nodes.map((n, k) => ({ id: n.id, dx: U[k * 3], dy: U[k * 3 + 1], rz: U[k * 3 + 2] }));
+  const reactions = []; let sumRx = sprX, sumRy = sprY;
+  nodes.forEach((n, k) => {
+    const r = [0, 1, 2].map(d => { const a = k * 3 + d; return (fixed[a] ? R[a] - P[a] : 0) - spring[a] * U[a]; });
+    const has = [0, 1, 2].some(d => fixed[k * 3 + d] || spring[k * 3 + d] > 0);
+    if (has) { reactions.push({ id: n.id, rx: r[0], ry: r[1], rm: r[2] }); sumRx += r[0]; sumRy += r[1]; }
+  });
+  return { ok: true, disp, reactions, members, warnings, check: { sumFx, sumFy, sumRx, sumRy, sprX, sprY }, size: { dof: nf, band: bw } };
+}
+if (typeof module !== 'undefined') module.exports = { solveFrame };
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const num = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (v, d = 2) => { if (Math.abs(v) < 0.5 * 10 ** -d) v = 0; return v.toLocaleString('ja-JP', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+const DIRS = [['ly', '部材直角'], ['lx', '部材軸'], ['gx', '全体X'], ['gy', '全体Y']];
+const TABS = {
+  nodes: { title: '節点', hint: '座標は m。', cols: [['id', '番号'], ['x', 'X (m)'], ['y', 'Y (m)']], blank: m => ({ id: nextId(m.nodes), x: 0, y: 0 }) },
+  sections: { title: '断面', hint: '鋼材なら E = 200000。Z を入れると縁応力度 |N|/A + |M|/Z を出します。', cols: [['id', '番号'], ['name', '名称', 'text'], ['E', 'E (N/mm²)'], ['A', 'A (cm²)'], ['I', 'I (cm⁴)'], ['Z', 'Z (cm³)']], blank: m => ({ id: nextId(m.sections), name: '', E: 200000, A: 100, I: 10000, Z: '' }) },
+  members: { title: '部材', hint: 'ヒンジは部材端の曲げを切ります。分布ばねは部材直角方向で、kh × 幅（杭幅または単位幅 1 m）を入れます。', cols: [['id', '番号'], ['i', 'i端 節点'], ['j', 'j端 節点'], ['sec', '断面'], ['hi', 'i端ヒンジ', 'check'], ['hj', 'j端ヒンジ', 'check'], ['ks', '分布ばね (kN/m²)']], blank: m => ({ id: nextId(m.members), i: '', j: '', sec: (m.sections[0] || {}).id || 1, hi: 0, hj: 0, ks: '' }) },
+  supports: { title: '支点', hint: 'ばねは kN/m、回転ばねは kN·m/rad。番号は「組合せ」で支点を無効にするときに使います。同じ節点に複数行を置けます。', cols: [['id', '番号'], ['node', '節点'], ['fx', 'X固定', 'check'], ['fy', 'Y固定', 'check'], ['fr', '回転固定', 'check'], ['kx', 'ばね Kx'], ['ky', 'ばね Ky'], ['kr', '回転ばね Kr']], blank: m => ({ id: nextId(m.supports), node: '', fx: 1, fy: 1, fr: 0, kx: '', ky: '', kr: '' }) },
+  nloads: { title: '節点荷重', hint: 'Px・Py は kN、M は kN·m。', cols: [['node', '節点'], ['px', 'Px (kN)'], ['py', 'Py (kN)'], ['m', 'M (kN·m)'], ['case', 'ケース']], blank: () => ({ node: '', px: 0, py: 0, m: 0, case: 1 }) },
+  mloads: { title: '部材荷重', hint: '分布は kN/m、集中は kN（w1 欄に入力、位置は a）。', cols: [['member', '部材'], ['type', '種類', 'select', [['dist', '分布'], ['point', '集中']]], ['dir', '方向', 'select', DIRS], ['w1', 'w1 / P'], ['w2', 'w2'], ['a', 'a (m)'], ['b', 'b (m)'], ['case', 'ケース']], blank: m => ({ member: (m.members[0] || {}).id || '', type: 'dist', dir: 'gy', w1: -10, w2: '', a: 0, b: '', case: 1 }) },
+  combos: { title: '組合せ', hint: '式の数字は荷重ケース番号。例: 1+2、1+2+0.5*3。無効にする支点は支点表の番号をカンマ区切りで（架設前の段、引張になって離れる段など）。', cols: [['name', '名称', 'text'], ['expr', '組合せ式', 'text'], ['off', '無効にする支点', 'text']], blank: () => ({ name: '', expr: '1+2', off: '' }) }
+};
+const nextId = rows => rows.reduce((t, r) => Math.max(t, num(r.id)), 0) + 1;
+const H300 = { id: 1, name: 'H-300×300×10×15', E: 200000, A: 118.4, I: 20200 }, H400 = { id: 2, name: 'H-400×400×13×21', E: 200000, A: 218.7, I: 66600 };
+const SP = (node, fx, fy, fr, kx = '') => ({ node, fx, fy, fr, kx, ky: '', kr: '' });
+const DL = (member, dir, w1, w2 = '', cs = 1) => ({ member, type: 'dist', dir, w1, w2, a: 0, b: '', case: cs });
+const SAMPLES = {
+  '鋼矢板の仮締切（火打ち2段・支点切替・幅1m）': { nodes: [{ id: 1, x: 0, y: 156.467 }, { id: 2, x: 0, y: 156 }, { id: 3, x: 0, y: 152.5 }, { id: 4, x: 0, y: 144.97 }],
+    sections: [{ id: 1, name: 'SP-ⅥL（I×0.45、Z×0.6）', E: 200000, A: 306, I: 38700, Z: 2292 }],
+    members: [1, 2, 3].map(k => ({ id: k, i: k, j: k + 1, sec: 1, hi: 0, hj: 0, ks: '' })),
+    supports: [{ id: 1, node: 2, fx: 1, fy: 0, fr: 0, kx: '', ky: '', kr: '' }, { id: 2, node: 3, fx: 1, fy: 0, fr: 0, kx: '', ky: '', kr: '' }, { id: 3, node: 4, fx: 1, fy: 1, fr: 0, kx: '', ky: '', kr: '' }, { id: 4, node: 4, fx: 0, fy: 0, fr: 1, kx: '', ky: '', kr: '' }],
+    nloads: [],
+    mloads: [{ member: 2, type: 'dist', dir: 'gx', w1: 0, w2: 34.67, a: 0.033, b: '', case: 1 }, DL(3, 'gx', 34.67, 109.97, 1),
+      { member: 2, type: 'dist', dir: 'gx', w1: 2.8, w2: '', a: 0.033, b: '', case: 2 }, DL(3, 'gx', 2.8, '', 2),
+      { member: 2, type: 'dist', dir: 'gx', w1: 0, w2: 34.67, a: 0.033, b: '', case: 3 }, { member: 3, type: 'dist', dir: 'gx', w1: 34.67, w2: 39.67, a: 0, b: 0.5, case: 3 }, { member: 3, type: 'dist', dir: 'gx', w1: 39.67, w2: '', a: 0.5, b: '', case: 3 }],
+    combos: [{ name: '①完成時 上段有効・下端ピン', expr: '1+2', off: '4' }, { name: '②完成時 上段有効・下端固定', expr: '1+2', off: '' }, { name: '③完成時 上段無効・下端ピン', expr: '1+2', off: '1,4' }, { name: '④完成時 上段無効・下端固定', expr: '1+2', off: '1' }, { name: '下段架設直前（上段のみ）', expr: '3', off: '2,4' }] },
+  '仮締切の矢板（切梁2段・根入れ分布ばね・幅1m）': { nodes: [{ id: 1, x: 0, y: 9 }, { id: 2, x: 0, y: 8 }, { id: 3, x: 0, y: 5 }, { id: 4, x: 0, y: 2 }, { id: 5, x: 0, y: -3 }],
+    sections: [{ id: 1, name: '鋼矢板Ⅲ型（1mあたり）', E: 200000, A: 191, I: 16800 }],
+    members: [1, 2, 3, 4].map(k => ({ id: k, i: k, j: k + 1, sec: 1, hi: 0, hj: 0, ks: k === 4 ? 20000 : '' })),
+    supports: [SP(2, 0, 0, 0, 40000), SP(3, 0, 0, 0, 40000), SP(5, 0, 1, 0)],
+    nloads: [], mloads: [DL(1, 'gx', 0, 10), DL(2, 'gx', 10, 40), DL(3, 'gx', 40, 70), DL(1, 'gx', 0, 3, 2), DL(2, 'gx', 3, 12, 2), DL(3, 'gx', 12, 21, 2)],
+    combos: [{ name: '常時（水圧）', expr: '1' }, { name: '水圧＋動水圧', expr: '1+2' }] },
+  '仮桟橋（杭3本・根入れ分布ばね）': { nodes: [{ id: 1, x: 0, y: 0 }, { id: 2, x: 6, y: 0 }, { id: 3, x: 12, y: 0 }, { id: 4, x: 0, y: -4 }, { id: 5, x: 6, y: -4 }, { id: 6, x: 12, y: -4 }, { id: 7, x: 0, y: -12 }, { id: 8, x: 6, y: -12 }, { id: 9, x: 12, y: -12 }],
+    sections: [{ id: 1, name: '杭 H-300×300×10×15', E: 200000, A: 118.4, I: 20200 }, { id: 2, name: '桁 H-400×400×13×21', E: 200000, A: 218.7, I: 66600 }],
+    members: [[1, 2, 2, ''], [2, 3, 2, ''], [1, 4, 1, ''], [2, 5, 1, ''], [3, 6, 1, ''], [4, 7, 1, 6000], [5, 8, 1, 6000], [6, 9, 1, 6000]].map((m, k) => ({ id: k + 1, i: m[0], j: m[1], sec: m[2], hi: 0, hj: 0, ks: m[3] })),
+    supports: [SP(7, 0, 1, 0), SP(8, 0, 1, 0), SP(9, 0, 1, 0)],
+    nloads: [{ node: 1, px: 40, py: 0, m: 0, case: 3 }],
+    mloads: [DL(1, 'gy', -15), DL(2, 'gy', -15), { member: 1, type: 'point', dir: 'gy', w1: -300, w2: '', a: 2, b: '', case: 2 }, { member: 1, type: 'point', dir: 'gy', w1: -300, w2: '', a: 5, b: '', case: 2 }],
+    combos: [{ name: '死荷重＋クレーン', expr: '1+2' }, { name: '死荷重＋クレーン＋水平力', expr: '1+2+3' }] },
+  '門形ラーメン（鉛直・水平の2ケース）': { nodes: [{ id: 1, x: 0, y: 0 }, { id: 2, x: 0, y: 4 }, { id: 3, x: 6, y: 4 }, { id: 4, x: 6, y: 0 }], sections: [H300, H400],
+    members: [{ id: 1, i: 1, j: 2, sec: 1, hi: 0, hj: 0, ks: '' }, { id: 2, i: 2, j: 3, sec: 2, hi: 0, hj: 0, ks: '' }, { id: 3, i: 3, j: 4, sec: 1, hi: 0, hj: 0, ks: '' }],
+    supports: [SP(1, 1, 1, 1), SP(4, 1, 1, 1)], nloads: [{ node: 2, px: 30, py: 0, m: 0, case: 2 }], mloads: [DL(2, 'gy', -20)], combos: [{ name: '鉛直＋水平', expr: '1+2' }] },
+  'ゲルバー梁（中間ヒンジ）': { nodes: [{ id: 1, x: 0, y: 0 }, { id: 2, x: 6, y: 0 }, { id: 3, x: 8, y: 0 }, { id: 4, x: 12, y: 0 }], sections: [H300],
+    members: [{ id: 1, i: 1, j: 2, sec: 1, hi: 0, hj: 0, ks: '' }, { id: 2, i: 2, j: 3, sec: 1, hi: 0, hj: 0, ks: '' }, { id: 3, i: 3, j: 4, sec: 1, hi: 1, hj: 0, ks: '' }],
+    supports: [SP(1, 1, 1, 0), SP(2, 0, 1, 0), SP(4, 0, 1, 0)],
+    nloads: [], mloads: [1, 2, 3].map(k => DL(k, 'gy', -10)).concat([{ member: 1, type: 'point', dir: 'gy', w1: -40, w2: '', a: 2.5, b: '', case: 1 }]), combos: [] },
+  'トラス（両端ヒンジ材）': { nodes: [{ id: 1, x: 0, y: 0 }, { id: 2, x: 4, y: 0 }, { id: 3, x: 8, y: 0 }, { id: 4, x: 2, y: 3 }, { id: 5, x: 6, y: 3 }], sections: [{ id: 1, name: 'L-100×100×10', E: 200000, A: 19, I: 175 }],
+    members: [[1, 2], [2, 3], [4, 5], [1, 4], [4, 2], [2, 5], [5, 3]].map((p, k) => ({ id: k + 1, i: p[0], j: p[1], sec: 1, hi: 1, hj: 1, ks: '' })),
+    supports: [SP(1, 1, 1, 0), SP(3, 0, 1, 0)], nloads: [{ node: 4, px: 0, py: -50, m: 0, case: 1 }, { node: 5, px: 20, py: -50, m: 0, case: 1 }], mloads: [], combos: [] }
+};
+const KEY = 'frame2d-model-v2';
+let model, res, AN = [], cur = '', curA = null, tab = 'nodes', mode = 'M';
+const clone = o => JSON.parse(JSON.stringify(o));
+function setModel(m) { cur = ''; model = {}; for (const k in TABS) model[k] = Array.isArray(m[k]) ? m[k] : [];
+  model.supports.forEach((s, i) => { if (s.id === '' || s.id == null) s.id = i + 1; }); renderTabs(); renderTable(); run(); }
+try { const s = localStorage.getItem(KEY); if (s) model = JSON.parse(s); } catch (e) {}
+
+function renderTabs() {
+  $('tabs').innerHTML = Object.keys(TABS).map(k => `<button role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${k === tab}">${TABS[k].title}<span class="count">${model[k].length}</span></button>`).join('');
+}
+function renderTable() {
+  const T = TABS[tab], rows = model[tab];
+  let h = '<thead><tr>' + T.cols.map(c => `<th class="${c[2] === 'check' || c[2] === 'select' ? 'c' : ''}">${c[1]}</th>`).join('') + '<th></th></tr></thead><tbody>';
+  rows.forEach((r, ri) => {
+    h += '<tr>' + T.cols.map(c => {
+      const id = `${tab}-${ri}-${c[0]}`, v = r[c[0]];
+      if (c[2] === 'check') return `<td class="c"><input type="checkbox" id="${id}" data-r="${ri}" data-k="${c[0]}" aria-label="${c[1]}" ${v ? 'checked' : ''}></td>`;
+      if (c[2] === 'select') return `<td class="c"><select id="${id}" data-r="${ri}" data-k="${c[0]}" aria-label="${c[1]}">${c[3].map(o => `<option value="${o[0]}" ${o[0] === v ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></td>`;
+      return `<td><input type="text" ${c[2] === 'text' ? 'class="txt"' : 'inputmode="decimal"'} id="${id}" data-r="${ri}" data-k="${c[0]}" aria-label="${c[1]}" value="${esc(v)}"></td>`;
+    }).join('') + `<td><button class="del" data-del="${ri}" aria-label="${ri + 1}行目を削除">×</button></td></tr>`;
+  });
+  $('intable').innerHTML = h + '</tbody>';
+  $('tabhint').textContent = T.hint;
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; renderTabs(); renderTable(); });
+$('intable').addEventListener('change', e => {
+  const t = e.target; if (!t.dataset.k) return;
+  const col = TABS[tab].cols.find(c => c[0] === t.dataset.k), row = model[tab][+t.dataset.r];
+  row[t.dataset.k] = col[2] === 'check' ? (t.checked ? 1 : 0) : (col[2] === 'text' || col[2] === 'select') ? t.value : (t.value.trim() === '' ? '' : (isFinite(parseFloat(t.value)) ? parseFloat(t.value) : t.value));
+  run();
+});
+$('intable').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; model[tab].splice(+b.dataset.del, 1); renderTabs(); renderTable(); run(); });
+$('addrow').addEventListener('click', () => { model[tab].push(TABS[tab].blank(model)); renderTabs(); renderTable(); run(); const f = $('intable').querySelector('tbody tr:last-child input'); if (f) f.focus(); });
+
+const caseOf = l => { const c = String(l.case == null ? '' : l.case).trim(); return c === '' ? '1' : c; };
+function parseExpr(x) {
+  const fac = {}; let ok = false;
+  String(x || '').replace(/\s+/g, '').replace(/-/g, '+-').split('+').forEach(t => {
+    if (!t) return; let f = 1, c = t;
+    if (t.includes('*')) { const p = t.split('*'); f = parseFloat(p[0]); c = p[1]; } else if (t[0] === '-') { f = -1; c = t.slice(1); }
+    if (isFinite(f) && c) { fac[c] = (fac[c] || 0) + f; ok = true; }
+  });
+  return ok ? fac : null;
+}
+function run() {
+  try { localStorage.setItem(KEY, JSON.stringify(model)); } catch (e) {}
+  $('json').value = JSON.stringify(model);
+  const ids = [...new Set([...model.nloads, ...model.mloads].map(caseOf))].sort((a, b) => num(a) - num(b) || a.localeCompare(b));
+  if (!ids.length) ids.push('1');
+  AN = ids.map(c => ({ key: 'c' + c, label: 'ケース ' + c, fac: { [c]: 1 } }));
+  const bad = [];
+  model.combos.forEach((cb, i) => { const fac = parseExpr(cb.expr); if (!fac) { if (String(cb.expr || '').trim()) bad.push(cb.expr); return; }
+    const miss = Object.keys(fac).filter(c => !ids.includes(c)); if (miss.length) bad.push(cb.expr + '（ケース ' + miss.join('・') + ' の荷重がありません）');
+    const off = new Set(String(cb.off == null ? '' : cb.off).split(/[,、\s]+/).filter(Boolean));
+    AN.push({ key: 'k' + i, label: (cb.name || '組合せ' + (i + 1)) + '（' + cb.expr + (off.size ? '、支点' + [...off].join('・') + '無効' : '') + '）', fac, off }); });
+  for (const a of AN) { try { a.res = solveFrame(model, a.fac, a.off); } catch (e) { a.res = { ok: false, error: '計算中にエラーが出ました: ' + e.message }; } }
+  if (!AN.some(a => a.key === cur)) cur = AN[AN.length - 1].key;
+  curA = AN.find(a => a.key === cur); res = curA.res;
+  $('casesel').innerHTML = AN.map(a => `<option value="${a.key}" ${a.key === cur ? 'selected' : ''}>${esc(a.label)}</option>`).join('');
+  if (!res.ok && (!model.nodes.length || !model.members.length)) res.error = '節点 → 断面 → 部材 → 支点 → 荷重の順に入力すると、ここに図と結果が出ます。';
+  const msgs = (res.ok ? res.warnings.slice() : [res.error]).concat(bad.map(b => '組合せ式を確認してください: ' + b));
+  $('msg').hidden = !msgs.length; $('msg').textContent = msgs.join(' ');
+  draw(); tables();
+}
+$('casesel').addEventListener('change', e => { cur = e.target.value; curA = AN.find(a => a.key === cur); res = curA.res; $('msg').hidden = res.ok && !res.warnings.length; $('msg').textContent = res.ok ? res.warnings.join(' ') : res.error; draw(); tables(); });
+
+/* ---------- 図 ---------- */
+const MODES = [['none', 'モデル'], ['D', '変形'], ['M', '曲げ M'], ['Q', 'せん断 Q'], ['N', '軸力 N'], ['pr', 'ばね反力 p']];
+$('modes').innerHTML = MODES.map(m => `<button data-mode="${m[0]}" aria-pressed="${m[0] === mode}">${m[1]}</button>`).join('');
+$('modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; [...$('modes').children].forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
+['showload', 'showno', 'showval', 'mag'].forEach(id => $(id).addEventListener('input', draw));
+
+function draw() {
+  const W = 900, Hh = 600, pad = 95, nd = new Map(model.nodes.map(n => [String(n.id).trim(), [num(n.x), num(n.y)]]));
+  if (!nd.size) { $('fig').innerHTML = ''; return; }
+  const xsA = [...nd.values()].map(p => p[0]), ysA = [...nd.values()].map(p => p[1]);
+  const minx = Math.min(...xsA), w = Math.max(...xsA) - minx, miny = Math.min(...ysA), h = Math.max(...ysA) - miny;
+  let sc = Math.min(w > 0 ? (W - 2 * pad) / w : Infinity, h > 0 ? (Hh - 2 * pad) / h : Infinity); if (!isFinite(sc)) sc = 1;
+  const ox = (W - w * sc) / 2, oy = (Hh + h * sc) / 2, X = x => ox + (x - minx) * sc, Y = y => oy - (y - miny) * sc;
+  const mag = num($('mag').value) || 1, showVal = $('showval').checked, o = [];
+  const col = { M: 'var(--m)', Q: 'var(--q)', N: 'var(--n)', D: 'var(--d)', pr: 'var(--load)' }[mode];
+  const fac = l => (curA ? curA.fac[caseOf(l)] : 1) || 0, blank = v => v === '' || v == null;
+  const MLD = model.mloads.map(l => ({ ...l, w1: num(l.w1) * fac(l), w2: blank(l.w2) ? '' : num(l.w2) * fac(l) })).filter(l => fac(l));
+  const NLD = model.nloads.map(l => ({ ...l, px: num(l.px) * fac(l), py: num(l.py) * fac(l), m: num(l.m) * fac(l) })).filter(l => fac(l));
+  const placed = [];
+  const text = (x, y, s, extra = '', always = false) => { s = String(s);
+    if (!always && placed.some(p => Math.abs(p[1] - y) < 13 && Math.abs(p[0] - x) < (p[2] + s.length) * 3.8 + 4)) return '';
+    placed.push([x, y, s.length]); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${extra}>${esc(s)}</text>`; };
+  const arrow = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, a = 7, b = 3;
+    return `<line class="ld" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><polygon class="ld" points="${x2.toFixed(1)},${y2.toFixed(1)} ${(x2 - ux * a - uy * b).toFixed(1)},${(y2 - uy * a + ux * b).toFixed(1)} ${(x2 - ux * a + uy * b).toFixed(1)},${(y2 - uy * a - ux * b).toFixed(1)}"/>`; };
+  const geo = model.members.map(m => { const a = nd.get(String(m.i).trim()), b = nd.get(String(m.j).trim()); if (!a || !b) return null; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return L > 0 ? { m, a, b, L, c: (b[0] - a[0]) / L, s: (b[1] - a[1]) / L } : null; });
+
+  // 支点
+  for (const sp of model.supports) {
+    if (curA && curA.off && curA.off.has(String(sp.id).trim())) continue;
+    const p = nd.get(String(sp.node).trim()); if (!p) continue; const x = X(p[0]), y = Y(p[1]);
+    const zig = (dx, dy) => { let d = `M${x},${y}`; for (let k = 1; k <= 6; k++) { const t = k * 5, off = k === 6 ? 0 : (k % 2 ? 5 : -5); d += ` L${(x + dx * t + dy * off).toFixed(1)},${(y + dy * t - dx * off).toFixed(1)}`; } return `<path class="sup" d="${d}"/><line class="sup" x1="${x + dx * 30 - dy * 9}" y1="${y + dy * 30 + dx * 9}" x2="${x + dx * 30 + dy * 9}" y2="${y + dy * 30 - dx * 9}"/>`; };
+    if (sp.fx && sp.fy && sp.fr) o.push(`<rect class="supf" x="${x - 13}" y="${y - 5}" width="26" height="10" opacity=".55"/>`);
+    else if (sp.fx && sp.fy) o.push(`<path class="sup" d="M${x},${y} l-10,17 h20 z"/><line class="sup" x1="${x - 15}" y1="${y + 17}" x2="${x + 15}" y2="${y + 17}"/>`);
+    else if (sp.fy) o.push(`<path class="sup" d="M${x},${y} l-10,15 h20 z"/><line class="sup" x1="${x - 15}" y1="${y + 20}" x2="${x + 15}" y2="${y + 20}"/>`);
+    else if (sp.fx) o.push(`<path class="sup" d="M${x},${y} l-15,-10 v20 z"/><line class="sup" x1="${x - 20}" y1="${y - 15}" x2="${x - 20}" y2="${y + 15}"/>`);
+    if (sp.fr && !(sp.fx && sp.fy)) o.push(`<rect class="sup" x="${x - 7}" y="${y - 7}" width="14" height="14"/>`);
+    if (num(sp.kx) > 0) o.push(zig(-1, 0)); if (num(sp.ky) > 0) o.push(zig(0, 1));
+    if (num(sp.kr) > 0) o.push(`<circle class="sup" cx="${x}" cy="${y}" r="10" stroke-dasharray="3 3"/>`);
+  }
+  // 断面力図・変形図
+  if (res && res.ok && mode !== 'none') {
+    const ms = res.members;
+    if (mode === 'D') {
+      const dm = Math.max(...ms.flatMap(m => m.st.map(q => Math.hypot(q.ux, q.uy))), 1e-12), k = (Math.min(w, h) * sc < 150 ? 90 : 45) * mag / dm;
+      ms.forEach((m, mi) => { const g = geo[mi]; if (!g) return;
+        o.push(`<polyline fill="none" stroke="${col}" stroke-width="2" points="${m.st.map(q => `${(X(g.a[0] + g.c * q.x) + q.ux * k).toFixed(1)},${(Y(g.a[1] + g.s * q.x) - q.uy * k).toFixed(1)}`).join(' ')}"/>`); });
+      if (showVal) for (const d of res.disp) { const p = nd.get(String(d.id).trim()), t = Math.hypot(d.dx, d.dy) * 1000; if (p && t > dm * 10) o.push(text(X(p[0]) + d.dx * k + 8, Y(p[1]) - d.dy * k - 8, fmt(t, 2) + ' mm', `style="fill:${col}"`)); }
+    } else {
+      const vmax = Math.max(...ms.flatMap(m => m.st.map(q => Math.abs(q[mode]))), 1e-12), k = (Math.min(w, h) * sc < 150 ? 130 : 60) * mag / vmax, sg = mode === 'M' ? -1 : 1;
+      ms.forEach((m, mi) => { const g = geo[mi]; if (!g) return;
+        const P = q => [X(g.a[0] + g.c * q.x) + sg * q[mode] * k * -g.s, Y(g.a[1] + g.s * q.x) + sg * q[mode] * k * -g.c];
+        const pts = m.st.map(P), a = [X(g.a[0]), Y(g.a[1])], b = [X(g.b[0]), Y(g.b[1])];
+        o.push(`<polygon fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" points="${[a, ...pts, b].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`);
+        if (!showVal) return;
+        const lab = new Map(), add = q => { if (Math.abs(q[mode]) > vmax * 0.015) lab.set(Math.round(q.x / m.L * 200), q); };
+        add(m.st[0]); add(m.st[m.st.length - 1]);
+        if (mode === 'pr') add(m.st.reduce((p, q) => Math.abs(q.pr) > Math.abs(p.pr) ? q : p));
+        if (mode === 'M') { for (const xx of [m.xMmax, m.xMmin]) { const q = m.st.find(t => t.x === xx); if (q && xx > 0.02 * m.L && xx < 0.98 * m.L) add(q); } }
+        else m.st.forEach((q, i) => { if (i && i < m.st.length - 1 && Math.abs(q.x - m.st[i + 1].x) < 1e-9 && Math.abs(q[mode] - m.st[i + 1][mode]) > vmax * 0.015) { lab.set('a' + i, q); lab.set('b' + i, m.st[i + 1]); } });
+        for (const q of lab.values()) { const p = P(q), base = [X(g.a[0] + g.c * q.x), Y(g.a[1] + g.s * q.x)], d = Math.hypot(p[0] - base[0], p[1] - base[1]) || 1;
+          o.push(text(p[0] + (p[0] - base[0]) / d * 12, p[1] + (p[1] - base[1]) / d * 12 + 4, fmt(q[mode], 1), `text-anchor="middle" style="fill:${col}"`)); }
+      });
+    }
+  }
+  // 部材
+  geo.forEach(g => { if (!g) return; const a = [X(g.a[0]), Y(g.a[1])], b = [X(g.b[0]), Y(g.b[1])];
+    if (num(g.m.ks) > 0) for (const d of [-6, 6]) o.push(`<line class="sup" stroke-dasharray="2 4" x1="${a[0] - g.s * d}" y1="${a[1] - g.c * d}" x2="${b[0] - g.s * d}" y2="${b[1] - g.c * d}"/>`);
+    o.push(`<line class="member" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`);
+    if (g.m.hi) o.push(`<circle class="hinge" cx="${a[0] + g.c * 9}" cy="${a[1] - g.s * 9}" r="4"/>`);
+    if (g.m.hj) o.push(`<circle class="hinge" cx="${b[0] - g.c * 9}" cy="${b[1] + g.s * 9}" r="4"/>`);
+    if ($('showno').checked) o.push(text((a[0] + b[0]) / 2 + g.s * 13, (a[1] + b[1]) / 2 + g.c * 13 + 4, '(' + g.m.id + ')', 'text-anchor="middle" style="fill:var(--muted)"'));
+  });
+  // 荷重
+  if ($('showload').checked) {
+    const wmax = Math.max(...MLD.filter(l => l.type !== 'point').flatMap(l => [Math.abs(num(l.w1)), Math.abs(l.w2 === '' || l.w2 == null ? num(l.w1) : num(l.w2))]), 1e-12);
+    const dirv = (g, d, w) => d === 'ly' ? [-g.s * w, g.c * w] : d === 'lx' ? [g.c * w, g.s * w] : d === 'gx' ? [w, 0] : [0, w];
+    for (const l of MLD) {
+      const g = geo[model.members.findIndex(m => String(m.id).trim() === String(l.member).trim())]; if (!g) continue;
+      const a = Math.min(Math.max(num(l.a), 0), g.L), w1 = num(l.w1);
+      if (l.type === 'point') { if (!w1) continue; const v = dirv(g, l.dir, w1), n = Math.hypot(v[0], v[1]), bx = X(g.a[0] + g.c * a), by = Y(g.a[1] + g.s * a);
+        o.push(arrow(bx - v[0] / n * 62, by + v[1] / n * 62, bx, by)); o.push(text(bx - v[0] / n * 73, by + v[1] / n * 73 + 4, fmt(Math.abs(w1), 1) + ' kN', 'text-anchor="middle" class="ldt"')); continue; }
+      const b = (l.b === '' || l.b == null || num(l.b) <= 0) ? g.L : Math.min(num(l.b), g.L), w2 = (l.w2 === '' || l.w2 == null) ? w1 : num(l.w2);
+      if (b <= a || (!w1 && !w2)) continue;
+      const n = Math.max(2, Math.round((b - a) * sc / 24)), tails = [];
+      for (let k = 0; k <= n; k++) { const t = k / n, x = a + (b - a) * t, wv = w1 + (w2 - w1) * t, v = dirv(g, l.dir, wv || 1e-9), vn = Math.hypot(v[0], v[1]), len = l.dir === 'lx' ? 0 : 8 + 30 * Math.abs(wv) / wmax;
+        const off = l.dir === 'lx' ? 12 : 0, bx = X(g.a[0] + g.c * x) - g.s * off, by = Y(g.a[1] + g.s * x) - g.c * off;
+        if (l.dir === 'lx') { if (k < n) { const step = (b - a) / n * sc * 0.8 * Math.sign(wv || 1); o.push(arrow(bx, by, bx + g.c * step, by - g.s * step)); } tails.push([bx, by]); }
+        else { const tx = bx - v[0] / vn * len, ty = by + v[1] / vn * len; if (Math.abs(wv) > 1e-9) o.push(arrow(tx, ty, bx, by)); tails.push([Math.abs(wv) > 1e-9 ? tx : bx, Math.abs(wv) > 1e-9 ? ty : by, v[0] / vn, -v[1] / vn]); }
+      }
+      if (l.dir !== 'lx') o.push(`<polyline class="ld" fill="none" points="${tails.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`);
+      const lb = (p, wv) => text(p[0] - (p[2] || 0) * 11, p[1] - (p[3] || 0) * 11 + 4 - (l.dir === 'lx' ? 10 : 0), fmt(Math.abs(wv), 1), 'text-anchor="middle" class="ldt"');
+      if (Math.abs(w1 - w2) < 1e-9) o.push(lb(tails[n >> 1], w1) ); else { if (w1) o.push(lb(tails[0], w1)); if (w2) o.push(lb(tails[n], w2)); }
+    }
+    for (const l of NLD) { const p = nd.get(String(l.node).trim()); if (!p) continue; const x = X(p[0]), y = Y(p[1]), px = num(l.px), py = num(l.py), mm = num(l.m), n = Math.hypot(px, py);
+      if (n) { o.push(arrow(x - px / n * 46, y + py / n * 46, x - px / n * 5, y + py / n * 5)); o.push(text(x - px / n * 57, y + py / n * 57 + 4, fmt(n, 1) + ' kN', 'text-anchor="middle" class="ldt"')); }
+      if (mm) { o.push(`<path class="ld" fill="none" d="M${x + 15},${y} A15,15 0 1,${mm > 0 ? 0 : 1} ${x},${y + (mm > 0 ? -15 : 15)}"/>`); o.push(text(x + 20, y - 18, (mm > 0 ? '↺ ' : '↻ ') + fmt(Math.abs(mm), 1) + ' kN·m', 'class="ldt"')); }
+    }
+  }
+  // 節点
+  for (const n of model.nodes) { const p = nd.get(String(n.id).trim()), x = X(p[0]), y = Y(p[1]);
+    o.push(`<circle class="node" cx="${x}" cy="${y}" r="3.2"/>`); if ($('showno').checked) o.push(text(x - 9, y - 9, n.id, 'text-anchor="end" style="font-weight:500"', true)); }
+  const cap = { none: '', D: '変形図（実寸より拡大）', M: '曲げモーメント図 kN·m（引張側に描画）', Q: 'せん断力図 kN', N: '軸力図 kN（引張が正）', pr: '分布ばねの反力 kN/m（部材が受ける向き）' }[mode];
+  if (cap) o.push(text(14, Hh - 14, cap, `style="fill:${col}"`));
+  $('fig').innerHTML = o.join('');
+}
+
+/* ---------- 結果表 ---------- */
+function tables() {
+  if (!res || !res.ok) { $('tiles').innerHTML = '<p class="note">計算できる状態になると、ここに結果が出ます。</p>'; ['tmem', 'tdisp', 'treac'].forEach(id => $(id).innerHTML = ''); envTable(); return; }
+  const ms = res.members, top = (f) => ms.reduce((p, q) => f(q) > f(p) ? q : p);
+  const mM = top(m => Math.max(Math.abs(m.Mmax), Math.abs(m.Mmin))), Mv = Math.abs(mM.Mmax) >= Math.abs(mM.Mmin) ? [mM.Mmax, mM.xMmax] : [mM.Mmin, mM.xMmin];
+  const mQ = top(m => m.Qabs), mT = top(m => m.Nmax), mC = top(m => -m.Nmin);
+  const dn = res.disp.reduce((p, q) => Math.hypot(q.dx, q.dy) > Math.hypot(p.dx, p.dy) ? q : p), md = top(m => Math.abs(m.dmax));
+  const c = res.check, err = Math.max(Math.abs(c.sumFx + c.sumRx), Math.abs(c.sumFy + c.sumRy));
+  const sg = sigmaOf(res), sgi = sg.reduce((p, v, i) => v != null && (p < 0 || v > sg[p]) ? i : p, -1);
+  const tile = (label, v, sub) => `<div class="tile"><span>${label}</span><b>${v}</b><small>${sub}</small></div>`;
+  $('tiles').innerHTML = tile('最大曲げモーメント', fmt(Mv[0], 2) + ' kN·m', `部材 ${esc(mM.id)}、i端から ${fmt(Mv[1], 2)} m`) + tile('最大せん断力', fmt(mQ.Qabs, 2) + ' kN', `部材 ${esc(mQ.id)}`)
+    + tile('最大軸力（引張 / 圧縮）', fmt(Math.max(mT.Nmax, 0), 1) + ' / ' + fmt(Math.min(mC.Nmin, 0), 1) + ' kN', `部材 ${esc(mT.id)} / ${esc(mC.id)}`)
+    + tile('最大節点変位', fmt(Math.hypot(dn.dx, dn.dy) * 1000, 2) + ' mm', `節点 ${esc(dn.id)}`) + tile('部材内の最大たわみ', fmt(Math.abs(md.dmax) * 1000, 2) + ' mm', `部材 ${esc(md.id)}、L/${Math.abs(md.dmax) > 1e-12 ? fmt(md.L / Math.abs(md.dmax), 0) : '∞'}`)
+    + (ms.some(m => m.pmax > 0) ? (mp => tile('最大ばね反力（分布ばね）', fmt(mp.pmax, 2) + ' kN/m', `部材 ${esc(mp.id)}`))(top(m => m.pmax)) : '')
+    + (sgi >= 0 ? tile('最大縁応力度 |N|/A + |M|/Z', fmt(sg[sgi], 1) + ' N/mm²', `部材 ${esc(ms[sgi].id)}`) : '')
+    + tile('釣合いの残差', err.toExponential(1) + ' kN', `荷重合計 X ${fmt(c.sumFx, 1)}、Y ${fmt(c.sumFy, 1)}`);
+  $('tmem').innerHTML = '<thead><tr><th>部材</th><th>長さ m</th><th>Ni</th><th>Qi</th><th>Mi</th><th>Nj</th><th>Qj</th><th>Mj</th><th>Mmax（位置）</th><th>Mmin（位置）</th><th>たわみ mm</th><th>縁応力度 N/mm²</th></tr></thead><tbody>'
+    + ms.map((m, mi) => `<tr><td>${esc(m.id)} <span class="sub">${esc(m.i)}→${esc(m.j)}</span></td><td>${fmt(m.L, 3)}</td><td>${fmt(m.Ni)}</td><td>${fmt(m.Qi)}</td><td>${fmt(m.Mi)}</td><td>${fmt(m.Nj)}</td><td>${fmt(m.Qj)}</td><td>${fmt(m.Mj)}</td><td>${fmt(m.Mmax)} <span class="sub">${fmt(m.xMmax)}</span></td><td>${fmt(m.Mmin)} <span class="sub">${fmt(m.xMmin)}</span></td><td>${fmt(m.dmax * 1000)}</td><td>${sg[mi] == null ? '—' : fmt(sg[mi], 1)}</td></tr>`).join('') + '</tbody>';
+  $('tdisp').innerHTML = '<thead><tr><th>節点</th><th>δx mm</th><th>δy mm</th><th>回転角 ×10⁻³ rad</th></tr></thead><tbody>' + res.disp.map(d => `<tr><td>${esc(d.id)}</td><td>${fmt(d.dx * 1000, 3)}</td><td>${fmt(d.dy * 1000, 3)}</td><td>${fmt(d.rz * 1000, 4)}</td></tr>`).join('') + '</tbody>';
+  $('treac').innerHTML = '<thead><tr><th>節点</th><th>Rx kN</th><th>Ry kN</th><th>Rm kN·m</th></tr></thead><tbody>' + res.reactions.map(r => `<tr><td>${esc(r.id)}</td><td>${fmt(r.rx)}</td><td>${fmt(r.ry)}</td><td>${fmt(r.rm)}</td></tr>`).join('')
+    + (c.sprX || c.sprY ? `<tr><td>分布ばね</td><td>${fmt(c.sprX)}</td><td>${fmt(c.sprY)}</td><td></td></tr>` : '') + `<tr><td>合計</td><td>${fmt(c.sumRx)}</td><td>${fmt(c.sumRy)}</td><td></td></tr></tbody>`;
+  $('hmem').textContent = '部材断面力　' + curA.label;
+  envTable();
+}
+function sigmaOf(r) { // 部材ごとの縁応力度 N/mm²（断面に Z があるときだけ）
+  return r.members.map((m, i) => { const sec = model.sections.find(s => String(s.id).trim() === String(model.members[i].sec).trim()), Z = num(sec && sec.Z), A = num(sec && sec.A);
+    return Z > 0 ? Math.max(...m.st.map(q => Math.abs(q.N) * 10 / A + Math.abs(q.M) * 1000 / Z)) : null; });
+}
+function envRows() {
+  return AN.map(a => { const r = a.res; if (!r.ok) return [a, null];
+    const M = r.members.reduce((p, m) => { const v = Math.abs(m.Mmax) >= Math.abs(m.Mmin) ? m.Mmax : m.Mmin; return Math.abs(v) > Math.abs(p[0]) ? [v, m.id] : p; }, [0, '']);
+    const Q = r.members.reduce((p, m) => m.Qabs > p[0] ? [m.Qabs, m.id] : p, [0, '']);
+    return [a, { M, Q, Nt: Math.max(0, ...r.members.map(m => m.Nmax)), Nc: Math.min(0, ...r.members.map(m => m.Nmin)), d: Math.max(...r.disp.map(d => Math.hypot(d.dx, d.dy))) * 1000,
+      Rx: Math.max(0, ...r.reactions.map(q => Math.abs(q.rx))), Ry: Math.max(0, ...r.reactions.map(q => Math.abs(q.ry))), p: Math.max(0, ...r.members.map(m => m.pmax)), sg: Math.max(0, ...sigmaOf(r).map(v => v || 0)) }]; });
+}
+function envTable() {
+  $('tenv').innerHTML = '<thead><tr><th>ケース</th><th>M 最大（部材）</th><th>Q 最大（部材）</th><th>N 引張</th><th>N 圧縮</th><th>節点変位 mm</th><th>支点反力 X</th><th>支点反力 Y</th><th>ばね反力 kN/m</th><th>縁応力度 N/mm²</th></tr></thead><tbody>'
+    + envRows().map(([a, v]) => `<tr${a.key === cur ? ' style="font-weight:600"' : ''}><td>${esc(a.label)}</td>` + (v ? `<td>${fmt(v.M[0])} <span class="sub">${esc(v.M[1])}</span></td><td>${fmt(v.Q[0])} <span class="sub">${esc(v.Q[1])}</span></td><td>${fmt(v.Nt)}</td><td>${fmt(v.Nc)}</td><td>${fmt(v.d)}</td><td>${fmt(v.Rx)}</td><td>${fmt(v.Ry)}</td><td>${fmt(v.p)}</td><td>${v.sg ? fmt(v.sg, 1) : '—'}</td>` : `<td colspan="9" style="text-align:left">${esc(a.res.error)}</td>`) + '</tr>').join('') + '</tbody>';
+}
+
+/* ---------- 入出力 ---------- */
+function toast(s) { $('toast').textContent = s; setTimeout(() => { $('toast').textContent = ''; }, 2500); }
+function copy(s, okmsg) { const fb = () => { $('iobox').open = true; $('json').value = s; $('json').select(); toast('下の欄を選択しました。Ctrl+C でコピーできます。'); };
+  try { navigator.clipboard.writeText(s).then(() => toast(okmsg), fb); } catch (e) { fb(); } }
+$('copyres').addEventListener('click', () => {
+  if (!res || !res.ok) { toast('計算結果がありません。'); return; }
+  const r = v => String(+v.toPrecision(8)), L = [];
+  L.push(['ケース別の最大値'], ['ケース', 'M最大', '部材', 'Q最大', '部材', 'N引張', 'N圧縮', '節点変位(mm)', '支点反力X', '支点反力Y', 'ばね反力(kN/m)', '縁応力度(N/mm2)']);
+  envRows().forEach(([a, v]) => L.push(v ? [a.label, r(v.M[0]), v.M[1], r(v.Q[0]), v.Q[1], r(v.Nt), r(v.Nc), r(v.d), r(v.Rx), r(v.Ry), r(v.p), v.sg ? r(v.sg) : ''] : [a.label, a.res.error]));
+  L.push([], ['以下は ' + curA.label], ['部材断面力（kN, kN·m, m）'], ['部材', 'i端', 'j端', '長さ', 'Ni', 'Qi', 'Mi', 'Nj', 'Qj', 'Mj', 'Mmax', 'Mmax位置', 'Mmin', 'Mmin位置', 'たわみ(mm)']);
+  res.members.forEach(m => L.push([m.id, m.i, m.j, r(m.L), r(m.Ni), r(m.Qi), r(m.Mi), r(m.Nj), r(m.Qj), r(m.Mj), r(m.Mmax), r(m.xMmax), r(m.Mmin), r(m.xMmin), r(m.dmax * 1000)]));
+  L.push([], ['節点変位'], ['節点', 'δx(mm)', 'δy(mm)', '回転角(rad)']); res.disp.forEach(d => L.push([d.id, r(d.dx * 1000), r(d.dy * 1000), r(d.rz)]));
+  L.push([], ['反力'], ['節点', 'Rx(kN)', 'Ry(kN)', 'Rm(kN·m)']); res.reactions.forEach(q => L.push([q.id, r(q.rx), r(q.ry), r(q.rm)]));
+  L.push([], ['断面力分布'], ['部材', 'i端からの距離(m)', 'N', 'Q', 'M', 'δx(mm)', 'δy(mm)', 'ばね反力(kN/m)']);
+  res.members.forEach(m => m.st.forEach(q => L.push([m.id, r(q.x), r(q.N), r(q.Q), r(q.M), r(q.ux * 1000), r(q.uy * 1000), r(q.pr)])));
+  copy(L.map(x => x.join('\t')).join('\n'), 'コピーしました。Excel にそのまま貼れます。');
+});
+$('jcopy').addEventListener('click', () => copy(JSON.stringify(model), 'データをコピーしました。'));
+function loadText(s) { try { const m = JSON.parse(s); if (!m || !Array.isArray(m.nodes)) throw 0; setModel(m); toast('読み込みました。'); } catch (e) { toast('読み込めませんでした。このページで保存したデータを貼ってください。'); } }
+$('jload').addEventListener('click', () => loadText($('json').value));
+$('jfile').addEventListener('change', e => { const f = e.target.files[0]; if (f) f.text().then(loadText); });
+let newArmed = 0;
+$('newmodel').addEventListener('click', e => {
+  if (!newArmed) { newArmed = setTimeout(() => { newArmed = 0; e.target.textContent = '新規作成'; }, 4000); e.target.textContent = 'もう一度押すと今の入力を消します'; return; }
+  clearTimeout(newArmed); newArmed = 0; e.target.textContent = '新規作成'; tab = 'nodes';
+  setModel({ nodes: [], sections: [{ id: 1, name: '', E: 200000, A: '', I: '', Z: '' }], members: [], supports: [], nloads: [], mloads: [], combos: [] });
+  toast('空のモデルにしました。節点から入力してください。');
+});
+$('sample').innerHTML += Object.keys(SAMPLES).map(k => `<option>${k}</option>`).join('');
+$('sample').addEventListener('change', e => { if (SAMPLES[e.target.value]) setModel(clone(SAMPLES[e.target.value])); e.target.value = ''; });
+setModel(model && Array.isArray(model.nodes) ? model : clone(SAMPLES['仮桟橋（杭3本・根入れ分布ばね）']));
+</script>
+</body>
+</html>

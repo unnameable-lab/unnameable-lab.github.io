@@ -1,0 +1,639 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Liquid Veil</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* layout: full-bleed WebGL stage, one glass panel of instruments docked right (bottom on phones) */
+:root{
+  --bg:#07090c; --fg:#e6e9ee; --mute:#8d95a3; --line:rgba(255,255,255,.12);
+  --glass:rgba(10,13,18,.78); --accent:#8fd3c9; --accent2:#e8c56b;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidden;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+#stage{position:fixed;inset:0}
+#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#panel{position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;width:330px;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) 24px 18px;box-sizing:border-box;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;gap:14px;
+  transition:transform .25s ease}
+#panel.hidden{transform:translateX(100%)}
+h1{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:.02em;margin:0;line-height:1.15;text-wrap:balance}
+.sub{font-family:var(--display);color:var(--mute);font-size:13px;margin:4px 0 0;letter-spacing:.08em}
+.row{display:flex;flex-direction:column;gap:4px}
+.row label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fg)}
+.row label span.v{font-family:var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.row small{color:var(--mute);font-size:11px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.readout{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+.readout dt{color:var(--mute);margin:0}
+.readout dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font-family:var(--body);font-size:12.5px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--fg);cursor:pointer}
+button:hover{background:rgba(255,255,255,.1)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--accent);color:var(--accent)}
+button.rec.on{border-color:#e06c6c;color:#e06c6c}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.chk input{accent-color:var(--accent)}
+.note{font-size:11.5px;line-height:1.65;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.note b{color:var(--fg);font-weight:500}
+.note code{font-family:var(--mono);font-size:11px;color:var(--accent2)}
+#toggle{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);
+  z-index:5;width:36px;height:36px;border-radius:50%;padding:0;background:var(--glass);font-size:16px;line-height:1}
+#hint{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+  font-size:11.5px;color:var(--mute);pointer-events:none;font-family:var(--display);letter-spacing:.06em}
+#err{position:fixed;left:16px;top:16px;max-width:60%;font:12px var(--mono);color:#f3a3a3;white-space:pre-wrap;display:none}
+@media (max-width:700px){
+  #panel{top:auto;left:0;right:0;width:auto;max-height:52%;border-left:0;border-top:1px solid var(--line);
+    padding:14px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+  #panel.hidden{transform:translateY(100%)}
+  h1{font-size:21px}
+  #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+
+<div id="stage"><canvas id="gl"></canvas></div>
+<div id="err"></div>
+<div id="hint">ドラッグで視点　ホイール／ピンチで寄る</div>
+<button id="toggle" title="パネル" aria-label="パネルの表示切替">≡</button>
+
+<aside id="panel">
+  <div>
+    <h1>Liquid Veil</h1>
+    <p class="sub">跳ねる水膜 ／ 膜の習作</p>
+  </div>
+
+  <div class="row">
+    <label for="q">流量 Q <span class="v" id="qv"></span></label>
+    <input type="range" id="q" min="5" max="60" step="0.5" value="30">
+    <small>ホースの吐出量。バケツ＋ストップウォッチの値</small>
+  </div>
+  <div class="row">
+    <label for="d">ホース内径 <span class="v" id="dv"></span></label>
+    <input type="range" id="d" min="8" max="25" step="0.5" value="15">
+  </div>
+  <div class="row">
+    <label for="a">跳ね角 α <span class="v" id="av"></span></label>
+    <input type="range" id="a" min="15" max="80" step="1" value="55">
+    <small>当たり面の傾き。流れはこの面に沿って扇に広がる</small>
+  </div>
+  <div class="row">
+    <label for="s">表面張力 σ <span class="v" id="sv"></span></label>
+    <input type="range" id="s" min="20" max="75" step="1" value="72">
+    <small>水 72、洗剤を一滴で 25 くらいまで落ちる</small>
+  </div>
+  <div class="row">
+    <label for="r">はためきの振幅 <span class="v" id="rv"></span></label>
+    <input type="range" id="r" min="0" max="2" step="0.05" value="1">
+  </div>
+  <label class="chk"><input type="checkbox" id="wire"> 骨格を見せる（放物線の族・縁・包絡線）</label>
+
+  <dl class="readout">
+    <dt>噴流速度 v</dt><dd id="o_v"></dd>
+    <dt>膜の頂点高さ（正面）</dt><dd id="o_top"></dd>
+    <dt>上限 v²/2g</dt><dd id="o_h"></dd>
+    <dt>膜の終わり（正面）</dt><dd id="o_land"></dd>
+    <dt>膜の終わり（横）</dt><dd id="o_side"></dd>
+    <dt>膜厚 10cm先 正面／横</dt><dd id="o_th"></dd>
+    <dt>We = ρv²D/σ</dt><dd id="o_we"></dd>
+  </dl>
+
+  <div class="btns">
+    <button id="rec" class="rec">● 録画</button>
+    <button id="png">静止画を保存</button>
+    <button id="reset">初期値に戻す</button>
+  </div>
+
+  <div class="note">
+    <b>模型の中身</b>（テクスチャなし、全部数式）<br>
+    方位 φ ごとに Taylor の水膜（water bell）の式を積分している<br>
+    <code>(ρhu² − 2σ) dψ/ds = −ρgh cosψ + 2σ sinψ/r</code><br>
+    左辺の括弧が膜の「実効慣性」。膜が薄くなるほど表面張力 2σ に食われて、放物線より早く曲がる。
+    括弧がゼロになる点（局所 We = 2、Taylor–Culick）で曲率が発散し、そこが縁。右辺第2項は膜を軸側へ引き戻す張力で、横の膜が内へ巻く理由。
+    膜厚は Hasson–Peck（1964）<code>h ∝ sin³α ／ s·u·(1−cosα cosφ)²</code>、速さ u はベルヌーイ。
+    はためきは Squire の波数 <code>k = ρ_air u²/2σ</code>、空間成長率 <code>√(2ρ_air k/ρh)</code>。
+    振幅が e⁸ 倍に育った所で膜は糸に裂け（Villermaux–Clanet）、糸は Rayleigh–Plateau で √(hλ) 級の飛沫になる。
+    飛沫には径に応じた空気抵抗が効くので、小さい粒ほど失速して霧になる。絞れば膜が着地まで保ち、全開なら頂点で裂ける。
+    「骨格」の灰色線は σ=0 の純粋な放物線で、金色との差がそのまま表面張力の可視化。
+  </div>
+</aside>
+
+<script>
+(function(){
+const errBox=document.getElementById('err');
+function fail(msg){errBox.style.display='block';errBox.textContent+=msg+'\n';console.error(msg);}
+
+const canvas=document.getElementById('gl');
+const gl=canvas.getContext('webgl',{antialias:true,preserveDrawingBuffer:true,alpha:false});
+if(!gl){fail('WebGL が使えない環境です');return;}
+
+/* ---------- parameters ---------- */
+const DEF={q:30,d:15,a:55,s:72,r:1};
+const P={...DEF};
+const RHO=1000,G=9.81,Z0=0.016,RA=1.2;
+let derived={};
+function derive(){
+  const R=P.d/2000, A=Math.PI*R*R, v=(P.q/60000)/A, al=P.a*Math.PI/180, sig=P.s/1000;
+  derived={R,v,al,sig};
+}
+
+/* ---------- GLSL ---------- */
+const COMMON=`
+precision highp float;
+precision highp int;
+const float PI=3.14159265;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}
+vec3 sky(vec3 d,vec3 sun){
+  float h=clamp(d.z,0.0,1.0);
+  vec3 c=mix(vec3(0.78,0.80,0.83),vec3(0.70,0.80,0.95),pow(h,0.6));
+  c+=vec3(1.0,0.98,0.92)*pow(max(dot(d,sun),0.0),180.0)*2.5;
+  if(d.z<0.0) c=vec3(0.45,0.45,0.43);
+  return c;}
+`;
+
+const VS_SHEET=COMMON+`
+attribute vec2 aUV; attribute vec3 aPos,aN,aX; // aX=(h, s, edge)
+uniform mat4 uVP;
+varying vec3 vPos,vN,vTan; varying float vH,vU,vEdge,vS,vPhi;
+void main(){
+  vPhi=(aUV.x-0.5)*2.0*PI; vU=aUV.y;
+  vPos=aPos; vN=aN; vTan=vec3(0.0,0.0,1.0);
+  vH=aX.x; vS=aX.y; vEdge=aX.z;
+  gl_Position=uVP*vec4(aPos,1.0);
+}`;
+
+const FS_SHEET=COMMON+`
+uniform sampler2D uBg; uniform vec2 uRes; uniform vec3 uCam,uSun; uniform mat4 uView;
+uniform float uTime,uV,uRipple,uWire,uSigma,uK;
+varying vec3 vPos,vN,vTan; varying float vH,vU,vEdge,vS,vPhi;
+void main(){
+  if(uWire>0.5){gl_FragColor=vec4(0.91,0.77,0.42,1.0);return;}
+  vec3 N=normalize(vN);
+  vec3 V=normalize(uCam-vPos);
+  if(dot(N,V)<0.0) N=-N;
+  float s=vS;
+  float ph=uTime*uV;
+  // Squire flapping: most-amplified wavenumber k = rho_air v^2 / (2 sigma), advected at the sheet speed, growing along s
+  float w1=sin(uK*(s-ph)+vPhi*2.0+noise(vec2(vPhi*3.0,uTime*1.7))*4.0);
+  float w2=sin(uK*2.3*(s-ph)+noise(vec2(vPhi*2.0+9.0,uTime*2.3))*6.0);
+  float amp=uRipple*0.045*smoothstep(0.0,0.5,vU)*clamp(s*3.0,0.0,1.0);
+  vec3 tz=vec3(0.0,0.0,1.0); vec3 T=normalize(tz-N*dot(tz,N)+vec3(1e-3,0.0,0.0));
+  vec3 B=cross(N,T);
+  N=normalize(N+T*w1*amp+B*w2*amp*0.6);
+  float F=0.03+0.97*pow(1.0-max(dot(N,V),0.0),5.0);
+  vec3 Rd=reflect(-V,N);
+  vec3 refl=sky(Rd,uSun);
+  float hh=clamp(vH*1400.0,0.0,1.0);
+  vec2 uv=gl_FragCoord.xy/uRes;
+  vec3 nv=mat3(uView)*N;
+  vec2 off=nv.xy*0.09*hh;
+  vec3 bg=texture2D(uBg,clamp(uv+off,0.002,0.998)).rgb;
+  vec3 trans=bg*mix(vec3(1.0),vec3(0.86,0.95,0.98),hh);
+  vec3 col=mix(trans,refl,clamp(F*mix(0.6,1.0,hh)*1.6,0.0,1.0));
+  col+=vec3(1.0,0.98,0.94)*pow(max(dot(Rd,uSun),0.0),90.0)*0.5;
+  // perforation near the Taylor-Culick limit
+  float We=1000.0*uV*uV*vH/uSigma;
+  float hole=smoothstep(3.6,2.2,We)*step(0.66,noise(vec2(vPhi*14.0,s*90.0-ph*90.0)));
+  col=mix(col,texture2D(uBg,uv).rgb,hole*0.9);
+  float isRim=step(0.5,vEdge)*step(vEdge,1.5), isTorn=step(1.5,vEdge), isGround=step(vEdge,0.5);
+  // rim bead
+  float rim=isRim*smoothstep(0.92,1.0,vU);
+  col=mix(col,refl*0.55+vec3(0.42),rim*0.85);
+  // flapping tears the sheet into ligaments over its last stretch
+  float ramp=isTorn*smoothstep(0.6,1.0,vU);
+  float lig=noise(vec2(vPhi*70.0+noise(vec2(s*6.0-ph*6.0,vPhi*5.0))*2.0, s*5.0-ph*5.0));
+  float tear=smoothstep(1.0-ramp*0.95-0.06, 1.0-ramp*0.95+0.06, noise(vec2(vPhi*40.0, s*160.0-ph*160.0))*0.6+lig*0.4);
+  col=mix(col,texture2D(uBg,uv).rgb,tear);
+  float streak=ramp*(1.0-tear)*smoothstep(0.55,0.8,lig);
+  col=mix(col,vec3(0.95),streak*0.6);
+  // splash foam where the sheet meets the ground
+  float foam=isGround*smoothstep(0.86,1.0,vU)*(0.4+0.6*noise(vec2(vPhi*22.0,s*40.0-uTime*9.0)));
+  col=mix(col,vec3(0.93,0.95,0.96),foam*0.75);
+  gl_FragColor=vec4(col,1.0);
+}`;
+
+const VS_MESH=COMMON+`
+attribute vec3 aPos,aNorm;
+uniform mat4 uVP; uniform float uJetR; uniform int uMat;
+varying vec3 vP,vN;
+void main(){vec3 p=aPos; if(uMat==3) p+=aNorm*uJetR; vP=p; vN=aNorm; gl_Position=uVP*vec4(p,1.0);}`;
+
+const FS_MESH=COMMON+`
+uniform int uMat,uNLand; uniform vec3 uCam,uSun; uniform float uTime; uniform vec3 uLand[12];
+varying vec3 vP,vN;
+void main(){
+  vec3 V=normalize(uCam-vP);
+  vec3 N=normalize(vN);
+  vec3 col;
+  if(uMat==0){
+    // concrete slab, wet around the impact
+    vec2 p=vP.xy;
+    float n1=noise(p*35.0), n2=noise(p*300.0), n3=noise(p*1200.0);
+    col=vec3(0.64,0.63,0.60)*(0.82+0.25*n1)*(0.9+0.14*n2)*(0.94+0.08*n3);
+    // slab joints every 0.6 m
+    float jx=abs(fract(p.x/0.6+0.5)-0.5)*0.6, jy=abs(fract(p.y/0.6+0.5)-0.5)*0.6;
+    float joint=1.0-smoothstep(0.0,0.006,min(jx,jy));
+    col*=1.0-0.45*joint;
+    float wet=smoothstep(1.4,0.25,length(p-vec2(0.25,0.0)));
+    col*=mix(1.0,0.66,wet);
+    // ripple rings from each landing point
+    vec2 g=vec2(0.0);
+    for(int i=0;i<12;i++){ if(i>=uNLand) break;
+      vec2 q=p-uLand[i].xy; float r=length(q);
+      float w=sin(r*220.0-uTime*16.0)*exp(-r*22.0)*uLand[i].z*0.35;
+      g+=(q/max(r,1e-4))*w; }
+    N=normalize(vec3(-g*0.35*wet,1.0));
+    float F=0.02+0.98*pow(1.0-max(dot(N,V),0.0),5.0);
+    vec3 Rd=reflect(-V,N);
+    col=col*(0.72+0.28*N.z);
+    col=mix(col,sky(Rd,uSun),F*mix(0.25,0.9,wet));
+    col+=vec3(1.0)*pow(max(dot(Rd,uSun),0.0),300.0)*wet*1.2;
+  } else if(uMat==1){
+    // the green sand-mold toy: ribbed ramp
+    vec3 base=vec3(0.45,0.80,0.66);
+    if(N.x<-0.2){ N=normalize(N+vec3(0.0,0.0,0.22*sin(vP.y*520.0))); }
+    float diff=0.35+0.65*max(dot(N,uSun),0.0);
+    float spec=pow(max(dot(reflect(-V,N),uSun),0.0),40.0);
+    float F=0.03+0.5*pow(1.0-max(dot(N,V),0.0),4.0);
+    col=base*diff+vec3(spec)*0.5+sky(reflect(-V,N),uSun)*F*0.5;
+  } else if(uMat==2){
+    vec3 base=vec3(0.24,0.21,0.17);
+    float diff=0.3+0.7*max(dot(N,uSun),0.0);
+    float spec=pow(max(dot(reflect(-V,N),uSun),0.0),30.0);
+    col=base*diff+vec3(spec)*0.35;
+  } else if(uMat==3){
+    // the jet: glassy cylinder
+    float F=0.04+0.96*pow(1.0-max(dot(N,V),0.0),5.0);
+    vec3 Rd=reflect(-V,N);
+    vec3 inner=vec3(0.36,0.42,0.44)*(0.8+0.2*noise(vec2(vP.x*400.0-uTime*120.0,atan(N.z,N.y)*3.0)));
+    col=mix(inner,sky(Rd,uSun),F*0.9)+vec3(1.0)*pow(max(dot(Rd,uSun),0.0),300.0);
+  } else if(uMat==5){
+    col=vec3(0.80,0.84,0.90);
+  } else {
+    col=vec3(0.91,0.77,0.42)*0.6;
+  }
+  gl_FragColor=vec4(col,1.0);
+}`;
+
+const VS_DROP=COMMON+`
+attribute vec3 aPe,aVe,aSeed; attribute float aEdge;
+uniform mat4 uVP; uniform float uTime,uV,uG; uniform vec2 uRes;
+varying float vA,vSoft;
+void main(){
+  vec3 rnd=aSeed-0.5;
+  vec3 v0; float T,d;
+  if(aEdge>1.5){ v0=aVe+rnd*0.25*uV; T=1.4; d=0.0003+0.0025*aSeed.z*aSeed.z; }       // spray: Rayleigh-Plateau drops, 0.3-2.8 mm
+  else if(aEdge>0.5){ v0=aVe*0.9+rnd*0.35*uV; T=0.5; d=0.0015+0.0015*aSeed.z; }       // rim bead shedding
+  else { v0=vec3(rnd.x,rnd.y,abs(rnd.z)*1.4+0.1)*uV*0.3; T=0.4; d=0.001+0.001*aSeed.z; } // ground splash
+  float life=fract(uTime/T*(0.8+aSeed.z*0.4)+aSeed.x*7.0+aSeed.y*3.0)*T;
+  // quadratic air drag on the launch velocity: |v| = v0/(1+beta v0 t), beta = 3 rho_a Cd / (4 rho d)
+  float sp=length(v0); float beta=0.75*1.2*0.6/(1000.0*d);
+  vec3 dir=v0/max(sp,1e-4);
+  vec3 p=aPe+dir*log(1.0+beta*sp*life)/beta+vec3(0.0,0.0,-0.5*uG*life*life);
+  gl_Position=uVP*vec4(p,1.0);
+  float px=uRes.y*(0.9*d+0.0016)/max(gl_Position.w,0.05);
+  if(p.z<0.0||gl_Position.w<0.05){px=0.0;}
+  gl_PointSize=clamp(px,0.0,9.0);
+  vSoft=1.0-smoothstep(0.0005,0.0025,d);  // small drops read as mist
+  vA=(1.0-life/T)*(aEdge>1.5?0.8:(aEdge>0.5?0.85:0.55));
+}`;
+
+const FS_DROP=COMMON+`
+varying float vA,vSoft;
+void main(){
+  vec2 c=gl_PointCoord-0.5; float r=length(c);
+  float a=mix(smoothstep(0.5,0.25,r),smoothstep(0.5,0.0,r)*0.6,vSoft)*vA;
+  vec3 col=mix(vec3(0.72,0.80,0.88),vec3(1.0),smoothstep(0.3,0.0,r));
+  gl_FragColor=vec4(col,a);
+}`;
+
+/* ---------- GL helpers ---------- */
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){fail(gl.getShaderInfoLog(s));}return s;}
+function program(vs,fs){const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,vs));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))fail(gl.getProgramInfoLog(p));
+  const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){const info=gl.getActiveUniform(p,i);const nm=info.name.replace('[0]','');u[nm]=gl.getUniformLocation(p,info.name);}
+  const a={},m=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);
+  for(let i=0;i<m;i++){const info=gl.getActiveAttrib(p,i);a[info.name]=gl.getAttribLocation(p,info.name);}
+  return {p,u,a};}
+const prSheet=program(VS_SHEET,FS_SHEET), prMesh=program(VS_MESH,FS_MESH), prDrop=program(VS_DROP,FS_DROP);
+
+function buf(data,target){const b=gl.createBuffer();gl.bindBuffer(target||gl.ARRAY_BUFFER,b);gl.bufferData(target||gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
+
+/* ---------- geometry ---------- */
+// sheet grid
+const NP=257,NT=65;
+{
+  const uv=new Float32Array(NP*NT*2);let k=0;
+  for(let j=0;j<NT;j++)for(let i=0;i<NP;i++){uv[k++]=i/(NP-1);uv[k++]=j/(NT-1);}
+  const idx=[];
+  for(let j=0;j<NT-1;j++)for(let i=0;i<NP-1;i++){const a=j*NP+i,b=a+1,c=a+NP,d=c+1;idx.push(a,c,b,b,c,d);}
+  const wire=[];
+  for(let i=0;i<NP-1;i+=8)for(let j=0;j<NT-1;j++)wire.push(j*NP+i,(j+1)*NP+i);
+  for(let i=0;i<NP-1;i++){wire.push((NT-1)*NP+i,(NT-1)*NP+i+1);wire.push(32*NP+i,32*NP+i+1);}
+  var sheetUV=buf(uv),sheetIdx=buf(new Uint16Array(idx),gl.ELEMENT_ARRAY_BUFFER),sheetN=idx.length,
+      wireIdx=buf(new Uint16Array(wire),gl.ELEMENT_ARRAY_BUFFER),wireN=wire.length;
+  var sheetGeo=gl.createBuffer(); // per-vertex pos(3) n(3) x(3), filled by rebuild()
+}
+// droplets: one record per droplet = pe(3) ve(3) seed(3) edge(1)
+const ND=4200;
+const dropData=new Float32Array(ND*10), dropBuf=gl.createBuffer(), dropCol=new Int32Array(ND);
+for(let i=0;i<ND;i++){dropCol[i]=Math.floor(Math.random()*(NP-1));dropData[i*10+6]=Math.random();dropData[i*10+7]=Math.random();dropData[i*10+8]=Math.random();}
+let ghost=null; // ballistic (sigma=0) curves for the skeleton view
+
+/* ---------- the sheet: Taylor water-bell equation integrated per azimuth ----------
+   (rho h u^2 - 2 sigma) dpsi/ds = -rho g h cos(psi) + 2 sigma sin(psi)/r_h
+   u from Bernoulli, h from Hasson-Peck mass conservation (h ∝ 1/(s u)).
+   The denominator vanishes at the Taylor-Culick point (local We = 2): that is the rim. */
+function integrate(phi,v,R,al,sig,tension){
+  const ca=Math.cos(al),sa=Math.sin(al),cp=Math.cos(phi),sp=Math.sin(phi);
+  const dh=Math.hypot(cp*ca,sp),dz=cp*sa;
+  const dirx=cp*ca/dh,diry=sp/dh;
+  let psi=Math.atan2(dz,dh),rho=0,z=Z0,s=0,edge=0,Gacc=0;
+  const den=Math.pow(1-ca*cp,2),h0=R*R*sa*sa*sa/(2*den);
+  const pts=[];const ds=0.002;
+  for(let i=0;i<2500;i++){
+    const u2=v*v-2*G*(z-Z0); if(u2<=0.01)break;
+    const u=Math.sqrt(u2);
+    const h=h0*(v/u)/Math.max(s,2*R);
+    const D=RHO*h*u*u-(tension?2*sig:0);
+    pts.push([rho,z,psi,s,h,u]);
+    if(tension&&D<0.12*sig){edge=1;break;}
+    // Squire sinuous mode: spatial growth sqrt(2 rho_a k / rho h); the sheet tears once it has grown e^8
+    if(tension){const k=RA*u*u/(2*sig);Gacc+=Math.sqrt(2*RA*k/(RHO*h))*ds;if(Gacc>8){edge=2;break;}}
+    let kap=(-RHO*G*h*Math.cos(psi)+(tension?2*sig*Math.sin(psi)/Math.max(rho,0.02):0))/D;
+    kap=Math.max(-300,Math.min(300,kap));
+    const pm=psi+kap*ds*0.5;
+    rho+=Math.cos(pm)*ds;z+=Math.sin(pm)*ds;psi+=kap*ds;s+=ds;
+    if(z<=0){pts.push([rho,0,psi,s,h,u]);edge=0;break;}
+  }
+  if(pts.length<2)pts.push([rho+1e-4,z,psi,s+1e-4,pts[0]?pts[0][4]:h0/(2*R),v]);
+  return {pts,edge,dirx,diry};
+}
+function sampleCurve(c,f){ // f in 0..1 along arc length
+  const pts=c.pts,sEnd=pts[pts.length-1][3],st=f*sEnd;
+  let j=1;while(j<pts.length-1&&pts[j][3]<st)j++;
+  const a=pts[j-1],b=pts[j],w=(b[3]-a[3])>0?(st-a[3])/(b[3]-a[3]):0;
+  const L=(k)=>a[k]+(b[k]-a[k])*w;
+  const rho=L(0),z=L(1);
+  return {x:rho*c.dirx,y:rho*c.diry,z,psi:L(2),s:st,h:L(4),u:L(5)};
+}
+function buildSheet(){
+  const {v,R,al,sig}=derived;
+  const cols=[];
+  for(let i=0;i<NP;i++)cols.push(integrate((i/(NP-1)-0.5)*2*Math.PI,v,R,al,sig,true));
+  const geo=new Float32Array(NP*NT*9);
+  const P3=new Float32Array(NP*NT*3);
+  for(let j=0;j<NT;j++)for(let i=0;i<NP;i++){const q=sampleCurve(cols[i],j/(NT-1));const k=(j*NP+i)*3;P3[k]=q.x;P3[k+1]=q.y;P3[k+2]=q.z;
+    const g=(j*NP+i)*9;geo[g+6]=q.h;geo[g+7]=q.s;geo[g+8]=cols[i].edge;}
+  for(let j=0;j<NT;j++)for(let i=0;i<NP;i++){
+    const k=(j*NP+i)*3,g=(j*NP+i)*9;
+    geo[g]=P3[k];geo[g+1]=P3[k+1];geo[g+2]=P3[k+2];
+    const i0=(i===0?NP-2:i-1),i1=(i===NP-1?1:i+1),j0=Math.max(j-1,0),j1=Math.min(j+1,NT-1);
+    const a=(j*NP+i1)*3,b=(j*NP+i0)*3,c=(j1*NP+i)*3,d=(j0*NP+i)*3;
+    let dp=[P3[a]-P3[b],P3[a+1]-P3[b+1],P3[a+2]-P3[b+2]],dt=[P3[c]-P3[d],P3[c+1]-P3[d+1],P3[c+2]-P3[d+2]];
+    if(j===0){dt=[P3[c]-P3[k],P3[c+1]-P3[k+1],P3[c+2]-P3[k+2]];}
+    let n=cross(dp,dt);const l=Math.hypot(n[0],n[1],n[2]);
+    if(l<1e-9)n=[0,0,1];else n=[n[0]/l,n[1]/l,n[2]/l];
+    geo[g+3]=n[0];geo[g+4]=n[1];geo[g+5]=n[2];}
+  gl.bindBuffer(gl.ARRAY_BUFFER,sheetGeo);gl.bufferData(gl.ARRAY_BUFFER,geo,gl.DYNAMIC_DRAW);
+  // droplets from rim / landing points
+  for(let i=0;i<ND;i++){const c=cols[dropCol[i]];const o=i*10;
+    let q;
+    if(c.edge===2){q=sampleCurve(c,0.82+0.18*dropData[o+7]);}   // torn zone: whole last stretch sheds
+    else {const e=c.pts[c.pts.length-1];q={x:e[0]*c.dirx,y:e[0]*c.diry,z:e[1],psi:e[2],u:e[5]};}
+    dropData[o]=q.x;dropData[o+1]=q.y;dropData[o+2]=q.z;
+    dropData[o+3]=q.u*Math.cos(q.psi)*c.dirx;dropData[o+4]=q.u*Math.cos(q.psi)*c.diry;dropData[o+5]=q.u*Math.sin(q.psi);dropData[o+9]=c.edge;}
+  gl.bindBuffer(gl.ARRAY_BUFFER,dropBuf);gl.bufferData(gl.ARRAY_BUFFER,dropData,gl.DYNAMIC_DRAW);
+  // landing points for ground ripples
+  land=[];for(let k=0;k<12;k++){const c=cols[Math.floor((0.12+0.76*k/11)*(NP-1))];if(!c.edge){const e=c.pts[c.pts.length-1];land.push(e[0]*c.dirx,e[0]*c.diry,Math.min(1,v/3));}}
+  // ghost: pure ballistics, no surface tension
+  const gm=new Mesh();
+  for(let k=0;k<24;k++){const c=integrate((k/24-0.5)*2*Math.PI,v,R,al,sig,false);
+    for(let j=0;j<48;j++){const a=sampleCurve(c,j/48),b=sampleCurve(c,(j+1)/48);gm.raw([a.x,a.y,a.z],[0,0,1]);gm.raw([b.x,b.y,b.z],[0,0,1]);}}
+  ghost=gm.upload();
+  return cols;
+}
+
+// mesh builder (flat shading)
+function Mesh(){this.v=[];}
+Mesh.prototype.tri=function(a,b,c){
+  const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+  let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+  const l=Math.hypot(n[0],n[1],n[2])||1;n=[n[0]/l,n[1]/l,n[2]/l];
+  for(const p of [a,b,c])this.v.push(p[0],p[1],p[2],n[0],n[1],n[2]);};
+Mesh.prototype.quad=function(a,b,c,d){this.tri(a,b,c);this.tri(a,c,d);};
+Mesh.prototype.upload=function(){const b=buf(new Float32Array(this.v));return {b,n:this.v.length/6};};
+// custom-normal push
+Mesh.prototype.raw=function(p,n){this.v.push(p[0],p[1],p[2],n[0],n[1],n[2]);};
+
+function groundMesh(){const m=new Mesh(),S=6;m.quad([-S,-S,0],[S,-S,0],[S,S,0],[-S,S,0]);return m.upload();}
+function hoseMesh(){
+  const m=new Mesh(),rad=0.013,segs=48,ring=18;
+  const pts=[];for(let i=0;i<=segs;i++){const t=i/segs,x=-2.2+t*(2.2-0.09);const yy=0.5*Math.pow(1-t,2.2);pts.push([x,yy,rad]);}
+  function frame(i){const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,segs)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty);tx/=l;ty/=l;return [[-ty,tx,0],[0,0,1]];}
+  for(let i=0;i<segs;i++){const f0=frame(i),f1=frame(i+1);
+    for(let k=0;k<ring;k++){const t0=k/ring*2*Math.PI,t1=(k+1)/ring*2*Math.PI;
+      const P=(p,f,t)=>{const n=[f[0][0]*Math.cos(t)+f[1][0]*Math.sin(t),f[0][1]*Math.cos(t)+f[1][1]*Math.sin(t),f[0][2]*Math.cos(t)+f[1][2]*Math.sin(t)];return [[p[0]+n[0]*rad,p[1]+n[1]*rad,p[2]+n[2]*rad],n];};
+      const a=P(pts[i],f0,t0),b=P(pts[i+1],f1,t0),c=P(pts[i+1],f1,t1),d=P(pts[i],f0,t1);
+      m.raw(a[0],a[1]);m.raw(b[0],b[1]);m.raw(c[0],c[1]);m.raw(a[0],a[1]);m.raw(c[0],c[1]);m.raw(d[0],d[1]);}}
+  return m.upload();}
+function jetMesh(){ // axis positions + radial normals; radius applied in shader
+  const m=new Mesh(),ring=24,x0=-0.09,x1=-0.002;
+  for(let k=0;k<ring;k++){const t0=k/ring*2*Math.PI,t1=(k+1)/ring*2*Math.PI;
+    const n0=[0,Math.cos(t0),Math.sin(t0)],n1=[0,Math.cos(t1),Math.sin(t1)];
+    m.raw([x0,0,Z0],n0);m.raw([x1,0,Z0],n0);m.raw([x1,0,Z0],n1);m.raw([x0,0,Z0],n0);m.raw([x1,0,Z0],n1);m.raw([x0,0,Z0],n1);}
+  return m.upload();}
+function toyMesh(al){
+  const m=new Mesh(),ta=Math.tan(al),W=0.046;
+  const xb=-Z0/ta, xt=0.035/ta, zt=Z0+0.035, xf=xt+0.028, xe=xf+0.025;
+  const A=[xb,-W,0],B=[xb,W,0],C=[xt,W,zt],D=[xt,-W,zt],E=[xf,W,zt],Fp=[xf,-W,zt],Gp=[xe,W,0],H=[xe,-W,0];
+  m.quad(A,B,C,D);      // ramp face (faces -x, up)
+  m.quad(D,C,E,Fp);     // top
+  m.quad(Fp,E,Gp,H);    // back
+  m.tri(B,Gp,E);m.tri(B,E,C);        // +y side
+  m.tri(A,D,Fp);m.tri(A,Fp,H);       // -y side
+  return m.upload();}
+function envelopeMesh(v){ // safety parabola in the plane y=0
+  const m=new Mesh(),H=v*v/(2*G),rm=Math.sqrt(2*v*v*(Z0+H)/G);
+  for(let i=0;i<=80;i++){const x=-rm+2*rm*i/80;m.raw([x,0,Z0+H-G*x*x/(2*v*v)],[0,0,1]);}
+  return m.upload();}
+const ground=groundMesh(),hose=hoseMesh(),jet=jetMesh();
+let toy=null,env=null,land=[],lastCols=null;
+function rebuild(){
+  derive();
+  toy=toyMesh(derived.al);
+  env=envelopeMesh(derived.v);
+  lastCols=buildSheet();
+  readouts();
+}
+
+/* ---------- FBO ---------- */
+let W=1,Hh=1,fbo=null,bgTex=null,depthRb=null;
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.floor(canvas.clientWidth*dpr),h=Math.floor(canvas.clientHeight*dpr);
+  if(w===W&&h===Hh)return;W=w;Hh=h;canvas.width=w;canvas.height=h;
+  if(!fbo){fbo=gl.createFramebuffer();bgTex=gl.createTexture();depthRb=gl.createRenderbuffer();}
+  gl.bindTexture(gl.TEXTURE_2D,bgTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,depthRb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,bgTex,0);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depthRb);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
+
+/* ---------- camera ---------- */
+const cam={az:1.15,el:0.5,dist:0.75,target:[0.22,0,0.10]};
+function m4persp(fov,asp,n,f){const t=1/Math.tan(fov/2),nf=1/(n-f);return [t/asp,0,0,0,0,t,0,0,0,0,(f+n)*nf,-1,0,0,2*f*n*nf,0];}
+function norm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function m4look(e,c,up){const z=norm([e[0]-c[0],e[1]-c[1],e[2]-c[2]]),x=norm(cross(up,z)),y=cross(z,x);
+  return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1];}
+function m4mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[i+4*k]*b[k+4*j];o[i+4*j]=s;}return o;}
+function camState(){
+  const ce=Math.cos(cam.el);
+  const eye=[cam.target[0]+cam.dist*ce*Math.cos(cam.az),cam.target[1]+cam.dist*ce*Math.sin(cam.az),cam.target[2]+cam.dist*Math.sin(cam.el)];
+  const view=m4look(eye,cam.target,[0,0,1]);
+  const proj=m4persp(0.9,W/Hh,0.03,30);
+  // keep the impact point centred in the part of the canvas the panel does not cover
+  const panel=document.getElementById('panel');
+  if(!panel.classList.contains('hidden')){
+    const r=panel.getBoundingClientRect(),cw=canvas.clientWidth,ch=canvas.clientHeight;
+    if(r.left>cw*0.5){ proj[8]=(cw-r.left)/cw; }            // docked right: shift scene left
+    else if(r.top>ch*0.3){ proj[9]=-(ch-r.top)/ch; }       // docked bottom: shift scene up
+  }
+  return {eye,view,vp:m4mul(proj,view)};
+}
+// drag / wheel / touch
+{let drag=null,pinch=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;cam.az-=(e.clientX-drag.x)*0.006;cam.el=Math.min(1.45,Math.max(0.08,cam.el+(e.clientY-drag.y)*0.006));drag={x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.min(4,Math.max(0.25,cam.dist*Math.exp(e.deltaY*0.0012)));},{passive:false});
+canvas.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);drag=null;}},{passive:true});
+canvas.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cam.dist=Math.min(4,Math.max(0.25,cam.dist*pinch/d));pinch=d;e.preventDefault();}},{passive:false});
+canvas.addEventListener('touchend',()=>pinch=null);}
+
+/* ---------- draw ---------- */
+const SUN=norm([0.35,-0.55,0.75]);
+let wire=false,t0=performance.now();
+function setAttr(pr,name,b,size,stride,off){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(pr.a[name]);gl.vertexAttribPointer(pr.a[name],size,gl.FLOAT,false,stride,off);}
+function drawMesh(mesh,mat,mode){
+  gl.uniform1i(prMesh.u.uMat,mat);
+  setAttr(prMesh,'aPos',mesh.b,3,24,0);setAttr(prMesh,'aNorm',mesh.b,3,24,12);
+  gl.drawArrays(mode||gl.TRIANGLES,0,mesh.n);}
+function opaque(cs,time){
+  gl.clearColor(0.66,0.74,0.88,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
+  gl.useProgram(prMesh.p);
+  gl.uniformMatrix4fv(prMesh.u.uVP,false,cs.vp);
+  gl.uniform3fv(prMesh.u.uCam,cs.eye);gl.uniform3fv(prMesh.u.uSun,SUN);
+  gl.uniform1f(prMesh.u.uTime,time);gl.uniform1f(prMesh.u.uJetR,derived.R);
+  gl.uniform1i(prMesh.u.uNLand,land.length/3);
+  const arr=new Float32Array(36);arr.set(land);gl.uniform3fv(prMesh.u.uLand,arr);
+  drawMesh(ground,0);drawMesh(toy,1);drawMesh(hose,2);drawMesh(jet,3);
+  if(wire){drawMesh(env,4,gl.LINE_STRIP);drawMesh(ghost,5,gl.LINES);}
+}
+function frame(){
+  resize();
+  const time=(performance.now()-t0)/1000;
+  const cs=camState();
+  gl.viewport(0,0,W,Hh);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);opaque(cs,time);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);opaque(cs,time);
+  // sheet
+  gl.useProgram(prSheet.p);
+  const u=prSheet.u;
+  gl.uniformMatrix4fv(u.uVP,false,cs.vp);gl.uniformMatrix4fv(u.uView,false,cs.view);
+  gl.uniform1f(u.uV,derived.v);gl.uniform1f(u.uR,derived.R);gl.uniform1f(u.uAlpha,derived.al);gl.uniform1f(u.uSigma,derived.sig);gl.uniform1f(u.uG,G);
+  gl.uniform3f(u.uP0,0,0,Z0);gl.uniform3fv(u.uCam,cs.eye);gl.uniform3fv(u.uSun,SUN);gl.uniform2f(u.uRes,W,Hh);
+  gl.uniform1f(u.uTime,time);gl.uniform1f(u.uRipple,P.r);gl.uniform1f(u.uK,1.2*derived.v*derived.v/(2*derived.sig));
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,bgTex);gl.uniform1i(u.uBg,0);
+  setAttr(prSheet,'aUV',sheetUV,2,0,0);
+  setAttr(prSheet,'aPos',sheetGeo,3,36,0);setAttr(prSheet,'aN',sheetGeo,3,36,12);setAttr(prSheet,'aX',sheetGeo,3,36,24);
+  gl.uniform1f(u.uWire,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,sheetIdx);gl.drawElements(gl.TRIANGLES,sheetN,gl.UNSIGNED_SHORT,0);
+  if(wire){gl.uniform1f(u.uWire,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,wireIdx);gl.drawElements(gl.LINES,wireN,gl.UNSIGNED_SHORT,0);}
+  // droplets
+  gl.useProgram(prDrop.p);const ud=prDrop.u;
+  gl.uniformMatrix4fv(ud.uVP,false,cs.vp);
+  gl.uniform1f(ud.uV,derived.v);gl.uniform1f(ud.uG,G);
+  gl.uniform1f(ud.uTime,time);gl.uniform2f(ud.uRes,W,Hh);
+  setAttr(prDrop,'aPe',dropBuf,3,40,0);setAttr(prDrop,'aVe',dropBuf,3,40,12);setAttr(prDrop,'aSeed',dropBuf,3,40,24);setAttr(prDrop,'aEdge',dropBuf,1,40,36);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  gl.drawArrays(gl.POINTS,0,ND);
+  gl.depthMask(true);gl.disable(gl.BLEND);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+function fmt(x,d){return x.toFixed(d);}
+function readouts(){
+  const {v,R,al,sig}=derived;
+  $('qv').textContent=P.q+' L/min';$('dv').textContent=P.d+' mm';$('av').textContent=P.a+'°';$('sv').textContent=P.s+' mN/m';$('rv').textContent=P.r.toFixed(2);
+  const Hc=v*v/(2*G);
+  const s3=Math.pow(Math.sin(al),3);
+  const hf=R*R*s3/(2*0.1*Math.pow(1-Math.cos(al),2)),hs=R*R*s3/(2*0.1);
+  const cF=lastCols[(NP-1)/2],cS=lastCols[Math.round((NP-1)*0.75)];
+  let top=0;for(const p of cF.pts)top=Math.max(top,p[1]);
+  const eF=cF.pts[cF.pts.length-1],eS=cS.pts[cS.pts.length-1];
+  const ballTop=Z0+Math.pow(v*Math.sin(al),2)/(2*G);
+  $('o_v').textContent=fmt(v,2)+' m/s';
+  $('o_top').textContent=fmt(top*100,0)+' cm（放物線なら '+fmt(ballTop*100,0)+'）';
+  $('o_h').textContent=fmt(Hc*100,0)+' cm';
+  const tag=c=>c.edge===2?'（飛沫化）':c.edge===1?'（縁）':'（地面）';
+  $('o_land').textContent=fmt(eF[0]*100,0)+' cm'+tag(cF);
+  $('o_side').textContent=fmt(eS[0]*100,0)+' cm'+tag(cS);
+  $('o_th').textContent=fmt(hf*1000,2)+' / '+fmt(hs*1000,2)+' mm';
+  $('o_we').textContent=fmt(RHO*v*v*2*R/sig,0);
+}
+for(const [id,key] of [['q','q'],['d','d'],['a','a'],['s','s'],['r','r']]){
+  $(id).addEventListener('input',e=>{P[key]=parseFloat(e.target.value);rebuild();});
+}
+$('wire').addEventListener('change',e=>wire=e.target.checked);
+$('reset').addEventListener('click',()=>{Object.assign(P,DEF);for(const k of ['q','d','a','s','r'])$(k).value=P[k];rebuild();});
+$('toggle').addEventListener('click',()=>$('panel').classList.toggle('hidden'));
+
+/* recording & stills via the downloads capability */
+let downloads=null,rec=null,chunks=[];
+(async()=>{try{downloads=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){downloads=null;}
+  if(!downloads){downloads={save:({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return Promise.resolve();}};}})();
+$('rec').addEventListener('click',async()=>{
+  const b=$('rec');
+  if(!rec){
+    const stream=canvas.captureStream(30);
+    const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+    if(!mime){b.textContent='録画非対応';return;}
+    chunks=[];rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6});
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    rec.onstop=async()=>{const ext=mime.startsWith('video/mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:mime});rec=null;b.classList.remove('on');b.textContent='● 録画';
+      try{await downloads.save({filename:'liquid-veil.'+ext,data:blob});}catch(e){if(e&&e.code!=='declined')b.textContent='保存できず';}};
+    rec.start(250);b.classList.add('on');b.textContent='■ 停止';
+  } else rec.stop();
+});
+$('png').addEventListener('click',()=>{canvas.toBlob(async blob=>{try{await downloads.save({filename:'liquid-veil.png',data:blob});}catch(e){}},'image/png');});
+
+rebuild();
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

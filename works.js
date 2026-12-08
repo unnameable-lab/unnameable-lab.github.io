@@ -3,7 +3,7 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art 作品 / manga 漫画 / study 研究
+    kind:  "map",                 // map 地図 / art 作品 / manga 漫画 / study 研究 / tool 道具
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
@@ -88,6 +88,38 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/unnameable-lab-liquid-strata/", repo: "unnameable-lab-liquid-strata",
     thumb: "https://unnameable-lab.github.io/unnameable-lab-liquid-strata/ogp.jpg",
     tags: ["ライフゲーム", "地層", "阿蘇"], note: ""
+  },
+  {
+    date: "2026-12-03", kind: "tool",
+    title: "平面骨組み解析", sub: "ブラウザで動く自作の計算ソフト",
+    text: "節点・部材・荷重を表に打ち込むと、変形と曲げ・せん断・軸力の図がその場で出る平面骨組みの解析。仮締切や桟橋の検討のために作りました。結果はExcelに貼れる形でコピーできます。",
+    url: "https://unnameable-lab.github.io/honegumi/", repo: "",
+    thumb: "img/honegumi.jpg",
+    tags: ["構造計算", "骨組み", "道具"], note: "線形弾性・微小変形の計算です。設計に使うときは別の方法でも確かめてください"
+  },
+  {
+    date: "2026-11-26", kind: "art",
+    title: "Liquid Life", sub: "流れる生命",
+    text: "コンウェイのライフゲーム（B3/S23）が、油膜の流れに色を流し込む。生まれたセルの色が虹色の膜に広がり、曲の低音に合わせて種が落ちます。",
+    url: "https://unnameable-lab.github.io/liquid-life/", repo: "",
+    thumb: "img/liquid-life.jpg",
+    tags: ["ライフゲーム", "WebGL", "音楽"], note: ""
+  },
+  {
+    date: "2026-11-05", kind: "art",
+    title: "Liquid Grain", sub: "流れる木目",
+    text: "木目を、節のまわりを回り込む流れの線として描く。節をドラッグすると木目が組み替わり、光の粒が節で散乱します。",
+    url: "https://unnameable-lab.github.io/liquid-grain/", repo: "",
+    thumb: "img/liquid-grain.jpg",
+    tags: ["WebGL", "流線", "木"], note: ""
+  },
+  {
+    date: "2026-11-03", kind: "art",
+    title: "Liquid Veil", sub: "跳ねる水膜",
+    text: "ホースの水がおもちゃに当たって広がる水膜を、Taylorの水膜方程式とはためき・破断の式だけで描く。流量や表面張力を変えると、膜の形と飛沫が変わります。",
+    url: "https://unnameable-lab.github.io/liquid-veil/", repo: "",
+    thumb: "img/liquid-veil.jpg",
+    tags: ["WebGL", "水膜", "表面張力"], note: ""
   },
   {
     date: "2026-11-24", kind: "art",

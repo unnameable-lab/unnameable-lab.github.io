@@ -1,0 +1,406 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Liquid Grain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap">
+<style>
+/* Layout: one full-bleed board (canvas); a nameplate top-left and a lacquer tray of controls bottom-left. Single dark look by choice. */
+:root{
+  --urushi:#0d0806;      /* ground: black lacquer */
+  --tray:rgba(20,12,8,.78);
+  --hinoki:#ecd9b8;      /* text */
+  --kusumi:#a8906f;      /* muted text */
+  --kihada:#e2a04a;      /* accent: amber */
+  --shu:#d8442f;         /* recording */
+  --line:rgba(236,217,184,.18);
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --ui:"Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--urushi);color:var(--hinoki);font-family:var(--ui);overflow:hidden;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+.plate{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.plate h1{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.06em;margin:0;line-height:1.2}
+.plate p{font-family:var(--display);font-size:.82rem;color:var(--hinoki);opacity:.8;margin:.2rem 0 0;letter-spacing:.12em}
+.tray{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.tray>*{pointer-events:auto}
+.panel{background:var(--tray);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;width:min(300px,100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.panel label{font-size:.75rem;color:var(--kusumi);letter-spacing:.08em;white-space:nowrap}
+.panel input[type=range]{width:100%;min-width:0;accent-color:var(--kihada);height:22px}
+.hint{grid-column:1/-1;font-size:.72rem;color:var(--kusumi);line-height:1.6;margin:2px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:.78rem;letter-spacing:.06em;color:var(--hinoki);background:var(--tray);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+button:hover{border-color:var(--kihada)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--kihada);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--kihada);color:var(--kihada)}
+#rec.on{border-color:var(--shu);color:var(--shu)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--kusumi);font-size:.9rem;line-height:1.8}
+body.imm .plate,body.imm .tray{display:none}
+#back{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));transition:opacity .6s}
+#back.idle{opacity:0}
+#back.idle:focus-visible{opacity:1}
+#note{font-size:.72rem;color:var(--kusumi);min-height:1em;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+</style>
+
+<canvas id="c" aria-label="流れる木目。節をドラッグすると木目が組み替わります"></canvas>
+<div class="msg" id="nogl" hidden>このブラウザでは WebGL2 が使えないため、木目を描けません。</div>
+
+<div class="plate">
+  <h1>Liquid Grain</h1>
+  <p>流れる木目 / 年輪の習作</p>
+</div>
+
+<div class="tray">
+  <div id="note" role="status"></div>
+  <div class="panel" id="panel">
+    <label for="flow">流速</label><input id="flow" type="range" min="0" max="2" step="0.01" value="0.7">
+    <label for="ring">年輪</label><input id="ring" type="range" min="6" max="40" step="0.1" value="17">
+    <label for="cut">柾目 ↔ 板目</label><input id="cut" type="range" min="0" max="1" step="0.01" value="0.72">
+    <label for="relief">浮造り</label><input id="relief" type="range" min="0" max="2" step="0.01" value="1">
+    <label for="iri">虹彩</label><input id="iri" type="range" min="0" max="2" step="0.01" value="1">
+    <label for="scat">散乱</label><input id="scat" type="range" min="0" max="1" step="0.01" value="0.7">
+    <p class="hint">節をドラッグで動かす。光の粒は節に弾かれて曲がる。空いた所をタップで節を打つ（8個まで）。</p>
+  </div>
+  <div class="row">
+    <button id="toggle" aria-pressed="true" aria-controls="panel">調整</button>
+    <button id="play" aria-pressed="true">流す</button>
+    <button id="pull">節を抜く</button>
+    <button id="reset">最初の板</button>
+    <button id="imm">没入</button>
+    <button id="still">静止画</button>
+    <button id="rec">録画</button>
+  </div>
+</div>
+
+<button id="back" hidden>戻る</button>
+
+<script>
+(function(){
+const cv=document.getElementById('c');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+if(!gl){document.getElementById('nogl').hidden=false;return;}
+
+const VS=`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;
+uniform vec2 uRes;uniform float uT,uFlow,uRing,uCut,uRelief,uIri,uRot,uWeave;
+uniform int uN;uniform vec3 uK[8];
+out vec4 o;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}
+
+float rib(vec2 z,float t){vec2 q=z*.55+vec2(t*.05,-t*.035);
+  float f=vn(q)+.5*vn(q*2.1+7.3+vec2(-t*.03,t*.04));return abs(f/1.5-.5);}
+// complex potential of a uniform stream past cylinders (the knots): w = z + sum a^2/(z-zi)
+// Re w = along-grain coordinate, Im w = stream function. Grain lines are streamlines.
+void pot(vec2 z,out vec2 w,out vec2 dw,out float kin,out float kr){
+  w=z;dw=vec2(1,0);kin=0.;kr=0.;
+  for(int i=0;i<8;i++){ if(i>=uN)break;
+    vec2 d=z-uK[i].xy;float a=uK[i].z;float r2=dot(d,d);float m=max(r2,a*a);
+    w+=a*a*vec2(d.x,-d.y)/m;
+    dw-=a*a*vec2(d.x*d.x-d.y*d.y,-2.*d.x*d.y)/(m*m);
+    float r=sqrt(r2);float k=1.-smoothstep(a*.82,a*1.04,r);
+    if(k>kin){kin=k;kr=r/a;}
+  }
+}
+// returns (height, tone, knot mask)
+vec3 wood(vec2 z,out vec2 w,out vec2 dw,out float psw){
+  float kin,kr;pot(z,w,dw,kin,kr);
+  float t=uT,ph=w.x,ps=w.y;
+  psw=ps+(fbm(vec2(ph*.35,ps*.9)+3.)-.5)*.5;
+  float D=uCut*(.3+.5*fbm(vec2(ph*.22+t*.008,1.7))+.22*sin(ph*.6+1.3));
+  float R=length(vec2(psw+(1.-uCut)*3.,D*1.5));
+  float v=R*uRing+1.4*vn(vec2(R*4.,.5))-t*uFlow*.3;
+  float f=fract(v);float id=hash(vec2(floor(v),3.));
+  float late=smoothstep(.5+.2*id,.93,f)*(1.-smoothstep(.965,1.,f));
+  float adv=ph-t*uFlow*.37;                       // fibres slide along the streamlines
+  float fib=fbm(vec2(adv*3.,psw*70.));
+  float fine=vn(vec2(adv*14.,psw*190.));
+  // vessels: short slits crowded into the earlywood
+  vec2 pc=vec2(adv*34.,psw*210.);pc.x+=hash(vec2(floor(pc.y),9.))*7.;vec2 pi=floor(pc),pf=fract(pc)-.5;
+  float pr=hash(pi);vec2 pd=(pf-(vec2(hash(pi+3.),hash(pi+7.))-.5)*.4)/vec2(.2+.25*hash(pi+11.),.3);
+  float pore=step(.66+.28*smoothstep(0.,.5,f),pr)*exp(-dot(pd,pd)*2.5);
+  // rays: flecks across the grain, strongest on a quarter-sawn face
+  float ray=smoothstep(.72,.9,vn(vec2(adv*9.,psw*2.2)+11.))*(1.-.8*uCut);
+  float mineral=fbm(vec2(adv*.8,psw*2.5)+5.);
+  float h=late*.4+(fib-.5)*.3+(fine-.5)*.12-pore*.35+ray*.08;
+  float tone=(1.-.72*late)*(.72+.36*fib+.2*(fine-.5))*(.8+.4*mineral)*(1.-.4*pore)*(.9+.2*id)+ray*.18;
+  // knot interior: its own rings, checked by radial cracks
+  float fk=fract(kr*5.+.5*vn(vec2(kr*3.,7.))-t*uFlow*.3);
+  float lk=smoothstep(.4,.88,fk)*(1.-smoothstep(.95,1.,fk));
+  float gk=fbm(z*60.);
+  float hk=lk*.5+.35*smoothstep(0.,1.,kr)-.2+(gk-.5)*.25;
+  float tk=(.42-.28*lk)*(.55+.45*smoothstep(0.,.6,kr))*(.7+.6*gk);
+  return vec3(mix(h,hk,kin),mix(tone,tk,kin),kin);
+}
+void main(){
+  float mn=min(uRes.x,uRes.y);
+  vec2 p=(gl_FragCoord.xy-.5*uRes)/mn*2.;
+  vec2 z=uRot>.5?vec2(p.y,-p.x):p;
+  vec2 w,dw,w2,d2;float psw,q;
+  vec3 a=wood(z,w,dw,psw);
+  float e=1.6/mn;
+  float hx=wood(z+vec2(e,0),w2,d2,q).x-a.x;
+  float hy=wood(z+vec2(0,e),w2,d2,q).x-a.x;
+  vec3 n=normalize(vec3(-vec2(hx,hy)/e*uRelief*.02,1.));
+  float t=uT;
+  vec3 L=normalize(vec3(cos(t*.17)*.75,sin(t*.13)*.75,.62));
+  vec3 V=vec3(0,0,1);vec3 H=normalize(L+V);
+  float diff=max(dot(n,L),0.);
+  float spec=pow(max(dot(n,H),0.),45.)*(.35+.65*clamp(a.y,0.,1.));
+  // chatoyance: fibres dip in and out of the surface (figure), Kajiya-Kay sheen
+  vec2 dir=normalize(vec2(dw.x,-dw.y));
+  float dip=(fbm(vec2(w.x*1.3-t*uFlow*.25,psw*3.2))-.5)*1.5;
+  vec3 T=normalize(vec3(dir,dip));
+  float th=dot(T,H);float chat=pow(max(1.-th*th,0.),26.)*(1.-a.z*.7);
+  // thin-film colour riding on the lacquer
+  float thick=1.3+.55*a.x+.22*w.y+.05*t;
+  vec3 irid=.5+.5*cos(6.2832*(thick/max(n.z,.35)+vec3(0.,.33,.67)));
+  float tone=clamp(a.y,0.,1.3);
+  vec3 c0=vec3(.02,.009,.006),c1=vec3(.2,.085,.035),c2=vec3(.6,.34,.14);
+  vec3 wc=mix(c0,mix(c1,c2,tone),smoothstep(0.,.9,tone));
+  vec3 col=wc*(.22+.95*diff);
+  col+=wc*chat*vec3(.9,.7,.42);
+  col+=irid*uIri*(.03+.2*chat+.9*spec)*(.35+.65*tone);
+  col+=vec3(1.,.9,.75)*spec*.5;
+  // brocade ribbons: warp and weft are the equipotentials and streamlines of the same flow
+  float m=0.;
+  if(uWeave>.001){
+    float wd=uWeave*.12;float b=rib(z,t);
+    m=1.-smoothstep(wd*.85,wd,b);
+    float shd=1.-smoothstep(wd*.7,wd*1.6,rib(z+L.xy*.09,t));
+    vec2 fl=vec2(vn(z*1.6+t*.12),vn(z*1.6+9.-t*.1))-.5;
+    vec2 cw=w+fl*.22;
+    vec2 c=cw*80.;vec2 ci=floor(c),cf=fract(c)-.5;
+    vec2 mq=fract((ci+.5)/80.*3.5)-.5;
+    float cnt=step(length(mq),.5)+step(length(mq-vec2(.5,.5)),.5)+step(length(mq-vec2(-.5,.5)),.5)
+      +step(length(mq-vec2(.5,-.5)),.5)+step(length(mq+vec2(.5,.5)),.5);
+    float gold=step(1.5,cnt);
+    float weftUp=max(gold,step(2.,mod(ci.x+ci.y,4.)));
+    vec2 pe=vec2(-dir.y,dir.x);
+    vec3 nc=normalize(vec3(mix(dir*cf.x,pe*cf.y,weftUp)*-1.6+fl*1.2,1.));
+    vec3 Tc=normalize(vec3(mix(pe,dir,weftUp),0.));
+    float band=.5+.5*sin(cw.y*3.+cw.x*.7);
+    vec3 silk=mix(vec3(.62,.07,.06),vec3(.06,.11,.38),smoothstep(.35,.65,band));
+    silk=mix(silk,vec3(.05,.03,.04),(1.-weftUp)*.45);
+    vec3 base=mix(silk,vec3(.95,.66,.22),gold);
+    float dc=max(dot(nc,L),0.);
+    float tc=dot(Tc,H);float sh=pow(max(1.-tc*tc,0.),mix(14.,40.,gold));
+    float sc=pow(max(dot(nc,H),0.),40.);
+    vec3 cc=base*(.3+.9*dc)+base*sh*mix(.7,1.6,gold)+vec3(1.,.9,.7)*sc*gold*.9+irid*uIri*.12*sh;
+    float hem=smoothstep(wd*.7,wd*.82,b);cc=mix(cc,vec3(.95,.66,.22)*(.4+dc+sh),hem);
+    col=mix(col*(1.-.6*shd*(1.-m)),cc,m);
+  }
+  // glints carried along the streamlines
+  vec2 g=vec2(w.x*5.-t*uFlow*2.2,psw*13.);vec2 gi=floor(g),gf=fract(g)-.5;
+  float hh=hash(gi);
+  float tw=.5+.5*sin(t*3.+hh*40.);
+  float sp=step(.94,hh)*exp(-dot(gf,gf)*90.)*tw*(1.-a.z)*(1.-m);
+  col*=1.-.32*dot(p*vec2(uRes.y,uRes.x)/max(uRes.x,uRes.y),p*vec2(uRes.y,uRes.x)/max(uRes.x,uRes.y))*.6;
+  col=1.-exp(-col*.95);
+  o=vec4(pow(col,vec3(.4545)),1.);
+}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr));document.getElementById('nogl').hidden=false;return;}
+gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={};['uRes','uT','uFlow','uRing','uCut','uRelief','uIri','uRot','uWeave','uN','uK'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+
+const $=id=>document.getElementById(id);
+const S={flow:$('flow'),ring:$('ring'),cut:$('cut'),relief:$('relief'),iri:$('iri'),scat:$('scat')};
+const val=k=>parseFloat(S[k].value);
+
+// second pass: particle trails, additive
+const VS2=`#version 300 es
+in vec3 b;uniform vec2 uS;uniform float uR,uPt;out float vA;
+void main(){vec2 p=uR>.5?vec2(-b.y,b.x):b.xy;gl_Position=vec4(p*uS,0.,1.);vA=b.z;gl_PointSize=uPt;}`;
+const FS2=`#version 300 es
+precision mediump float;in float vA;uniform float uHead,uI;out vec4 o;
+void main(){float a=vA*uI;if(uHead>.5){float d=length(gl_PointCoord-.5);a*=smoothstep(.5,0.,d)*1.3;}else a*=.5;o=vec4(1.,.84,.58,a);}`;
+const pr2=gl.createProgram();gl.attachShader(pr2,sh(gl.VERTEX_SHADER,VS2));gl.attachShader(pr2,sh(gl.FRAGMENT_SHADER,FS2));gl.linkProgram(pr2);
+const loc2=gl.getAttribLocation(pr2,'b');gl.enableVertexAttribArray(loc2);
+const U2={};['uS','uR','uPt','uHead','uI'].forEach(n=>U2[n]=gl.getUniformLocation(pr2,n));
+const buf2=gl.createBuffer();
+let W=1,H=1,rot=0,ax=1;
+// Rutherford scattering: particles fly down the grain and are repelled by the knots (Coulomb, 1/r^2).
+// Head-on, a particle turns back at 0.8 of the knot radius.
+const NP=140,TL=28,P=[];
+const vb=new Float32Array(NP*(TL-1)*6),hb=new Float32Array(NP*3);
+function spawn(q,any){
+  q.x=any?(Math.random()*2-1)*ax:-ax-.1;q.y=(Math.random()*2-1)*1.05;q.vx=1;q.vy=0;
+  if(!q.h)q.h=new Float32Array(TL*2);
+  for(let j=0;j<TL;j++){q.h[j*2]=q.x;q.h[j*2+1]=q.y;}
+}
+function stepP(dt,flow){
+  const n=3,h=(.08+.5*flow)*dt/n;
+  for(const q of P){
+    for(let s=0;s<n;s++){
+      let fx=0,fy=0;
+      for(const k of knots){const dx=q.x-k.x,dy=q.y-k.y,r2=dx*dx+dy*dy+1e-4,c=.4*k.a/(r2*Math.sqrt(r2));fx+=dx*c;fy+=dy*c;}
+      q.vx+=fx*h;q.vy+=fy*h;q.x+=q.vx*h;q.y+=q.vy*h;
+    }
+    q.h.copyWithin(2,0,TL*2-2);q.h[0]=q.x;q.h[1]=q.y;
+    if(Math.abs(q.x)>ax+.6||Math.abs(q.y)>1.6)spawn(q,false);
+  }
+}
+function drawP(I){
+  let o=0;
+  P.forEach((q,i)=>{
+    for(let j=0;j<TL-1;j++){
+      vb[o++]=q.h[j*2];vb[o++]=q.h[j*2+1];vb[o++]=1-j/(TL-1);
+      vb[o++]=q.h[j*2+2];vb[o++]=q.h[j*2+3];vb[o++]=1-(j+1)/(TL-1);
+    }
+    hb[i*3]=q.x;hb[i*3+1]=q.y;hb[i*3+2]=1;
+  });
+  const mn=Math.min(W,H);
+  gl.useProgram(pr2);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf2);gl.vertexAttribPointer(loc2,3,gl.FLOAT,false,0,0);
+  gl.uniform2f(U2.uS,mn/W,mn/H);gl.uniform1f(U2.uR,rot);gl.uniform1f(U2.uI,I);
+  gl.uniform1f(U2.uPt,5*W/Math.max(1,cv.clientWidth));
+  gl.bufferData(gl.ARRAY_BUFFER,vb,gl.DYNAMIC_DRAW);gl.uniform1f(U2.uHead,0);gl.drawArrays(gl.LINES,0,NP*(TL-1)*2);
+  gl.bufferData(gl.ARRAY_BUFFER,hb,gl.DYNAMIC_DRAW);gl.uniform1f(U2.uHead,1);gl.drawArrays(gl.POINTS,0,NP);
+}
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  const w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));
+  if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;}
+  W=w;H=h;rot=h>w?1:0;ax=Math.max(w,h)/Math.min(w,h);
+  gl.viewport(0,0,w,h);
+}
+// knots live in the grain frame: x along the grain (±ax), y across (±1)
+let knots=[];
+function firstBoard(){
+  const s=ax/1.6;
+  knots=[{x:-.95*s,y:.22,a:.17,g:1},{x:.15*s,y:-.38,a:.11,g:-1},{x:1.0*s,y:.36,a:.21,g:1},{x:-.3*s,y:.66,a:.07,g:-1}];
+}
+function toGrain(ev){
+  const r=cv.getBoundingClientRect();const mn=Math.min(r.width,r.height);
+  const px=(ev.clientX-r.left-r.width/2)/mn*2,py=-(ev.clientY-r.top-r.height/2)/mn*2;
+  return rot?{x:py,y:-px}:{x:px,y:py};
+}
+let drag=null,down=null;
+cv.addEventListener('pointerdown',ev=>{
+  const p=toGrain(ev);down={x:ev.clientX,y:ev.clientY};drag=null;
+  let best=1e9;
+  knots.forEach(k=>{const d=Math.hypot(p.x-k.x,p.y-k.y);if(d<k.a*1.25+.06&&d<best){best=d;drag={k,ox:k.x-p.x,oy:k.y-p.y};}});
+  if(drag)cv.classList.add('drag');
+  cv.setPointerCapture(ev.pointerId);
+});
+cv.addEventListener('pointermove',ev=>{if(!drag)return;const p=toGrain(ev);drag.k.x=p.x+drag.ox;drag.k.y=p.y+drag.oy;});
+function up(ev){
+  if(!drag&&down&&Math.hypot(ev.clientX-down.x,ev.clientY-down.y)<8){
+    const p=toGrain(ev);const k={x:p.x,y:p.y,a:.07+Math.random()*.13,g:Math.random()<.5?-1:1};
+    if(knots.length>=8)knots.shift();knots.push(k);
+  }
+  drag=null;down=null;cv.classList.remove('drag');
+}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null;down=null;cv.classList.remove('drag');});
+
+// knots drift as point vortices, softly kept on the board
+function drift(dt,flow){
+  const v=knots.map(()=>[0,0]);
+  for(let i=0;i<knots.length;i++)for(let j=0;j<knots.length;j++){ if(i===j)continue;
+    const dx=knots[i].x-knots[j].x,dy=knots[i].y-knots[j].y,r2=dx*dx+dy*dy+.06;
+    const s=knots[j].g*knots[j].a*.09/r2;v[i][0]+=-dy*s;v[i][1]+=dx*s;
+    const rep=Math.max(0,(knots[i].a+knots[j].a)*1.3-Math.sqrt(r2))*.6;v[i][0]+=dx*rep;v[i][1]+=dy*rep;
+  }
+  knots.forEach((k,i)=>{ if(drag&&drag.k===k)return;
+    const bx=ax*.92,by=.86;
+    if(Math.abs(k.x)>bx)v[i][0]-=(k.x-Math.sign(k.x)*bx)*.8;
+    if(Math.abs(k.y)>by)v[i][1]-=(k.y-Math.sign(k.y)*by)*.8;
+    k.x+=v[i][0]*dt*flow;k.y+=v[i][1]*dt*flow;
+  });
+}
+
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=37,last=performance.now(),wantStill=false;
+const kbuf=new Float32Array(24);
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  resize();
+  if(playing){T+=dt;drift(dt,val('flow'));stepP(dt,val('flow'));}
+  knots.forEach((k,i)=>{kbuf[i*3]=k.x;kbuf[i*3+1]=k.y;kbuf[i*3+2]=k.a;});
+  gl.useProgram(pr);gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uT,T);gl.uniform1f(U.uFlow,val('flow'));
+  gl.uniform1f(U.uRing,val('ring'));gl.uniform1f(U.uCut,val('cut'));gl.uniform1f(U.uRelief,val('relief'));
+  gl.uniform1f(U.uIri,val('iri'));gl.uniform1f(U.uWeave,0);gl.uniform1f(U.uRot,rot);gl.uniform1i(U.uN,knots.length);gl.uniform3fv(U.uK,kbuf);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(val('scat')>0)drawP(val('scat'));
+  if(wantStill){wantStill=false;cv.toBlob(b=>b&&save('liquid-grain.png',b),'image/png');}
+  requestAnimationFrame(frame);
+}
+resize();firstBoard();for(let i=0;i<NP;i++){const q={};spawn(q,true);P.push(q);}
+$('play').setAttribute('aria-pressed',playing);$('play').textContent=playing?'止める':'流す';
+requestAnimationFrame(frame);
+
+$('toggle').onclick=()=>{const p=$('panel');p.hidden=!p.hidden;$('toggle').setAttribute('aria-pressed',!p.hidden);};
+$('play').onclick=()=>{playing=!playing;$('play').setAttribute('aria-pressed',playing);$('play').textContent=playing?'止める':'流す';};
+$('pull').onclick=()=>{knots.pop();};
+$('reset').onclick=()=>{firstBoard();};
+
+// immersion: the board alone, fullscreen where the host allows it
+const back=$('back');let idleT;
+function wake(){back.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>back.classList.add('idle'),2500);}
+function immerse(on){
+  document.body.classList.toggle('imm',on);back.hidden=!on;
+  if(on){wake();const el=document.documentElement;if(el.requestFullscreen){try{const r=el.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}}}
+  else if(document.fullscreenElement&&document.exitFullscreen){try{const r=document.exitFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+}
+$('imm').onclick=()=>immerse(true);back.onclick=()=>immerse(false);
+cv.addEventListener('pointermove',()=>{if(!back.hidden)wake();});
+cv.addEventListener('pointerdown',()=>{if(!back.hidden)wake();});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('imm'))immerse(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('imm'))immerse(false);});
+
+// saving goes through the viewer's download prompt
+const note=$('note');let noteTimer;
+function say(s){note.textContent=s;clearTimeout(noteTimer);noteTimer=setTimeout(()=>note.textContent='',4000);}
+let downloads=null;
+function getDl(){
+  if(downloads)return Promise.resolve(downloads);
+  if(!(window.claude&&window.claude.use)){downloads={save:({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return Promise.resolve();}};return Promise.resolve(downloads);}
+  return window.claude.use('downloads').then(d=>{downloads=d;return d;}).catch(()=>null);
+}
+async function save(filename,data){
+  const d=await getDl();
+  if(!d){say('この表示では保存できません。claude.aiで開くと保存できます');return;}
+  try{await d.save({filename,data});say('保存しました');}
+  catch(err){const c=err&&err.code;say(c==='declined'?'保存をやめました':'保存できませんでした（'+(c||'unknown')+'）');}
+}
+let recorder=null,chunks=[];
+function recType(){
+  const c=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];
+  return c.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+}
+$('still').onclick=()=>{wantStill=true;};
+$('rec').onclick=()=>{
+  const b=$('rec');
+  if(recorder){recorder.stop();return;}
+  const type=recType();
+  try{
+    recorder=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:12e6});
+  }catch(e){say('この環境では録画できません');recorder=null;return;}
+  chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{
+    const ext=type.indexOf('mp4')>=0?'mp4':'webm';
+    const blob=new Blob(chunks,{type});recorder=null;b.classList.remove('on');b.textContent='録画';
+    if(blob.size)save('liquid-grain.'+ext,blob);else say('録画が空でした');
+  };
+  recorder.start(500);say('録画中');b.classList.add('on');b.textContent='● 停止';
+};
+if(!(window.MediaRecorder&&cv.captureStream&&recType()))$('rec').hidden=true;
+getDl();
+})();
+</script>
+
+</body></html>
