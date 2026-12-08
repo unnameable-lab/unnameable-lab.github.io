@@ -92,7 +92,7 @@ window.ITEMS = [
     title: "円弧すべりの簡易計算", sub: "ブラウザで動く自作の計算ソフト",
     text: "地表面・地層・水位を入れると、最小安全率の円を総当たりで探して描く。修正フェレニウス法と簡易ビショップ法の両方を出し、スライスの内訳はExcelに貼れる形でコピーできます。",
     url: "https://unnameable-lab.github.io/enko/", repo: "",
-    thumb: "img/enko.jpg",
+    thumb: "img/enko-art.jpg",
     tags: ["斜面安定", "円弧すべり", "道具"], note: "簡易計算です。設計に使うときは基準に沿った方法と別のプログラムでも確かめてください"
   },
   {
