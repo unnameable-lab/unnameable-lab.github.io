@@ -196,7 +196,7 @@ window.ITEMS = [
     title: "沖の波では、砂の行き先は分からなかった", sub: "波崎海岸の遡上域の漂砂（修士研究）",
     text: "波崎の観測桟橋で2年半とり続けた波と砂面の記録から、汀線の砂が沖へ行くか岸へ来るかを決めるものを探した。砂村のCパラメータでも砕波帯の波でも分からず、遡上域の波の形でだけ分かれた。",
     url: "https://unnameable-lab.github.io/hazaki-2009/",
-    thumb: "img/hazaki-2009.jpg",
+    thumb: "img/hazaki-2009-art.jpg",
     tags: ["海岸", "漂砂", "現地観測"], note: "土木学会論文集B2（海岸工学）Vol.65（2009）"
   },
 ];
