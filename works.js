@@ -28,7 +28,7 @@ window.ITEMS = [
       { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ", thumb: "https://unnameable-lab.github.io/chizu/img/card-iro.webp?v=2",
         text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代・草木・温泉・崩れ・対の10枚の地図で答え合わせ",
         url: "https://unnameable-lab.github.io/iro-chimei/" },
-      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp?v=2",
+      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp?v=3",
         text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
         url: "https://unnameable-lab.github.io/suiryoku/" },
       { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）", thumb: "https://unnameable-lab.github.io/chizu/img/card-dengen.webp?v=2",
