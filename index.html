@@ -10,9 +10,9 @@
 <meta property="og:title" content="Unnameable Lab ── 調べたものの堆積">
 <meta property="og:description" content="気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに積もっていきます。">
 <meta property="og:url" content="https://unnameable-lab.github.io/">
-<meta property="og:image" content="https://unnameable-lab.github.io/ogp.jpg">
+<meta property="og:image" content="https://unnameable-lab.github.io/ogp.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://unnameable-lab.github.io/ogp.jpg">
+<meta name="twitter:image" content="https://unnameable-lab.github.io/ogp.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -63,8 +63,9 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 
 /* 絵 */
 .heroimg{margin:0;position:relative}
-.heroimg .frame{border-radius:32px;overflow:hidden;background:#f1ede4;border:6px solid light-dark(rgb(255 255 255/.95),rgb(255 255 255/.08));box-shadow:0 30px 70px -24px rgb(53 103 230/.35),0 10px 40px -20px rgb(232 80 126/.3)}
-.heroimg img{width:100%;height:auto;display:block}
+.heroimg .frame{position:relative}
+.heroimg .frame::after{content:"";position:absolute;inset:8% 10% 4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgb(53 103 230/.28),rgb(232 80 126/.12) 60%,transparent);filter:blur(30px)}
+.heroimg img{width:100%;height:auto;display:block;--f:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 14%,#000 90%,transparent);-webkit-mask-image:var(--f);mask-image:var(--f);-webkit-mask-composite:source-in;mask-composite:intersect}
 .float{position:absolute;font-size:13px;font-weight:700;padding:8px 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);display:inline-flex;align-items:center;gap:7px;animation:bob 6s ease-in-out infinite}
 .float:nth-of-type(2){animation-delay:-2s}.float:nth-of-type(3){animation-delay:-4s}.float:nth-of-type(4){animation-delay:-1s}
 .float::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -147,7 +148,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
     <div class="count" id="count"></div>
   </div>
   <figure class="heroimg">
-    <div class="frame"><img src="hero.jpg" width="1000" height="1000" alt="水面の下に、砂や石、色の粒、苔むした鉄管と石積、虹色の膜、わさびが層になって沈んでいる断面の絵"></div>
+    <div class="frame"><img src="hero.jpg" width="1000" height="1000" alt="夜の海の下に、砂や石、色の粒、苔むした鉄管と石積、虹色の膜、わさびが、ところどころ光る層になって沈んでいる断面の絵"></div>
     <span class="float" style="--c:var(--k-map);top:12%;left:-6%">地図</span>
     <span class="float" style="--c:var(--k-art);top:40%;right:-5%">作品</span>
     <span class="float" style="--c:var(--k-manga);bottom:16%;left:-4%">漫画</span>
