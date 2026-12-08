@@ -31,9 +31,9 @@ window.ITEMS = [
       { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ",
         text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
         url: "https://unnameable-lab.github.io/suiryoku/" },
-      { no: "参", date: "2026-12-08", title: "日本の全発電所マップ",
-        text: "水力・火力・原子力・地熱・風力・太陽光・バイオマス。どこに、なぜそこに建っているのかを確かめる",
-        url: "" }
+      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）",
+        text: "水力・原子力・火力・地熱・風力・太陽光・バイオマスの発電所を一枚に重ね、出力順に並べ替えられる地図",
+        url: "https://unnameable-lab.github.io/dengen/" }
     ]
   },
   {
