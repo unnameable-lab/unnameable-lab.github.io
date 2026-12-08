@@ -17,100 +17,157 @@
 <style>
 /* VOICE: 自由研究のノート。静かで、少し誇らしい
    IDEA: つくったものは一層ずつ積もる。トップの絵は堆積の断面（ChatGPTで作成）
-   COLOUR: 泥と水。地図=錆、作品=藍、漫画=墨、研究=砂、経歴=苔
-   TYPE: 題字 Zen Old Mincho、本文 Zen Kaku Gothic New */
+   COLOUR: 泥と水。地図=錆、作品=藍、漫画=墨、研究=砂。背景に水と砂のにじみ
+   TYPE: 題字 Zen Old Mincho、本文 Zen Kaku Gothic New
+   LAYOUT: 浮いたナビ → 題字と絵 → 見出しと数字 → 絞り込み → 大きな角丸カード */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f1ede4,#14171a);--ink:light-dark(#22201b,#ebe6dc);--mute:light-dark(#6b665c,#9d978b);
-  --line:light-dark(#d8d1c2,#2c2f33);--card:light-dark(#fbf9f4,#1b1f23);--water:light-dark(#9fc3cf,#2d4a55);
-  --k-map:#b45a35;--k-art:#2f5d8a;--k-manga:#3e342b;--k-study:#c9a86a;--k-about:#5f7a4a}
+  --bg:light-dark(#f3efe6,#121518);--ink:light-dark(#24211c,#ece7dd);--mute:light-dark(#6e685d,#a09a8e);
+  --line:light-dark(rgb(120 100 70/.16),rgb(255 255 255/.09));--card:light-dark(rgb(255 253 248/.78),rgb(30 34 38/.72));
+  --glass:light-dark(rgb(255 253 248/.72),rgb(26 30 34/.72));--water:light-dark(#9fc3cf,#2d4a55);
+  --shadow:light-dark(0 10px 30px -12px rgb(80 60 30/.22),0 10px 30px -12px rgb(0 0 0/.6));
+  --k-map:#b45a35;--k-art:#2f5d8a;--k-manga:light-dark(#3e342b,#b9ab98);--k-study:#b08a45;--k-about:#5f7a4a;
+  --grad:linear-gradient(100deg,#5f8fa3,#7a5a35 55%,#b45a35)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;
+  background-image:radial-gradient(60vw 50vw at 92% -10%,light-dark(rgb(159 195 207/.45),rgb(47 93 138/.18)),transparent 70%),radial-gradient(55vw 45vw at -10% 40%,light-dark(rgb(201 168 106/.25),rgb(180 90 53/.10)),transparent 70%);background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ナビ */
+nav{position:sticky;top:14px;z-index:30;display:flex;justify-content:center;pointer-events:none;margin-top:14px}
+nav .in{pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,2.4vw,26px);padding:8px 8px 8px 22px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px}
+nav .logo{font-family:"Zen Old Mincho",serif;font-weight:900;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+nav .lk{text-decoration:none;color:var(--mute);white-space:nowrap}nav .lk:hover{color:var(--ink)}
+nav .gh{text-decoration:none;color:#fff;background:var(--grad);padding:7px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){nav .lk.opt{display:none}nav .in{padding-left:16px}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end;padding-block:clamp(36px,7vw,88px) clamp(28px,4vw,48px)}
-.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--mute);margin:0 0 14px}
-h1{font-family:"Zen Old Mincho",serif;font-weight:900;word-break:keep-all;font-size:clamp(34px,5.2vw,68px);line-height:1.12;margin:0;letter-spacing:.03em}
-.lede{margin:22px 0 0;color:var(--mute);max-width:31em;font-size:17px}
-.count{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,8vw,100px) clamp(40px,6vw,80px)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin:0 0 22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+h1{font-family:"Zen Old Mincho",serif;font-weight:900;word-break:keep-all;font-size:clamp(36px,5.4vw,70px);line-height:1.14;margin:0;letter-spacing:.03em}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:16px 0 0;font-size:13px;letter-spacing:.22em;color:var(--mute)}
+.lede{margin:18px 0 0;color:var(--mute);max-width:30em;font-size:16.5px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{text-decoration:none;font-weight:700;font-size:15px;padding:13px 26px;border-radius:999px;border:1px solid var(--line);background:var(--glass);box-shadow:var(--shadow);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--grad);color:#fff;border-color:transparent}
+.count{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
 .count div{display:grid}
-.count b{font-family:"Zen Old Mincho",serif;font-size:38px;line-height:1.1}
-.about{display:inline-block;margin-top:22px;font-size:14px;color:var(--ink);text-underline-offset:4px}
-.count span{font-size:13px;color:var(--mute)}
+.count b{font-family:"Zen Old Mincho",serif;font-size:36px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.count span{font-size:12.5px;color:var(--mute)}
 
 /* 絵 */
-.heroimg{margin:0}
-.heroimg img{width:100%;height:auto;display:block;--f:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:var(--f);mask-image:var(--f);-webkit-mask-composite:source-in;mask-composite:intersect}
-@media (prefers-color-scheme:dark){.heroimg img{border-radius:16px;-webkit-mask-image:none;mask-image:none}}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.heroimg{max-width:480px}}
+.heroimg{margin:0;position:relative}
+.heroimg .frame{border-radius:32px;overflow:hidden;background:#f1ede4;border:6px solid light-dark(rgb(255 253 248/.9),rgb(255 255 255/.06));box-shadow:0 30px 60px -24px rgb(80 60 30/.35)}
+.heroimg img{width:100%;height:auto;display:block}
+.float{position:absolute;font-size:13px;font-weight:700;padding:8px 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);display:inline-flex;align-items:center;gap:7px;animation:bob 6s ease-in-out infinite}
+.float:nth-of-type(2){animation-delay:-2s}.float:nth-of-type(3){animation-delay:-4s}.float:nth-of-type(4){animation-delay:-1s}
+.float::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.heroimg{max-width:460px;margin-inline:auto}.float[style*="left"]{left:3%!important}.float[style*="right:-"]{right:3%!important}}
+
+/* 見出し */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.24em;color:var(--k-map);margin:0 0 8px}
+.head h2{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1.2;margin:0}
+.head p{margin:10px 0 0;color:var(--mute);font-size:14.5px}
+.kc{display:flex;gap:22px}
+.kc div{display:grid;justify-items:center}
+.kc b{font-family:"Zen Old Mincho",serif;font-size:30px;line-height:1.1;color:var(--c)}
+.kc span{font-size:12px;color:var(--mute)}
 
 /* フィルタ */
-.bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-bottom:18px}
-.bar h2{font-family:"Zen Old Mincho",serif;font-size:24px;margin:0}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{font:inherit;font-size:13px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:20px;padding:3px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chips button{font:inherit;font-size:14px;font-weight:500;color:var(--mute);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
 .chips button i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.chips button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed=true]{color:#fff;background:var(--grad);border-color:transparent;box-shadow:var(--shadow)}
+.chips button[aria-pressed=true] i{outline:2px solid #fff}
 
 /* カード */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:56px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-decoration:none;transition:transform .15s,box-shadow .15s;position:relative}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgb(0 0 0/.08)}
-.card .pic{aspect-ratio:16/9;background:var(--water);position:relative;overflow:hidden;border-bottom:4px solid var(--k)}
-.card .pic img,.card .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.card .body{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
-.meta .k{color:var(--k);font-weight:700;letter-spacing:.08em}
-.card h3{font-family:"Zen Old Mincho",serif;font-size:22px;line-height:1.3;margin:0}
-.card h3 small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:400;color:var(--mute);margin-top:2px}
-.card p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.75}
-.card .note{font-size:12px;color:var(--mute);border-left:2px solid var(--line);padding-left:8px}
-.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
-.tags span{font-size:11.5px;border:1px solid var(--line);border-radius:10px;padding:0 8px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;padding-bottom:80px}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:28px;padding:12px;display:grid;grid-template-rows:auto 1fr;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;box-shadow:var(--shadow)}
+a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgb(80 60 30/.35)}
+.card .pic{aspect-ratio:16/10;background:var(--water);position:relative;overflow:hidden;border-radius:18px}
+.card .pic img,.card .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.03)}
+.card .body{padding:16px 10px 8px;display:grid;gap:8px;align-content:start}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.meta .k{color:light-dark(#fff,#121518);background:var(--k);font-weight:700;letter-spacing:.1em;border-radius:999px;padding:2px 12px;font-size:11.5px}
+.meta .d{font-weight:700;color:var(--k)}
+.card h3{font-family:"Zen Old Mincho",serif;font-size:23px;line-height:1.3;margin:2px 0 0}
+.card h3 small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+.card p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.8}
+.card .note{font-size:12.5px;color:var(--mute);background:light-dark(rgb(120 100 70/.06),rgb(255 255 255/.04));border-radius:10px;padding:6px 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tags span{font-size:11.5px;background:light-dark(rgb(120 100 70/.08),rgb(255 255 255/.06));border-radius:999px;padding:1px 10px;color:var(--mute)}
 .card .main{text-decoration:none}
-.card .main::after{content:"";position:absolute;inset:0}
-.card:has(.main):hover{transform:translateY(-3px);box-shadow:0 8px 24px rgb(0 0 0/.08)}
-.kids{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:6px;position:relative;z-index:2}
-.kids a,.kids li>span{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
-.kids a:hover{border-color:var(--k)}
+.card .main::after{content:"";position:absolute;inset:0;border-radius:28px}
+.kids{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:8px;position:relative;z-index:2}
+.kids a,.kids li>span{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.04));transition:border-color .15s,transform .15s}
+.kids a:hover{border-color:var(--k);transform:translateX(3px)}
 .kids li>span{opacity:.7}
 .kids .wip{font-style:normal;font-weight:400;font-size:11px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-left:6px;color:var(--mute);vertical-align:1px}
-.kids b{font-family:"Zen Old Mincho",serif;font-size:20px;color:var(--k);line-height:1.2}
+.kids b{font-family:"Zen Old Mincho",serif;font-size:21px;color:var(--k);line-height:1.2}
 .kids em{font-style:normal;font-weight:700;font-size:14.5px;display:block}
 .kids small{display:block;font-size:12.5px;color:var(--mute);line-height:1.6}
 .card.soon .pic{filter:grayscale(.6);opacity:.75}
-.badge{position:absolute;top:10px;right:10px;background:var(--card);color:var(--ink);font-size:12px;border-radius:10px;padding:1px 9px;z-index:1}
-.repo{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;justify-self:start;margin-top:2px;position:relative;z-index:2}
+.badge{position:absolute;top:10px;right:10px;background:var(--glass);color:var(--ink);font-size:12px;border-radius:999px;padding:2px 10px;z-index:1}
 
-footer{border-top:1px solid var(--line);padding-block:22px 44px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<nav><div class="in">
+  <a class="logo" href="#top">Unnameable Lab</a>
+  <a class="lk" href="#list">積もった順</a>
+  <a class="lk opt" href="https://unnameable-lab.github.io/chizu/">地図の澱</a>
+  <a class="lk opt" href="https://unnameable-lab.github.io/works/">について</a>
+  <a class="gh" href="https://github.com/unnameable-lab">GitHub</a>
+</div></nav>
+
+<div class="wrap" id="top">
 <section class="hero">
   <div>
-    <p class="eyebrow">UNNAMEABLE LAB ／ 自由研究ノート</p>
-    <h1>調べたものが、<wbr>積もっていく。</h1>
+    <p class="pill"><i></i>自由研究ノート ── 水と土のかたわらで</p>
+    <h1>調べたものが、<br><span class="g">積もっていく。</span></h1>
+    <p class="sub">MAPS ・ ART ・ MANGA ・ STUDY</p>
     <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
+    <div class="btns">
+      <a class="btn p" href="#list">積もったものを見る</a>
+      <a class="btn" href="https://unnameable-lab.github.io/works/">Unnameable Lab について</a>
+    </div>
     <div class="count" id="count"></div>
-    <a class="about" href="https://unnameable-lab.github.io/works/">Unnameable Lab について（経歴・作品と研究）→</a>
   </div>
   <figure class="heroimg">
-    <img src="hero.jpg" width="1000" height="1000" alt="水面の下に、砂や石、色の粒、苔むした鉄管と石積、虹色の膜、わさびが層になって沈んでいる断面の絵">
+    <div class="frame"><img src="hero.jpg" width="1000" height="1000" alt="水面の下に、砂や石、色の粒、苔むした鉄管と石積、虹色の膜、わさびが層になって沈んでいる断面の絵"></div>
+    <span class="float" style="--c:var(--k-map);top:12%;left:-6%">地図</span>
+    <span class="float" style="--c:var(--k-art);top:40%;right:-5%">作品</span>
+    <span class="float" style="--c:var(--k-manga);bottom:16%;left:-4%">漫画</span>
+    <span class="float" style="--c:var(--k-study);bottom:-3%;right:16%">研究</span>
   </figure>
 </section>
 
-<div class="bar">
-  <h2>積もった順</h2>
+<section id="list">
+  <div class="head">
+    <div>
+      <p class="eyebrow">STRATA</p>
+      <h2>積もった順</h2>
+      <p>新しいものが上。地層と同じ並びです。</p>
+    </div>
+    <div class="kc" id="kc"></div>
+  </div>
   <div class="chips" id="chips"></div>
-</div>
-<div class="grid" id="grid"></div>
+  <div class="grid" id="grid"></div>
+</section>
 
 <footer>
-  <span>Unnameable Lab</span>
+  <span>© Unnameable Lab</span>
   <span>コードとデータは GitHub（<a href="https://github.com/unnameable-lab">unnameable-lab</a>）に置いています</span>
 </footer>
 </div>
@@ -176,7 +233,7 @@ grid.innerHTML = items.map((it,i)=>{
   return `<${tag} class="card${it.url?"":" soon"}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url?`href="${esc(it.url)}"`:""}>
     <div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${pic}</div>
     <div class="body">
-      <div class="meta"><span class="k">${esc(k.label)}</span><span>${fmt(it.date)}</span></div>
+      <div class="meta"><span class="k">${esc(k.label)}</span><span class="d">${fmt(it.date)}</span></div>
       <h3>${kids.length&&it.url?`<a class="main" href="${esc(it.url)}">${esc(it.title)}</a>`:esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
       <p>${esc(it.text)}</p>
       ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
@@ -184,6 +241,9 @@ grid.innerHTML = items.map((it,i)=>{
       ${it.tags?.length?`<div class="tags">${it.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
     </div></${tag}>`;
 }).join("");
+
+/* 種類ごとの数 */
+document.getElementById("kc").innerHTML = Object.entries(KINDS).filter(([k])=>items.some(i=>i.kind===k)).map(([k,v])=>`<div style="--c:${v.color}"><b>${items.filter(i=>i.kind===k).reduce((a,i)=>a+1+(i.children||[]).length,0)}</b><span>${v.label}</span></div>`).join("");
 
 /* フィルタ */
 const chips=document.getElementById("chips");
