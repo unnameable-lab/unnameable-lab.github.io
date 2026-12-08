@@ -40,8 +40,9 @@ button.primary{background:var(--accent);color:var(--accent-ink);border-color:var
 select{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 6px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 8px;font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
-label.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+label.f select{width:100%;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
 .grid2 input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:4px 6px;font-family:var(--mono);font-size:13px;text-align:right}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -69,23 +70,29 @@ canvas{display:block;width:100%;height:auto;background:var(--surface);border-rad
 </head>
 <body>
 <header>
-  <div><h1>不等流計算</h1><p>標準逐次法（常流）・分割断面法｜単位は m・m³/s。追加距離は下流端を0として上流へ増やします</p></div>
+  <div><h1>不等流計算</h1><p>標準逐次法（常流・射流・跳水）・分割断面法｜単位は m・m³/s。追加距離は下流端を0として上流へ増やします</p></div>
   <div class="head-tools">
-    <select id="sample" aria-label="例題"><option value="">例題を読み込む</option><option value="trap">台形水路（等流水深への収束を確かめる）</option><option value="comp">複断面の川（狭窄部あり）</option></select>
+    <select id="sample" aria-label="例題"><option value="">例題を読み込む</option><option value="trap">台形水路（等流水深への収束を確かめる）</option><option value="comp">複断面の川（狭窄部あり）</option><option value="jump">急勾配から緩勾配へ（跳水）</option><option value="drop">緩勾配から急勾配へ（限界水深を通る）</option></select>
     <button class="primary" id="run">計算する</button>
     <a class="back" href="https://unnameable-lab.github.io/">Unnameable Lab</a>
   </div>
 </header>
 <main>
 <div class="col">
-  <section><h2>流量と下流端</h2><div class="pad">
+  <section><h2>流量と境界条件</h2><div class="pad">
     <div class="grid2">
       <label class="f">流量 Q（m³/s）<input id="Q" value="150"></label>
-      <label class="f">下流端の条件<select id="bc"><option value="wl">水位を指定</option><option value="normal">等流水深（勾配を指定）</option><option value="crit">限界水深</option></select></label>
-      <label class="f" id="bcvL">下流端水位（m）<input id="bcv" value=""></label>
+      <label class="f" style="grid-column:span 2">流れの扱い<select id="mode"><option value="sub">常流（下流から計算）</option><option value="sup">射流（上流から計算）</option><option value="mix">常流と射流（跳水を探す）</option></select></label>
+      <label class="f" id="bcL">下流端の条件<select id="bc"><option value="wl">水位を指定</option><option value="normal">等流水深（勾配を指定）</option><option value="crit">限界水深</option></select></label>
+      <label class="f" id="bcvL"><span>下流端水位（m）</span><input id="bcv" value=""></label>
+      <span></span>
+      <label class="f" id="ucL">上流端の条件<select id="uc"><option value="wl">水位を指定</option><option value="normal">等流水深（勾配を指定）</option><option value="crit">限界水深</option></select></label>
+      <label class="f" id="ucvL"><span>上流端水位（m）</span><input id="ucv" value=""></label>
+      <span></span>
       <label class="f">縮流の損失係数<input id="cc" value="0"></label>
       <label class="f">拡大の損失係数<input id="ce" value="0"></label>
     </div>
+    <p class="note">常流は下流端の条件だけ、射流は上流端の条件だけを使います。常流と射流では両方を使い、断面ごとに比力の大きいほうを採って跳水の位置を決めます。</p>
     <p class="note">損失係数は速度水頭の差に掛けます（流れが速くなる区間＝縮流、遅くなる区間＝拡大）。HEC-RASの標準は 0.1 / 0.3、ふだんの河道では 0 のことが多いです。</p>
   </div></section>
   <section><h2>断面</h2>
@@ -112,7 +119,7 @@ canvas{display:block;width:100%;height:auto;background:var(--surface);border-rad
     <div class="res" id="res"><span style="color:var(--muted)">例題を読み込むか、断面を入れて「計算する」を押してください。</span></div>
     <div id="warns"></div>
     <canvas id="cv" width="1200" height="560"></canvas>
-    <div class="legend"><span><i style="background:var(--water)"></i>水位</span><span><i style="background:var(--accent);height:0;border-top:2px dashed var(--accent)"></i>エネルギー線</span><span><i style="background:none;height:0;border-top:2px dotted var(--crit)"></i>限界水位</span><span><i style="background:var(--muted)"></i>河床（最深）</span><span><i style="background:#8a6a3a"></i>天端（左右の端の低いほう）</span></div>
+    <div class="legend"><span><i style="background:var(--water)"></i>水位（●常流 <b style="color:#d9822b">●</b>射流）</span><span><i style="background:none;height:0;border-top:2px dotted #d9822b"></i>常流と射流の候補（混合のとき）</span><span><i style="background:var(--accent);height:0;border-top:2px dashed var(--accent)"></i>エネルギー線</span><span><i style="background:none;height:0;border-top:2px dotted var(--crit)"></i>限界水位</span><span><i style="background:var(--muted)"></i>河床（最深）</span><span><i style="background:#8a6a3a"></i>天端（左右の端の低いほう）</span></div>
   </section>
   <section>
     <h2 style="display:flex;align-items:center;gap:10px">横断面<select id="pick" style="margin-left:auto"></select></h2>
@@ -127,9 +134,11 @@ canvas{display:block;width:100%;height:auto;background:var(--surface);border-rad
     <p style="margin:0 0 6px"><b>標準逐次法</b>：下流端の水位から一つ上流の断面へ、エネルギーが釣り合う水位を探して進みます。<br>
     <span style="font-family:var(--mono)">H₂ + α₂V₂²/2g = H₁ + α₁V₁²/2g + L·(If₁+If₂)/2 + c·|α₂V₂²/2g − α₁V₁²/2g|</span>　（If = Q²/K²）</p>
     <p style="margin:0 0 6px"><b>分割断面法</b>：粗度が変わる点で断面を縦に区切り、区切りごとに K = A·R^(2/3)/n を出して足します。区切りの縦線は潤辺に入れません。エネルギー補正係数は α = Σ(Kᵢ³/Aᵢ²) / (K³/A²)。</p>
-    <p style="margin:0 0 6px"><b>限界水位</b>：比エネルギー H + αQ²/(2gA²) が最小になる水位。常流の解が見つからない断面は限界水位に置き、警告を出します（射流や跳水は計算しません）。</p>
+    <p style="margin:0 0 6px"><b>限界水位</b>：比エネルギー H + αQ²/(2gA²) が最小になる水位。解が見つからない断面は限界水位に置きます。</p>
+    <p style="margin:0 0 6px"><b>射流</b>：上流端から下流へ、同じエネルギー式を限界水位より浅い側で解きます。</p>
+    <p style="margin:0 0 6px"><b>常流と射流（跳水）</b>：下流からの常流と、上流からの射流を両方計算し、断面ごとに比力 M = Q²/(gA) + A·ȳ（ȳ は水面から図心までの深さ）の大きいほうを採ります。射流から常流へ切り替わる区間が跳水で、位置は両側の比力の差を線形補間して出します。常流が限界水位に落ちた断面（緩勾配から急勾配へ変わる点など）からは、限界水位を起点に射流を計算し直します。跳水の長さとそこでの損失は扱いません。</p>
     <p style="margin:0 0 6px"><b>等流水深</b>：Q = K·√I を満たす水位。下流端の条件に使えるほか、台形水路の例題では上流ほどこの値へ近づくことで計算の確かさを見られます。</p>
-    <p style="margin:0" class="note">断面の両端より水位が高くなると、端から真上に壁があるものとして計算し、警告します。橋脚・堰・合流の損失、死水域、湾曲は入っていません。設計に使う前に、手計算や既存の計算と突き合わせてください。</p>
+    <p style="margin:0" class="note">断面の両端より水位が高くなると、端から真上に壁があるものとして計算し、警告します。橋脚・堰・合流の損失、死水域、湾曲、跳水の長さは入っていません。設計に使う前に、手計算や既存の計算と突き合わせてください。</p>
   </div></section>
 </div>
 </main>
@@ -149,20 +158,20 @@ const r=v=>+(+v).toFixed(3);
 /* ---------- 断面の水理 ---------- */
 function geom(S,H){
   // 端は真上へ壁を延ばす
-  const P=S.P,zones=new Map();let A=0,B=0,over=false;
+  const P=S.P,zones=new Map();let A=0,B=0,over=false,Mz=0;
   const add=(n,a,p)=>{const z=zones.get(n)||{n,A:0,P:0};z.A+=a;z.P+=p;zones.set(n,z)};
   if(H>P[0].z){add(P[0].n,0,H-P[0].z);over=true} if(H>P[P.length-1].z){add(P[P.length-2].n,0,H-P[P.length-1].z);over=true}
   for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],n=a.n,dx=b.x-a.x,L=Math.hypot(dx,b.z-a.z),d1=H-a.z,d2=H-b.z;
     if(d1<=0&&d2<=0)continue;
-    if(d1>0&&d2>0){add(n,(d1+d2)/2*dx,L);B+=dx}
-    else{const d=Math.max(d1,d2),t=d/(Math.abs(d1)+Math.abs(d2)||1);add(n,d*dx*t/2,L*t);B+=dx*t}}
+    if(d1>0&&d2>0){add(n,(d1+d2)/2*dx,L);B+=dx;Mz+=dx*(d1*d1+d1*d2+d2*d2)/6}
+    else{const d=Math.max(d1,d2),t=d/(Math.abs(d1)+Math.abs(d2)||1);add(n,d*dx*t/2,L*t);B+=dx*t;Mz+=dx*t*d*d/6}}
   let K=0,s3=0;const Z=[];
   for(const z of zones.values()){if(z.A<=1e-9)continue;const k=z.A*Math.pow(z.A/z.P,2/3)/z.n;K+=k;s3+=k**3/z.A**2;Z.push({...z,K:k})}
   const al=K>0?s3/(K**3/A_(Z)**2):1;
-  return {A:A_(Z),B,K,al:isFinite(al)?al:1,Z,over,R:A_(Z)/Z.reduce((s,z)=>s+z.P,0)}}
+  return {A:A_(Z),B,K,al:isFinite(al)?al:1,Z,over,Mz,R:A_(Z)/Z.reduce((s,z)=>s+z.P,0)}}
 const A_=Z=>Z.reduce((s,z)=>s+z.A,0);
 const zmin=S=>Math.min(...S.P.map(p=>p.z)), ztop=S=>Math.min(S.P[0].z,S.P[S.P.length-1].z);
-function hyd(S,H,Q){const G=geom(S,H);const V=Q/G.A,hv=G.al*V*V/2/g;return {...G,H,V,hv,E:H+hv,If:Q*Q/G.K/G.K,Fr:Math.sqrt(G.al*Q*Q*G.B/(g*G.A**3))}}
+function hyd(S,H,Q){const G=geom(S,H);const V=Q/G.A,hv=G.al*V*V/2/g;return {...G,H,V,hv,E:H+hv,If:Q*Q/G.K/G.K,M:Q*Q/(g*G.A)+G.Mz,Fr:Math.sqrt(G.al*Q*Q*G.B/(g*G.A**3))}}
 function crit(S,Q){ // 比エネルギー最小
   const z0=zmin(S),hi=Math.max(...S.P.map(p=>p.z))+20;let best=null;const N=400;
   for(let i=1;i<=N;i++){const H=z0+(hi-z0)*i/N,e=hyd(S,H,Q).E;if(!best||e<best.e)best={H,e,i}}
@@ -172,35 +181,71 @@ function crit(S,Q){ // 比エネルギー最小
 function normal(S,Q,I){let a=zmin(S)+1e-4,b=a+1;while(geom(S,b).K*Math.sqrt(I)<Q&&b<a+500)b=a+(b-a)*2;
   for(let k=0;k<80;k++){const m=(a+b)/2;if(geom(S,m).K*Math.sqrt(I)<Q)a=m;else b=m}return (a+b)/2}
 /* ---------- 計算 ---------- */
+function bcH(S,Q,kind,v,W,label,hc,sup){
+  if(kind==='crit')return hc;
+  if(kind==='wl'){if(!isFinite(v)){W.push(label+'水位が空欄です。限界水位から始めました。');return hc}
+    if(sup?v>hc:v<hc){W.push(`${label}水位 ${f(v)} m は${sup?'射流にならない（限界水位より高い）':'常流にならない（限界水位より低い）'}ため、限界水位 ${f(hc)} m から始めました。`);return hc}return v}
+  if(!(v>0)){W.push(label+'の勾配が空欄です（例 0.001）。限界水位から始めました。');return hc}
+  const hn=normal(S,Q,v);
+  if(sup?hn>hc:hn<hc){W.push(`${label}の等流水深は${sup?'常流':'射流'}側（勾配 ${v} は${sup?'緩い':'急'}）なので、限界水位から始めました。`);return hc}
+  return hn}
+function step(p,s,Q,L,cc,ce,sup){ // p：既知の断面、s：求める断面。L は流れの向きの距離
+  const hc=crit(s,Q),z0=zmin(s);
+  const fn=H=>{const h=hyd(s,H,Q),hf=L*(p.If+h.If)/2,he=(h.hv>p.hv?ce:cc)*Math.abs(h.hv-p.hv);
+    return {v:sup? (h.E+hf+he)-p.E : h.E-(p.E+hf+he),h,hf,he}};
+  if(!sup){let a=hc+1e-5,fa=fn(a);
+    if(fa.v>=0)return {...fa,H:hc,hc,crit:true};
+    let b=Math.max(a+0.5,p.H),fb=fn(b),k=0;while(fb.v<0&&k++<60){b+=(b-a);fb=fn(b)}
+    for(let i=0;i<80;i++){const m=(a+b)/2;if(fn(m).v<0)a=m;else b=m}const H=(a+b)/2;return {...fn(H),H,hc,crit:false}}
+  // 射流：限界水位より浅い側。浅いほど比エネルギーが大きいので v は浅い側で正、限界側で負
+  let hi=hc-1e-5;const fh=fn(hi);if(fh.v>=0)return {...fh,H:hc,hc,crit:true};
+  let lo=z0+(hc-z0)*0.5,k=0;while(fn(lo).v<0&&k++<80)lo=z0+(lo-z0)*0.5;
+  for(let i=0;i<90;i++){const m=(lo+hi)/2;if(fn(m).v>0)lo=m;else hi=m}const H=(lo+hi)/2;return {...fn(H),H,hc,crit:false}}
+function conj(S,Q,M,hc){let a=hc,b=hc+1;while(hyd(S,b,Q).M<M&&b<hc+200)b=hc+(b-hc)*2;for(let i=0;i<80;i++){const m=(a+b)/2;if(hyd(S,m,Q).M<M)a=m;else b=m}return (a+b)/2}
+function subProfile(S,Q,cc,ce,W){
+  const out=[],s0=S[0],hc0=crit(s0,Q),H0=bcH(s0,Q,$('bc').value,+$('bcv').value,W,'下流端',hc0,false);
+  out[0]={S:s0,...hyd(s0,H0,Q),hc:hc0,hf:0,he:0,critFlag:Math.abs(H0-hc0)<1e-4};
+  for(let j=1;j<S.length;j++){const r=step(out[j-1],S[j],Q,S[j].d-S[j-1].d,cc,ce,false);out[j]={S:S[j],...r.h,hc:r.hc,hf:r.hf,he:r.he,critFlag:r.crit}}
+  return out}
 function run(){
-  const S=readSecs(),Q=+$('Q').value,cc=+$('cc').value||0,ce=+$('ce').value||0,W=[];
-  if(S.length<1||!(Q>0)){$('res').innerHTML='<span style="color:var(--crit)">断面が2つ以上と、正の流量が必要です。</span>';return}
-  const out=[];
-  // 下流端
-  const s0=S[0],hc0=crit(s0,Q);let H0;const bc=$('bc').value,bv=+$('bcv').value;
-  if(bc==='wl'){H0=bv;if(!isFinite(H0)){W.push('下流端水位が空欄です。');H0=hc0}else if(H0<hc0){W.push(`下流端水位 ${f(H0)} m が限界水位 ${f(hc0)} m より低いため、限界水位から始めました。`);H0=hc0}}
-  else if(bc==='normal'){if(!(bv>0)){W.push('勾配が空欄です（例 0.001）。');H0=hc0}else{H0=Math.max(normal(s0,Q,bv),hc0)}}
-  else H0=hc0;
-  out.push({S:s0,...hyd(s0,H0,Q),hc:hc0,hf:0,he:0,critFlag:Math.abs(H0-hc0)<1e-3});
-  for(let j=1;j<S.length;j++){
-    const s=S[j],p=out[j-1],L=s.d-p.S.d,hc=crit(s,Q);
-    const fn=H=>{const h=hyd(s,H,Q),hf=L*(p.If+h.If)/2,he=(h.hv>p.hv?ce:cc)*Math.abs(h.hv-p.hv);return {v:h.E-(p.E+hf+he),h,hf,he}};
-    let a=hc+1e-5,fa=fn(a),res;
-    if(fa.v>=0){res={...fa,H:hc,crit:true};W.push(`${s.name}：常流の解がなく、限界水位に置きました（射流になる区間の可能性）。`)}
-    else{let b=Math.max(a+0.5,p.H),fb=fn(b),k=0;while(fb.v<0&&k++<60){b+= (b-a);fb=fn(b)}
-      for(let i=0;i<80;i++){const m=(a+b)/2,fm=fn(m);if(fm.v<0)a=m;else b=m}res={...fn((a+b)/2),H:(a+b)/2,crit:false}}
-    out.push({S:s,...res.h,hc,hf:res.hf,he:res.he,critFlag:res.crit})}
+  const S=readSecs(),Q=+$('Q').value,cc=+$('cc').value||0,ce=+$('ce').value||0,W=[],mode=$('mode').value;
+  if(S.length<2||!(Q>0)){$('res').innerHTML='<span style="color:var(--crit)">断面が2つ以上と、正の流量が必要です。</span>';return}
+  const n=S.length;let out,sub=null,sup=null,jumps=[];
+  if(mode!=='sup'){sub=subProfile(S,Q,cc,ce,mode==='sub'?W:[]); if(mode==='sub'){sub.forEach((o,j)=>{if(o.critFlag&&j>0)W.push(`${o.S.name}：常流の解がなく、限界水位に置きました（射流になる区間の可能性。「常流と射流」で計算できます）。`)});sub.forEach(o=>o.reg=o.critFlag?'限':'常');out=sub}}
+  if(mode!=='sub'){
+    const sT=S[n-1],hcT=crit(sT,Q),HT=bcH(sT,Q,$('uc').value,+$('ucv').value,W,'上流端',hcT,true);
+    sup=[];out=[];
+    let cur={S:sT,...hyd(sT,HT,Q),hc:hcT,hf:0,he:0,critFlag:Math.abs(HT-hcT)<1e-4};sup[n-1]=cur;
+    const pick=(j,c)=>{ if(mode==='sup'||!sub){c.reg=c.critFlag?'限':'射';return c}
+      const b=sub[j]; if(b.critFlag&&!c.critFlag){c.reg='射';return c}
+      if(c.M>b.M&&!c.critFlag){c.reg='射';return c}
+      if(c.critFlag&&b.critFlag){c.reg='限';return c}
+      b.reg=b.critFlag?'限':'常';return b};
+    out[n-1]=pick(n-1,cur);
+    for(let j=n-2;j>=0;j--){
+      const prev=out[j+1];let cand=null;
+      if(prev.reg==='射'||prev.reg==='限'){const r=step(prev,S[j],Q,S[j+1].d-S[j].d,cc,ce,true);cand={S:S[j],...r.h,hc:r.hc,hf:r.hf,he:r.he,critFlag:r.crit};
+        if(mode==='sup'&&r.crit)W.push(`${S[j].name}：射流の解がなく、限界水位に置きました（常流になる区間の可能性。「常流と射流」で計算できます）。`)}
+      else if(sub&&sub[j].critFlag){const hc=crit(S[j],Q);cand={S:S[j],...hyd(S[j],hc,Q),hc,hf:0,he:0,critFlag:true}}
+      if(cand){sup[j]=cand;out[j]=pick(j,cand)}else{out[j]=sub[j];out[j].reg=sub[j].critFlag?'限':'常'}
+      if(mode==='mix'&&(out[j+1].reg==='射')&&out[j].reg==='常')jumps.push([j,j+1])}
+    if(mode==='mix'&&out[n-1].reg==='常'&&sup[n-1]&&!sup[n-1].critFlag&&$('uc').value!=='crit')W.push('上流端の射流は、下流からの常流の比力に負けて、上流端の時点で跳水しています。')}
+  // 跳水の位置（区間の中で、比力が等しくなる点を線形補間）
+  const J=jumps.map(([j,k])=>{const a=out[k],b=out[j],sa=sup[j],sb=sub[k];
+    let t=0.5;if(sa&&sb){const d1=sb.M-a.M,d2=b.M-sa.M;t=d1/(d1+d2);if(!isFinite(t))t=.5;t=Math.min(Math.max(t,0),1)}
+    const x=a.S.d-(a.S.d-b.S.d)*t;const hcj=conj(a.S,Q,a.M,a.hc)-zmin(a.S);return {x,up:a,dn:b,h1:a.H-zmin(a.S),h2:b.H-zmin(b.S),hcj}});
   out.forEach(o=>{if(o.over)W.push(`${o.S.name}：水位が断面の端より高くなっています（端から真上に壁があるものとして計算）。`)});
-  RES={out,Q,W};show()}
+  RES={out,Q,W,sub,sup,J,mode};show()}
 /* ---------- 表示 ---------- */
 function show(){
   const {out,W}=RES;const up=out[out.length-1];
   let mf=null;out.forEach(o=>{const fb=ztop(o.S)-o.H;if(!mf||fb<mf.fb)mf={fb,o}});
-  const nc=out.filter(o=>o.critFlag).length;
-  $('res').innerHTML=`<div><small>上流端の水位</small><span class="big">${f(up.H)}</span> m</div><div><small>上流端の水深</small><span class="big">${f(up.H-zmin(up.S))}</span> m</div><div><small>天端との余裕が最小（${esc(mf.o.S.name)}）</small><span class="big${mf.fb<0?' ng':''}">${f(mf.fb)}</span> m</div><div><small>限界水位になった断面</small><span class="big${nc?' ng':''}">${nc}</span></div>`+chk(out);
+  const nc=out.filter(o=>o.reg==='限').length,ns=out.filter(o=>o.reg==='射').length;
+  const jt=RES.J.length?RES.J.map(j=>`${f(j.x,0)} m 付近（${esc(j.up.S.name)}〜${esc(j.dn.S.name)}）`).join('、'):(RES.mode==='mix'?'なし':null);
+  $('res').innerHTML=`<div><small>上流端の水位</small><span class="big">${f(up.H)}</span> m</div><div><small>上流端の水深</small><span class="big">${f(up.H-zmin(up.S))}</span> m</div><div><small>天端との余裕が最小（${esc(mf.o.S.name)}）</small><span class="big${mf.fb<0?' ng':''}">${f(mf.fb)}</span> m</div><div><small>射流の断面／限界水位の断面</small><span class="big">${ns}</span> / <span class="big">${nc}</span></div>`+(jt!=null?`<div><small>跳水</small><span class="big" style="font-size:20px">${jt}</span>${RES.J.map(j=>`<small>跳水前の水深 ${f(j.h1)} m（${esc(j.up.S.name)}）の共役水深 ${f(j.hcj)} m ／ 跳水後の常流 ${f(j.h2)} m</small>`).join('')}</div>`:'')+(RES.mode==='sub'?chk(out):'');
   $('warns').innerHTML=[...new Set(W)].slice(0,8).map(w=>`<div class="warn">${esc(w)}</div>`).join('');
-  const cols=[['名前',o=>esc(o.S.name),0],['追加距離',o=>f(o.S.d,1)],['最深河床',o=>f(zmin(o.S))],['水位',o=>f(o.H,3)],['水深',o=>f(o.H-zmin(o.S))],['限界水位',o=>f(o.hc)],['A m²',o=>f(o.A,1)],['水面幅 m',o=>f(o.B,1)],['径深 R',o=>f(o.R)],['V m/s',o=>f(o.V)],['Fr',o=>f(o.Fr)],['α',o=>f(o.al,3)],['速度水頭',o=>f(o.hv,3)],['エネルギー',o=>f(o.E,3)],['摩擦損失',o=>f(o.hf,3)],['その他損失',o=>f(o.he,3)],['天端',o=>f(ztop(o.S))],['余裕',o=>f(ztop(o.S)-o.H)]];
-  $('tbl').innerHTML='<thead><tr>'+cols.map((c,i)=>`<th${i?'':' style="text-align:left"'}>${c[0]}</th>`).join('')+'</tr></thead><tbody>'+out.slice().reverse().map((o,i)=>`<tr data-i="${out.length-1-i}" style="cursor:pointer">`+cols.map((c,k)=>{const v=c[1](o);const bad=(k===17&&ztop(o.S)-o.H<0)||(k===3&&o.critFlag);return `<td${k?'':' style="text-align:left;font-family:var(--sans)"'}${bad?' style="color:var(--crit)"':''}>${v}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  const cols=[['名前',o=>esc(o.S.name),0],['流れ',o=>({常:'常流',射:'射流',限:'限界'})[o.reg]||'—'],['追加距離',o=>f(o.S.d,1)],['最深河床',o=>f(zmin(o.S))],['水位',o=>f(o.H,3)],['水深',o=>f(o.H-zmin(o.S))],['限界水位',o=>f(o.hc)],['A m²',o=>f(o.A,1)],['水面幅 m',o=>f(o.B,1)],['径深 R',o=>f(o.R)],['V m/s',o=>f(o.V)],['Fr',o=>f(o.Fr)],['α',o=>f(o.al,3)],['速度水頭',o=>f(o.hv,3)],['エネルギー',o=>f(o.E,3)],['比力 m³',o=>f(o.M,1)],['摩擦損失',o=>f(o.hf,3)],['その他損失',o=>f(o.he,3)],['天端',o=>f(ztop(o.S))],['余裕',o=>f(ztop(o.S)-o.H)]];
+  $('tbl').innerHTML='<thead><tr>'+cols.map((c,i)=>`<th${i?'':' style="text-align:left"'}>${c[0]}</th>`).join('')+'</tr></thead><tbody>'+out.slice().reverse().map((o,i)=>`<tr data-i="${out.length-1-i}" style="cursor:pointer">`+cols.map((c,k)=>{const v=c[1](o);const bad=(k===20&&ztop(o.S)-o.H<0)||(k===4&&o.reg==='限');const sp=k===1&&o.reg==='射';return `<td${k?'':' style="text-align:left;font-family:var(--sans)"'}${bad?' style="color:var(--crit)"':sp?' style="color:#d9822b;font-family:var(--sans)"':k===1?' style="font-family:var(--sans)"':''}>${v}</td>`}).join('')+'</tr>').join('')+'</tbody>';
   RES.cols=cols;
   $('pick').innerHTML=out.map((o,i)=>`<option value="${i}">${esc(o.S.name)}（${f(o.S.d,0)} m）</option>`).join('');$('pick').value=String(out.length-1);
   prof();xs()}
@@ -228,8 +273,16 @@ function prof(){const o=RES.out,d0=o[0].S.d,d1=o[o.length-1].S.d;
   line(c,o.map(q=>[X(q.S.d),Y(zmin(q.S))]),css('--muted'),3);
   line(c,o.map(q=>[X(q.S.d),Y(q.hc)]),css('--crit'),2,[3,5]);
   line(c,o.map(q=>[X(q.S.d),Y(q.E)]),css('--accent'),2,[10,7]);
-  line(c,o.map(q=>[X(q.S.d),Y(q.H)]),css('--water'),3.5);
-  c.fillStyle=css('--water');o.forEach(q=>{c.beginPath();c.arc(X(q.S.d),Y(q.H),q.critFlag?6:4,0,7);c.fill()});
+  if(RES.mode==='mix'){const sb=RES.sub,sp=RES.sup;line(c,sb.map(q=>[X(q.S.d),Y(q.H)]),css('--water')+'66',1.5,[2,4]);const v=sp.map((q,i)=>q?[X(q.S.d),Y(q.H)]:null);let seg=[];v.forEach(p=>{if(p)seg.push(p);else{if(seg.length>1)line(c,seg,'#d9822b88',1.5,[2,4]);seg=[]}});if(seg.length>1)line(c,seg,'#d9822b88',1.5,[2,4])}
+  const pts=[];o.forEach((q,i)=>{pts.push([q.S.d,q.H]);const J=RES.J.find(j=>j.dn===q&&o[i+1]===j.up);if(J){}});
+  // 水位線：跳水の区間は縦に立てる
+  c.strokeStyle=css('--water');c.lineWidth=3.5;c.beginPath();
+  o.forEach((q,i)=>{const X1=X(q.S.d),Y1=Y(q.H);if(!i){c.moveTo(X1,Y1);return}
+    const J=RES.J.find(j=>j.up===q&&j.dn===o[i-1]);
+    if(J){const p=o[i-1],t=(J.x-p.S.d)/(q.S.d-p.S.d),zb=zmin(p.S)+(zmin(q.S)-zmin(p.S))*t;
+      c.lineTo(X(J.x),Y(zb+J.h2));c.lineTo(X(J.x),Y(zb+J.h1));c.lineTo(X1,Y1)}else c.lineTo(X1,Y1)});c.stroke();
+  o.forEach(q=>{c.fillStyle=q.reg==='射'?'#d9822b':q.reg==='限'?css('--crit'):css('--water');c.beginPath();c.arc(X(q.S.d),Y(q.H),q.reg==='常'?4:5.5,0,7);c.fill()});
+  c.font='20px "IBM Plex Sans JP",sans-serif';RES.J.forEach(J=>{c.fillStyle=css('--ink');c.textAlign='center';c.fillText('跳水',X(J.x),Y(Math.max(J.up.H,J.dn.H))-14)});
   const sel=RES.out[+$('pick').value||0];if(sel){c.strokeStyle=css('--ink');c.lineWidth=1.5;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(sel.S.d),Y(y0));c.lineTo(X(sel.S.d),Y(y1));c.stroke();c.setLineDash([])}}
 function xs(){const q=RES.out[+$('pick').value];if(!q)return;const P=q.S.P;
   let x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x)),y0=zmin(q.S),y1=Math.max(...P.map(p=>p.z),q.E);const px=(x1-x0)*.04,py=(y1-y0)*.1||1;
@@ -248,8 +301,16 @@ function xs(){const q=RES.out[+$('pick').value];if(!q)return;const P=q.S.P;
 function trapPts(b,m,h,z,n){return [[-b/2-m*h,z+h],[-b/2,z],[b/2,z],[b/2+m*h,z+h]].map(([x,y])=>({x,z:y,n}))}
 function gen(b,m,h,I,n,dx,k,z0){const T=$('secs').tBodies[0];T.innerHTML='';for(let i=0;i<=k;i++){const z=z0+i*dx*I;row({name:'No.'+i,d:i*dx,n,pts:fmtPts(trapPts(b,m,h,z,n),n)})}}
 function load(k){
+  $('mode').value='sub';
   if(k==='trap'){$('Q').value=150;gen(10,2,6,0.001,0.03,100,20,0);$('bc').value='wl';$('bcv').value='4.5';$('cc').value=0;$('ce').value=0;$('bc').onchange()}
-  if(k==='comp'){$('Q').value=900;$('bc').value='normal';$('bcv').value='0.0008';$('cc').value=0.1;$('ce').value=0.3;$('bc').onchange();const T=$('secs').tBodies[0];T.innerHTML='';
+  if(k==='jump'||k==='drop'){const T=$('secs').tBodies[0];T.innerHTML='';$('Q').value=60;$('mode').value='mix';$('cc').value=0;$('ce').value=0;
+    // 幅10mの長方形水路。jump：上流300mが1/30、下流700mが1/1000。drop：上流600mが1/1000、下流400mが1/30
+    const seg=k==='jump'?[[300,1/30],[700,1/1000]]:[[600,1/1000],[400,1/30]];const L=seg[0][0]+seg[1][0];
+    for(let d=0;d<=L+1e-9;d+=25){const z=r(d<=seg[1][0]?d*seg[1][1]:seg[1][0]*seg[1][1]+(d-seg[1][0])*seg[0][1]);row({name:'No.'+(d/25),d,n:0.015,pts:`-5,${r(z+5)} -5,${z} 5,${z} 5,${r(z+5)}`})}
+    if(k==='jump'){$('bc').value='normal';$('bcv').value=0.001;$('uc').value='normal';$('ucv').value=0.0333}
+    else{$('bc').value='crit';$('uc').value='crit'}
+    ui()}
+  if(k==='comp'){$('Q').value=900;$('bc').value='normal';$('bcv').value='0.0008';$('cc').value=0.1;$('ce').value=0.3;ui();const T=$('secs').tBodies[0];T.innerHTML='';
     for(let i=0;i<=15;i++){const d=i*100,z=d*0.0008,w=(i===8||i===9)?0.15:1; // 8,9 は高水敷が狭い
       const hb=40*w,P=[[-30-hb-6,z+8,0.035],[-30-hb,z+5],[-30,z+4.6,0.03],[-28,z+0.5],[-15,z],[15,z],[28,z+0.5],[30,z+4.6,0.035],[30+hb,z+5],[30+hb+6,z+8]];
       row({name:'No.'+i,d,n:0.035,pts:P.map(p=>p.length>2?`${r(p[0])},${r(p[1])},${p[2]}`:`${r(p[0])},${r(p[1])}`).join(' ')})}}
@@ -259,13 +320,16 @@ $('run').onclick=run;$('sample').onchange=e=>{if(e.target.value)load(e.target.va
 $('add').onclick=()=>row({name:'',d:'',n:0.03,pts:''});
 $('dup').onclick=()=>{const S=readSecs();if(!S.length)return;const l=S[S.length-1],dx=+prompt('区間長（m）','100'),I=+prompt('河床勾配（例 0.001）','0.001');if(!(dx>0)||!isFinite(I))return;row({name:'No.'+S.length,d:r(l.d+dx),n:l.n,pts:fmtPts(l.P.map(p=>({...p,z:p.z+dx*I})),l.n)})};
 $('gen').onclick=()=>{const v=k=>+$('g_'+k).value;gen(v('b'),v('m'),v('h'),1/v('i'),v('n'),v('dx'),Math.round(v('k')),v('z0'))};
-$('bc').onchange=()=>{const v=$('bc').value;$('bcvL').firstChild.textContent=v==='wl'?'下流端水位（m）':v==='normal'?'下流端の勾配 I（例 0.001）':'（入力不要）';$('bcv').disabled=v==='crit'};
+function lab(sel,inp,L,pre){const v=$(sel).value;$(L).firstChild.textContent=v==='wl'?'水位（m）':v==='normal'?'勾配 I（例 0.001）':'（入力不要）';$(inp).disabled=v==='crit'}
+function ui(){lab('bc','bcv','bcvL','下流端');lab('uc','ucv','ucvL','上流端');const m=$('mode').value;
+  for(const id of['bcL','bcvL'])$(id).style.opacity=m==='sup'?.4:1;for(const id of['ucL','ucvL'])$(id).style.opacity=m==='sub'?.4:1}
+$('bc').onchange=ui;$('uc').onchange=ui;$('mode').onchange=ui;
 $('pick').onchange=xs;
 $('tbl').onclick=e=>{const tr=e.target.closest('tr[data-i]');if(tr){$('pick').value=tr.dataset.i;xs()}};
 function tsv(sep){const o=RES.out;return [RES.cols.map(c=>c[0]).join(sep),...o.map(q=>RES.cols.map(c=>c[1](q).replace(/&amp;/g,'&')).join(sep))].join('\n')}
 $('copy').onclick=async()=>{if(!RES)return;try{await navigator.clipboard.writeText(tsv('\t'));$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='表をコピー（Excel貼付用）',1600)};
 $('csv').onclick=()=>{if(!RES)return;const head=`流量,${RES.Q}\n下流端条件,${$('bc').selectedOptions[0].text},${$('bcv').value}\n\n`;const blob=new Blob(['﻿'+head+tsv(',')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='不等流計算.csv';document.body.appendChild(a);a.click();a.remove()};
-$('bc').onchange();load('trap');$('sample').value='trap';
+ui();load('trap');$('sample').value='trap';
 </script>
 </body>
 </html>
