@@ -144,7 +144,8 @@ a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px
 
 .card[hidden]{display:none}
 /* バランス：種類ごとの割合の帯と、月ごとの積もり方 */
-.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 36px;align-items:end;margin:4px 0 26px;padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:var(--glass)}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 36px;align-items:center;margin:4px 0 26px;padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:var(--glass)}
+.donut{width:100%;max-width:560px;height:auto;display:block}.donut path,.donut .lb{cursor:pointer}.donut path:hover{opacity:.85}.donut .dn{font:700 34px var(--mono,monospace);fill:var(--ink,#fff)}.donut .dl{font-size:12px;fill:var(--mute,#9ab)}.donut .ln{font-size:14px;font-weight:700;fill:var(--ink,#fff)}.donut .lv{font-family:var(--mono,monospace)}.donut .lp{font-size:12px;fill:var(--mute,#9ab)}
 .bal h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--mute)}
 .band{display:flex;height:40px;border-radius:12px;overflow:hidden;gap:2px}
 .band div{background:var(--c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:6px;transition:filter .15s;cursor:pointer}
@@ -295,13 +296,26 @@ grid.innerHTML = items.map((it,i)=>{
   const flat = items.flatMap(i=>[{kind:i.kind,date:i.date},...(i.children||[]).map(c=>({kind:i.kind,date:c.date||i.date}))]);
   const ks = Object.keys(KINDS).filter(k=>flat.some(f=>f.kind===k));
   const n = k=>flat.filter(f=>f.kind===k).length, tot=flat.length, mx=Math.max(...ks.map(n));
-  const band = ks.map(k=>`<div data-k="${k}" style="--c:${KINDS[k].color};flex:${n(k)}" title="${KINDS[k].label} ${n(k)}">${n(k)/tot>.09?`<span>${KINDS[k].label} ${n(k)}</span>`:""}</div>`).join("");
-  const leg = ks.map(k=>`<span style="--c:${KINDS[k].color}"><i></i>${KINDS[k].label}<b>${n(k)}</b> <span${n(k)<=mx/4?' class="thin"':''}>${Math.round(n(k)/tot*100)}%</span></span>`).join("");
+  /* 引き出し線つきのドーナツ */
+  const CX=270,CY=150,R1=96,R0=60;let a0=-Math.PI/2;
+  const sl=ks.map(k=>{const a=n(k)/tot*Math.PI*2,s={k,a0,a1:a0+a,mid:a0+a/2};a0+=a;return s});
+  const P=(r,a)=>[CX+r*Math.cos(a),CY+r*Math.sin(a)];
+  const arc=s=>{const big=s.a1-s.a0>Math.PI?1:0,[x0,y0]=P(R1,s.a0),[x1,y1]=P(R1,s.a1),[x2,y2]=P(R0,s.a1),[x3,y3]=P(R0,s.a0);
+    return sl.length===1?`M${CX-R1} ${CY}a${R1} ${R1} 0 1 0 ${2*R1} 0a${R1} ${R1} 0 1 0 ${-2*R1} 0M${CX-R0} ${CY}a${R0} ${R0} 0 1 1 ${2*R0} 0a${R0} ${R0} 0 1 1 ${-2*R0} 0`:`M${x0} ${y0}A${R1} ${R1} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${R0} ${R0} 0 ${big} 0 ${x3} ${y3}Z`};
+  // ラベルの位置：左右に分けて重ならないように詰める
+  const lab=sl.map(s=>{const [ex,ey]=P(R1+18,s.mid);return {...s,right:Math.cos(s.mid)>=0,y:ey,ey,ex}});
+  for(const side of [true,false]){const L=lab.filter(l=>l.right===side).sort((a,b)=>a.y-b.y);
+    for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<34)L[i].y=L[i-1].y+34;
+    const over=L.length?L.at(-1).y-282:0;if(over>0)L.forEach(l=>l.y-=over);
+    for(let i=L.length-2;i>=0;i--)if(L[i+1].y-L[i].y<34)L[i].y=L[i+1].y-34}
+  const svg=`<svg class="donut" viewBox="0 0 540 300" role="img" aria-label="種類のバランス">${sl.map(s=>`<path d="${arc(s)}" fill="${KINDS[s.k].color}" data-k="${s.k}" stroke="#0b1020" stroke-width="2"><title>${KINDS[s.k].label} ${n(s.k)}</title></path>`).join("")}
+    <text x="${CX}" y="${CY-4}" text-anchor="middle" class="dn">${tot}</text><text x="${CX}" y="${CY+18}" text-anchor="middle" class="dl">層</text>
+    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${KINDS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${KINDS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${KINDS[l.k].label} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
   const mo = [...new Set(flat.map(f=>String(f.date).slice(0,4)))].sort();
   const mmax = Math.max(...mo.map(m=>flat.filter(f=>String(f.date).startsWith(m)).length));
   const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${KINDS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
-  document.getElementById("bal").innerHTML = `<div><h4>種類のバランス（全${tot}層）</h4><div class="band">${band}</div><div class="leg">${leg}</div></div><div><h4>月ごとの積もり方</h4><div class="months">${cols}</div></div>`;
-  document.getElementById("bal").addEventListener("click",e=>{const d=e.target.closest(".band div");if(d)setFilter(d.dataset.k)});
+  document.getElementById("bal").innerHTML = `<div><h4>種類のバランス（全${tot}層）</h4>${svg}</div><div><h4>年ごとの積もり方</h4><div class="months">${cols}</div></div>`;
+  document.getElementById("bal").addEventListener("click",e=>{const d=e.target.closest("[data-k]");if(d)setFilter(d.dataset.k)});
 })();
 
 /* フィルタ */
