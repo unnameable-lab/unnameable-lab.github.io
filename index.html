@@ -115,8 +115,10 @@ footer{border-top:1px solid var(--line);padding-block:22px 44px;font-size:13px;c
 </footer>
 </div>
 
-<script src="works.js"></script>
 <script>
+/* works.js は毎回新しく読む（ブラウザに古い一覧が残らないように） */
+(function(){const t=document.createElement("script");t.src="works.js?t="+Date.now();t.onload=render;document.body.appendChild(t)})();
+function render(){
 const KINDS = {
   map:   {label:"地図", color:"var(--k-map)"},
   art:   {label:"作品", color:"var(--k-art)"},
@@ -193,6 +195,7 @@ function setFilter(k){
   grid.querySelectorAll(".card").forEach(c=>c.hidden = !(k==="all"||c.dataset.kind===k));
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFilter(b.dataset.k)});
+}
 </script>
 </body>
 </html>
