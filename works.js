@@ -26,11 +26,14 @@ window.ITEMS = [
     tags: ["地図", "入口"], note: "",
     children: [
       { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ",
-        text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代の6枚の地図で答え合わせ",
+        text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代・草木・温泉・崩れ・対の10枚の地図で答え合わせ",
         url: "https://unnameable-lab.github.io/iro-chimei/" },
       { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ",
         text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
-        url: "https://unnameable-lab.github.io/suiryoku/" }
+        url: "https://unnameable-lab.github.io/suiryoku/" },
+      { no: "参", date: "2026-12-08", title: "日本の全発電所マップ",
+        text: "水力・火力・原子力・地熱・風力・太陽光・バイオマス。どこに、なぜそこに建っているのかを確かめる",
+        url: "" }
     ]
   },
   {
