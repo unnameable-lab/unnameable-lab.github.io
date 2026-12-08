@@ -121,6 +121,24 @@ a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px
 .card.soon .pic{filter:grayscale(.6);opacity:.75}
 .badge{position:absolute;top:10px;right:10px;background:var(--glass);color:var(--ink);font-size:12px;border-radius:999px;padding:2px 10px;z-index:1}
 
+
+/* シリーズ（中に2つ以上あるもの）は横いっぱいの1枚にし、中身を横に並べる */
+.card.series{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto;gap:8px 22px;align-items:start}
+.card.series .pic{aspect-ratio:16/9}
+.card.series .left{display:grid;gap:0}
+.card.series .body{padding:16px 10px 6px}
+.card.series .kids{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0;align-content:start;padding:4px 4px 4px 0}
+.card.series .kids li{display:flex}
+.card.series .kids a,.card.series .kids li>span{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;width:100%;border-radius:18px}
+.card.series .kids .kt{position:relative;aspect-ratio:1/1;background:var(--water);overflow:hidden}
+.card.series .kids .kt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card.series .kids a:hover .kt img{transform:scale(1.05)}
+.card.series .kids .kt b{position:absolute;left:10px;top:8px;font-size:26px;color:#fff;text-shadow:0 2px 10px rgb(0 0 0/.6)}
+.card.series .kids .kb{padding:10px 12px 12px;display:grid;gap:2px}
+.card.series .kids a:hover{transform:translateY(-3px)}
+.card.series .kids .kb small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:820px){.card.series{grid-template-columns:minmax(0,1fr)}.card.series .kids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px;scrollbar-width:thin}.card.series .kids li{scroll-snap-align:start}}
+
 footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
@@ -234,16 +252,20 @@ grid.innerHTML = items.map((it,i)=>{
   const kids=it.children||[];
   const tag=(it.url&&!kids.length)?"a":"div";
   const pic = it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : cover(it);
-  return `<${tag} class="card${it.url?"":" soon"}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url?`href="${esc(it.url)}"`:""}>
-    <div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${pic}</div>
+  const series=kids.length>=2;
+  const kidHtml = series
+    ? `<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}">`:"<span>"}<span class="kt">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:""}<b>${esc(c.no||"")}</b></span><span class="kb"><em>${esc(c.title)}${c.url?"":`<i class="wip">準備中</i>`}</em><small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`
+    : "";
+  return `<${tag} class="card${it.url?"":" soon"}${series?" series":""}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url&&!kids.length?`href="${esc(it.url)}"`:""}>
+    ${series?'<div class="left">':''}<div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${pic}</div>
     <div class="body">
       <div class="meta"><span class="k">${esc(k.label)}</span><span class="d">${fmt(it.date)}</span></div>
       <h3>${kids.length&&it.url?`<a class="main" href="${esc(it.url)}">${esc(it.title)}</a>`:esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
       <p>${esc(it.text)}</p>
       ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
-      ${kids.length?`<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}">`:"<span>"}<b>${esc(c.no||"")}</b><span><em>${esc(c.title)}${c.url?"":`<i class="wip">準備中</i>`}</em><small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`:""}
+      ${kids.length&&!series?`<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}">`:"<span>"}<b>${esc(c.no||"")}</b><span><em>${esc(c.title)}${c.url?"":`<i class="wip">準備中</i>`}</em><small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`:""}
       ${it.tags?.length?`<div class="tags">${it.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
-    </div></${tag}>`;
+    </div>${series?"</div>"+kidHtml:""}</${tag}>`;
 }).join("");
 
 /* 種類ごとの数 */

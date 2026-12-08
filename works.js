@@ -25,13 +25,13 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "img/chizu.jpg",
     tags: ["地図", "入口"], note: "",
     children: [
-      { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ",
+      { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ", thumb: "https://unnameable-lab.github.io/chizu/img/card-iro.webp",
         text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代・草木・温泉・崩れ・対の10枚の地図で答え合わせ",
         url: "https://unnameable-lab.github.io/iro-chimei/" },
-      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ",
+      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp",
         text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
         url: "https://unnameable-lab.github.io/suiryoku/" },
-      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）",
+      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）", thumb: "https://unnameable-lab.github.io/chizu/img/card-dengen.webp",
         text: "水力・原子力・火力・地熱・風力・太陽光・バイオマスの発電所を一枚に重ね、出力順に並べ替えられる地図",
         url: "https://unnameable-lab.github.io/dengen/" }
     ]
