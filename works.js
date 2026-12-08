@@ -108,8 +108,16 @@ window.ITEMS = [
     title: "沼と池の田には、50年たっても家が建たなかった", sub: "水の地名の答え合わせ②（1976→2021年の土地利用）",
     text: "1976年に田や水辺だった町が、2021年までに宅地になったかを比べた。沼・潟・池の町は同じ県の町の半分から3分の2しか家が建たず、台の町は1.4倍建っていた。同じ市町村の中で比べても変わらない。",
     url: "https://unnameable-lab.github.io/mizu-chimei/takuchi/", repo: "mizu-chimei",
-    thumb: "img/mizu-takuchi.jpg",
+    thumb: "img/mizu-takuchi-art.jpg",
     tags: ["地名", "土地利用", "宅地化"], note: "地図の澱 肆「水の地名」の答え合わせ②"
+  },
+  {
+    date: "2026-12-08", kind: "tool",
+    title: "自立式土留めの簡易計算", sub: "Changの方法（鋼矢板・親杭）",
+    text: "掘削深さと地層を入れると、自立式の土留め壁の根入れ長・最大曲げモーメント・頭部変位を出す。側圧・曲げモーメント・変位を深さ方向に並べて描き、表はExcelに貼れる。",
+    url: "https://unnameable-lab.github.io/dodome/",
+    thumb: "img/dodome.jpg",
+    tags: ["仮設", "土留め", "ブラウザで動く"]
   },
   {
     date: "2026-12-08", kind: "tool",

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自立式土留めの簡易計算</title>
+<meta name="description" content="掘削深さと地層を入れると、自立式の土留め壁の根入れ長・最大曲げモーメント・頭部変位をChangの方法で出す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 骨組み解析と同じ体裁：左に入力、右に断面図と結果。数値は等幅 */
+:root{
+  --bg:#f1f4f4; --surface:#ffffff; --ink:#16242b; --muted:#5a6a72; --line:#d2dadc; --accent:#0b6e8f; --accent-ink:#ffffff;
+  --crit:#c0392b; --water:#2a7fd0; --warn:#a3470a; --warn-bg:#fdf1e3;
+  --sans:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f171b; --surface:#172228; --ink:#e3ebee; --muted:#90a2a9; --line:#2c3b42; --accent:#4fb6d6; --accent-ink:#06222c;
+    --crit:#f0806c; --water:#5aa8f0; --warn:#f0b070; --warn-bg:#33251a; color-scheme:dark}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:12.5px}
+.head-tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{display:grid;grid-template-columns:minmax(340px,470px) minmax(0,1fr);gap:16px;padding:16px 20px 32px}
+@media (max-width:920px){main{grid-template-columns:minmax(0,1fr);padding:12px 16px 24px}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{font-size:13px;font-weight:600;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+.pad{padding:10px 14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 8px;font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px}
+.grid2 input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:4px 6px;font-family:var(--mono);font-size:13px;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:11.5px;color:var(--muted);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+th:first-child,td:first-child{padding-left:14px}
+.in td{font-family:var(--sans)}
+.in td input{width:100%;min-width:52px;border:1px solid transparent;border-radius:3px;background:none;padding:4px 6px;text-align:right;font-family:var(--mono);font-size:13px}
+.in td input:hover{border-color:var(--line)}
+.in td input.txt{text-align:left;font-family:var(--sans);min-width:86px}
+.in td input.line{text-align:left;min-width:200px}
+.del{border:0;color:var(--muted);padding:2px 8px;background:none}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.res{display:flex;flex-wrap:wrap;gap:10px 26px;padding:12px 14px;align-items:baseline}
+.res .big{font-family:var(--mono);font-size:30px;font-weight:500}
+.res .big.ng{color:var(--crit)}
+.res small{color:var(--muted);font-size:12px;display:block}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:8px 12px;margin:10px 14px;font-size:12.5px}
+canvas{display:block;width:100%;height:auto;background:var(--surface);border-radius:0 0 6px 6px;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:3px;margin-right:4px}
+.back{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>自立式土留めの簡易計算</h1><p>Changの方法｜鋼矢板・親杭などの自立式。単位は kN・m（断面性能は cm⁴・cm³）</p></div>
+  <div class="head-tools">
+    <select id="sample" aria-label="例題"><option value="">例題を読み込む</option><option value="sand">砂地盤 H=3.0m（上載荷重あり）</option><option value="clay">粘性土 H=3.5m（水位あり）</option></select>
+    <button class="primary" id="run">計算する</button>
+    <a class="back" href="https://unnameable-lab.github.io/">Unnameable Lab</a>
+  </div>
+</header>
+<main>
+<div class="col">
+  <section><h2>掘削と荷重</h2><div class="pad"><div class="grid2">
+    <label class="f">掘削深さ H（m）<input id="H" value="3.0"></label>
+    <label class="f">上載荷重 q（kN/m²）<input id="q" value="10"></label>
+    <label class="f">背面の水位（地表から, m・空欄＝なし）<input id="wb" value=""></label>
+    <label class="f">掘削側の水位（掘削底から上, m）<input id="wf" value="0"></label>
+  </div><p class="note">主働土圧はランキン・レザール式 pa = Ka(Σγh+q) − 2c√Ka（負は0）。水位より下は水中重量と水圧（背面と掘削側の差）。掘削底より下は、地盤の水平ばねで受けるものとして扱います。</p></div></section>
+  <section><h2>地層（上から）</h2>
+    <div class="scroll"><table class="in" id="lay"><thead><tr><th style="text-align:left">名前</th><th>厚さ m</th><th>γt</th><th>γ'</th><th>c</th><th>φ°</th><th>N値</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="pad"><button id="addL">層を足す</button><p class="note">最後の層は下へ続くものとします。N値は掘削底より下の水平地盤反力係数を出すのに使います。</p></div>
+  </section>
+  <section><h2>壁と地盤ばね</h2><div class="pad"><div class="grid2">
+    <label class="f">型式<select id="sec"></select></label>
+    <label class="f">断面二次モーメント I（cm⁴/m）<input id="I" value="16800"></label>
+    <label class="f">断面係数 Z（cm³/m）<input id="Z" value="1340"></label>
+    <label class="f">I の有効率<input id="eI" value="0.45"></label>
+    <label class="f">Z の有効率<input id="eZ" value="0.60"></label>
+    <label class="f">ヤング係数 E（kN/m²）<input id="E" value="2.0e8"></label>
+    <label class="f">許容曲げ応力度（N/mm²）<input id="sa" value="270"></label>
+    <label class="f">許容変位（頭部, mm・空欄可）<input id="da" value=""></label>
+    <label class="f">水平地盤反力係数 kh（kN/m³・空欄＝N値から）<input id="kh" value=""></label>
+    <label class="f">kh の α（E₀=2800N に掛ける）<input id="al" value="1"></label>
+  </div><p class="note">U形鋼矢板は継手のずれで断面性能が下がるため、有効率を掛けます（ここでは I×0.45・Z×0.60 を初期値にしています。使う基準に合わせて直してください）。kh を空欄にすると、掘削底から 1/β の範囲の平均N値で kh = (αE₀/0.3)·(B_H/0.3)^(−3/4)、B_H = √(1/β)（壁幅1m）を、β が落ち着くまで繰り返して求めます。</p></div></section>
+</div>
+<div class="col">
+  <section><h2>結果</h2>
+    <div class="res" id="res"><span style="color:var(--muted)">例題を読み込むか、条件を入れて「計算する」を押してください。</span></div>
+    <div id="warns"></div>
+    <canvas id="cv" width="1200" height="760"></canvas>
+    <div class="legend"><span><i style="background:var(--warn)"></i>側圧（土圧＋水圧）</span><span><i style="background:var(--crit)"></i>曲げモーメント</span><span><i style="background:var(--accent)"></i>変位（壁の形）</span><span><i style="background:var(--water)"></i>水位</span></div>
+  </section>
+  <section><h2 style="display:flex;align-items:center;gap:10px">深さごとの値<button id="copy" style="margin-left:auto">表をコピー（Excel貼付用）</button></h2><div class="scroll" style="max-height:420px"><table id="tbl"></table></div></section>
+  <section><h2>計算のしかた</h2><div class="pad" style="font-size:12.5px">
+    <p style="margin:0 0 6px"><b>荷重</b>：掘削底より上の側圧を合力 P と、その作用高さ h₀（掘削底から）にまとめます。</p>
+    <p style="margin:0 0 6px"><b>掘削底より下（Changの式）</b>：壁を半無限長の弾性床上の梁とみなし、β = (kh·B / 4EI)^(1/4)、B = 1 m。<br>
+    <span style="font-family:var(--mono)">根入れ長 D = 3/β　最大曲げモーメント Mmax = P/(2β)·√((1+2βh₀)²+1)·exp(−tan⁻¹(1/(1+2βh₀)))</span><br>
+    <span style="font-family:var(--mono)">掘削底の変位 δ₀ = P(1+βh₀)/(2EIβ³)　たわみ角 θ₀ = P(1+2βh₀)/(2EIβ²)</span></p>
+    <p style="margin:0 0 6px"><b>頭部変位</b>：δ₀ + θ₀·H に、掘削底で固定した片持ち梁としての側圧によるたわみを足します（数値積分）。</p>
+    <p style="margin:0" class="note">掘削底より下の土圧・水圧と受働抵抗の釣り合い、ヒービング・ボイリングの検討、壁の継手の扱いの細部は入っていません。設計に使う前に、使う基準（道路土工 仮設構造物工指針など）の式と係数で確かめてください。</p>
+  </div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),f=(v,d=2)=>v==null||!isFinite(v)?'—':v.toFixed(d);
+const SEC={'鋼矢板 II型':[8740,874],'鋼矢板 III型':[16800,1340],'鋼矢板 IV型':[38600,2270],'鋼矢板 IIw型':[13000,1000],'鋼矢板 IIIw型':[32400,1800],'鋼矢板 IVw型':[56700,2700],'自分で入れる':null};
+$('sec').innerHTML=Object.keys(SEC).map(k=>`<option>${k}</option>`).join('');$('sec').value='鋼矢板 III型';
+$('sec').onchange=()=>{const v=SEC[$('sec').value];if(v){$('I').value=v[0];$('Z').value=v[1]}};
+function lrow(l){const tr=document.createElement('tr');tr.innerHTML=['name','t','g','gs','c','phi','N'].map((k,i)=>`<td><input${i?'':' class="txt"'} value="${l[k]??''}"></td>`).join('')+'<td><button class="del">×</button></td>';tr.querySelector('.del').onclick=()=>tr.remove();$('lay').tBodies[0].appendChild(tr)}
+function readL(){return [...$('lay').tBodies[0].rows].map(tr=>{const v=[...tr.querySelectorAll('input')].map(i=>i.value.trim());return {name:v[0],t:+v[1],g:+v[2],gs:+v[3],c:+v[4]||0,phi:+v[5]||0,N:+v[6]||0}}).filter(l=>l.t>0&&l.g>0)}
+function layerAt(L,z){let top=0;for(let i=0;i<L.length;i++){if(z<top+L[i].t||i===L.length-1)return L[i];top+=L[i].t}}
+function run(){
+  const H=+$('H').value,q=+$('q').value||0,wbs=$('wb').value.trim(),wb=wbs===''?Infinity:+wbs,wf=+$('wf').value||0,L=readL(),W=[];
+  const EI=(+$('E').value)*(+$('I').value)*1e-8*(+$('eI').value||1),Ze=(+$('Z').value)*1e-6*(+$('eZ').value||1),sa=+$('sa').value,da=+$('da').value;
+  if(!(H>0)||!L.length||!(EI>0)){$('res').innerHTML='<span style="color:var(--crit)">掘削深さ、地層、壁の断面性能を入れてください。</span>';return}
+  // 掘削底より上の側圧（0.01m刻み）
+  const dz=0.01,n=Math.round(H/dz),zs=[],pe=[],pw=[];let sv=0;
+  const ww=9.81,wfz=H-wf; // 掘削側の水位の深さ
+  for(let i=0;i<=n;i++){const z=i*dz,l=layerAt(L,Math.max(z-1e-9,0));
+    if(i>0){const lm=layerAt(L,z-dz/2);sv+=(z-dz/2>wb?lm.gs:lm.g)*dz}
+    const Ka=Math.tan(Math.PI/4-l.phi*Math.PI/360)**2;let p=Ka*(sv+q)-2*l.c*Math.sqrt(Ka);p=Math.max(p,0);
+    const w=Math.max(z-wb,0)*ww-Math.max(z-wfz,0)*ww;
+    zs.push(z);pe.push(p);pw.push(Math.max(w,0))}
+  // 粘性土で土圧0の区間がある場合の注意
+  if(pe.some(v=>v===0)&&L.some(l=>l.c>0))W.push('粘着力で主働土圧が0になる区間があります。基準によっては最小側圧（例：0.3γz など）を考えるので確かめてください。');
+  let P=0,Mb=0;for(let i=0;i<n;i++){const p=(pe[i]+pw[i]+pe[i+1]+pw[i+1])/2,zm=zs[i]+dz/2;P+=p*dz;Mb+=p*dz*(H-zm)}
+  const h0=P>0?Mb/P:0;
+  // kh と β
+  let kh=+$('kh').value,beta,it=0;
+  const below=d=>{const ls=[];let top=0;for(const l of L){const z0=top,z1=top+l.t;top=z1;if(z1>H&&z0<H+d)ls.push([Math.max(z0,H),Math.min(z1,H+d),l.N])}const last=L[L.length-1];if(top<H+d)ls.push([Math.max(top,H),H+d,last.N]);let s=0,t=0;for(const[a,b,N]of ls){s+=(b-a)*N;t+=b-a}return t>0?s/t:0};
+  if(kh>0){beta=Math.pow(kh/(4*EI),0.25)}
+  else{const al=+$('al').value||1;beta=0.3;for(;it<60;it++){const N=below(1/beta);const E0=2800*N;const BH=Math.sqrt(1/beta);kh=al*E0/0.3*Math.pow(BH/0.3,-0.75);const nb=Math.pow(kh/(4*EI),0.25);if(Math.abs(nb-beta)<1e-7){beta=nb;break}beta=nb}
+    if(!(kh>0))W.push('掘削底より下のN値が0です。kh を直接入れてください。')}
+  const D=3/beta,bh=beta*h0;
+  const Mmax=P/(2*beta)*Math.sqrt((1+2*bh)**2+1)*Math.exp(-Math.atan(1/(1+2*bh)));
+  const lm=Math.atan(1/(1+2*bh))/beta;
+  const y0=P*(1+bh)/(2*EI*beta**3),th0=P*(1+2*bh)/(2*EI*beta**2);
+  // 片持ち部分：掘削底を固定とした曲げとたわみ（上から積分）
+  const Mc=new Array(n+1).fill(0);for(let i=n;i>=0;i--){let m=0;for(let j=0;j<i;j++){const p=(pe[j]+pw[j]+pe[j+1]+pw[j+1])/2;m+=p*dz*(zs[i]-zs[j]-dz/2)}Mc[i]=m}
+  // たわみ：u(z) は掘削底から上向きの距離 s=H-z で、u''=M/EI
+  const sl=new Array(n+1).fill(0),dc=new Array(n+1).fill(0);
+  for(let i=n-1;i>=0;i--){sl[i]=sl[i+1]+(Mc[i]+Mc[i+1])/2/EI*dz;dc[i]=dc[i+1]+(sl[i]+sl[i+1])/2*dz}
+  const yTop=y0+th0*H+dc[0];
+  const sig=Mmax/Ze/1000; // N/mm²
+  // 深さごとの表（掘削底より下は Chang の解）
+  const rows=[];
+  for(let i=0;i<=n;i+=Math.max(1,Math.round(0.25/dz)))rows.push({z:zs[i],p:pe[i],w:pw[i],M:Mc[i],y:y0+th0*(H-zs[i])+dc[i]});
+  if(rows.at(-1).z<H-1e-6)rows.push({z:H,p:pe[n],w:pw[n],M:Mc[n],y:y0});
+  const Mz=x=>P/beta*Math.exp(-beta*x)*(bh*(Math.cos(beta*x)+Math.sin(beta*x))+Math.sin(beta*x)),yz=x=>Math.exp(-beta*x)/(2*beta**3*EI)*(P*Math.cos(beta*x)+beta*P*h0*(Math.cos(beta*x)-Math.sin(beta*x)));
+  for(let x=0.25;x<=D+1e-6;x+=0.25)rows.push({z:H+x,p:null,w:null,M:Mz(x),y:yz(x)});
+  RES={H,D,P,h0,Mmax,lm,y0,yTop,sig,sa,da,beta,kh,rows,EI,zs,pe,pw,Mz,yz,Mc,dc,th0,n,dz,wb,wf,it};
+  const ok1=sig<=sa,ok2=!(da>0)||yTop*1000<=da;
+  $('res').innerHTML=`<div><small>必要な根入れ長 D = 3/β</small><span class="big">${f(D)}</span> m<small>全長 ${f(H+D)} m</small></div><div><small>最大曲げモーメント（掘削底から ${f(lm)} m 下）</small><span class="big">${f(Mmax,1)}</span> kN·m/m</div><div><small>曲げ応力度 / 許容</small><span class="big${ok1?'':' ng'}">${f(sig,0)}</span> / ${f(sa,0)} N/mm²</div><div><small>頭部変位${da>0?' / 許容':''}</small><span class="big${ok2?'':' ng'}">${f(yTop*1000,0)}</span> ${da>0?'/ '+f(da,0)+' ':''}mm<small>掘削底 ${f(y0*1000,1)} mm</small></div><div><small>側圧の合力 P・作用高さ h₀</small><span class="big" style="font-size:20px">${f(P,1)} kN/m・${f(h0)} m</span><small>β ${f(beta,3)} 1/m・kh ${f(kh,0)} kN/m³</small></div>`;
+  $('warns').innerHTML=W.map(w=>`<div class="warn">${w}</div>`).join('');
+  $('tbl').innerHTML='<thead><tr><th>深さ m</th><th>土圧 kN/m²</th><th>水圧 kN/m²</th><th>曲げモーメント kN·m/m</th><th>変位 mm</th></tr></thead><tbody>'+rows.map(r=>`<tr${r.z>H+1e-6?' style="color:var(--muted)"':''}><td>${f(r.z)}</td><td>${f(r.p,1)}</td><td>${f(r.w,1)}</td><td>${f(r.M,2)}</td><td>${f(r.y*1000,1)}</td></tr>`).join('')+'</tbody>';
+  draw()}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function draw(){const R=RES,c=$('cv').getContext('2d'),W=1200,Hh=760;c.clearRect(0,0,W,Hh);
+  const top=40,bot=Hh-40,zmax=R.H+R.D,Y=z=>top+(z/zmax)*(bot-top);
+  const panes=[[80,380,'側圧 kN/m²'],[460,780,'曲げモーメント kN·m/m'],[860,1160,'変位 mm']];
+  c.font='20px "IBM Plex Sans JP",sans-serif';c.fillStyle=css('--muted');c.strokeStyle=css('--line');
+  for(const[a,b,t]of panes){c.textAlign='center';c.fillText(t,(a+b)/2,26)}
+  // 地盤
+  c.fillStyle=css('--warn-bg');c.fillRect(0,Y(R.H),W,bot-Y(R.H));
+  c.strokeStyle=css('--muted');c.setLineDash([6,6]);c.beginPath();c.moveTo(0,Y(R.H));c.lineTo(W,Y(R.H));c.stroke();c.setLineDash([]);
+  c.fillStyle=css('--muted');c.textAlign='left';c.fillText('掘削底',6,Y(R.H)-6);
+  if(isFinite(R.wb)){c.strokeStyle=css('--water');c.beginPath();c.moveTo(0,Y(R.wb));c.lineTo(panes[0][1],Y(R.wb));c.stroke()}
+  for(let z=0;z<=zmax+1e-6;z+=1){c.fillStyle=css('--muted');c.textAlign='right';c.fillText(z.toFixed(0)+' m',W-4,Y(z)+6)}
+  // 側圧
+  const pm=Math.max(...R.pe.map((v,i)=>v+R.pw[i]),1),X0=panes[0][0],Xs=(panes[0][1]-X0)/pm;
+  c.beginPath();c.moveTo(X0,Y(0));for(let i=0;i<=R.n;i+=2)c.lineTo(X0+(R.pe[i]+R.pw[i])*Xs,Y(R.zs[i]));c.lineTo(X0,Y(R.H));c.closePath();c.fillStyle=css('--warn');c.globalAlpha=.35;c.fill();c.globalAlpha=1;
+  c.beginPath();c.moveTo(X0,Y(0));for(let i=0;i<=R.n;i+=2)c.lineTo(X0+R.pe[i]*Xs,Y(R.zs[i]));c.strokeStyle=css('--warn');c.lineWidth=2;c.stroke();
+  c.fillStyle=css('--ink');c.fillText(f(pm,1),X0+pm*Xs+50,Y(R.H)-6);
+  // 合力の矢印
+  c.strokeStyle=css('--ink');c.lineWidth=3;c.beginPath();c.moveTo(X0+150,Y(R.H-R.h0));c.lineTo(X0+6,Y(R.H-R.h0));c.stroke();c.beginPath();c.moveTo(X0+6,Y(R.H-R.h0));c.lineTo(X0+20,Y(R.H-R.h0)-8);c.lineTo(X0+20,Y(R.H-R.h0)+8);c.fill();c.textAlign='left';c.fillText('P='+f(R.P,1),X0+156,Y(R.H-R.h0)+6);
+  // 壁
+  for(const[a]of panes){c.strokeStyle=css('--muted');c.lineWidth=1;c.beginPath();c.moveTo(a,Y(0));c.lineTo(a,Y(zmax));c.stroke()}
+  // M
+  const Ms=[];for(let i=0;i<=R.n;i+=2)Ms.push([R.zs[i],R.Mc[i]]);for(let x=0;x<=R.D;x+=0.02)Ms.push([R.H+x,R.Mz(x)]);
+  const mm=Math.max(...Ms.map(v=>Math.abs(v[1])),1e-9),X1=panes[1][0],Xm=(panes[1][1]-X1)/mm;
+  c.beginPath();c.moveTo(X1,Y(0));Ms.forEach(([z,m])=>c.lineTo(X1+m*Xm,Y(z)));c.lineTo(X1,Y(zmax));c.closePath();c.fillStyle=css('--crit');c.globalAlpha=.25;c.fill();c.globalAlpha=1;
+  c.beginPath();Ms.forEach(([z,m],i)=>i?c.lineTo(X1+m*Xm,Y(z)):c.moveTo(X1+m*Xm,Y(z)));c.strokeStyle=css('--crit');c.lineWidth=2.5;c.stroke();
+  c.fillStyle=css('--crit');c.beginPath();c.arc(X1+R.Mmax*Xm,Y(R.H+R.lm),6,0,7);c.fill();c.fillStyle=css('--ink');c.textAlign='left';c.fillText('Mmax '+f(R.Mmax,1),X1+R.Mmax*Xm-150,Y(R.H+R.lm)-12);
+  // 変位
+  const Ys=[];for(let i=0;i<=R.n;i+=2)Ys.push([R.zs[i],R.y0+R.th0*(R.H-R.zs[i])+R.dc[i]]);for(let x=0;x<=R.D;x+=0.02)Ys.push([R.H+x,R.yz(x)]);
+  const ym=Math.max(...Ys.map(v=>Math.abs(v[1])),1e-9),X2=panes[2][0],Xy=(panes[2][1]-X2-40)/ym;
+  c.beginPath();Ys.forEach(([z,y],i)=>i?c.lineTo(X2+y*Xy,Y(z)):c.moveTo(X2+y*Xy,Y(z)));c.strokeStyle=css('--accent');c.lineWidth=3;c.stroke();
+  c.fillStyle=css('--ink');c.textAlign='left';c.fillText(f(R.yTop*1000,0)+' mm',X2+R.yTop*Xy-60,Y(0)+24);
+  // 根入れ先端
+  c.strokeStyle=css('--ink');c.setLineDash([3,5]);c.beginPath();c.moveTo(0,Y(zmax));c.lineTo(W,Y(zmax));c.stroke();c.setLineDash([]);c.fillStyle=css('--muted');c.fillText('根入れ先端（D=3/β）',6,Y(zmax)-6);
+}
+function load(k){$('lay').tBodies[0].innerHTML='';
+  if(k==='sand'){$('H').value=3.0;$('q').value=10;$('wb').value='';$('wf').value=0;lrow({name:'砂',t:3.0,g:18,gs:9,c:0,phi:30,N:10});lrow({name:'砂（締まった）',t:10,g:19,gs:10,c:0,phi:35,N:20});$('sec').value='鋼矢板 III型'}
+  if(k==='clay'){$('H').value=3.5;$('q').value=10;$('wb').value=1.0;$('wf').value=0;lrow({name:'盛土',t:1.0,g:18,gs:9,c:0,phi:25,N:4});lrow({name:'粘性土',t:4,g:17,gs:7,c:15,phi:0,N:5});lrow({name:'砂礫',t:10,g:20,gs:11,c:0,phi:35,N:30});$('sec').value='鋼矢板 IV型'}
+  $('sec').onchange();$('kh').value='';run()}
+$('run').onclick=run;$('sample').onchange=e=>{if(e.target.value)load(e.target.value)};$('addL').onclick=()=>lrow({name:'',t:'',g:18,gs:9,c:0,phi:30,N:10});
+$('copy').onclick=async()=>{if(!RES)return;const t=['深さ m\t土圧 kN/m2\t水圧 kN/m2\t曲げモーメント kN·m/m\t変位 mm',...RES.rows.map(r=>[f(r.z),f(r.p,1),f(r.w,1),f(r.M,2),f(r.y*1000,1)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='表をコピー（Excel貼付用）',1500)};
+let RES=null;load('sand');$('sample').value='sand';
+</script>
+</body>
+</html>
