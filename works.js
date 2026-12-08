@@ -92,7 +92,7 @@ window.ITEMS = [
     title: "黒は黒い片岩、赤は火山岩、白は花崗岩の上に", sub: "色地名の答え合わせ（地質）",
     text: "黒岩・赤岩・白石のように岩の色を呼んだ地名が、本当にその色の岩の上にあるかを全国の地質図で確かめた。黒は結晶片岩に1.9倍、赤は玄武岩・安山岩に1.6倍、白は花崗岩に1.4倍。青だけはどの岩にも寄らなかった。",
     url: "https://unnameable-lab.github.io/iro-chimei/maps/11-chishitsu/", repo: "iro-chimei",
-    thumb: "img/iro-chishitsu.jpg",
+    thumb: "img/iro-chishitsu-art.jpg",
     tags: ["地名", "地質"], note: "地図の澱 壱「色地名」の11枚目"
   },
   {
@@ -100,7 +100,7 @@ window.ITEMS = [
     title: "雨が山から海へ落ちる力の、2割を電気にしている", sub: "川の理論上の力と、包蔵水力・既開発の比較",
     text: "全国の標高と雨量から、川が海へ落ちるまでに持っている理論上の力を計算した。年に約4,100億kWh。資源エネルギー庁が使えると数える包蔵水力は33%、もう取っているのは22%。富山は61%を取り、香川や大阪はほぼ0%。",
     url: "https://unnameable-lab.github.io/suiryoku/torishiro/", repo: "suiryoku",
-    thumb: "img/suiryoku-torishiro.jpg",
+    thumb: "img/suiryoku-torishiro-art.jpg",
     tags: ["水力", "流域", "包蔵水力"], note: "地図の澱 弐「水力」の答え合わせ"
   },
   {
@@ -108,7 +108,7 @@ window.ITEMS = [
     title: "沼と池の田には、50年たっても家が建たなかった", sub: "水の地名の答え合わせ②（1976→2021年の土地利用）",
     text: "1976年に田や水辺だった町が、2021年までに宅地になったかを比べた。沼・潟・池の町は同じ県の町の半分から3分の2しか家が建たず、台の町は1.4倍建っていた。同じ市町村の中で比べても変わらない。",
     url: "https://unnameable-lab.github.io/mizu-chimei/takuchi/", repo: "mizu-chimei",
-    thumb: "img/mizu-takuchi-art.jpg",
+    thumb: "img/mizu-takuchi-art.jpg?v=2",
     tags: ["地名", "土地利用", "宅地化"], note: "地図の澱 肆「水の地名」の答え合わせ②"
   },
   {
