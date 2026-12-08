@@ -58,12 +58,7 @@ window.ITEMS = [
     text: "砂浜の岸沖断面を十数万粒の砂で作り、潮が上下するなかで波が砂を運ぶ様子を見る作品。2009年の海岸工学講演会論文を、波を数値で解いて動かしました。",
     url: "https://unnameable-lab.github.io/unnameable-lab-berm/", repo: "unnameable-lab-berm",
     thumb: "https://unnameable-lab.github.io/unnameable-lab-berm/berm_thumb.png",
-    tags: ["海岸", "漂砂", "WebGPU"], note: "",
-    children: [
-      { no: "元", date: "2009", title: "遡上域の漂砂量（修士研究・査読付き論文）",
-        text: "波崎海岸で2年以上測った波と砂面から、砂村・堀川の定説が遡上域では逆になることを示した",
-        url: "https://unnameable-lab.github.io/works/" }
-    ]
+    tags: ["海岸", "漂砂", "WebGPU"], note: ""
   },
   {
     date: "2026-11-30", kind: "art",
