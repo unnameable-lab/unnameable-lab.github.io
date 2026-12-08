@@ -92,7 +92,7 @@ window.ITEMS = [
     title: "平面骨組み解析", sub: "ブラウザで動く自作の計算ソフト",
     text: "節点・部材・荷重を表に打ち込むと、変形と曲げ・せん断・軸力の図がその場で出る平面骨組みの解析。仮締切や桟橋の検討のために作りました。結果はExcelに貼れる形でコピーできます。",
     url: "https://unnameable-lab.github.io/honegumi/", repo: "",
-    thumb: "img/honegumi.jpg",
+    thumb: "img/honegumi-art.jpg",
     tags: ["構造計算", "骨組み", "道具"], note: "線形弾性・微小変形の計算です。設計に使うときは別の方法でも確かめてください"
   },
   {
