@@ -25,16 +25,16 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "img/chizu.jpg",
     tags: ["地図", "入口"], note: "",
     children: [
-      { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ", thumb: "https://unnameable-lab.github.io/chizu/img/card-iro.webp",
+      { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ", thumb: "https://unnameable-lab.github.io/chizu/img/card-iro.webp?v=2",
         text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代・草木・温泉・崩れ・対の10枚の地図で答え合わせ",
         url: "https://unnameable-lab.github.io/iro-chimei/" },
-      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp",
+      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp?v=2",
         text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
         url: "https://unnameable-lab.github.io/suiryoku/" },
-      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）", thumb: "https://unnameable-lab.github.io/chizu/img/card-dengen.webp",
+      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）", thumb: "https://unnameable-lab.github.io/chizu/img/card-dengen.webp?v=2",
         text: "水力・原子力・火力・地熱・風力・太陽光・バイオマスの発電所を一枚に重ね、出力順に並べ替えられる地図",
         url: "https://unnameable-lab.github.io/dengen/" },
-      { no: "肆", date: "2026-12-08", title: "水の地名", thumb: "https://unnameable-lab.github.io/chizu/img/card-mizu.webp",
+      { no: "肆", date: "2026-12-08", title: "水の地名", thumb: "https://unnameable-lab.github.io/chizu/img/card-mizu.webp?v=2",
         text: "川・沢・池・沼・浦・津・泉・井。水の字を含む全国24,569の町を6つのまとまりで地図に。町の5つに1つは名前に水を持っている",
         url: "https://unnameable-lab.github.io/mizu-chimei/" }
     ]
