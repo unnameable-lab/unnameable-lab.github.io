@@ -96,7 +96,9 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px 44px -18px color-mix(in srgb,var(--k) 45%,transparent)}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(160deg,var(--k),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8}
 .card .pic{aspect-ratio:1200/630;background:var(--water);position:relative;overflow:hidden;border-radius:18px}
-.card .pic img,.card .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card .pic img{position:static;width:100%;height:auto;display:block;transition:transform .5s}
+.card .pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card .pic:has(img){aspect-ratio:auto}
 .card:hover .pic img{transform:scale(1.03)}
 .card .body{padding:16px 10px 8px;display:grid;gap:8px;align-content:start}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
@@ -149,7 +151,6 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
   <a class="logo" href="#top">Unnameable Lab</a>
   <a class="lk" href="#list">積もった順</a>
   <a class="lk opt" href="https://unnameable-lab.github.io/chizu/">地図の澱</a>
-  <a class="lk opt" href="https://unnameable-lab.github.io/works/">について</a>
   <a class="gh" href="https://github.com/unnameable-lab">GitHub</a>
 </div></nav>
 
@@ -162,7 +163,6 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
     <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
     <div class="btns">
       <a class="btn p" href="#list">積もったものを見る</a>
-      <a class="btn" href="https://unnameable-lab.github.io/works/">Unnameable Lab について</a>
     </div>
     <div class="count" id="count"></div>
   </div>
