@@ -96,5 +96,29 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/unnameable-lab-liquid-cosmos/", repo: "unnameable-lab-liquid-cosmos",
     thumb: "https://unnameable-lab.github.io/unnameable-lab-liquid-cosmos/ogp.jpg",
     tags: ["WebGL", "流体"], note: "落合陽一氏「リキッドユニバース」の同人作品（非公式）"
+  },
+{
+    date: "2026-10", kind: "study",
+    title: "ハエの全脳で、水から逃げる", sub: "シミュレーション",
+    text: "公開されているハエの全脳モデル（約14万個の神経細胞の配線図）と体の物理シミュレーションをつなぎ、水がたまるアンダーパスから逃げられるかを試しました。同じ脳・同じ状況でも結果は毎回変わり、8回中1回は逃げ遅れます。",
+    url: "https://unnameable-lab.github.io/works/fly.mp4", repo: "",
+    thumb: "img/fly-brain.jpg",
+    tags: ["脳", "防災", "動画"], note: "防災訓練で大人向けに上映"
+  },
+  {
+    date: "2026-10-04", kind: "art",
+    title: "みまもり隊 ぼうさいミッション", sub: "子ども向けの防災ゲーム",
+    text: "大雨のとき、水はどこにたまる？ 停電でポンプが止まったアンダーパスを守るミッションと、雨を降らせてハザードマップを読み解くミッションの2本。ふりがな付きで、オフラインでも動きます。",
+    url: "https://unnameable-lab.github.io/mamore-underpass/", repo: "mamore-underpass",
+    thumb: "img/bousai-game.jpg",
+    tags: ["ゲーム", "防災", "3D"], note: "市の総合防災訓練の展示ブース用"
+  },
+  {
+    date: "2009", kind: "study",
+    title: "遡上域の漂砂量", sub: "修士研究・査読付き論文",
+    text: "茨城県波崎海岸の観測桟橋で2年以上計測した波と砂面のデータから、波打ち際で砂が岸へ寄るか沖へ逃げるかを調べました。「波形勾配の大きい波が侵食を起こす」という砂村・堀川の定説に対し、遡上域で測るとむしろ逆になることを実測で示しています。",
+    url: "https://unnameable-lab.github.io/works/", repo: "",
+    thumb: "img/thesis.jpg",
+    tags: ["海岸", "漂砂", "波崎"], note: "土木学会論文集B2（海岸工学）Vol.65, 2009。Berm の元になった研究"
   }
 ];

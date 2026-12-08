@@ -122,16 +122,18 @@ const KINDS = {
 };
 const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt = d => d.replaceAll("-",".");
+const fmt = d => String(d).replaceAll("-",".");
 
 /* 数 */
 const all = items.flatMap(i=>[i,...(i.children||[])]);
 const dates = all.map(i=>i.date).sort();
-const months = dates.length ? (()=>{const [y0,m0]=dates[0].split("-").map(Number),[y1,m1]=dates.at(-1).split("-").map(Number);return (y1-y0)*12+(m1-m0)+1})() : 0;
+const first = dates[0]||"", last = dates.at(-1)||"";
+const ym = d => {const [y,m="1"]=d.split("-");return (+y)*12+(+m)-1};
+const span = first ? ym(last)-ym(first)+1 : 0;
 document.getElementById("count").innerHTML =
   `<div><b>${all.length}</b><span>積もった層</span></div>`+
   `<div><b>${new Set(items.map(i=>i.kind)).size}</b><span>種類</span></div>`+
-  `<div><b>${dates.length?fmt(dates[0]).slice(0,7):"—"}</b><span>から（${months}か月）</span></div>`;
+  `<div><b>${first.split("-")[0]||"—"}</b><span>から（${span>24?Math.round(span/12)+"年":span+"か月"}）</span></div>`;
 
 /* サムネがないときの表紙 */
 function cover(it){
