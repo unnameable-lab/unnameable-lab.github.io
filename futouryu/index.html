@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不等流計算</title>
+<meta name="description" content="横断面と流量を入れると、標準逐次法で水面形を計算して縦断図に描く。分割断面法・限界水位・等流水深つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 円弧すべり・骨組み解析と同じ体裁：左に入力、右に断面図と結果。数値は等幅 */
+:root{
+  --bg:#f1f4f4; --surface:#ffffff; --ink:#16242b; --muted:#5a6a72; --line:#d2dadc; --accent:#0b6e8f; --accent-ink:#ffffff;
+  --crit:#c0392b; --water:#2a7fd0; --warn:#a3470a; --warn-bg:#fdf1e3;
+  --sans:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f171b; --surface:#172228; --ink:#e3ebee; --muted:#90a2a9; --line:#2c3b42; --accent:#4fb6d6; --accent-ink:#06222c;
+    --crit:#f0806c; --water:#5aa8f0; --warn:#f0b070; --warn-bg:#33251a; color-scheme:dark}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:12.5px}
+.head-tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{display:grid;grid-template-columns:minmax(340px,470px) minmax(0,1fr);gap:16px;padding:16px 20px 32px}
+@media (max-width:920px){main{grid-template-columns:minmax(0,1fr);padding:12px 16px 24px}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{font-size:13px;font-weight:600;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+.pad{padding:10px 14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 8px;font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px}
+.grid2 input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:4px 6px;font-family:var(--mono);font-size:13px;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:11.5px;color:var(--muted);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+th:first-child,td:first-child{padding-left:14px}
+.in td{font-family:var(--sans)}
+.in td input{width:100%;min-width:52px;border:1px solid transparent;border-radius:3px;background:none;padding:4px 6px;text-align:right;font-family:var(--mono);font-size:13px}
+.in td input:hover{border-color:var(--line)}
+.in td input.txt{text-align:left;font-family:var(--sans);min-width:86px}
+.in td input.line{text-align:left;min-width:200px}
+.del{border:0;color:var(--muted);padding:2px 8px;background:none}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.res{display:flex;flex-wrap:wrap;gap:10px 26px;padding:12px 14px;align-items:baseline}
+.res .big{font-family:var(--mono);font-size:30px;font-weight:500}
+.res .big.ng{color:var(--crit)}
+.res small{color:var(--muted);font-size:12px;display:block}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:8px 12px;margin:10px 14px;font-size:12.5px}
+canvas{display:block;width:100%;height:auto;background:var(--surface);border-radius:0 0 6px 6px;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:3px;margin-right:4px}
+.back{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>不等流計算</h1><p>標準逐次法（常流）・分割断面法｜単位は m・m³/s。追加距離は下流端を0として上流へ増やします</p></div>
+  <div class="head-tools">
+    <select id="sample" aria-label="例題"><option value="">例題を読み込む</option><option value="trap">台形水路（等流水深への収束を確かめる）</option><option value="comp">複断面の川（狭窄部あり）</option></select>
+    <button class="primary" id="run">計算する</button>
+    <a class="back" href="https://unnameable-lab.github.io/">Unnameable Lab</a>
+  </div>
+</header>
+<main>
+<div class="col">
+  <section><h2>流量と下流端</h2><div class="pad">
+    <div class="grid2">
+      <label class="f">流量 Q（m³/s）<input id="Q" value="150"></label>
+      <label class="f">下流端の条件<select id="bc"><option value="wl">水位を指定</option><option value="normal">等流水深（勾配を指定）</option><option value="crit">限界水深</option></select></label>
+      <label class="f" id="bcvL">下流端水位（m）<input id="bcv" value=""></label>
+      <label class="f">縮流の損失係数<input id="cc" value="0"></label>
+      <label class="f">拡大の損失係数<input id="ce" value="0"></label>
+    </div>
+    <p class="note">損失係数は速度水頭の差に掛けます（流れが速くなる区間＝縮流、遅くなる区間＝拡大）。HEC-RASの標準は 0.1 / 0.3、ふだんの河道では 0 のことが多いです。</p>
+  </div></section>
+  <section><h2>断面</h2>
+    <div class="scroll"><table class="in" id="secs"><thead><tr><th style="text-align:left">名前</th><th>追加距離</th><th>粗度 n</th><th style="text-align:left">断面（x,z x,z … 左岸から右岸へ。x,z,n で以降の粗度を変更）</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="pad" style="display:flex;gap:8px;flex-wrap:wrap"><button id="add">断面を足す</button><button id="dup">最後の断面を勾配でずらして複製</button></div>
+  </section>
+  <section><h2>同じ断面を並べて作る</h2><div class="pad">
+    <div class="grid2">
+      <label class="f">底幅 b（m）<input id="g_b" value="10"></label>
+      <label class="f">法勾配 1:m<input id="g_m" value="2"></label>
+      <label class="f">高さ（m）<input id="g_h" value="6"></label>
+      <label class="f">河床勾配 1/<input id="g_i" value="1000"></label>
+      <label class="f">粗度 n<input id="g_n" value="0.03"></label>
+      <label class="f">区間長（m）<input id="g_dx" value="100"></label>
+      <label class="f">区間数<input id="g_k" value="20"></label>
+      <label class="f">下流端の河床高（m）<input id="g_z0" value="0"></label>
+    </div>
+    <div style="margin-top:10px"><button id="gen">この台形断面で置き換える</button></div>
+  </div></section>
+</div>
+<div class="col">
+  <section>
+    <h2>結果</h2>
+    <div class="res" id="res"><span style="color:var(--muted)">例題を読み込むか、断面を入れて「計算する」を押してください。</span></div>
+    <div id="warns"></div>
+    <canvas id="cv" width="1200" height="560"></canvas>
+    <div class="legend"><span><i style="background:var(--water)"></i>水位</span><span><i style="background:var(--accent);height:0;border-top:2px dashed var(--accent)"></i>エネルギー線</span><span><i style="background:none;height:0;border-top:2px dotted var(--crit)"></i>限界水位</span><span><i style="background:var(--muted)"></i>河床（最深）</span><span><i style="background:#8a6a3a"></i>天端（左右の端の低いほう）</span></div>
+  </section>
+  <section>
+    <h2 style="display:flex;align-items:center;gap:10px">横断面<select id="pick" style="margin-left:auto"></select></h2>
+    <canvas id="cx" width="1200" height="420"></canvas>
+    <div class="legend" id="cxl"></div>
+  </section>
+  <section>
+    <h2 style="display:flex;align-items:center;gap:10px">断面ごとの水理量<span style="margin-left:auto;display:flex;gap:8px"><button id="copy">表をコピー（Excel貼付用）</button><button id="csv">CSVで保存</button></span></h2>
+    <div class="scroll"><table id="tbl"></table></div>
+  </section>
+  <section><h2>計算のしかた</h2><div class="pad" style="font-size:12.5px">
+    <p style="margin:0 0 6px"><b>標準逐次法</b>：下流端の水位から一つ上流の断面へ、エネルギーが釣り合う水位を探して進みます。<br>
+    <span style="font-family:var(--mono)">H₂ + α₂V₂²/2g = H₁ + α₁V₁²/2g + L·(If₁+If₂)/2 + c·|α₂V₂²/2g − α₁V₁²/2g|</span>　（If = Q²/K²）</p>
+    <p style="margin:0 0 6px"><b>分割断面法</b>：粗度が変わる点で断面を縦に区切り、区切りごとに K = A·R^(2/3)/n を出して足します。区切りの縦線は潤辺に入れません。エネルギー補正係数は α = Σ(Kᵢ³/Aᵢ²) / (K³/A²)。</p>
+    <p style="margin:0 0 6px"><b>限界水位</b>：比エネルギー H + αQ²/(2gA²) が最小になる水位。常流の解が見つからない断面は限界水位に置き、警告を出します（射流や跳水は計算しません）。</p>
+    <p style="margin:0 0 6px"><b>等流水深</b>：Q = K·√I を満たす水位。下流端の条件に使えるほか、台形水路の例題では上流ほどこの値へ近づくことで計算の確かさを見られます。</p>
+    <p style="margin:0" class="note">断面の両端より水位が高くなると、端から真上に壁があるものとして計算し、警告します。橋脚・堰・合流の損失、死水域、湾曲は入っていません。設計に使う前に、手計算や既存の計算と突き合わせてください。</p>
+  </div></section>
+</div>
+</main>
+<script>
+const g=9.80665, $=id=>document.getElementById(id), f=(v,d=2)=>v==null||!isFinite(v)?'—':v.toFixed(d);
+let RES=null;
+/* ---------- 入力 ---------- */
+function row(s){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="txt" value="${s.name??''}"></td><td><input value="${s.d??''}"></td><td><input value="${s.n??0.03}"></td><td><input class="line" value="${s.pts??''}"></td><td><button class="del" title="この断面を消す">×</button></td>`;tr.querySelector('.del').onclick=()=>tr.remove();$('secs').tBodies[0].appendChild(tr)}
+function readSecs(){
+  const out=[];for(const tr of $('secs').tBodies[0].rows){const v=[...tr.querySelectorAll('input')].map(i=>i.value.trim());
+    const n0=+v[2];const P=[];let n=n0;
+    for(const tok of v[3].split(/\s+/).filter(Boolean)){const a=tok.split(',').map(Number);if(a.length<2||a.some(x=>!isFinite(x)))continue;if(a.length>=3&&a[2]>0)n=a[2];P.push({x:a[0],z:a[1],n})}
+    if(P.length>=2&&isFinite(+v[1]))out.push({name:v[0]||('No.'+out.length),d:+v[1],n:n0,P})}
+  return out.sort((a,b)=>a.d-b.d)}
+function fmtPts(P,n0){let s=[],cur=n0;for(const p of P){if(p.n!==cur){s.push(`${r(p.x)},${r(p.z)},${p.n}`);cur=p.n}else s.push(`${r(p.x)},${r(p.z)}`)}return s.join(' ')}
+const r=v=>+(+v).toFixed(3);
+/* ---------- 断面の水理 ---------- */
+function geom(S,H){
+  // 端は真上へ壁を延ばす
+  const P=S.P,zones=new Map();let A=0,B=0,over=false;
+  const add=(n,a,p)=>{const z=zones.get(n)||{n,A:0,P:0};z.A+=a;z.P+=p;zones.set(n,z)};
+  if(H>P[0].z){add(P[0].n,0,H-P[0].z);over=true} if(H>P[P.length-1].z){add(P[P.length-2].n,0,H-P[P.length-1].z);over=true}
+  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],n=a.n,dx=b.x-a.x,L=Math.hypot(dx,b.z-a.z),d1=H-a.z,d2=H-b.z;
+    if(d1<=0&&d2<=0)continue;
+    if(d1>0&&d2>0){add(n,(d1+d2)/2*dx,L);B+=dx}
+    else{const d=Math.max(d1,d2),t=d/(Math.abs(d1)+Math.abs(d2)||1);add(n,d*dx*t/2,L*t);B+=dx*t}}
+  let K=0,s3=0;const Z=[];
+  for(const z of zones.values()){if(z.A<=1e-9)continue;const k=z.A*Math.pow(z.A/z.P,2/3)/z.n;K+=k;s3+=k**3/z.A**2;Z.push({...z,K:k})}
+  const al=K>0?s3/(K**3/A_(Z)**2):1;
+  return {A:A_(Z),B,K,al:isFinite(al)?al:1,Z,over,R:A_(Z)/Z.reduce((s,z)=>s+z.P,0)}}
+const A_=Z=>Z.reduce((s,z)=>s+z.A,0);
+const zmin=S=>Math.min(...S.P.map(p=>p.z)), ztop=S=>Math.min(S.P[0].z,S.P[S.P.length-1].z);
+function hyd(S,H,Q){const G=geom(S,H);const V=Q/G.A,hv=G.al*V*V/2/g;return {...G,H,V,hv,E:H+hv,If:Q*Q/G.K/G.K,Fr:Math.sqrt(G.al*Q*Q*G.B/(g*G.A**3))}}
+function crit(S,Q){ // 比エネルギー最小
+  const z0=zmin(S),hi=Math.max(...S.P.map(p=>p.z))+20;let best=null;const N=400;
+  for(let i=1;i<=N;i++){const H=z0+(hi-z0)*i/N,e=hyd(S,H,Q).E;if(!best||e<best.e)best={H,e,i}}
+  let a=z0+(hi-z0)*Math.max(best.i-1,0.0001)/N,b=z0+(hi-z0)*(best.i+1)/N;
+  for(let k=0;k<60;k++){const m1=a+(b-a)*.382,m2=a+(b-a)*.618;if(hyd(S,m1,Q).E<hyd(S,m2,Q).E)b=m2;else a=m1}
+  return (a+b)/2}
+function normal(S,Q,I){let a=zmin(S)+1e-4,b=a+1;while(geom(S,b).K*Math.sqrt(I)<Q&&b<a+500)b=a+(b-a)*2;
+  for(let k=0;k<80;k++){const m=(a+b)/2;if(geom(S,m).K*Math.sqrt(I)<Q)a=m;else b=m}return (a+b)/2}
+/* ---------- 計算 ---------- */
+function run(){
+  const S=readSecs(),Q=+$('Q').value,cc=+$('cc').value||0,ce=+$('ce').value||0,W=[];
+  if(S.length<1||!(Q>0)){$('res').innerHTML='<span style="color:var(--crit)">断面が2つ以上と、正の流量が必要です。</span>';return}
+  const out=[];
+  // 下流端
+  const s0=S[0],hc0=crit(s0,Q);let H0;const bc=$('bc').value,bv=+$('bcv').value;
+  if(bc==='wl'){H0=bv;if(!isFinite(H0)){W.push('下流端水位が空欄です。');H0=hc0}else if(H0<hc0){W.push(`下流端水位 ${f(H0)} m が限界水位 ${f(hc0)} m より低いため、限界水位から始めました。`);H0=hc0}}
+  else if(bc==='normal'){if(!(bv>0)){W.push('勾配が空欄です（例 0.001）。');H0=hc0}else{H0=Math.max(normal(s0,Q,bv),hc0)}}
+  else H0=hc0;
+  out.push({S:s0,...hyd(s0,H0,Q),hc:hc0,hf:0,he:0,critFlag:Math.abs(H0-hc0)<1e-3});
+  for(let j=1;j<S.length;j++){
+    const s=S[j],p=out[j-1],L=s.d-p.S.d,hc=crit(s,Q);
+    const fn=H=>{const h=hyd(s,H,Q),hf=L*(p.If+h.If)/2,he=(h.hv>p.hv?ce:cc)*Math.abs(h.hv-p.hv);return {v:h.E-(p.E+hf+he),h,hf,he}};
+    let a=hc+1e-5,fa=fn(a),res;
+    if(fa.v>=0){res={...fa,H:hc,crit:true};W.push(`${s.name}：常流の解がなく、限界水位に置きました（射流になる区間の可能性）。`)}
+    else{let b=Math.max(a+0.5,p.H),fb=fn(b),k=0;while(fb.v<0&&k++<60){b+= (b-a);fb=fn(b)}
+      for(let i=0;i<80;i++){const m=(a+b)/2,fm=fn(m);if(fm.v<0)a=m;else b=m}res={...fn((a+b)/2),H:(a+b)/2,crit:false}}
+    out.push({S:s,...res.h,hc,hf:res.hf,he:res.he,critFlag:res.crit})}
+  out.forEach(o=>{if(o.over)W.push(`${o.S.name}：水位が断面の端より高くなっています（端から真上に壁があるものとして計算）。`)});
+  RES={out,Q,W};show()}
+/* ---------- 表示 ---------- */
+function show(){
+  const {out,W}=RES;const up=out[out.length-1];
+  let mf=null;out.forEach(o=>{const fb=ztop(o.S)-o.H;if(!mf||fb<mf.fb)mf={fb,o}});
+  const nc=out.filter(o=>o.critFlag).length;
+  $('res').innerHTML=`<div><small>上流端の水位</small><span class="big">${f(up.H)}</span> m</div><div><small>上流端の水深</small><span class="big">${f(up.H-zmin(up.S))}</span> m</div><div><small>天端との余裕が最小（${esc(mf.o.S.name)}）</small><span class="big${mf.fb<0?' ng':''}">${f(mf.fb)}</span> m</div><div><small>限界水位になった断面</small><span class="big${nc?' ng':''}">${nc}</span></div>`+chk(out);
+  $('warns').innerHTML=[...new Set(W)].slice(0,8).map(w=>`<div class="warn">${esc(w)}</div>`).join('');
+  const cols=[['名前',o=>esc(o.S.name),0],['追加距離',o=>f(o.S.d,1)],['最深河床',o=>f(zmin(o.S))],['水位',o=>f(o.H,3)],['水深',o=>f(o.H-zmin(o.S))],['限界水位',o=>f(o.hc)],['A m²',o=>f(o.A,1)],['水面幅 m',o=>f(o.B,1)],['径深 R',o=>f(o.R)],['V m/s',o=>f(o.V)],['Fr',o=>f(o.Fr)],['α',o=>f(o.al,3)],['速度水頭',o=>f(o.hv,3)],['エネルギー',o=>f(o.E,3)],['摩擦損失',o=>f(o.hf,3)],['その他損失',o=>f(o.he,3)],['天端',o=>f(ztop(o.S))],['余裕',o=>f(ztop(o.S)-o.H)]];
+  $('tbl').innerHTML='<thead><tr>'+cols.map((c,i)=>`<th${i?'':' style="text-align:left"'}>${c[0]}</th>`).join('')+'</tr></thead><tbody>'+out.slice().reverse().map((o,i)=>`<tr data-i="${out.length-1-i}" style="cursor:pointer">`+cols.map((c,k)=>{const v=c[1](o);const bad=(k===17&&ztop(o.S)-o.H<0)||(k===3&&o.critFlag);return `<td${k?'':' style="text-align:left;font-family:var(--sans)"'}${bad?' style="color:var(--crit)"':''}>${v}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  RES.cols=cols;
+  $('pick').innerHTML=out.map((o,i)=>`<option value="${i}">${esc(o.S.name)}（${f(o.S.d,0)} m）</option>`).join('');$('pick').value=String(out.length-1);
+  prof();xs()}
+function chk(out){ // 一様断面なら上流端の水深を等流水深と比べる
+  const a=out[0].S,b=out[out.length-1].S;if(out.length<5)return '';
+  const sm=(a,b)=>a.P.length===b.P.length&&a.P.every((p,i)=>Math.abs(p.x-b.P[i].x)<1e-6&&Math.abs((b.P[i].z-p.z)-(b.P[0].z-a.P[0].z))<1e-6&&p.n===b.P[i].n);const same=out.every(o=>sm(a,o.S));
+  if(!same)return '';const I=(b.P[0].z-a.P[0].z)/(b.d-a.d);if(!(I>0))return '';
+  const hn=normal(b,RES.Q,I)-zmin(b),h=out[out.length-1].H-zmin(b);
+  return `<div><small>確かめ：等流水深（マニング式, I=1/${Math.round(1/I)}）</small><span class="big">${f(hn,3)}</span> m <small>上流端の水深との差 ${f(h-hn,3)} m</small></div>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function frame(cv,x0,x1,y0,y1,xl,yl){const c=cv.getContext('2d'),W=cv.width,H=cv.height,L=78,R=24,T=22,B=52;c.clearRect(0,0,W,H);
+  const X=x=>L+(x-x0)/(x1-x0||1)*(W-L-R),Y=y=>H-B-(y-y0)/(y1-y0||1)*(H-T-B);
+  c.font='20px "IBM Plex Mono",monospace';c.fillStyle=css('--muted');c.strokeStyle=css('--line');c.lineWidth=1;
+  const tk=(a,b)=>{const s=Math.pow(10,Math.floor(Math.log10((b-a)/5)));for(const m of[1,2,5,10])if((b-a)/(s*m)<=7)return s*m;return s*10};
+  let s=tk(x0,x1);for(let x=Math.ceil(x0/s)*s;x<=x1+1e-9;x+=s){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),H-B);c.stroke();c.textAlign='center';c.fillText(+x.toFixed(6),X(x),H-B+24)}
+  s=tk(y0,y1);for(let y=Math.ceil(y0/s)*s;y<=y1+1e-9;y+=s){c.beginPath();c.moveTo(L,Y(y));c.lineTo(W-R,Y(y));c.stroke();c.textAlign='right';c.fillText(+y.toFixed(6),L-8,Y(y)+7)}
+  c.textAlign='center';c.fillText(xl,(L+W-R)/2,H-8);return {c,X,Y}}
+function line(c,pts,col,w,dash){c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])}
+function prof(){const o=RES.out,d0=o[0].S.d,d1=o[o.length-1].S.d;
+  const ys=o.flatMap(q=>[zmin(q.S),q.E,ztop(q.S),q.hc]);let y0=Math.min(...ys),y1=Math.max(...ys);const pd=(y1-y0)*.08||1;y0-=pd;y1+=pd;
+  const {c,X,Y}=frame($('cv'),d0,d1,y0,y1,'追加距離（m）');
+  c.fillStyle=css('--water')+'33';c.beginPath();o.forEach((q,i)=>i?c.lineTo(X(q.S.d),Y(q.H)):c.moveTo(X(q.S.d),Y(q.H)));o.slice().reverse().forEach(q=>c.lineTo(X(q.S.d),Y(zmin(q.S))));c.fill();
+  line(c,o.map(q=>[X(q.S.d),Y(ztop(q.S))]),'#8a6a3a',2.5);
+  line(c,o.map(q=>[X(q.S.d),Y(zmin(q.S))]),css('--muted'),3);
+  line(c,o.map(q=>[X(q.S.d),Y(q.hc)]),css('--crit'),2,[3,5]);
+  line(c,o.map(q=>[X(q.S.d),Y(q.E)]),css('--accent'),2,[10,7]);
+  line(c,o.map(q=>[X(q.S.d),Y(q.H)]),css('--water'),3.5);
+  c.fillStyle=css('--water');o.forEach(q=>{c.beginPath();c.arc(X(q.S.d),Y(q.H),q.critFlag?6:4,0,7);c.fill()});
+  const sel=RES.out[+$('pick').value||0];if(sel){c.strokeStyle=css('--ink');c.lineWidth=1.5;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(sel.S.d),Y(y0));c.lineTo(X(sel.S.d),Y(y1));c.stroke();c.setLineDash([])}}
+function xs(){const q=RES.out[+$('pick').value];if(!q)return;const P=q.S.P;
+  let x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x)),y0=zmin(q.S),y1=Math.max(...P.map(p=>p.z),q.E);const px=(x1-x0)*.04,py=(y1-y0)*.1||1;
+  const {c,X,Y}=frame($('cx'),x0-px,x1+px,y0-py,y1+py,'横断方向 x（m）');
+  // 水（端は真上の壁）
+  const Hh=q.H;c.save();c.beginPath();c.moveTo(X(P[0].x),Y(Math.max(Hh,P[0].z)+50));P.forEach(p=>c.lineTo(X(p.x),Y(p.z)));c.lineTo(X(P[P.length-1].x),Y(Math.max(Hh,P[P.length-1].z)+50));c.closePath();c.clip();
+  c.fillStyle=css('--water')+'55';c.fillRect(0,Y(Hh),$('cx').width,$('cx').height);c.restore();
+  const ns=[...new Set(P.slice(0,-1).map(p=>p.n))],cols=['#5b6b73','#a06a2c','#4f8a3a','#7b4fa8','#b0413e'];
+  for(let i=0;i<P.length-1;i++)line(c,[[X(P[i].x),Y(P[i].z)],[X(P[i+1].x),Y(P[i+1].z)]],cols[ns.indexOf(P[i].n)%cols.length],4);
+  line(c,[[X(x0-px),Y(Hh)],[X(x1+px),Y(Hh)]],css('--water'),2);
+  line(c,[[X(x0-px),Y(q.hc)],[X(x1+px),Y(q.hc)]],css('--crit'),1.5,[3,5]);
+  c.fillStyle=css('--water');c.font='22px "IBM Plex Mono",monospace';c.textAlign='center';c.fillText(`水位 ${f(Hh,3)}  V ${f(q.V)} m/s  Fr ${f(q.Fr)}`,(X(x0)+X(x1))/2,Y(Hh)-10);
+  $('cxl').innerHTML=q.Z.map(z=>`<span><i style="background:${cols[ns.indexOf(z.n)%cols.length]}"></i>n=${z.n}：A ${f(z.A,1)} m²・K ${f(z.K,0)}</span>`).join('')+`<span>α ${f(q.al,3)}</span>`;
+  prof()}
+/* ---------- 例題 ---------- */
+function trapPts(b,m,h,z,n){return [[-b/2-m*h,z+h],[-b/2,z],[b/2,z],[b/2+m*h,z+h]].map(([x,y])=>({x,z:y,n}))}
+function gen(b,m,h,I,n,dx,k,z0){const T=$('secs').tBodies[0];T.innerHTML='';for(let i=0;i<=k;i++){const z=z0+i*dx*I;row({name:'No.'+i,d:i*dx,n,pts:fmtPts(trapPts(b,m,h,z,n),n)})}}
+function load(k){
+  if(k==='trap'){$('Q').value=150;gen(10,2,6,0.001,0.03,100,20,0);$('bc').value='wl';$('bcv').value='4.5';$('cc').value=0;$('ce').value=0;$('bc').onchange()}
+  if(k==='comp'){$('Q').value=900;$('bc').value='normal';$('bcv').value='0.0008';$('cc').value=0.1;$('ce').value=0.3;$('bc').onchange();const T=$('secs').tBodies[0];T.innerHTML='';
+    for(let i=0;i<=15;i++){const d=i*100,z=d*0.0008,w=(i===8||i===9)?0.15:1; // 8,9 は高水敷が狭い
+      const hb=40*w,P=[[-30-hb-6,z+8,0.035],[-30-hb,z+5],[-30,z+4.6,0.03],[-28,z+0.5],[-15,z],[15,z],[28,z+0.5],[30,z+4.6,0.035],[30+hb,z+5],[30+hb+6,z+8]];
+      row({name:'No.'+i,d,n:0.035,pts:P.map(p=>p.length>2?`${r(p[0])},${r(p[1])},${p[2]}`:`${r(p[0])},${r(p[1])}`).join(' ')})}}
+  run()}
+/* ---------- つなぎ ---------- */
+$('run').onclick=run;$('sample').onchange=e=>{if(e.target.value)load(e.target.value)};
+$('add').onclick=()=>row({name:'',d:'',n:0.03,pts:''});
+$('dup').onclick=()=>{const S=readSecs();if(!S.length)return;const l=S[S.length-1],dx=+prompt('区間長（m）','100'),I=+prompt('河床勾配（例 0.001）','0.001');if(!(dx>0)||!isFinite(I))return;row({name:'No.'+S.length,d:r(l.d+dx),n:l.n,pts:fmtPts(l.P.map(p=>({...p,z:p.z+dx*I})),l.n)})};
+$('gen').onclick=()=>{const v=k=>+$('g_'+k).value;gen(v('b'),v('m'),v('h'),1/v('i'),v('n'),v('dx'),Math.round(v('k')),v('z0'))};
+$('bc').onchange=()=>{const v=$('bc').value;$('bcvL').firstChild.textContent=v==='wl'?'下流端水位（m）':v==='normal'?'下流端の勾配 I（例 0.001）':'（入力不要）';$('bcv').disabled=v==='crit'};
+$('pick').onchange=xs;
+$('tbl').onclick=e=>{const tr=e.target.closest('tr[data-i]');if(tr){$('pick').value=tr.dataset.i;xs()}};
+function tsv(sep){const o=RES.out;return [RES.cols.map(c=>c[0]).join(sep),...o.map(q=>RES.cols.map(c=>c[1](q).replace(/&amp;/g,'&')).join(sep))].join('\n')}
+$('copy').onclick=async()=>{if(!RES)return;try{await navigator.clipboard.writeText(tsv('\t'));$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='表をコピー（Excel貼付用）',1600)};
+$('csv').onclick=()=>{if(!RES)return;const head=`流量,${RES.Q}\n下流端条件,${$('bc').selectedOptions[0].text},${$('bcv').value}\n\n`;const blob=new Blob(['﻿'+head+tsv(',')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='不等流計算.csv';document.body.appendChild(a);a.click();a.remove()};
+$('bc').onchange();load('trap');$('sample').value='trap';
+</script>
+</body>
+</html>
