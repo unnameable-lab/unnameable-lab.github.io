@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f1216">
 <title>Unnameable Lab ── 調べたものの堆積</title>
-<meta name="description" content="気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに積もっていく自由研究のノート。Unnameable Lab">
+<meta name="description" content="気になったことを調べて、地図や絵や読み物にしています。できたものから順に、ここに積もっていく自由研究のノート。Unnameable Lab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Unnameable Lab ── 調べたものの堆積">
-<meta property="og:description" content="気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに積もっていきます。">
+<meta property="og:description" content="気になったことを調べて、地図や絵や読み物にしています。できたものから順に、ここに積もっていきます。">
 <meta property="og:url" content="https://unnameable-lab.github.io/">
 <meta property="og:image" content="https://unnameable-lab.github.io/ogp.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <style>
 /* VOICE: 自由研究のノート。静かで、少し誇らしい
    IDEA: つくったものは一層ずつ積もる。トップの絵は堆積の断面（ChatGPTで作成）
-   COLOUR: 夜の海（ダーク固定）。地図=朱、作品=瑠璃、漫画=菫、研究=翠。背景に青緑・橙・桃・瑠璃のにじみ
+   COLOUR: 夜の海（ダーク固定）。地図=朱、作品=瑠璃、読み物=菫、研究=翠。背景に青緑・橙・桃・瑠璃のにじみ
    TYPE: 題字 Zen Old Mincho、本文 Zen Kaku Gothic New
    LAYOUT: 浮いたナビ → 題字と絵 → 見出しと数字 → 絞り込み → 大きな角丸カード */
 :root{color-scheme:dark;
@@ -180,7 +180,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
     <p class="pill"><i></i>自由研究ノート ── 水と土のかたわらで</p>
     <h1>調べたものが、<br><span class="g">積もっていく。</span></h1>
     <p class="sub">MAPS ・ ART ・ MANGA ・ STUDY ・ TOOLS</p>
-    <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や漫画にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
+    <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や読み物にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
     <div class="btns">
       <a class="btn p" href="#list">積もったものを見る</a>
     </div>
@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
     <div class="frame"><img src="hero.jpg" width="1000" height="1000" alt="夜の海の下に、砂や石、色の粒、苔むした鉄管と石積、虹色の膜、わさびが、ところどころ光る層になって沈んでいる断面の絵"></div>
     <span class="float" style="--c:var(--k-map);top:12%;left:-6%">地図</span>
     <span class="float" style="--c:var(--k-art);top:40%;right:-5%">作品</span>
-    <span class="float" style="--c:var(--k-manga);bottom:16%;left:-4%">漫画</span>
+    <span class="float" style="--c:var(--k-manga);bottom:16%;left:-4%">読み物</span>
     <span class="float" style="--c:var(--k-study);bottom:-3%;right:16%">研究</span>
   </figure>
 </section>
@@ -221,7 +221,7 @@ function render(){
 const KINDS = {
   map:   {label:"地図", color:"var(--k-map)"},
   art:   {label:"作品", color:"var(--k-art)"},
-  manga: {label:"漫画", color:"var(--k-manga)"},
+  manga: {label:"読み物", color:"var(--k-manga)"},
   study: {label:"研究", color:"var(--k-study)"},
   tool:  {label:"道具", color:"var(--k-tool)"},
   about: {label:"経歴", color:"var(--k-about)"}

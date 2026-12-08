@@ -3,7 +3,7 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art 作品 / manga 漫画 / study 研究 / tool 道具
+    kind:  "map",                 // map 地図 / art 作品 / manga 読み物（漫画・文章） / study 研究 / tool 道具
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
