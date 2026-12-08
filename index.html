@@ -68,6 +68,15 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgb(0 0 0/.08)}
 .card .note{font-size:12px;color:var(--mute);border-left:2px solid var(--line);padding-left:8px}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .tags span{font-size:11.5px;border:1px solid var(--line);border-radius:10px;padding:0 8px;color:var(--mute)}
+.card .main{text-decoration:none}
+.card .main::after{content:"";position:absolute;inset:0}
+.card:has(.main):hover{transform:translateY(-3px);box-shadow:0 8px 24px rgb(0 0 0/.08)}
+.kids{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:6px;position:relative;z-index:2}
+.kids a,.kids li>span{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kids a:hover{border-color:var(--k)}
+.kids b{font-family:"Zen Old Mincho",serif;font-size:20px;color:var(--k);line-height:1.2}
+.kids em{font-style:normal;font-weight:700;font-size:14.5px;display:block}
+.kids small{display:block;font-size:12.5px;color:var(--mute);line-height:1.6}
 .card.soon .pic{filter:grayscale(.6);opacity:.75}
 .badge{position:absolute;top:10px;right:10px;background:var(--card);color:var(--ink);font-size:12px;border-radius:10px;padding:1px 9px;z-index:1}
 .repo{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;justify-self:start;margin-top:2px;position:relative;z-index:2}
@@ -116,10 +125,11 @@ const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
 const fmt = d => d.replaceAll("-",".");
 
 /* 数 */
-const dates = items.map(i=>i.date).sort();
+const all = items.flatMap(i=>[i,...(i.children||[])]);
+const dates = all.map(i=>i.date).sort();
 const months = dates.length ? (()=>{const [y0,m0]=dates[0].split("-").map(Number),[y1,m1]=dates.at(-1).split("-").map(Number);return (y1-y0)*12+(m1-m0)+1})() : 0;
 document.getElementById("count").innerHTML =
-  `<div><b>${items.length}</b><span>積もった層</span></div>`+
+  `<div><b>${all.length}</b><span>積もった層</span></div>`+
   `<div><b>${new Set(items.map(i=>i.kind)).size}</b><span>種類</span></div>`+
   `<div><b>${dates.length?fmt(dates[0]).slice(0,7):"—"}</b><span>から（${months}か月）</span></div>`;
 
@@ -152,15 +162,17 @@ function cover(it){
 const grid=document.getElementById("grid");
 grid.innerHTML = items.map((it,i)=>{
   const k=KINDS[it.kind]||{label:it.kind,color:"#888"};
-  const tag=it.url?"a":"div";
+  const kids=it.children||[];
+  const tag=(it.url&&!kids.length)?"a":"div";
   const pic = it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : cover(it);
   return `<${tag} class="card${it.url?"":" soon"}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url?`href="${esc(it.url)}"`:""}>
     <div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${pic}</div>
     <div class="body">
       <div class="meta"><span class="k">${esc(k.label)}</span><span>${fmt(it.date)}</span></div>
-      <h3>${esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
+      <h3>${kids.length&&it.url?`<a class="main" href="${esc(it.url)}">${esc(it.title)}</a>`:esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
       <p>${esc(it.text)}</p>
       ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
+      ${kids.length?`<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}">`:"<span>"}<b>${esc(c.no||"")}</b><span><em>${esc(c.title)}</em>${c.url?"":"（準備中）"}<small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`:""}
       ${it.tags?.length?`<div class="tags">${it.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
     </div></${tag}>`;
 }).join("");

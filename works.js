@@ -11,30 +11,27 @@
     repo:  "xxx",                 // GitHub のリポジトリ名（unnameable-lab の中）。なければ ""
     thumb: "https://unnameable-lab.github.io/xxx/ogp.jpg",  // サムネ。なければ "" で、表紙を自動で描きます
     tags:  ["水", "地図"],
-    note:  ""                     // 小さく添える注記。なければ ""
+    note:  "",                    // 小さく添える注記。なければ ""
+    children: [                   // シリーズの中身（地図の澱など）。なければ書かない
+      { no: "壱", date: "2026-12-07", title: "…", text: "…", url: "…" }
+    ]
   },
 */
 window.ITEMS = [
   {
     date: "2026-12-08", kind: "map",
-    title: "日本の水力発電所マップ", sub: "地図の澱 弐",
-    text: "既設の水力発電所1,320地点・FIT認定の水力・ダムを、自然公園の区域や送電線と重ねた地図。水圧鉄管の長さや系統までの距離で並べ替えできます。",
-    url: "", repo: "suiryoku", thumb: "", cover: "hydro",
-    tags: ["水力", "発電所", "送電線"], note: "公開準備中"
-  },
-  {
-    date: "2026-12-08", kind: "map",
     title: "地図の澱", sub: "ちずのおり",
     text: "地名、土、川、発電所。地図の底にたまった土地の記憶を、データで一層ずつ掬いあげて確かめる物知りページ。地図シリーズの入口です。",
     url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "", cover: "strata",
-    tags: ["地図", "入口"], note: ""
-  },
-  {
-    date: "2026-12-07", kind: "map",
-    title: "色地名の地図シリーズ", sub: "地図の澱 壱",
-    text: "赤坂、白金、黒川、銀山。色の字を含む5,182の地名は何を言い当てているのか。地価・土・方位・鉱山・水・時代の6枚の地図で答え合わせしました。",
-    url: "https://unnameable-lab.github.io/iro-chimei/", repo: "iro-chimei", thumb: "", cover: "colors",
-    tags: ["地名", "地価", "土壌"], note: ""
+    tags: ["地図", "入口"], note: "",
+    children: [
+      { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ",
+        text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代の6枚の地図で答え合わせ",
+        url: "https://unnameable-lab.github.io/iro-chimei/" },
+      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ",
+        text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
+        url: "https://unnameable-lab.github.io/suiryoku/" }
+    ]
   },
   {
     date: "2026-12-06", kind: "art",
