@@ -228,7 +228,7 @@ const KINDS = {
 };
 const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt = d => String(d).replaceAll("-",".");
+const fmt = d => String(d).slice(0,4);
 
 /* 数 */
 const all = items.flatMap(i=>[i,...(i.children||[])]);
@@ -297,9 +297,9 @@ grid.innerHTML = items.map((it,i)=>{
   const n = k=>flat.filter(f=>f.kind===k).length, tot=flat.length, mx=Math.max(...ks.map(n));
   const band = ks.map(k=>`<div data-k="${k}" style="--c:${KINDS[k].color};flex:${n(k)}" title="${KINDS[k].label} ${n(k)}">${n(k)/tot>.09?`<span>${KINDS[k].label} ${n(k)}</span>`:""}</div>`).join("");
   const leg = ks.map(k=>`<span style="--c:${KINDS[k].color}"><i></i>${KINDS[k].label}<b>${n(k)}</b> <span${n(k)<=mx/4?' class="thin"':''}>${Math.round(n(k)/tot*100)}%</span></span>`).join("");
-  const mo = [...new Set(flat.map(f=>String(f.date).slice(0,7)))].sort();
+  const mo = [...new Set(flat.map(f=>String(f.date).slice(0,4)))].sort();
   const mmax = Math.max(...mo.map(m=>flat.filter(f=>String(f.date).startsWith(m)).length));
-  const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${KINDS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m.replace("-",".")}</small></div>`}).join("");
+  const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${KINDS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
   document.getElementById("bal").innerHTML = `<div><h4>種類のバランス（全${tot}層）</h4><div class="band">${band}</div><div class="leg">${leg}</div></div><div><h4>月ごとの積もり方</h4><div class="months">${cols}</div></div>`;
   document.getElementById("bal").addEventListener("click",e=>{const d=e.target.closest(".band div");if(d)setFilter(d.dataset.k)});
 })();
