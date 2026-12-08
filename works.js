@@ -22,7 +22,7 @@ window.ITEMS = [
     date: "2026-12-08", kind: "map",
     title: "地図の澱", sub: "ちずのおり",
     text: "地名、土、川、発電所。地図の底にたまった土地の記憶を、データで一層ずつ掬いあげて確かめる物知りページ。地図シリーズの入口です。",
-    url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "img/chizu.jpg",
+    url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "img/chizu-cover.jpg",
     tags: ["地図", "入口"], note: "",
     children: [
       { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ", thumb: "https://unnameable-lab.github.io/chizu/img/card-iro.webp?v=2",
