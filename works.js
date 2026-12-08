@@ -116,7 +116,7 @@ window.ITEMS = [
     title: "自立式土留めの簡易計算", sub: "Changの方法（鋼矢板・親杭）",
     text: "掘削深さと地層を入れると、自立式の土留め壁の根入れ長・最大曲げモーメント・頭部変位を出す。側圧・曲げモーメント・変位を深さ方向に並べて描き、表はExcelに貼れる。",
     url: "https://unnameable-lab.github.io/dodome/",
-    thumb: "img/dodome.jpg",
+    thumb: "img/dodome-art.jpg",
     tags: ["仮設", "土留め", "ブラウザで動く"]
   },
   {
