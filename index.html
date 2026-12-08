@@ -17,20 +17,20 @@
 <style>
 /* VOICE: 自由研究のノート。静かで、少し誇らしい
    IDEA: つくったものは一層ずつ積もる。トップの絵は堆積の断面（ChatGPTで作成）
-   COLOUR: 泥と水。地図=錆、作品=藍、漫画=墨、研究=砂。背景に水と砂のにじみ
+   COLOUR: 夕方の海。地図=朱、作品=瑠璃、漫画=菫、研究=翠。背景に青緑・橙・桃・瑠璃のにじみ
    TYPE: 題字 Zen Old Mincho、本文 Zen Kaku Gothic New
    LAYOUT: 浮いたナビ → 題字と絵 → 見出しと数字 → 絞り込み → 大きな角丸カード */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f3efe6,#121518);--ink:light-dark(#24211c,#ece7dd);--mute:light-dark(#6e685d,#a09a8e);
+  --bg:light-dark(#f7f4ee,#0f1216);--ink:light-dark(#24211c,#ece7dd);--mute:light-dark(#6e685d,#a09a8e);
   --line:light-dark(rgb(120 100 70/.16),rgb(255 255 255/.09));--card:light-dark(rgb(255 253 248/.78),rgb(30 34 38/.72));
   --glass:light-dark(rgb(255 253 248/.72),rgb(26 30 34/.72));--water:light-dark(#9fc3cf,#2d4a55);
   --shadow:light-dark(0 10px 30px -12px rgb(80 60 30/.22),0 10px 30px -12px rgb(0 0 0/.6));
-  --k-map:#b45a35;--k-art:#2f5d8a;--k-manga:light-dark(#3e342b,#b9ab98);--k-study:#b08a45;--k-about:#5f7a4a;
-  --grad:linear-gradient(100deg,#5f8fa3,#7a5a35 55%,#b45a35)}
+  --k-map:#f0642a;--k-art:#3567e6;--k-manga:#8b4fd8;--k-study:#0fa58c;--k-about:#5f7a4a;
+  --grad:linear-gradient(100deg,#13a6bf,#3567e6 38%,#e8507e 72%,#ff8a2f)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;
-  background-image:radial-gradient(60vw 50vw at 92% -10%,light-dark(rgb(159 195 207/.45),rgb(47 93 138/.18)),transparent 70%),radial-gradient(55vw 45vw at -10% 40%,light-dark(rgb(201 168 106/.25),rgb(180 90 53/.10)),transparent 70%);background-attachment:fixed}
+  background-image:radial-gradient(55vw 45vw at 95% -5%,light-dark(rgb(19 166 191/.38),rgb(19 166 191/.22)),transparent 70%),radial-gradient(50vw 42vw at -8% 35%,light-dark(rgb(255 138 47/.30),rgb(240 100 42/.16)),transparent 70%),radial-gradient(45vw 40vw at 70% 75%,light-dark(rgb(232 80 126/.20),rgb(139 79 216/.18)),transparent 70%),radial-gradient(40vw 36vw at 20% 110%,light-dark(rgb(53 103 230/.22),rgb(53 103 230/.18)),transparent 70%)}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -46,7 +46,7 @@ nav .gh{text-decoration:none;color:#fff;background:var(--grad);padding:7px 16px;
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,8vw,100px) clamp(40px,6vw,80px)}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin:0 0 22px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 3px rgb(19 166 191/.18)}
 h1{font-family:"Zen Old Mincho",serif;font-weight:900;word-break:keep-all;font-size:clamp(36px,5.4vw,70px);line-height:1.14;margin:0;letter-spacing:.03em}
 h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:16px 0 0;font-size:13px;letter-spacing:.22em;color:var(--mute)}
@@ -54,7 +54,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn{text-decoration:none;font-weight:700;font-size:15px;padding:13px 26px;border-radius:999px;border:1px solid var(--line);background:var(--glass);box-shadow:var(--shadow);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.p{background:var(--grad);color:#fff;border-color:transparent}
+.btn.p{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 28px -10px rgb(232 80 126/.55)}
 .count{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
 .count div{display:grid}
 .count b{font-family:"Zen Old Mincho",serif;font-size:36px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -62,7 +62,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 
 /* 絵 */
 .heroimg{margin:0;position:relative}
-.heroimg .frame{border-radius:32px;overflow:hidden;background:#f1ede4;border:6px solid light-dark(rgb(255 253 248/.9),rgb(255 255 255/.06));box-shadow:0 30px 60px -24px rgb(80 60 30/.35)}
+.heroimg .frame{border-radius:32px;overflow:hidden;background:#f1ede4;border:6px solid light-dark(rgb(255 255 255/.95),rgb(255 255 255/.08));box-shadow:0 30px 70px -24px rgb(53 103 230/.35),0 10px 40px -20px rgb(232 80 126/.3)}
 .heroimg img{width:100%;height:auto;display:block}
 .float{position:absolute;font-size:13px;font-weight:700;padding:8px 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);display:inline-flex;align-items:center;gap:7px;animation:bob 6s ease-in-out infinite}
 .float:nth-of-type(2){animation-delay:-2s}.float:nth-of-type(3){animation-delay:-4s}.float:nth-of-type(4){animation-delay:-1s}
@@ -72,7 +72,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 
 /* 見出し */
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.24em;color:var(--k-map);margin:0 0 8px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.24em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;margin:0 0 8px}
 .head h2{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1.2;margin:0}
 .head p{margin:10px 0 0;color:var(--mute);font-size:14.5px}
 .kc{display:flex;gap:22px}
@@ -91,7 +91,8 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 /* カード */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;padding-bottom:80px}
 .card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:28px;padding:12px;display:grid;grid-template-rows:auto 1fr;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;box-shadow:var(--shadow)}
-a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgb(80 60 30/.35)}
+a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px 44px -18px color-mix(in srgb,var(--k) 45%,transparent)}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(160deg,var(--k),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8}
 .card .pic{aspect-ratio:16/10;background:var(--water);position:relative;overflow:hidden;border-radius:18px}
 .card .pic img,.card .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .card:hover .pic img{transform:scale(1.03)}
