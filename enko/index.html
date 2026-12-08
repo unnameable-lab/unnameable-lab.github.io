@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>円弧すべりの簡易計算</title>
+<meta name="description" content="地表面・地層・水位を入れると、円弧すべりの最小安全率の円を探して描く。修正フェレニウス法と簡易ビショップ法。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 骨組み解析と同じ体裁：左に入力、右に断面図と結果。数値は等幅 */
+:root{
+  --bg:#f1f4f4; --surface:#ffffff; --ink:#16242b; --muted:#5a6a72; --line:#d2dadc; --accent:#0b6e8f; --accent-ink:#ffffff;
+  --crit:#c0392b; --water:#2a7fd0; --warn:#a3470a; --warn-bg:#fdf1e3;
+  --sans:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f171b; --surface:#172228; --ink:#e3ebee; --muted:#90a2a9; --line:#2c3b42; --accent:#4fb6d6; --accent-ink:#06222c;
+    --crit:#f0806c; --water:#5aa8f0; --warn:#f0b070; --warn-bg:#33251a; color-scheme:dark}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:12.5px}
+.head-tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{display:grid;grid-template-columns:minmax(340px,470px) minmax(0,1fr);gap:16px;padding:16px 20px 32px}
+@media (max-width:920px){main{grid-template-columns:minmax(0,1fr);padding:12px 16px 24px}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{font-size:13px;font-weight:600;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+.pad{padding:10px 14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 8px;font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px}
+.grid2 input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:4px 6px;font-family:var(--mono);font-size:13px;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:11.5px;color:var(--muted);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+th:first-child,td:first-child{padding-left:14px}
+.in td{font-family:var(--sans)}
+.in td input{width:100%;min-width:52px;border:1px solid transparent;border-radius:3px;background:none;padding:4px 6px;text-align:right;font-family:var(--mono);font-size:13px}
+.in td input:hover{border-color:var(--line)}
+.in td input.txt{text-align:left;font-family:var(--sans);min-width:86px}
+.in td input.line{text-align:left;min-width:200px}
+.del{border:0;color:var(--muted);padding:2px 8px;background:none}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.res{display:flex;flex-wrap:wrap;gap:10px 26px;padding:12px 14px;align-items:baseline}
+.res .big{font-family:var(--mono);font-size:30px;font-weight:500}
+.res .big.ng{color:var(--crit)}
+.res small{color:var(--muted);font-size:12px;display:block}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:8px 12px;margin:10px 14px;font-size:12.5px}
+canvas{display:block;width:100%;height:auto;background:var(--surface);border-radius:0 0 6px 6px;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:3px;margin-right:4px}
+.back{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>円弧すべりの簡易計算</h1><p>修正フェレニウス法・簡易ビショップ法｜単位は kN・m。上が正の座標で入力します</p></div>
+  <div class="head-tools">
+    <select id="sample" aria-label="例題"><option value="">例題を読み込む</option><option value="emb">盛土（2層地盤・水位あり）</option><option value="cut">切土斜面（3層）</option></select>
+    <button id="auto">探索範囲を自動で決める</button>
+    <button class="primary" id="run">計算する</button>
+    <a class="back" href="https://unnameable-lab.github.io/">Unnameable Lab</a>
+  </div>
+</header>
+<main>
+<div class="col">
+  <section><h2>地表面（x y を1行ずつ・左から右へ）</h2><div class="pad"><textarea id="ground"></textarea></div></section>
+  <section><h2>地層</h2>
+    <div class="scroll"><table class="in" id="layers"><thead><tr><th style="text-align:left">名前</th><th>γt</th><th>γsat</th><th>c</th><th>φ°</th><th style="text-align:left">下面の線（x,y x,y …）</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="pad"><button id="addL">地層を足す</button>
+    <p class="note">上の層から順に。一番下の層は下面を空欄にすると、下に無限に続くものとして扱います。γt・γsat は kN/m³、c は kN/m²。</p></div></section>
+  <section><h2>水位線（x y を1行ずつ・なければ空欄）</h2><div class="pad"><textarea id="water" style="min-height:60px"></textarea></div></section>
+  <section><h2>荷重・地震・探索</h2><div class="pad">
+    <div class="grid2">
+      <label class="f">上載荷重 q（kN/m²）<input id="q" value="0"></label>
+      <label class="f">載荷範囲 x 左<input id="qx1" value="0"></label>
+      <label class="f">載荷範囲 x 右<input id="qx2" value="0"></label>
+      <label class="f">設計水平震度 kh<input id="kh" value="0"></label>
+      <label class="f">中心 x 左<input id="cx1"></label>
+      <label class="f">中心 x 右<input id="cx2"></label>
+      <label class="f">中心 y 下<input id="cy1"></label>
+      <label class="f">中心 y 上<input id="cy2"></label>
+      <label class="f">中心の格子数<input id="ng" value="24"></label>
+      <label class="f">円の下端 y 浅<input id="yb2"></label>
+      <label class="f">円の下端 y 深<input id="yb1"></label>
+      <label class="f">半径の刻み数<input id="nr" value="24"></label>
+      <label class="f">分割数（スライス）<input id="ns" value="30"></label>
+      <label class="f">最小のすべり深さ（m）<input id="dmin" value="0.5"></label>
+      <label class="f">計画安全率<input id="fsreq" value="1.20"></label>
+    </div>
+    <p class="note">円は「中心の格子」×「円の下端の高さ」を総当たりで探します。円の下端が地層の下面を切っても構いません。地表面より上の水（河川や湛水）は扱っていません。</p>
+  </div></section>
+</div>
+<div class="col">
+  <section>
+    <h2>結果</h2>
+    <div class="res" id="res"></div>
+    <div id="msg"></div>
+    <canvas id="cv" width="1200" height="640"></canvas>
+    <div class="legend"><span><i style="background:var(--crit)"></i>最小安全率の円</span><span><i style="background:var(--water)"></i>水位線</span><span>点：探索した中心（色が赤いほど安全率が小さい）</span>
+      <label style="margin-left:auto"><select id="meth"><option value="F">修正フェレニウス法</option><option value="B">簡易ビショップ法</option></select></label></div>
+  </section>
+  <section>
+    <h2 style="display:flex;align-items:center;gap:10px">スライスの内訳（最小安全率の円）<button id="copy" style="margin-left:auto">表をコピー（Excel貼付用）</button></h2>
+    <div class="scroll"><table id="tbl"></table></div>
+  </section>
+  <section><h2>計算のしかた</h2><div class="pad" style="font-size:12.5px">
+    <p style="margin:0 0 6px"><b>修正フェレニウス法</b>　Fs ＝ Σ｛c·l ＋ [(W − u·b)cosα − kh·W·sinα] tanφ｝÷ Σ｛W·sinα ＋ kh·W·h／R｝</p>
+    <p style="margin:0 0 6px"><b>簡易ビショップ法</b>　Fs ＝ Σ｛[c·b ＋ (W − u·b) tanφ] ÷ mα｝÷ Σ｛W·sinα ＋ kh·W·h／R｝、mα ＝ cosα ＋ sinα·tanφ／Fs（繰り返し計算）</p>
+    <p style="margin:0">W：スライスの重さ（水位より上は γt、下は γsat）＋上載荷重。u：すべり面での間隙水圧（水位線からの深さ×9.81）。l：すべり面の長さ。h：円の中心からスライス重心までの鉛直距離。すべり面の c・φ は、すべり面がある地層の値を使います。</p>
+    <p class="note">線形の簡易計算です。地盤の定数の決め方、水位の設定、対策工の効果などは扱っていません。設計に使うときは、基準に沿った方法と別のプログラムでも確かめてください。</p>
+  </div></section>
+</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const GW=9.81;
+const SAMPLES={
+  emb:{ground:"-10 0\n10 0\n24.4 8\n34.4 8\n50 8",
+    layers:[["盛土",19,20,10,25,"-10 0, 50 0"],["粘性土",17,17,40,0,"-10 -6, 50 -6"],["砂礫",20,21,0,35,""]],
+    water:"-10 -1\n50 -1",q:10,qx1:24.4,qx2:34.4,kh:0},
+  cut:{ground:"0 0\n12 0\n24 9\n36 18\n56 18",
+    layers:[["表土",17,18,5,25,"0 -1.5, 12 -1.5, 24 7.5, 36 16.5, 56 16.5"],["風化岩",19,20,20,30,"0 -6, 56 6"],["基盤",22,22,100,40,""]],
+    water:"0 -0.5\n24 5\n56 10",q:0,qx1:0,qx2:0,kh:0}
+};
+/* ---- 入力 ---- */
+const pts=s=>s.trim().split(/[\n,;]+/).map(l=>l.trim().split(/\s+/).map(Number)).filter(p=>p.length>=2&&p.every(Number.isFinite)).sort((a,b)=>a[0]-b[0]);
+const lerp=(P,x)=>{if(!P.length)return null;if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const[a,b]=[P[i-1],P[i]];return a[1]+(b[1]-a[1])*(x-a[0])/((b[0]-a[0])||1)}return P[P.length-1][1]};
+function layerRow(r=["",18,19,10,30,""]){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="txt" value="${r[0]}"></td>`+[1,2,3,4].map(i=>`<td><input value="${r[i]}"></td>`).join('')+`<td><input class="line" value="${r[5]}"></td><td><button class="del" aria-label="削除">×</button></td>`;tr.querySelector('.del').onclick=()=>{tr.remove()};$('layers').tBodies[0].appendChild(tr)}
+function readLayers(){return[...$('layers').tBodies[0].rows].map(tr=>{const v=[...tr.querySelectorAll('input')].map(i=>i.value);return{name:v[0],gt:+v[1],gs:+v[2],c:+v[3],phi:+v[4],bot:pts(v[5])}})}
+function load(k){const S=SAMPLES[k];$('ground').value=S.ground;$('water').value=S.water;$('layers').tBodies[0].innerHTML='';S.layers.forEach(layerRow);['q','qx1','qx2','kh'].forEach(i=>$(i).value=S[i]);autoRange();run()}
+function autoRange(){const G=pts($('ground').value);if(G.length<2)return;const xs=G.map(p=>p[0]),ys=G.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),H=Math.max(y1-y0,2),L=x1-x0;
+  // 斜面の範囲（勾配のある区間）を探す
+  let s0=x0,s1=x1;for(let i=1;i<G.length;i++){if(Math.abs(G[i][1]-G[i-1][1])>1e-6){s0=G[i-1][0];break}}for(let i=G.length-1;i>0;i--){if(Math.abs(G[i][1]-G[i-1][1])>1e-6){s1=G[i][0];break}}
+  const mid=(s0+s1)/2,w=Math.max(s1-s0,H);
+  $('cx1').value=(mid-w*1.0).toFixed(1);$('cx2').value=(mid+w*0.6).toFixed(1);$('cy1').value=(y1+H*0.2).toFixed(1);$('cy2').value=(y1+H*2.0).toFixed(1);
+  $('yb2').value=(y0-0.2).toFixed(1);$('yb1').value=(y0-H*0.8).toFixed(1)}
+/* ---- 計算 ---- */
+function slices(o,xc,yc,R){
+  const {G,L,W,ns,q,qx1,qx2}=o;
+  // 円の下側の弧が地表面より下にある区間（最長のもの）
+  const N=240,xa=Math.max(G[0][0],xc-R),xb=Math.min(G[G.length-1][0],xc+R);if(xb-xa<.1)return null;
+  let best=null,cur=null;
+  for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,yb=yc-Math.sqrt(Math.max(0,R*R-(x-xc)**2)),yg=lerp(G,x);const inside=yb<yg-1e-6;
+    if(inside){if(!cur)cur=[x,x];cur[1]=x}else if(cur){if(!best||cur[1]-cur[0]>best[1]-best[0])best=cur;cur=null}}
+  if(cur&&(!best||cur[1]-cur[0]>best[1]-best[0]))best=cur;if(!best)return null;
+  // 端を地表との交点まで詰める
+  const f=x=>yc-Math.sqrt(Math.max(0,R*R-(x-xc)**2))-lerp(G,x);
+  const bis=(a,b)=>{let fa=f(a);for(let k=0;k<40;k++){const m=(a+b)/2,fm=f(m);if((fm<0)===(fa<0)){a=m;fa=fm}else b=m}return (a+b)/2};
+  const step=(xb-xa)/N;let e0=best[0],e1=best[1];if(e0-step>=xa&&f(e0-step)>0)e0=bis(e0-step,e0);if(e1+step<=xb&&f(e1+step)>0)e1=bis(e1,e1+step);
+  if(e1-e0<.3)return null;
+  const b=(e1-e0)/ns,S=[];let maxd=0;
+  for(let i=0;i<ns;i++){
+    const x=e0+b*(i+.5),yb=yc-Math.sqrt(Math.max(0,R*R-(x-xc)**2)),yg=lerp(G,x);if(yg<=yb){S.push(null);continue}
+    maxd=Math.max(maxd,yg-yb);
+    const yw=W.length?lerp(W,x):-Infinity;
+    // 層ごとの重さ：層 j は 上端 top_j(x)＝前の層の下面（最上層は地表）、下端 bot_j(x)
+    let w=0,top=yg,base=null;
+    for(let j=0;j<L.length&&top>yb;j++){const bt=L[j].bot.length?Math.min(top,lerp(L[j].bot,x)):-Infinity;
+      const lo=Math.max(bt,yb),hi=top;if(hi>lo){const dry=Math.max(0,hi-Math.max(lo,yw)),sat=(hi-lo)-dry;w+=L[j].gt*dry+L[j].gs*sat}
+      if(yb>=bt&&base==null)base=L[j];top=Math.max(bt,yb)}
+    if(!base)base=L[L.length-1];
+    const wq=(q>0&&x>=Math.min(qx1,qx2)&&x<=Math.max(qx1,qx2))?q:0;
+    const Wt=(w+wq)*b,u=Math.max(0,yw-yb)*GW,sa=(x-xc)/R,ca=Math.sqrt(Math.max(0,1-sa*sa));
+    const hg=yc-(yb+yg)/2;
+    S.push({x,b,yb,yg,W:Wt,u,sa,ca,l:b/Math.max(ca,.05),c:base.c,phi:base.phi,name:base.name,h:hg});
+  }
+  return {S:S.filter(Boolean),e0,e1,maxd};
+}
+function fs(sl,R,kh,meth){
+  const S=sl.S;let D=0;for(const s of S)D+=s.W*s.sa;const sg=D>=0?1:-1;
+  let Dt=0;for(const s of S)Dt+=s.W*s.sa*sg+kh*s.W*s.h/R;if(Dt<=1e-6)return null;
+  const tp=s=>Math.tan(s.phi*Math.PI/180);
+  let resF=0;for(const s of S){resF+=s.c*s.l+Math.max(0,(s.W-s.u*s.b)*s.ca-kh*s.W*s.sa*sg)*tp(s)}
+  const F=resF/Dt;if(meth==='F')return F;
+  let Fb=F;for(let it=0;it<50;it++){let r=0;for(const s of S){const m=s.ca+s.sa*sg*tp(s)/Fb;r+=(s.c*s.b+Math.max(0,s.W-s.u*s.b)*tp(s))/Math.max(m,.2)}const nf=r/Dt;if(Math.abs(nf-Fb)<1e-5){Fb=nf;break}Fb=nf}
+  return Fb;
+}
+let last=null;
+function run(){
+  const G=pts($('ground').value),L=readLayers(),W=pts($('water').value);const msg=[];
+  if(G.length<2){$('msg').innerHTML='<div class="warn">地表面を2点以上入れてください。</div>';return}
+  if(!L.length){$('msg').innerHTML='<div class="warn">地層を1つ以上入れてください。</div>';return}
+  if(!$('cx1').value)autoRange();
+  const open=L.slice(0,-1).filter(l=>!l.bot.length).map(l=>l.name);if(open.length)msg.push(`「${open.join('・')}」の下面が空欄です。下面を空欄にできるのは一番下の層だけで、それより下の層は計算に使われません。`);
+  const v=id=>parseFloat($(id).value);
+  const o={G,L,W,ns:Math.max(6,Math.min(80,v('ns')|0)),q:v('q')||0,qx1:v('qx1')||0,qx2:v('qx2')||0};
+  const kh=v('kh')||0,meth=$('meth').value,ng=Math.max(4,Math.min(60,v('ng')|0)),nr=Math.max(3,Math.min(60,v('nr')|0)),dmin=v('dmin')||0;
+  const cx1=v('cx1'),cx2=v('cx2'),cy1=v('cy1'),cy2=v('cy2'),yb1=v('yb1'),yb2=v('yb2');
+  let best=null;const grid=[];
+  for(let i=0;i<ng;i++)for(let j=0;j<ng;j++){
+    const xc=cx1+(cx2-cx1)*i/(ng-1),yc=cy1+(cy2-cy1)*j/(ng-1);let gb=null;
+    for(let k=0;k<nr;k++){const ybt=yb2+(yb1-yb2)*k/(nr-1),R=yc-ybt;if(R<=.5)continue;
+      const sl=slices(o,xc,yc,R);if(!sl||sl.maxd<dmin||sl.S.length<3)continue;const F=fs(sl,R,kh,meth);if(F==null||!isFinite(F)||F<=0)continue;
+      if(!gb||F<gb.F)gb={F,xc,yc,R,sl}}
+    if(gb){grid.push(gb);if(!best||gb.F<best.F)best=gb}}
+  if(!best){$('msg').innerHTML='<div class="warn">すべり円が見つかりませんでした。探索範囲（中心・円の下端）を見直してください。</div>';$('res').innerHTML='';draw(o,grid,null);return}
+  // 両方の方法で同じ円の値も出す
+  const FF=fs(best.sl,best.R,kh,'F'),FB=fs(best.sl,best.R,kh,'B');
+  const req=v('fsreq')||1.2;
+  const edge=[best.xc===cx1||best.xc===cx2?'中心のx':'' ,best.yc===cy1||best.yc===cy2?'中心のy':''].filter(Boolean);
+  if(edge.length)msg.push(`最小の円の中心が探索範囲の端（${edge.join('・')}）にあります。範囲を広げると、もっと小さい安全率が見つかるかもしれません。`);
+  $('res').innerHTML=`<div><small>最小安全率（${meth==='F'?'修正フェレニウス法':'簡易ビショップ法'}）</small><span class="big ${best.F<req?'ng':''}">${best.F.toFixed(3)}</span></div>
+   <div><small>判定（計画安全率 ${req.toFixed(2)}）</small><b>${best.F>=req?'満たす':'満たさない'}</b></div>
+   <div><small>同じ円で：フェレニウス／ビショップ</small><span style="font-family:var(--mono)">${FF.toFixed(3)} ／ ${FB.toFixed(3)}</span></div>
+   <div><small>円の中心 (x, y)・半径</small><span style="font-family:var(--mono)">(${best.xc.toFixed(2)}, ${best.yc.toFixed(2)})　R＝${best.R.toFixed(2)} m</span></div>
+   <div><small>探索した円</small><span style="font-family:var(--mono)">${(ng*ng*nr).toLocaleString()}</span></div>`;
+  $('msg').innerHTML=msg.map(m=>`<div class="warn">${m}</div>`).join('');
+  last={o,best,kh};table(best,kh);draw(o,grid,best);
+}
+function table(b,kh){
+  const H=['No','x','幅 b','α°','すべり面の地層','W (kN/m)','u (kN/m²)','l','c','φ°','抵抗（フェレニウス）','滑動'];
+  const sg=b.sl.S.reduce((a,s)=>a+s.W*s.sa,0)>=0?1:-1;
+  const rows=b.sl.S.map((s,i)=>{const tp=Math.tan(s.phi*Math.PI/180),res=s.c*s.l+Math.max(0,(s.W-s.u*s.b)*s.ca-kh*s.W*s.sa*sg)*tp,dr=s.W*s.sa*sg+kh*s.W*s.h/b.R;
+    return [i+1,s.x.toFixed(2),s.b.toFixed(3),(Math.asin(s.sa)*180/Math.PI*sg).toFixed(1),s.name,s.W.toFixed(1),s.u.toFixed(1),s.l.toFixed(3),s.c,s.phi,res.toFixed(1),dr.toFixed(1)]});
+  const sr=rows.reduce((a,r)=>a+ +r[10],0),sd=rows.reduce((a,r)=>a+ +r[11],0);
+  rows.push(['計','','','','','','','','','',sr.toFixed(1),sd.toFixed(1)]);
+  $('tbl').innerHTML='<thead><tr>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('tbl').dataset.tsv=[H,...rows].map(r=>r.join('\t')).join('\n');
+}
+/* ---- 図 ---- */
+function draw(o,grid,best){
+  const cv=$('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,css=getComputedStyle(document.documentElement);
+  const col=n=>css.getPropertyValue(n).trim();ctx.clearRect(0,0,W,H);
+  const G=o.G;let xs=G.map(p=>p[0]),ys=G.map(p=>p[1]);
+  for(const g of grid){xs.push(g.xc);ys.push(g.yc)}if(best){xs.push(best.xc-best.R*.2);ys.push(best.yc-best.R)}
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys,Math.min(...G.map(p=>p[1]))-2),y1=Math.max(...ys);
+  const pad=40,sc=Math.min((W-2*pad)/(x1-x0||1),(H-2*pad)/(y1-y0||1));
+  const X=x=>pad+(x-x0)*sc+((W-2*pad)-(x1-x0)*sc)/2,Y=y=>H-pad-(y-y0)*sc-((H-2*pad)-(y1-y0)*sc)/2;
+  // 地層を塗る
+  const fills=['#c9a86a','#9c7b55','#7f8a8f','#6b5a45','#a39e8a','#5f6e5a'];
+  const xa=G[0][0],xb=G[G.length-1][0],NS=200;
+  const yBottom=y0-5;
+  for(let j=0;j<o.L.length;j++){ctx.beginPath();
+    for(let i=0;i<=NS;i++){const x=xa+(xb-xa)*i/NS;let top=lerp(G,x);for(let k=0;k<j;k++){if(o.L[k].bot.length)top=Math.min(top,lerp(o.L[k].bot,x))}i?ctx.lineTo(X(x),Y(top)):ctx.moveTo(X(x),Y(top))}
+    for(let i=NS;i>=0;i--){const x=xa+(xb-xa)*i/NS;let top=lerp(G,x);for(let k=0;k<=j;k++){if(o.L[k].bot.length)top=Math.min(top,lerp(o.L[k].bot,x));else if(k===j)top=yBottom}ctx.lineTo(X(x),Y(top))}
+    ctx.closePath();ctx.globalAlpha=.55;ctx.fillStyle=fills[j%fills.length];ctx.fill();ctx.globalAlpha=1;
+    // 名前
+    const topAt=x=>{let t=lerp(G,x);for(let k=0;k<j;k++)if(o.L[k].bot.length)t=Math.min(t,lerp(o.L[k].bot,x));return t};
+    const botAt=x=>o.L[j].bot.length?Math.min(topAt(x),lerp(o.L[j].bot,x)):topAt(x)-3;
+    let xm=xa,bt=-1;for(let i=0;i<=40;i++){const x=xa+(xb-xa)*i/40,th=topAt(x)-botAt(x);if(th>bt+.01){bt=th;xm=x}}xm=Math.min(xm,xb-(xb-xa)*.25);
+    let t=topAt(xm);
+    ctx.fillStyle=col('--ink');ctx.font='13px '+col('--sans');ctx.fillText(`${o.L[j].name}  γt${o.L[j].gt} c${o.L[j].c} φ${o.L[j].phi}°`,X(xm)+4,Y(t)+16)}
+  // 地表
+  ctx.beginPath();G.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=col('--ink');ctx.lineWidth=2;ctx.stroke();
+  // 水位
+  if(o.W.length){ctx.beginPath();o.W.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=col('--water');ctx.setLineDash([8,5]);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}
+  // 荷重
+  if(o.q>0&&o.qx2!==o.qx1){const a=Math.min(o.qx1,o.qx2),b=Math.max(o.qx1,o.qx2);ctx.strokeStyle=col('--accent');ctx.lineWidth=1.2;for(let x=a;x<=b+1e-6;x+=(b-a)/8){const yg=lerp(G,x);ctx.beginPath();ctx.moveTo(X(x),Y(yg)-22);ctx.lineTo(X(x),Y(yg)-3);ctx.stroke()}ctx.fillStyle=col('--accent');ctx.fillText(`q=${o.q} kN/m²`,X(a),Y(lerp(G,a))-27)}
+  // 探索した中心
+  if(grid.length){const fmin=Math.min(...grid.map(g=>g.F)),fmax=Math.min(Math.max(...grid.map(g=>g.F)),fmin*2.5);
+    for(const g of grid){const t=Math.min(1,(g.F-fmin)/((fmax-fmin)||1));ctx.fillStyle=`hsl(${t*120},70%,45%)`;ctx.beginPath();ctx.arc(X(g.xc),Y(g.yc),3.2,0,7);ctx.fill()}}
+  // 最小の円
+  if(best){const S=best.sl.S;ctx.strokeStyle=col('--crit');ctx.lineWidth=1;
+    for(const s of S){ctx.beginPath();ctx.moveTo(X(s.x-s.b/2),Y(lerp(G,s.x-s.b/2)));const yb=best.yc-Math.sqrt(Math.max(0,best.R**2-(s.x-s.b/2-best.xc)**2));ctx.lineTo(X(s.x-s.b/2),Y(yb));ctx.globalAlpha=.5;ctx.stroke();ctx.globalAlpha=1}
+    ctx.beginPath();const a0=Math.atan2(best.yc-lerp(G,best.sl.e0)-0,0);let first=true;
+    for(let i=0;i<=120;i++){const x=best.sl.e0+(best.sl.e1-best.sl.e0)*i/120,yb=best.yc-Math.sqrt(Math.max(0,best.R**2-(x-best.xc)**2));first?ctx.moveTo(X(x),Y(yb)):ctx.lineTo(X(x),Y(yb));first=false}
+    ctx.lineWidth=3;ctx.stroke();
+    ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(best.xc),Y(best.yc));ctx.lineTo(X(best.sl.e0),Y(lerp(G,best.sl.e0)));ctx.moveTo(X(best.xc),Y(best.yc));ctx.lineTo(X(best.sl.e1),Y(lerp(G,best.sl.e1)));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=col('--crit');ctx.beginPath();ctx.arc(X(best.xc),Y(best.yc),6,0,7);ctx.fill();
+    ctx.font='bold 15px '+col('--mono');ctx.fillText(`Fs = ${best.F.toFixed(3)}`,X(best.xc)+10,Y(best.yc)-8)}
+}
+/* ---- つなぎ ---- */
+$('sample').onchange=e=>{if(e.target.value)load(e.target.value)};
+$('run').onclick=run;$('auto').onclick=()=>{autoRange();run()};$('meth').onchange=run;
+$('addL').onclick=()=>layerRow();
+$('copy').onclick=async()=>{const t=$('tbl').dataset.tsv;if(!t)return;try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();$('copy').textContent='コピーしました'}setTimeout(()=>$('copy').textContent='表をコピー（Excel貼付用）',1800)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>last&&draw(last.o,[],last.best));
+load('emb');
+})();
+</script>
+</body>
+</html>
