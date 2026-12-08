@@ -3,7 +3,7 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art 作品 / manga 漫画 / study 研究 / about 経歴
+    kind:  "map",                 // map 地図 / art 作品 / manga 漫画 / study 研究
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
@@ -50,20 +50,17 @@ window.ITEMS = [
     tags: ["漫画", "水力", "土木"], note: ""
   },
   {
-    date: "2026-12-04", kind: "about",
-    title: "作品と研究・表現", sub: "Unnameable Lab について",
-    text: "数式とコードで描く作品と、水と砂の研究。これまでにつくったものと、考えてきたことの一覧です。",
-    url: "https://unnameable-lab.github.io/works/", repo: "works",
-    thumb: "https://unnameable-lab.github.io/works/ogp.jpg",
-    tags: ["経歴", "一覧"], note: ""
-  },
-  {
     date: "2026-12-04", kind: "study",
     title: "Berm", sub: "遡上域の砂",
     text: "砂浜の岸沖断面を十数万粒の砂で作り、潮が上下するなかで波が砂を運ぶ様子を見る作品。2009年の海岸工学講演会論文を、波を数値で解いて動かしました。",
     url: "https://unnameable-lab.github.io/unnameable-lab-berm/", repo: "unnameable-lab-berm",
     thumb: "https://unnameable-lab.github.io/unnameable-lab-berm/berm_thumb.png",
-    tags: ["海岸", "漂砂", "WebGPU"], note: ""
+    tags: ["海岸", "漂砂", "WebGPU"], note: "",
+    children: [
+      { no: "元", date: "2009", title: "遡上域の漂砂量（修士研究・査読付き論文）",
+        text: "波崎海岸で2年以上測った波と砂面から、砂村・堀川の定説が遡上域では逆になることを示した",
+        url: "https://unnameable-lab.github.io/works/" }
+    ]
   },
   {
     date: "2026-11-30", kind: "art",
@@ -112,13 +109,5 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/mamore-underpass/", repo: "mamore-underpass",
     thumb: "img/bousai-game.jpg",
     tags: ["ゲーム", "防災", "3D"], note: "市の総合防災訓練の展示ブース用"
-  },
-  {
-    date: "2009", kind: "study",
-    title: "遡上域の漂砂量", sub: "修士研究・査読付き論文",
-    text: "茨城県波崎海岸の観測桟橋で2年以上計測した波と砂面のデータから、波打ち際で砂が岸へ寄るか沖へ逃げるかを調べました。「波形勾配の大きい波が侵食を起こす」という砂村・堀川の定説に対し、遡上域で測るとむしろ逆になることを実測で示しています。",
-    url: "https://unnameable-lab.github.io/works/", repo: "",
-    thumb: "img/thesis.jpg",
-    tags: ["海岸", "漂砂", "波崎"], note: "土木学会論文集B2（海岸工学）Vol.65, 2009。Berm の元になった研究"
   }
 ];
