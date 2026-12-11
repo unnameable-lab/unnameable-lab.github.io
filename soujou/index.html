@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>波の遡上高の簡易計算</title>
-<meta name="description" content="沖の波と海底・護岸の形を入れると、波がどの高さまで駆け上がるかを出す。護岸・堤防は改良仮想勾配法と高田の式、砂浜はStockdonの式。">
+<meta name="description" content="沖の波と海底・護岸の形を入れると、波がどの高さまで駆け上がるかを出す。護岸・堤防は高田の式・豊島らの図・改良仮想勾配法、砂浜はStockdonの式。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ canvas{display:block;width:100%;height:auto;background:var(--surface);border-rad
 </head>
 <body>
 <header>
-  <div><h1>波の遡上高の簡易計算</h1><p>護岸・堤防は改良仮想勾配法と高田の式、砂浜は Stockdon の式｜単位は m・s、高さは静水面から</p></div>
+  <div><h1>波の遡上高の簡易計算</h1><p>護岸・堤防は高田の式・豊島らの図・改良仮想勾配法、砂浜は Stockdon の式｜単位は m・s、高さは静水面から</p></div>
   <div class="head-tools">
     <select id="sample" aria-label="例題"></select>
     <button class="primary" id="run">計算する</button>
@@ -126,10 +126,11 @@ canvas{display:block;width:100%;height:auto;background:var(--surface);border-rad
     <span class="eq">θ &lt; θc：R/H₀′ = (√(π/2θc) + h₀/H)·Ks·(cotθc/cotθ)^(2/3)</span><br>
     <span class="eq">h₀/H = π(Ks·H₀′/L)·coth(2πh/L)·{1 + 3/(4sinh²(2πh/L)) − 1/(4cosh²(2πh/L))}</span><br>
     Ks は微小振幅波の浅水係数、L は水深 h での波長です。</p>
-    <p><b>3. 堤脚が砕波帯の中か陸上（h &lt; h<sub>b</sub>）</b>：改良仮想勾配法（中村・佐々木・山田 1972）。遡上高 R を仮に置き、砕波点から高さ R までの実際の断面の面積 A を求め、同じ面積で高さが R + h<sub>b</sub> の直角三角形の斜辺を仮想勾配とします。<br>
+    <p><b>3. 堤脚が砕波帯の中（0 ≤ h &lt; h<sub>b</sub>）</b>：豊島らの算定図から読みます。図は法勾配 1:1・1:3 と海底勾配 1/20・1/30 の 4 枚で、それぞれ h/L₀ = 0・0.01・0.02・0.03・0.05・0.10 の 6 本の曲線が H₀′/L₀ に対する R/H₀′ を表しています。曲線は 8〜14 か所で読み取り、曲線の上は H₀′/L₀ について対数で、曲線のあいだは h/L₀ について、図のあいだは法勾配の m と海底勾配 tan について直線で補間しています。範囲の外（1:1 より急、1:3 より緩い、1/20 より急、1/30 より緩い）は端の図で読みます。参考に、改良仮想勾配法の値も並べます。</p>
+    <p><b>4. 堤脚が陸上（h &lt; 0）</b>：改良仮想勾配法（中村・佐々木・山田 1972）。遡上高 R を仮に置き、砕波点から高さ R までの実際の断面の面積 A を求め、同じ面積で高さが R + h<sub>b</sub> の直角三角形の斜辺を仮想勾配とします。<br>
     <span class="eq">cot α = 2A / (R + hb)²</span><br>
     この cot α と H₀′/L₀ で、一様勾配斜面の遡上高の図（1 &lt; h/H₀′ &lt; 3）から R/H₀′ を読み、仮に置いた R と一致するまで繰り返します。図は 9 本の曲線（H₀′/L₀ = 0.001〜0.078）を cot α = 0.55〜27.5 の 28 か所で読み取り、対数で補間しています。</p>
-    <p class="note">割り引いて見る点：二つの図は印刷物から読み取った値で、読み取りの誤差が数%あります。改良仮想勾配法は規則波の実験にもとづくため、実際の不規則な波の打ち上げより小さく出る傾向が指摘されています。また、堤脚水深が大きい場合も小さめに出るという報告があります。堤脚が砕波帯の中にあるときは、基準類では豊島らの算定図を使います。ここでは改良仮想勾配法で通していますが、豊島らの図と比べるとかなり小さく出ます（法勾配 1:3・海底 1/20・H₀′/L₀ ≈ 0.02 で、堤脚水深が沖波波長の 1% のとき約 1/3）。越波量・天端の高さを決めるときは、使う基準（海岸保全施設の技術上の基準など）の図と式で確かめてください。</p>
+    <p class="note">割り引いて見る点：三つの図は印刷物（ウェブに載った縮小画像）から読み取った値で、読み取りの誤差が数%あります。豊島らの図は曲線が交差して込み入っており、山の頂上付近は 5% 程度ずれているかもしれません。求め方の切り替わり（h = 0 と h = h<sub>b</sub>）では、別の図・式に移るので値が段差になります（H₀′ = 3 m・T = 10 s・海底 1/30・法勾配 1:3 だと、h<sub>b</sub> の手前の豊島らの図で 8.0 m、すぐ先の高田の式で 11.1 m。h = 0 をまたぐと 0.7 m → 1.2 m）。境目の近くでは両側の値を見比べてください。豊島らの図と改良仮想勾配法は、砕波帯の中では大きく違います（法勾配 1:3・海底 1/20・H₀′/L₀ ≈ 0.02 で、堤脚水深が沖波波長の 1% のとき、改良仮想勾配法は約 1/3）。どれも消波工のない滑らかな斜面の規則波の実験にもとづくので、実際の不規則な波ではこれより高く打ち上がる波もあります。越波量・天端の高さを決めるときは、使う基準（海岸保全施設の技術上の基準など）の図と式で確かめてください。</p>
   </div></section>
   <section id="how-b" hidden><h2>計算のしかた（砂浜）</h2><div class="pad howto" style="font-size:12.5px">
     <p><b>Stockdon ほか（2006）</b>：米国とオランダの 10 か所の砂浜で測った遡上の 2% 超過値 R₂ を、沖波の H₀・L₀ と前浜勾配 β<sub>f</sub> でまとめた式です。</p>
@@ -143,9 +144,10 @@ canvas{display:block;width:100%;height:auto;background:var(--surface);border-rad
   <section class="src"><h2>出典</h2><div class="pad"><ul>
     <li>高田 彰（1970）：波の遡上，越波および反射の関連性について，土木学会論文報告集，182号，pp.19–30.</li>
     <li>中村 充・佐々木泰雄・山田穣二（1972）：複断面における波の打上げ高に関する研究，第19回海岸工学講演会論文集，pp.309–312.</li>
+    <li>豊島らの算定図：堤脚が砕波帯の中にある護岸の打ち上げ高の図（豊島修ほか、1960年代の海岸工学講演会の研究。海岸保全施設の技術上の基準・同解説などに転載）。原論文は確かめられていないため、題名は書いていません。</li>
     <li>合田良実（1970）：砕波指標の整理について，土木学会論文報告集，180号，pp.39–49.</li>
     <li>Stockdon, H.F., Holman, R.A., Howd, P.A., Sallenger, A.H. (2006): Empirical parameterization of setup, swash, and runup, Coastal Engineering, 53(7), pp.573–588.</li>
-    <li>砕波水深の図と一様勾配斜面の遡上高の図は、<a href="https://sites.google.com/view/senmitsu/%E6%B0%B4%E5%B7%A5%E7%B3%BB/6-7-%E6%B3%A2%E3%81%AE%E6%89%93%E3%81%A1%E4%B8%8A%E3%81%92%E9%AB%98">千三つさんが教える土木工学「6.7 波の打ち上げ高」</a>に載っている図から読み取りました。</li>
+    <li>砕波水深の図・一様勾配斜面の遡上高の図・豊島らの算定図は、<a href="https://sites.google.com/view/senmitsu/%E6%B0%B4%E5%B7%A5%E7%B3%BB/6-7-%E6%B3%A2%E3%81%AE%E6%89%93%E3%81%A1%E4%B8%8A%E3%81%92%E9%AB%98">千三つさんが教える土木工学「6.7 波の打ち上げ高」</a>に載っている図から読み取りました。</li>
   </ul></div></section>
 </div>
 </main>
@@ -178,6 +180,33 @@ function uniformR(cot,s){ // 対数で双一次補間。cot は両端の区間�
   const lr=(a,b)=>Math.log(UR[a][b]);
   const a=lr(i,j)*(1-v)+lr(i,j+1)*v,b=lr(i+1,j)*(1-v)+lr(i+1,j+1)*v;
   return Math.exp(a*(1-u)+b*u)}
+/* ---------- 豊島らの算定図（堤脚が砕波帯の中）：[法勾配 1:m, 海底 1/n, [[h/L0, [[H0'/L0, R/H0'],…]],…]] ---------- */
+const TY=[
+[1,20,[[0,[[0.0077,1],[0.0103,0.87],[0.0137,0.75],[0.0182,0.65],[0.0243,0.57],[0.0323,0.5],[0.043,0.45],[0.0572,0.41]]],[0.01,[[0.0063,3.97],[0.0083,2.99],[0.0109,2.29],[0.0144,1.78],[0.0191,1.36],[0.0252,1.07],[0.0333,0.84],[0.044,0.68]]],[0.02,[[0.0075,3.11],[0.0088,3.52],[0.0104,3.99],[0.0123,4.01],[0.0144,3.73],[0.017,3.14],[0.02,2.67],[0.0236,2.25],[0.0278,1.89],[0.0328,1.61],[0.0386,1.37],[0.0455,1.15],[0.0536,0.99],[0.0631,0.86]]],[0.03,[[0.0076,1.81],[0.009,1.97],[0.0107,2.19],[0.0127,2.38],[0.0151,2.66],[0.018,2.98],[0.0213,3.24],[0.0253,3.19],[0.03,2.75],[0.0357,2.3],[0.0423,1.89],[0.0503,1.59],[0.0597,1.34],[0.0708,1.16]]],[0.05,[[0.0065,1.29],[0.0078,1.32],[0.0093,1.37],[0.0112,1.45],[0.0135,1.54],[0.0162,1.65],[0.0195,1.8],[0.0234,1.97],[0.0282,2.14],[0.0339,2.37],[0.0408,2.55],[0.049,2.4],[0.0589,1.97],[0.0708,1.62]]],[0.10,[[0.0083,1.17],[0.0097,1.18],[0.0114,1.21],[0.0134,1.23],[0.0158,1.25],[0.0185,1.28],[0.0218,1.29],[0.0256,1.35],[0.0301,1.39],[0.0353,1.47],[0.0415,1.49],[0.0488,1.59],[0.0574,1.66],[0.0674,1.74]]]]],
+[1,30,[[0,[[0.0068,0.71],[0.0093,0.61],[0.0127,0.53],[0.0173,0.45],[0.0237,0.39],[0.0323,0.34],[0.0442,0.3],[0.0604,0.27]]],[0.01,[[0.0048,4.75],[0.0066,3.61],[0.009,2.64],[0.0123,1.97],[0.0167,1.48],[0.0228,1.13],[0.0311,0.86],[0.0424,0.68]]],[0.02,[[0.0079,3.56],[0.0092,3.95],[0.0106,4.43],[0.0123,4.38],[0.0143,3.48],[0.0166,2.95],[0.0193,2.56],[0.0224,2.2],[0.026,1.92],[0.0301,1.66],[0.035,1.47],[0.0406,1.28],[0.0471,1.12],[0.0546,1.01]]],[0.03,[[0.0089,2.09],[0.0104,2.29],[0.0123,2.51],[0.0145,2.83],[0.017,3.18],[0.02,3.31],[0.0236,3.08],[0.0278,2.61],[0.0327,2.22],[0.0385,1.92],[0.0453,1.63],[0.0534,1.39],[0.0628,1.2],[0.074,1.07]]],[0.05,[[0.0083,1.37],[0.0099,1.45],[0.0119,1.53],[0.0142,1.65],[0.0169,1.79],[0.0203,1.95],[0.0242,2.14],[0.029,2.34],[0.0346,2.54],[0.0414,2.52],[0.0495,2.22],[0.0592,1.83],[0.0708,1.55],[0.0846,1.35]]],[0.10,[[0.0095,1.32],[0.0129,1.36],[0.0176,1.42],[0.0239,1.5],[0.0325,1.57],[0.0442,1.67],[0.0602,1.8],[0.0818,1.95]]]]],
+[3,20,[[0,[[0.0066,0.73],[0.0087,0.61],[0.0116,0.52],[0.0155,0.45],[0.0207,0.4],[0.0276,0.37],[0.0367,0.35],[0.049,0.34]]],[0.01,[[0.0048,5.23],[0.0068,3.82],[0.0097,2.72],[0.0137,1.97],[0.0194,1.43],[0.0275,1.03],[0.039,0.74],[0.0553,0.54]]],[0.02,[[0.0057,3.53],[0.007,4.01],[0.0085,4.26],[0.0104,4.04],[0.0127,3.4],[0.0155,2.76],[0.0189,2.22],[0.0231,1.84],[0.0282,1.48],[0.0345,1.21],[0.0421,1.01],[0.0514,0.83],[0.0627,0.7],[0.0766,0.59]]],[0.03,[[0.0078,2.54],[0.0093,2.79],[0.0112,3.04],[0.0135,3.27],[0.0162,3.25],[0.0194,2.91],[0.0233,2.4],[0.0279,1.98],[0.0335,1.61],[0.0402,1.33],[0.0483,1.11],[0.058,0.92],[0.0696,0.78],[0.0835,0.67]]],[0.05,[[0.0106,2.05],[0.0125,2.2],[0.0148,2.35],[0.0175,2.5],[0.0207,2.62],[0.0244,2.62],[0.0288,2.53],[0.034,2.32],[0.0402,1.95],[0.0475,1.67],[0.0561,1.41],[0.0663,1.17],[0.0784,1.01],[0.0926,0.88]]],[0.10,[[0.0118,1.74],[0.0138,1.76],[0.0162,1.78],[0.019,1.82],[0.0223,1.86],[0.0262,1.91],[0.0307,1.92],[0.036,1.94],[0.0423,1.93],[0.0496,1.88],[0.0583,1.75],[0.0684,1.56],[0.0802,1.31],[0.0942,1.16]]]]],
+[3,30,[[0,[[0.0071,0.71],[0.0095,0.6],[0.0126,0.5],[0.0167,0.42],[0.0222,0.36],[0.0295,0.32],[0.0392,0.29],[0.0521,0.27]]],[0.01,[[0.0048,5.08],[0.0069,3.61],[0.0099,2.54],[0.0141,1.79],[0.0203,1.26],[0.0291,0.89],[0.0417,0.63],[0.0598,0.45]]],[0.02,[[0.006,3.53],[0.0073,3.89],[0.0089,4.33],[0.0108,3.8],[0.0131,3.04],[0.0159,2.48],[0.0194,2.04],[0.0235,1.66],[0.0286,1.37],[0.0348,1.14],[0.0423,0.93],[0.0514,0.78],[0.0625,0.63],[0.076,0.55]]],[0.03,[[0.0079,2.55],[0.0094,2.75],[0.0113,3.05],[0.0135,3.26],[0.0161,3.24],[0.0192,2.66],[0.023,2.22],[0.0275,1.83],[0.0328,1.55],[0.0392,1.29],[0.0469,1.07],[0.056,0.91],[0.0669,0.76],[0.08,0.66]]],[0.05,[[0.0104,2.06],[0.0121,2.19],[0.0142,2.34],[0.0166,2.48],[0.0195,2.57],[0.0228,2.64],[0.0267,2.56],[0.0312,2.33],[0.0365,1.94],[0.0427,1.64],[0.0499,1.34],[0.0584,1.14],[0.0684,0.96],[0.08,0.84]]],[0.10,[[0.0125,1.78],[0.0146,1.81],[0.0169,1.9],[0.0197,1.93],[0.0229,1.99],[0.0266,1.99],[0.0309,2.01],[0.036,1.99],[0.0418,1.86],[0.0486,1.7],[0.0565,1.5],[0.0656,1.33],[0.0763,1.14],[0.0887,1.01]]]]]];
+function curveR(p,s,F){ // 1本の曲線：対数で線形補間、範囲外は端の値
+  if(s<p[0][0]){if(s<p[0][0]*0.999)F.out=true;return p[0][1]}
+  if(s>p.at(-1)[0]){if(s>p.at(-1)[0]*1.001)F.out=true;return p.at(-1)[1]}
+  let i=0;while(i<p.length-2&&s>p[i+1][0])i++;const u=Math.log(s/p[i][0])/Math.log(p[i+1][0]/p[i][0]);
+  return Math.exp(Math.log(p[i][1])*(1-u)+Math.log(p[i+1][1])*u)}
+function chartR(ch,s,hL,F){ // h/L0 の曲線どうしは線形補間
+  let j=0;while(j<ch.length-2&&hL>ch[j+1][0])j++;const a=ch[j],b=ch[j+1],w=Math.min(Math.max((hL-a[0])/(b[0]-a[0]),0),1);
+  const G1={},G2={},ra=curveR(a[1],s,G1),rb=curveR(b[1],s,G2);if((G1.out&&w<1)||(G2.out&&w>0))F.out=true;
+  return ra*(1-w)+rb*w}
+function toyoR(s,hL,m,n,W){
+  let mc=m,tc=1/n;const F={};
+  if(m<1){mc=1;W.add('法勾配が 1:1 より急（または直立）です。豊島らの図は 1:1 と 1:3 しかないので、1:1 の図で読んでいます。')}
+  if(m>3){mc=3;W.add('法勾配が 1:3 より緩いです。豊島らの図は 1:1 と 1:3 しかないので、1:3 の図で読んでいます。')}
+  if(tc>1/20){tc=1/20;W.add('海底勾配が 1/20 より急です。豊島らの図は 1/20 と 1/30 しかないので、1/20 の図で読んでいます。')}
+  if(tc<1/30){tc=1/30;W.add('海底勾配が 1/30 より緩いです。豊島らの図は 1/20 と 1/30 しかないので、1/30 の図で読んでいます。')}
+  if(hL>0.1)W.add('堤脚水深が沖波波長の 10% を超えています。豊島らの図の範囲外なので h/L₀ = 0.10 の曲線で読んでいます。');
+  const at=(mm,nn)=>chartR(TY.find(c=>c[0]===mm&&c[1]===nn)[2],s,Math.min(hL,0.1),F);
+  const wm=(mc-1)/2,wn=(1/20-tc)/(1/20-1/30);
+  const r1=at(1,20)*(1-wn)+at(1,30)*wn,r3=at(3,20)*(1-wn)+at(3,30)*wn;
+  if(F.out)W.add('H₀′/L₀ が豊島らの図の曲線の範囲（多くは 0.006〜0.07 前後）の外にあるため、曲線の端の値を使っています。');
+  return r1*(1-wm)+r3*wm}
 /* ---------- 高田の式 ---------- */
 function thetaC(s){let a=1e-9,b=Math.PI/2;for(let i=0;i<200;i++){const m=(a+b)/2;(Math.sqrt(2*m/Math.PI)*Math.sin(m)**2/Math.PI>s)?b=m:a=m}return (a+b)/2}
 function takada(H0,T,h,th){const L0=G*T*T/(2*Math.PI),{Ks,L,kh}=shoal(T,h),h0H=Math.PI*Ks*H0/L/Math.tanh(kh)*(1+3/(4*Math.sinh(kh)**2)-1/(4*Math.cosh(kh)**2)),tc=thetaC(H0/L0);
@@ -190,7 +219,13 @@ function calcS(H0,T,n,h,m,W){
   if(h>=hb){
     const th=m>0?Math.atan(1/m):Math.PI/2,t=takada(H0,T,h,th);
     return {method:'takada',R:t.r*H0,r:t.r,L0,s,hb,Hb,cot:m,...t}}
-  // 改良仮想勾配法
+  // 改良仮想勾配法（陸上は本計算、砕波帯の中は参考）
+  const V=h<0?W:new Set(),v=virtualR(H0,s,n,h,m,hb,V);
+  if(h<0){if(!v)return null;return {method:'virtual',R:v.R,r:v.R/H0,L0,s,hb,Hb,cot:v.cot,area:v.area,tc:thetaC(s)}}
+  // 豊島らの算定図（0 ≤ h < hb）
+  const hL=h/L0,r=toyoR(s,hL,m,n,W);
+  return {method:'toyo',R:r*H0,r,L0,s,hb,Hb,hL,vR:v?v.R:NaN,cot:v?v.cot:NaN,area:v?v.area:NaN,tc:thetaC(s)}}
+function virtualR(H0,s,n,h,m,hb,W){
   const area=R=>{ if(R<=-h)return (R+hb)**2*n/2;
     return (hb-h)*n*((R+hb)+(R+h))/2+(R+h)**2*m/2};
   const cotv=R=>2*area(R)/(R+hb)**2;
@@ -202,14 +237,13 @@ function calcS(H0,T,n,h,m,W){
   if(c>27.5)W.add(`仮想勾配が 1:${f(c,1)} と、図の範囲（1:0.55〜1:27.5）より緩いため、図の端の傾きで外挿しています（適用範囲はおおむね cot α ≤ 30）。`);
   if(c<0.55)W.add('仮想勾配が図の範囲より急なため、図の端の傾きで外挿しています。');
   if(s<US[0]||s>US.at(-1))W.add('H₀′/L₀ が遡上高の図の範囲（0.001〜0.078）の外にあるため、端の曲線を使っています。');
-  if(h>0)W.add('堤脚が砕波帯の中（水深 0〜h<sub>b</sub>）にあります。この条件では、改良仮想勾配法はかなり小さく出ます。基準類が載せている豊島らの算定図と比べると、堤脚が汀線にあるときで約 0.8 倍、堤脚水深が沖波波長の 1% ほどあると約 1/3 でした。天端高などを決めるときに、この値を使わないでください。');
-  return {method:'virtual',R,r:R/H0,L0,s,hb,Hb,cot:c,area:area(R),tc:thetaC(s)}}
+  return {R,cot:c,area:area(R)}}
 /* ---------- 砂浜 ---------- */
 function calcB(H0,T,n){const L0=G*T*T/(2*Math.PI),b=1/n,q=Math.sqrt(H0*L0),xi=b/Math.sqrt(H0/L0);
   const setup=0.35*b*q,Sinc=0.75*b*q,Sig=0.06*q,R2g=1.1*(setup+Math.sqrt(H0*L0*(0.563*b*b+0.004))/2),R2d=0.043*q;
   return {L0,xi,setup,Sinc,Sig,R2g,R2d,R2:xi<0.3?R2d:R2g,diss:xi<0.3}}
 /* ---------- 画面 ---------- */
-let TAB='s',RES=null,ROWS=[];
+let TAB='s',RES=null,ROWS=[];const MN={takada:'高田の式',virtual:'改良仮想勾配法',toyo:'豊島らの図'};
 const SAMPLES={s:[['', '例題を読み込む'],['gentle','緩傾斜護岸 1:3（堤脚が砕波帯の中）'],['wall','直立護岸（堤脚が砕波帯の中）'],['deep','法勾配 1:3（堤脚水深 5 m）'],['land','陸上の堤防 1:2（法先が水面上 0.5 m）']],
   b:[['', '例題を読み込む'],['flat','遠浅の砂浜（前浜 1/50）'],['mid','ふつうの砂浜（前浜 1/20）'],['steep','急な砂浜（前浜 1/8）']]};
 const SV={gentle:{sH:3,sT:10,sN:30,sh:2,sM:3,sC:6},wall:{sH:3,sT:10,sN:30,sh:1.5,sM:0,sC:''},deep:{sH:2.5,sT:9,sN:20,sh:5,sM:3,sC:''},land:{sH:2,sT:8,sN:20,sh:-0.5,sM:2,sC:''},
@@ -228,13 +262,13 @@ function run(){const W=new Set();
     RES={...r,H0,T,n,h,m,hc};
     const free=isFinite(hc)?hc-r.R:NaN;
     $('res').innerHTML=`<div><small>遡上高 R（静水面から）</small><span class="big">${f(r.R)}</span> m<small>R/H₀′ = ${f(r.r,3)}</small></div>`+
-      `<div><small>求め方</small><span class="mid">${r.method==='takada'?'高田の式':'改良仮想勾配法'}</span><small>${r.method==='takada'?(r.breaking?'法面の上で砕ける（θ &lt; θc）':'砕けずに打ち上がる（θ ≥ θc）'):'波は堤脚より沖で砕ける'}</small></div>`+
+      `<div><small>求め方</small><span class="mid">${MN[r.method]}</span><small>${r.method==='takada'?(r.breaking?'法面の上で砕ける（θ &lt; θc）':'砕けずに打ち上がる（θ ≥ θc）'):r.method==='toyo'?'堤脚が砕波帯の中（h/L₀ = '+f(r.hL,4)+'）':'堤脚が陸上。波は沖で砕ける'}</small></div>`+
       `<div><small>砕波水深 hb・砕波波高 Hb（参考）</small><span class="mid">${f(r.hb)} m・${f(r.Hb)} m</span><small>H₀′/L₀ = ${f(r.s,4)}　L₀ = ${f(r.L0,1)} m</small></div>`+
-      (r.method==='virtual'?`<div><small>仮想勾配</small><span class="mid">1 : ${f(r.cot,2)}</span><small>断面積 A = ${f(r.area,1)} m²</small></div>`:`<div><small>限界傾斜角 θc・法面 θ</small><span class="mid">${f(r.tc*180/Math.PI,1)}°・${f((m>0?Math.atan(1/m):Math.PI/2)*180/Math.PI,1)}°</span><small>Ks ${f(r.Ks,3)}　h₀/H ${f(r.h0H,3)}　L ${f(r.L,1)} m</small></div>`)+
+      (r.method==='toyo'?`<div><small>参考：改良仮想勾配法</small><span class="mid">${f(r.vR)} m</span><small>仮想勾配 1:${f(r.cot,2)}。砕波帯の中では小さく出る</small></div>`:r.method==='virtual'?`<div><small>仮想勾配</small><span class="mid">1 : ${f(r.cot,2)}</span><small>断面積 A = ${f(r.area,1)} m²</small></div>`:`<div><small>限界傾斜角 θc・法面 θ</small><span class="mid">${f(r.tc*180/Math.PI,1)}°・${f((m>0?Math.atan(1/m):Math.PI/2)*180/Math.PI,1)}°</span><small>Ks ${f(r.Ks,3)}　h₀/H ${f(r.h0H,3)}　L ${f(r.L,1)} m</small></div>`)+
       (isFinite(hc)?`<div><small>天端高 − 遡上高</small><span class="big${free<0?' ng':''}">${f(free)}</span> m<small>${free<0?'天端を越えて打ち上がる':'天端より下で止まる'}</small></div>`:'');
-    ROWS=[];for(let t=4;t<=16;t++){const w=new Set(),q=calcS(H0,t,n,h,m,w);ROWS.push({T:t,R:q?q.R:NaN,r:q?q.r:NaN,meth:q?(q.method==='takada'?'高田の式':'改良仮想勾配法'):'—',hb:q?q.hb:NaN,cot:q&&q.method==='virtual'?q.cot:NaN,s:H0/(G*t*t/2/Math.PI)})}
-    $('tbl').innerHTML='<thead><tr><th style="text-align:right">周期 s</th><th>H₀′/L₀</th><th>砕波水深 m</th><th style="text-align:left">求め方</th><th>仮想勾配 1:</th><th>R/H₀′</th><th>遡上高 m</th></tr></thead><tbody>'+
-      ROWS.map(x=>`<tr${Math.abs(x.T-T)<0.5?' class="cur"':''}><td>${x.T}</td><td>${f(x.s,4)}</td><td>${f(x.hb)}</td><td class="t">${x.meth}</td><td>${f(x.cot)}</td><td>${f(x.r,3)}</td><td>${f(x.R)}</td></tr>`).join('')+'</tbody>';
+    ROWS=[];for(let t=4;t<=16;t++){const w=new Set(),q=calcS(H0,t,n,h,m,w);ROWS.push({T:t,R:q?q.R:NaN,r:q?q.r:NaN,meth:q?MN[q.method]:'—',hb:q?q.hb:NaN,cot:q&&q.method!=='takada'?q.cot:NaN,vR:q&&q.method==='toyo'?q.vR:NaN,s:H0/(G*t*t/2/Math.PI)})}
+    $('tbl').innerHTML='<thead><tr><th style="text-align:right">周期 s</th><th>H₀′/L₀</th><th>砕波水深 m</th><th style="text-align:left">求め方</th><th>仮想勾配 1:</th><th>R/H₀′</th><th>遡上高 m</th><th>参考：仮想勾配法 m</th></tr></thead><tbody>'+
+      ROWS.map(x=>`<tr${Math.abs(x.T-T)<0.5?' class="cur"':''}><td>${x.T}</td><td>${f(x.s,4)}</td><td>${f(x.hb)}</td><td class="t">${x.meth}</td><td>${f(x.cot)}</td><td>${f(x.r,3)}</td><td>${f(x.R)}</td><td>${f(x.vR)}</td></tr>`).join('')+'</tbody>';
     $('legend').innerHTML='<span><i style="background:var(--water)"></i>静水面</span><span><i style="background:var(--crit)"></i>遡上高</span><span><i style="background:var(--accent)"></i>仮想勾配</span><span><i style="background:var(--ground-line)"></i>海底・護岸</span>';
   }else{
     const H0=num('bH'),T=num('bT'),n=num('bN'),z=num('bZ')||0;
@@ -281,7 +315,7 @@ function draw(){const c=$('cv').getContext('2d'),W=1200,H=560,R=RES;c.clearRect(
     if(hb>h){c.fillStyle=css('--accent');c.beginPath();c.arc(X(xbp),Z(-hb),7,0,7);c.fill();c.fillStyle=css('--ink');c.textAlign='center';c.fillText('砕波点 hb='+f(hb),X(xbp),Z(-hb)+30)}
     else{c.fillStyle=css('--muted');c.textAlign='left';c.fillText('砕波水深 hb='+f(hb)+'（堤脚より浅い）',X(xs)+6,Z(-hb)+24);c.setLineDash([4,6]);c.strokeStyle=css('--muted');c.beginPath();c.moveTo(X(xs),Z(-hb));c.lineTo(X(Math.max(xbp,xs)),Z(-hb));c.stroke();c.setLineDash([])}
     // 仮想勾配
-    if(R.method==='virtual'){c.strokeStyle=css('--accent');c.setLineDash([10,7]);c.lineWidth=2.5;c.beginPath();c.moveTo(X(xbp),Z(-hb));c.lineTo(X(xbp+R.cot*(Ru+hb)),Z(Ru));c.stroke();c.setLineDash([]);c.fillStyle=css('--accent');c.textAlign='left';c.fillText('仮想勾配 1:'+f(R.cot,1),X(xbp+R.cot*(Ru+hb)*0.45)+8,Z(-hb+(Ru+hb)*0.45)+28)}
+    if(R.method!=='takada'&&isFinite(R.cot)){const Rv=R.method==='toyo'?R.vR:Ru;c.strokeStyle=css('--accent');c.setLineDash([10,7]);c.lineWidth=2.5;c.globalAlpha=R.method==='toyo'?.55:1;c.beginPath();c.moveTo(X(xbp),Z(-hb));c.lineTo(X(xbp+R.cot*(Rv+hb)),Z(Rv));c.stroke();c.setLineDash([]);c.fillStyle=css('--accent');c.textAlign='left';c.fillText((R.method==='toyo'?'参考：仮想勾配 1:':'仮想勾配 1:')+f(R.cot,1)+(R.method==='toyo'?'（R = '+f(Rv)+' m）':''),X(xbp+R.cot*(Rv+hb)*0.45)+8,Z(-hb+(Rv+hb)*0.45)+28);c.globalAlpha=1}
     // 遡上高
     const xr=Ru>-h?(m>0?(Ru+h)*m:0):(Ru+h)*n;
     c.strokeStyle=css('--crit');c.lineWidth=2;c.setLineDash([6,5]);c.beginPath();c.moveTo(X(xs),Z(Ru));c.lineTo(X(xe),Z(Ru));c.stroke();c.setLineDash([]);
@@ -312,7 +346,7 @@ function load(k){const v=SV[k];if(!v)return;for(const[id,val]of Object.entries(v
 $('run').onclick=run;$('sample').onchange=e=>{if(e.target.value)load(e.target.value)};
 $('tab-s').onclick=()=>setTab('s');$('tab-b').onclick=()=>setTab('b');
 document.querySelectorAll('.grid2 input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')run()}));
-$('copy').onclick=async()=>{if(!ROWS.length)return;const t=TAB==='s'?['周期 s\tH0\'/L0\t砕波水深 m\t求め方\t仮想勾配 1:\tR/H0\'\t遡上高 m',...ROWS.map(x=>[x.T,f(x.s,4),f(x.hb),x.meth,f(x.cot),f(x.r,3),f(x.R)].join('\t'))]:['周期 s\tξ0\tセットアップ m\tR2 一般 m\tR2 緩い浜 m\tR2 採用 m\t到達高さ m',...ROWS.map(x=>[x.T,f(x.xi,3),f(x.setup),f(x.R2g),f(x.R2d),f(x.R2),f(RES.z+x.R2)].join('\t'))];
+$('copy').onclick=async()=>{if(!ROWS.length)return;const t=TAB==='s'?['周期 s\tH0\'/L0\t砕波水深 m\t求め方\t仮想勾配 1:\tR/H0\'\t遡上高 m\t参考：仮想勾配法 m',...ROWS.map(x=>[x.T,f(x.s,4),f(x.hb),x.meth,f(x.cot),f(x.r,3),f(x.R),f(x.vR)].join('\t'))]:['周期 s\tξ0\tセットアップ m\tR2 一般 m\tR2 緩い浜 m\tR2 採用 m\t到達高さ m',...ROWS.map(x=>[x.T,f(x.xi,3),f(x.setup),f(x.R2g),f(x.R2d),f(x.R2),f(RES.z+x.R2)].join('\t'))];
   try{await navigator.clipboard.writeText(t.join('\n'));$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='表をコピー（Excel貼付用）',1500)};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>RES&&draw());
 fillSamples();load('deep');
