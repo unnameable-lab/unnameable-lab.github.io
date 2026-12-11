@@ -27,6 +27,14 @@
 */
 window.ITEMS = [
   {
+    date: "2026-12-11", kind: "tool",
+    title: "水力リニューアル 許容工事費シミュレーター", sub: "停止パターンと目標PIRRから上限を逆算",
+    text: "工事年数、渇水期だけ止める年と通年止める年の並び、売電単価を入れると、目標PIRRを満たすためにかけてよい工事費の上限を出す。FIT・FIP・制度外を切り替えられ、通年停止の年数と時期、PIRRと工事年数の感度表も並べる。",
+    url: "https://unnameable-lab.github.io/renewal-capex/", repo: "renewal-capex",
+    thumb: "img/renewal-capex-art.jpg",
+    tags: ["水力", "事業性", "ブラウザで動く"], note: "概略比較用の簡易計算です。借入・物価上昇・市場価格の変動は含めていません"
+  },
+  {
     date: "2026-12-08", kind: "map",
     title: "地図の澱", sub: "ちずのおり",
     text: "地名、土、川、発電所。地図の底にたまった土地の記憶を、データで一層ずつ掬いあげて確かめる物知りページ。地図シリーズの入口です。",
