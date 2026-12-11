@@ -2,14 +2,6 @@
   ここに1件ずつ積んでいきます。新しいものを上に足してください。
 
   {
-    date: "2026-12-11", kind: "art",
-    title: "Semi", sub: "セミロングって、僕のことですか。",
-    text: "約三分で終わる、蝉の羽化のホラー短編。土の中の幼虫が丁寧語の皮肉を言いながら地上へ上がり、夜の幹で羽化し、抜け殻だけが残って話し続ける。画面を叩くと、地中の何かが一つ多く叩き返してくる。音つき。",
-    url: "https://unnameable-lab.github.io/unnameable-lab-semi/", repo: "unnameable-lab-semi",
-    thumb: "img/semi.jpg",
-    tags: ["短編", "音", "触って遊ぶ"]
-  },
-  {
     date:  "2026-12-08",          // できた日（年-月-日）
     kind:  "map",                 // map 地図 / art 作品 / manga 読み物（漫画・文章） / study 研究 / tool 道具
     title: "題名",
@@ -26,6 +18,14 @@
   },
 */
 window.ITEMS = [
+  {
+    date: "2026-12-11", kind: "art",
+    title: "Semi", sub: "セミロングって、僕のことですか。",
+    text: "約三分で終わる、蝉の羽化のホラー短編。土の中の幼虫が丁寧語の皮肉を言いながら地上へ上がり、夜の幹で羽化し、抜け殻だけが残って話し続ける。画面を叩くと、地中の何かが一つ多く叩き返してくる。音つき。",
+    url: "https://unnameable-lab.github.io/unnameable-lab-semi/", repo: "unnameable-lab-semi",
+    thumb: "img/semi.jpg",
+    tags: ["短編", "音", "触って遊ぶ"]
+  },
   {
     date: "2026-12-11", kind: "tool",
     title: "水力リニューアル 許容工事費シミュレーター", sub: "停止パターンと目標PIRRから上限を逆算",
