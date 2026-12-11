@@ -20,6 +20,14 @@
 window.ITEMS = [
   {
     date: "2026-12-11", kind: "art",
+    title: "Solid Universe", sub: "固まる宇宙",
+    text: "流れる光の流体を冷やすと、流れの穏やかな所から結晶が育って凍っていく。渦の強い所ほど最後まで液体で残り、なぞってかき回せば凍るのを遅らせられる。タップで核を置き、固まった後のタップで融かす。",
+    url: "https://unnameable-lab.github.io/unnameable-lab-solid-universe/", repo: "unnameable-lab-solid-universe",
+    thumb: "img/solid-universe.jpg",
+    tags: ["流体", "結晶", "WebGL", "触って遊ぶ"], note: "落合陽一氏「リキッドユニバース」から着想した同人作品（非公式）"
+  },
+  {
+    date: "2026-12-11", kind: "art",
     title: "Semi", sub: "セミロングって、僕のことですか。",
     text: "約三分で終わる、蝉の羽化のホラー短編。土の中の幼虫が丁寧語の皮肉を言いながら地上へ上がり、夜の幹で羽化し、抜け殻だけが残って話し続ける。画面を叩くと、地中の何かが一つ多く叩き返してくる。音つき。",
     url: "https://unnameable-lab.github.io/unnameable-lab-semi/", repo: "unnameable-lab-semi",
