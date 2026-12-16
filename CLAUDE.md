@@ -45,6 +45,7 @@ git -c push.negotiate=true push
 | dengen | 参：日本の発電所マップ（全電源） | /dengen/ |
 | mizu-chimei | 肆：水の地名＋答え合わせ①（標高・1976年土地利用）②（宅地化） | /mizu-chimei/ ・ /kotae/ ・ /takuchi/ |
 | unnameable-lab-semi | 作品 Semi | /unnameable-lab-semi/ |
+| unnameable-lab-suzushiro | 作品 すずしろの花（障子・曲つき。絵は Nano Banana、影と障子は Canvas 2D） | /unnameable-lab-suzushiro/ |
 
 それぞれの README に、データの作り方・出典・数字が書いてある。各リポジトリの CLAUDE.md も参照。
 
