@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無縁塚 ― 解けなかったものを置く場所</title>
+<meta name="description" content="調べても読めなかった字、話せる人がもういなかった話、解けなかったズレ。捨てずに一か所に置いておく塚。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* トップと同じ夜の色。ここだけ彩度を落として、石の灰と苔の緑で組む */
+:root{color-scheme:dark;
+  --bg:#0f1216;--ink:#ece7dd;--mute:#a09a8e;--line:rgb(255 255 255/.09);--card:rgb(30 34 38/.72);
+  --stone:#9aa0a6;--moss:#7d9a6a;--shadow:0 10px 30px -12px rgb(0 0 0/.6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  background-image:radial-gradient(60vw 50vw at 90% -10%,rgb(125 154 106/.14),transparent 70%),radial-gradient(50vw 44vw at -10% 60%,rgb(154 160 166/.10),transparent 70%);background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,5vw,44px) clamp(18px,5vw,32px) 80px}
+a{color:inherit}
+.back{font-size:13px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+header{padding:clamp(36px,9vw,84px) 0 clamp(24px,6vw,48px)}
+.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--stone)}
+h1{font:700 clamp(44px,12vw,84px)/1.15 "Zen Old Mincho",serif;margin:.2em 0 .3em;letter-spacing:.08em}
+.lead{font-size:clamp(17px,4.2vw,21px);line-height:1.8;margin:0;text-wrap:pretty}
+h2{font:700 clamp(21px,5vw,26px)/1.5 "Zen Old Mincho",serif;margin:clamp(48px,10vw,76px) 0 14px;letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:10px;height:10px;border-radius:50% 50% 46% 54%;background:var(--moss);flex:none}
+p{margin:0 0 1em;text-wrap:pretty}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{padding:10px 16px;border-left:2px solid var(--stone);background:rgb(255 255 255/.03)}
+.rules b{font-weight:700}
+.stone{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 10px 10px;padding:clamp(20px,5vw,30px);margin:0 0 20px;box-shadow:var(--shadow)}
+.stone .no{font:700 14px/1 "Zen Old Mincho",serif;color:var(--stone);letter-spacing:.2em}
+.stone h3{font:700 clamp(19px,4.6vw,23px)/1.55 "Zen Old Mincho",serif;margin:10px 0 6px;text-wrap:balance}
+.stone .where{font-size:13px;color:var(--mute);margin:0 0 16px}
+.stone dl{margin:0;display:grid;gap:14px}
+.stone dt{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--moss)}
+.stone dd{margin:2px 0 0}
+.stone .link{display:inline-block;margin-top:16px;font-size:14px;color:var(--mute)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← Unnameable Lab</a>
+
+<header>
+  <div class="eyebrow">UNNAMEABLE LAB ／ 無縁塚</div>
+  <h1>無縁塚</h1>
+  <p class="lead">解けなかったものを、捨てずに置いておく場所です。</p>
+</header>
+
+<h2>由来</h2>
+<p>無縁塚は、弔う縁者のいない人をまとめて葬った塚のことです。寺や墓地の隅に、名前の読めなくなった石が寄せて積んであるのを見かけます。誰のものか分からなくなっても、捨てずに一か所に集めて手を合わせる。そのための場所です。</p>
+<p>調べものにも、同じように行き場のないものが出ます。読めなかった字。話せる人がもういなかった話。どうしても解けなかったズレ。棚に並ぶのは形になったものだけで、こういうものは普通、黙って消えていきます。</p>
+<p>ここは、それをひとまとめに弔う塚です。解けなかったことを、解けなかったと書いて置いておきます。</p>
+
+<h2>置き方</h2>
+<ul class="rules">
+  <li><b>合わなかったこと</b>　何と何が食い違ったか、何が読めなかったか</li>
+  <li><b>どこまで調べたか</b>　やったことと、やっていないこと</li>
+  <li><b>残ったもの</b>　いまも分からないままのこと</li>
+</ul>
+<p style="margin-top:14px">土地にかかわるものは、町の名前を伏せて置きます。</p>
+
+<h2>塚にあるもの</h2>
+
+<article class="stone">
+  <div class="no">壱</div>
+  <h3>観測では砂は沖へ行った。計算では、その理由を作れなかった</h3>
+  <p class="where">茨城県 波崎海岸 ／ 2009年の観測、2026年の計算</p>
+  <dl>
+    <div><dt>合わなかったこと</dt><dd>波崎の観測では、汀線まで上がってくる波がゆっくり大きく揺れるとき（長い周期の波が効いているとき）に砂が沖へさらわれ、小刻みなときに岸へ戻っていました。これを波の計算から組み立て直そうとしましたが、観測と同じ波を浜に作れませんでした。</dd></div>
+    <div><dt>どこまで調べたか</dt><dd>遡上の計算を、放物線の近似から非線形の浅水方程式、さらにブシネスク型へと替えました。沖を約900mまで広げ、不規則な波を入れ、論文の侵食の回と堆積の回の2つで比べています。</dd></div>
+    <div><dt>残ったもの</dt><dd>汀線近くの短い波が観測の2〜8倍に出ます。侵食の回では長い周期の波が観測の半分に届きません。砂の向きは2つの回とも合いましたが、決め手のはずの「遡上域の波の形」では2つの回が分かれませんでした。観測が言ったことを、計算はまだ言えていません。</dd></div>
+  </dl>
+  <a class="link" href="../hazaki-2009/">もとの研究：沖の波では、砂の行き先は分からなかった →</a>
+</article>
+
+<article class="stone">
+  <div class="no">弐</div>
+  <h3>式の継ぎ目で、波の高さが3m跳ねる</h3>
+  <p class="where">波の遡上高の計算 ／ 2026年</p>
+  <dl>
+    <div><dt>合わなかったこと</dt><dd>護岸を波がどこまで駆け上がるかは、護岸の前の水深によって使う図や式が替わります。その境目をまたぐと、同じ波なのに答えが 8.0m から 11.1m に跳びます（沖波 3m・周期 10秒・海底 1/30・法勾配 1:3 の場合）。</dd></div>
+    <div><dt>どこまで調べたか</dt><dd>豊島らの算定図を印刷物の縮小画像から読み取り、高田の式と並べて、境目の両側の値を出しました。読み取りの誤差は数%で、跳びの大きさには届きません。</dd></div>
+    <div><dt>残ったもの</dt><dd>境目のあたりで、本当の波がどちらに近いのか。それと、豊島らの図のもとの論文の題名を、まだ確かめられていません。</dd></div>
+  </dl>
+  <a class="link" href="../soujou/">道具：波の遡上高の簡易計算 →</a>
+</article>
+
+<article class="stone">
+  <div class="no">参</div>
+  <h3>町でいちばん高い山に、地図の上の名前がなかった</h3>
+  <p class="where">東北のある町 ／ 2026年</p>
+  <dl>
+    <div><dt>合わなかったこと</dt><dd>町の地形を模型にするとき、板ごとに目立つ地名を拾って名前を付けました。ところが、模型でいちばん高くなる南西の角の山には、地図の注記に名前が出てきませんでした。</dd></div>
+    <div><dt>どこまで調べたか</dt><dd>見たのは国土地理院の地図の注記だけです。町の記録や、地元の人の呼び方は確かめていません。</dd></div>
+    <div><dt>残ったもの</dt><dd>名前がないのか、地図に載っていないだけなのか。</dd></div>
+  </dl>
+</article>
+
+<footer>
+  ここにあるのは、分からなかったことの記録です。地名や地図から危険を判断しないでください。浸水や土砂の危険は、お住まいの市町村のハザードマップで確かめてください。<br>
+  Unnameable Lab
+</footer>
+</div>
+</body>
+</html>

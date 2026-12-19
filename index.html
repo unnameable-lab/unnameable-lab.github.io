@@ -26,7 +26,7 @@
   --line:light-dark(rgb(120 100 70/.16),rgb(255 255 255/.09));--card:light-dark(rgb(255 253 248/.78),rgb(30 34 38/.72));
   --glass:light-dark(rgb(255 253 248/.72),rgb(26 30 34/.72));--water:light-dark(#9fc3cf,#2d4a55);
   --shadow:light-dark(0 10px 30px -12px rgb(80 60 30/.22),0 10px 30px -12px rgb(0 0 0/.6));
-  --k-map:#f0642a;--k-art:#3567e6;--k-manga:#8b4fd8;--k-study:#0fa58c;--k-tool:#e3a21a;--k-about:#5f7a4a;
+  --k-map:#f0642a;--k-art:#3567e6;--k-manga:#8b4fd8;--k-study:#0fa58c;--k-tool:#e3a21a;--k-about:#5f7a4a;--k-muen:#9aa0a6;
   --grad:linear-gradient(100deg,#13a6bf,#3567e6 38%,#e8507e 72%,#ff8a2f)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -235,7 +235,8 @@ const KINDS = {
   manga: {label:"読み物", color:"var(--k-manga)"},
   study: {label:"研究", color:"var(--k-study)"},
   tool:  {label:"道具", color:"var(--k-tool)"},
-  about: {label:"経歴", color:"var(--k-about)"}
+  about: {label:"経歴", color:"var(--k-about)"},
+  muen:  {label:"無縁塚", color:"var(--k-muen)"}
 };
 const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

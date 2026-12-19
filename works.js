@@ -3,7 +3,7 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art 作品 / manga 読み物（漫画・文章） / study 研究 / tool 道具
+    kind:  "map",                 // map 地図 / art 作品 / manga 読み物（漫画・文章） / study 研究 / tool 道具 / muen 無縁塚
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
@@ -18,6 +18,14 @@
   },
 */
 window.ITEMS = [
+  {
+    date: "2026-12-19", kind: "muen",
+    title: "無縁塚", sub: "解けなかったものを置く場所",
+    text: "調べても読めなかった字、話せる人がもういなかった話、解けなかったズレ。形にならなかったものを、捨てずに一か所に置いておく塚。いまは波崎の砂、式の継ぎ目、名前のない山の三つ。",
+    url: "https://unnameable-lab.github.io/muenzuka/", repo: "",
+    thumb: "img/muenzuka-kari.jpg",
+    tags: ["解けなかったこと", "記録"], note: "土地にかかわるものは町の名前を伏せています"
+  },
   {
     date: "2026-12-16", kind: "art",
     title: "すずしろの花", sub: "障子が、曲で開く",
