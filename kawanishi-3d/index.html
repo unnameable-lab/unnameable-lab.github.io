@@ -26,6 +26,21 @@ select,button{font:inherit;padding:4px 8px;border:1px solid #9aa3af;border-radiu
 #needle{position:absolute;left:0;top:0;width:84px;height:84px}
 #fold{float:right;padding:0 8px}
 body.min #body{display:none}
+#more summary{margin-top:6px;font-size:13px;cursor:pointer;padding:4px 0}
+#ve{height:32px;margin:0;touch-action:none}
+#panel{max-height:calc(100vh - 20px);overflow:auto}
+@media (max-height:500px) and (orientation:landscape){#panel{width:290px}#compass{width:64px;height:64px}#needle{width:64px;height:64px}}
+@media (max-width:760px) and (orientation:portrait){
+ #panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:60vh;overflow:auto;border-radius:12px 12px 0 0;border-width:1px 0 0;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+ #panel h1{font-size:14px;margin:0}
+ #panel label{margin-top:2px}
+ .row{margin-top:4px}
+ .row label{padding:4px 0}
+ #ve{height:40px}
+ #fold{padding:4px 14px}
+ #compass{right:10px;top:10px;width:64px;height:64px}
+ #needle{width:64px;height:64px}
+}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="panel"><button id="fold" title="たたむ">－</button><h1>川西町の地形 3D</h1>
@@ -35,8 +50,10 @@ body.min #body{display:none}
 <div class="row"><button id="top">真上から（北が上）</button><button id="obl">斜めから</button></div>
 <div class="row"><label><input type="checkbox" id="lab" checked> 地名</label><label><input type="checkbox" id="bnd" checked> 町の境</label><label><input type="checkbox" id="col" checked> 標高の色</label><label><input type="checkbox" id="grd" checked> 模型の区画</label></div>
 <div id="info"></div>
+<details id="more"><summary>使い方と出典</summary>
 <div id="hint">回す：ドラッグ／1本指　寄る：ホイール／2本指でつまむ　ずらす：右ドラッグ／2本指で動かす。地形に矢印を合わせる（指で触る）とその場所の標高が出る。赤い矢印と右上の針が北。</div>
 <div id="src">出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（標高タイル：基盤地図情報数値標高モデル 5m・10m）を加工して作成。地名の位置は地理院の地図の注記による。紺の線は地形模型（21枚、1枚は約4.4km四方）の区画。町の境は「国土数値情報（行政区域データ）」（国土交通省、2025年1月1日時点）を加工して作成。作成：<a href="https://unnameable-lab.github.io/">Unnameable Lab</a></div>
+</details>
 </div></div>
 <div id="compass"><svg id="needle" viewBox="-42 -42 84 84"><g id="ng"><polygon points="0,-34 9,4 0,-2 -9,4" fill="#c62828"/><polygon points="0,34 9,4 0,10 -9,4" fill="#9aa3af"/><text x="0" y="-14" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">北</text></g></svg></div>
 <script>/**
@@ -54,7 +71,7 @@ const elev=(r,c)=>H[r*NG+c]/100+190, y1=(r,c)=>(elev(r,c)-H0)*K;
 let EMIN=1e9,EMAX=-1e9;for(let i=0;i<NG*NG;i++){const e=H[i]/100+190;if(e<EMIN)EMIN=e;if(e>EMAX)EMAX=e;}
 const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setClearColor(0xe9ecef);
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,5,6000);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,5,9000);
 scene.add(new THREE.AmbientLight(0xffffff,.5));const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-500,700,-500);scene.add(sun);
 const fill=new THREE.DirectionalLight(0xffffff,.15);fill.position.set(400,300,500);scene.add(fill);
 const terr=new THREE.Group();scene.add(terr);let VE=1;
@@ -88,15 +105,20 @@ const sh=new THREE.Shape();sh.moveTo(0,70);sh.lineTo(26,20);sh.lineTo(9,20);sh.l
 const arrow=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:0xc62828,side:THREE.DoubleSide}));arrow.rotation.x=-Math.PI/2;arrow.position.set(0,0,-HALF-70);scene.add(arrow);
 function word(t,col,x,z,s){const sp=sprite(t,col,92);sp.scale.set(s*4,s,1);sp.position.set(x,8,z);}
 word('北','#c62828',0,-HALF-165,60);word('南','#5a6573',0,HALF+50,40);word('東','#5a6573',HALF+50,0,40);word('西','#5a6573',-HALF-50,0,40);
+let padL=0,padB=0,fit=1,moved=false;
 const O={tx:0,ty:0,tz:0,th:.35,ph:.95,r:2100};
-function place(){O.ph=Math.max(.001,Math.min(1.5,O.ph));O.r=Math.max(80,Math.min(4500,O.r));
+function place(){O.ph=Math.max(.001,Math.min(1.5,O.ph));O.r=Math.max(80,Math.min(5600,O.r));
   camera.position.set(O.tx+O.r*Math.sin(O.ph)*Math.sin(O.th),O.ty+O.r*Math.cos(O.ph),O.tz+O.r*Math.sin(O.ph)*Math.cos(O.th));camera.up.set(0,1,0);
   if(O.ph<.01)camera.up.set(-Math.sin(O.th),0,-Math.cos(O.th));camera.lookAt(O.tx,O.ty,O.tz);draw();}
 function pan(dx,dy){const s=O.r*.0011,rx=Math.cos(O.th),rz=-Math.sin(O.th),fx=-Math.sin(O.th),fz=-Math.cos(O.th);O.tx+=(-dx*rx+dy*fx)*s;O.tz+=(-dx*rz+dy*fz)*s;}
 const ng=document.getElementById('ng'),v0=new THREE.Vector3(),v1=new THREE.Vector3();
 function draw(){renderer.render(scene,camera);v0.set(O.tx,O.ty,O.tz).project(camera);v1.set(O.tx,O.ty,O.tz-60).project(camera);
   const a=Math.atan2((v1.x-v0.x)*camera.aspect,(v1.y-v0.y))*180/Math.PI;if(isFinite(a))ng.setAttribute('transform','rotate('+a.toFixed(1)+')');}
-function resize(){const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();place();}
+function resize(){const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const b=document.getElementById('panel').getBoundingClientRect(),nar=w<=760&&h>=w,open=document.getElementById('more').open;
+  if(nar){if(!open)padB=b.height;padL=0;}else{padL=document.body.classList.contains('min')?0:b.right;padB=0;}
+  const fw=w-padL,fh=h-padB;camera.setViewOffset(w,h,-padL/2,padB/2,w,h);
+  fit=Math.max(1,(w/h)<1.25||nar?1.42*h/fw*0.72:1,h/fh);camera.updateProjectionMatrix();if(!moved)O.r=2100*fit;place();}
 window.addEventListener('resize',resize);
 const info=document.getElementById('info'),rc=new THREE.Raycaster(),m2=new THREE.Vector2();
 const BASEINFO='範囲は東西・南北とも約'+KM.toFixed(0)+'km。標高 '+EMIN.toFixed(0)+'〜'+EMAX.toFixed(0)+'m。格子の細かさは約'+(KM*1000/(NG-1)).toFixed(0)+'m。';
@@ -108,10 +130,10 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,s:e.shiftKey});probe(e.clientX,e.clientY);if(pts.size==2){const p=[...pts.values()];pd=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);pcx=(p[0].x+p[1].x)/2;pcy=(p[0].y+p[1].y)/2;}});
 canvas.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p){probe(e.clientX,e.clientY);return;}const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(pts.size==1){if(p.b==2||p.s)pan(dx,dy);else{O.th-=dx*.006;O.ph-=dy*.006;}}
-  else if(pts.size==2){const q=[...pts.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y),cx=(q[0].x+q[1].x)/2,cy=(q[0].y+q[1].y)/2;if(pd>0)O.r*=pd/d;pan(cx-pcx,cy-pcy);pd=d;pcx=cx;pcy=cy;}
+  else if(pts.size==2){const q=[...pts.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y),cx=(q[0].x+q[1].x)/2,cy=(q[0].y+q[1].y)/2;moved=true;if(pd>0)O.r*=pd/d;pan(cx-pcx,cy-pcy);pd=d;pcx=cx;pcy=cy;}
   place();});
 const up=e=>{pts.delete(e.pointerId);pd=0;};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-canvas.addEventListener('wheel',e=>{e.preventDefault();O.r*=Math.exp(e.deltaY*.0012);place();},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();moved=true;O.r*=Math.exp(e.deltaY*.0012);place();},{passive:false});
 const ve=document.getElementById('ve'),read=document.getElementById('read');
 function upd(){VE=parseFloat(ve.value);terr.scale.y=VE;read.textContent=VE==1?'×1（実際の比率）':'×'+VE+'（高さだけ'+VE+'倍）';
   const showLab=document.getElementById('lab').checked;bnd.visible=document.getElementById('bnd').checked;grd.visible=document.getElementById('grd').checked;
@@ -120,6 +142,7 @@ function upd(){VE=parseFloat(ve.value);terr.scale.y=VE;read.textContent=VE==1?'�
 ve.addEventListener('input',upd);['lab','bnd','col','grd'].forEach(id=>document.getElementById(id).addEventListener('change',upd));
 document.getElementById('top').addEventListener('click',()=>{O.th=0;O.ph=.001;place();});
 document.getElementById('obl').addEventListener('click',()=>{O.th=.35;O.ph=.95;place();});
-document.getElementById('fold').addEventListener('click',()=>{document.body.classList.toggle('min');});
-info.textContent=BASEINFO;resize();upd();
+document.getElementById('fold').addEventListener('click',()=>{document.body.classList.toggle('min');resize();});
+document.getElementById('more').addEventListener('toggle',resize);
+info.textContent=BASEINFO;if(window.innerWidth>760&&window.innerHeight>500)document.getElementById('more').open=true;resize();upd();
 </script></body></html>
