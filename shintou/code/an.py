@@ -3,7 +3,7 @@ from shapely.geometry import shape
 b=pd.read_pickle('basins.pkl')
 # land use
 lu=[]
-for m in ['5339','5239','5238','5236','5237','5235','5135']:
+for m in ['5339','5239','5238','5236','5237','5235','5135','5336','5337']:
     f=glob.glob(f'l03/{m}/**/*.dbf',recursive=True)[0]
     g=gpd.read_file(f.replace('.dbf','.shp'),ignore_geometry=True)
     lu.append(g.iloc[:,:2])
