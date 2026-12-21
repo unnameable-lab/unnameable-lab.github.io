@@ -31,7 +31,7 @@ window.ITEMS = [
     title: "無縁塚", sub: "解けなかったものを置く場所",
     text: "調べても読めなかった字、話せる人がもういなかった話、解けなかったズレ。形にならなかったものを、捨てずに一か所に置いておく塚。いまは波崎の砂、式の継ぎ目、名前のない山の三つ。",
     url: "https://unnameable-lab.github.io/muenzuka/", repo: "",
-    thumb: "img/muenzuka-kari.jpg",
+    thumb: "img/muenzuka.jpg",
     tags: ["解けなかったこと", "記録"], note: "土地にかかわるものは町の名前を伏せています"
   },
   {
