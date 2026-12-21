@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>効く場所は、もう空いていない。空いている場所には、入れる理由がない</title>
-<meta name="claude:search" content="特定都市河川8流域（鶴見川、新川、寝屋川、巴川、境川、猿渡川、引地川）で、浸透型の雨水施設に向く地形の面積を集計し、結論を3点にまとめたページ。地形分類と流域メッシュ、土地利用メッシュを重ねた色分け地図、流域別の帯グラフ、面積の表を一枚で見られる。雨水浸透、流出抑制、治水地形分類図の適地分析。">
+<meta name="claude:search" content="特定都市河川8流域（鶴見川、新川、寝屋川、巴川、境川、猿渡川、引地川）で、浸透型の雨水施設に向く地形の面積を集計し、結論を3点にまとめたページ。縦型の浸透施設のしくみと、働く条件の説明つき。地形分類と流域メッシュ、土地利用メッシュを重ねた色分け地図、流域別の帯グラフ、面積の表を一枚で見られる。雨水浸透、流出抑制、治水地形分類図の適地分析。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,36 @@ h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
 </ol>
 <p class="note">以下は、この3つの根拠です。都市は流出抑制が義務づけられた特定都市河川の8流域、地方は6地域を数えました。</p>
 </header>
+
+<style>
+.mech figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.mech img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block}
+.mech figcaption{font-size:.82rem;color:var(--muted)}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c0);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.verdict h3{margin:0;font-family:var(--disp);font-size:1.15rem;line-height:1.5}
+.verdict ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:44em}
+</style>
+<section class="mech">
+<h2>縦に掘るのは、水が抜ける層まで雨を届けるため</h2>
+<p>浸透型の施設は、雨水を川や下水へ流さず、地面に染みこませて減らします。浅く広く掘る型（浸透ます、浸透トレンチ）と、縦に深く掘る型（浸透井、縦型の浸透管）があります。この調査は、その施設が働く土地を数えたものです。</p>
+<figure>
+<img src="../img/shintou-3.jpg" alt="左に家で埋まった台地、右に田んぼの低地を描いた断面。台地では残った空き地から雨水が地中深くへ染みこみ、低地では地下水が浅くて染みこめず、水が地表に広がっている。" width="1200" height="630">
+<figcaption>左の台地は、粒の粗い層まで水が落ちていく。右の低地は、地面のすぐ下まで地下水が来ていて、入る場所がない。</figcaption>
+</figure>
+<div class="reads">
+<div class="read"><h3>しくみ</h3><p>屋根や舗装に降った雨を集め、縦穴から地中の砂や礫の層に落とします。水は穴の壁と底から周りの土へ抜けていきます。横に広げなくてよいので狭い敷地に置け、地表が水を通しにくい土でも、下の通しやすい層まで届けば働きます。</p></div>
+<div class="read"><h3>働く条件は2つ</h3><p>届く深さに水が抜ける層があること。そして、地下水面がそれより下にあること。地下水が浅いと穴はすぐ水で満ち、大雨のときほど効かなくなります。斜面や擁壁のそば、盛土の上は、染みこませること自体が崩れのもとになるので置けません。</p></div>
+<div class="read"><h3>だから地形を数えた</h3><p>2つの条件がそろうのは、台地・段丘と扇状地です。低地は地下水が浅く、盛土は水を入れられません。そこで地形分類を「適地・条件付き・不適」に塗り分け、流域ごとに面積を数えました。</p></div>
+</div>
+<div class="verdict">
+<h3>縦型の浸透施設にとっての結論</h3>
+<ul>
+<li><b>低地の浸水を、その場で縦に掘って解くことはできません。</b>地下水が浅く、掘っても水の行き先がないためです。</li>
+<li><b>持ち場は、台地の上の狭い敷地です。</b>都市の適地は8割が宅地になっていて、横に広げる浅い型を置く場所がありません。縦に掘れば置ける、という長所が生きるのは、この後付けと建替えの場面です。</li>
+<li><b>地下の層しだいで、数字は上にも下にも動きます。</b>地形分類は地表の区分です。地表が粘土でも下に砂や礫があれば縦型は働き、台地でも地下水が浅ければ働きません。最後は現地の地盤調査と浸透試験で決まります。</li>
+</ul>
+</div>
+</section>
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -174,6 +204,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;font-size:.8rem;color:v
 <li>盛土地・埋立地・干拓地は、もとの地形が台地でも不適とした。丘陵を切土した造成地と、自然堤防・砂州・山麓堆積地形は条件付きとした。</li>
 </ul></div>
 <div><h3>限界</h3><ul>
+<li>地形分類は地表の区分で、地下の層の重なりは見ていません。縦型の施設は地下の層しだいなので、条件付きや不適とした土地の一部は使え、適地の一部は使えません。</li>
 <li>地形だけで見た上限です。地下水位、表層の土質と透水係数、擁壁や斜面からの離れ、設置が禁止される区域は入れていません。入れると面積はさらに減ります。</li>
 <li>流域の線は法定の区域図ではなく概略です。新川は、入鹿池とその上流（約34km²）を外しました。愛知県の流域図に入っていないためで、外した面積は約249km²と、県の公表値（約250km²）に合います。入れて数えると、8流域の適地は25.8%から25.2%になります。</li>
 <li>適地・条件付き・不適の振り分けは作成者の判断です。関東ロームの台地と愛知の洪積台地では水の抜け方が違いますが、同じ「台地・段丘」として数えています。</li>
