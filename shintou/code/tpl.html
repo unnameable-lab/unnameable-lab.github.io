@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨水を地面に逃がせる土地は、流域の4分の1しかなかった</title>
+<meta name="claude:search" content="特定都市河川8流域（鶴見川、新川、寝屋川、巴川、境川、猿渡川、引地川）で、浸透型の雨水施設に向く地形の面積を集計したまとめページ。地形分類と流域メッシュ、土地利用メッシュを重ねた色分け地図、流域別の帯グラフ、面積の表を一枚で見られる。雨水浸透、流出抑制、治水地形分類図の適地分析。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 地図が主役の調査メモ。色は地形の6区分をそのまま使い、アクセントは適地の緑。1カラム、最大幅1080px */
+:root{--bg:#f3f5f2;--panel:#fff;--ink:#1b2928;--muted:#5c6a68;--line:#d2d9d5;--accent:#1f7a4d;
+--c0:#1f7a4d;--c1:#9bb83a;--c2:#d6c44e;--c3:#8fbfe6;--c4:#e39a8c;--c5:#b7bcba;--c6:#e9ecea;
+--disp:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111918;--panel:#19221f;--ink:#e5ebe8;--muted:#98a6a2;--line:#2b3835;--accent:#5cc48d;
+--c0:#4fbf85;--c1:#a9c24f;--c2:#cdbb52;--c3:#4a7da6;--c4:#b3675b;--c5:#59615f;--c6:#222c29}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111918;--panel:#19221f;--ink:#e5ebe8;--muted:#98a6a2;--line:#2b3835;--accent:#5cc48d;
+--c0:#4fbf85;--c1:#a9c24f;--c2:#cdbb52;--c3:#4a7da6;--c4:#b3675b;--c5:#59615f;--c6:#222c29}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:48px}
+h1,h2{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.4}h2{font-size:1.45rem}
+p{margin:0;max-width:40em}.note{color:var(--muted);font-size:.875rem}
+section{display:flex;flex-direction:column;gap:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;border-bottom:2px solid var(--ink);vertical-align:bottom;white-space:normal;line-height:1.4}tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{display:flex;flex-direction:column;gap:14px}
+.kicker{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
+.lead{font-size:1.08rem;max-width:36em}
+</style>
+<header>
+<div class="kicker">特定都市河川8流域の地形集計　2026年12月21日</div>
+<h1>雨水を地面に逃がせる土地は、流域の4分の1しかなかった</h1>
+<p class="lead">浸透型の雨水施設を置ける地形を、8つの流域で数えました。置けるのは流域の4分の1。そのうち、これから開発の規制がかかる土地は流域の4%しか残っていません。</p>
+<p class="note">雨水を地中に逃がす施設（浸透ます、浸透トレンチ、縦型の浸透施設）は、水が抜ける地盤でないと働きません。台地・段丘と扇状地を適地として、流出抑制が義務づけられている特定都市河川の流域に重ねました。</p>
+</header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-family:var(--disp);font-size:2.3rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile.key{border-left:6px solid var(--c0)}
+.tile span{font-size:.85rem;line-height:1.5}.tile small{color:var(--muted);font-size:.78rem}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section aria-label="主な数字">
+<div class="tiles">
+<div class="tile key"><b id="k1"></b><span>地形から見た適地</span><small id="k1s"></small></div>
+<div class="tile"><b id="k2"></b><span>条件付きの土地まで含めた場合</span><small id="k2s"></small></div>
+<div class="tile key"><b id="k3"></b><span>適地のうち、まだ宅地になっていない土地</span><small id="k3s"></small></div>
+<div class="tile"><b id="k4"></b><span>同じく、条件付きまで含めた場合</span><small id="k4s"></small></div>
+</div>
+<p class="note">割合はすべて8流域の合計面積（<span id="ktot"></span> km²）に対するものです。</p>
+</section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden;align-self:flex-start}
+.seg button{font:inherit;font-size:.9rem;padding:8px 14px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.map h3{margin:0;font-size:1rem;line-height:1.4}.map .sub{font-size:.78rem;color:var(--muted)}
+.map .fig{flex:1;display:flex;align-items:center;justify-content:center;min-height:230px}
+.map canvas{max-width:100%;max-height:300px;image-rendering:pixelated}
+.map .pct{font-size:.85rem;font-variant-numeric:tabular-nums}.map .pct b{font-size:1.25rem;color:var(--accent)}
+@media (max-width:900px){.maps{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section>
+<h2>8流域の色分け地図</h2>
+<p>緑が濃い流域ほど浸透型が使えます。低地が広い寝屋川と巴川、盛土の多い鶴見川は緑が少なくなります。</p>
+<div class="seg" role="group" aria-label="地図と帯グラフの表示範囲">
+<button type="button" id="mAll" aria-pressed="true">流域全体</button>
+<button type="button" id="mOpen" aria-pressed="false">まだ宅地になっていない土地だけ</button>
+</div>
+<div class="legend">
+<span><i style="background:var(--c0)"></i>適地（台地・段丘、扇状地）</span>
+<span><i style="background:var(--c1)"></i>条件付き（丘陵の切土造成地）</span>
+<span><i style="background:var(--c2)"></i>条件付き（自然堤防・砂州・山麓）</span>
+<span><i style="background:var(--c3)"></i>不適（低地・谷・水部）</span>
+<span><i style="background:var(--c4)"></i>不適（盛土・埋立・干拓）</span>
+<span><i style="background:var(--c5)"></i>不適（斜面）</span>
+</div>
+<div class="maps" id="maps"></div>
+<p class="note">1マスは約100m四方。縮尺は流域ごとに違います。北が上。</p>
+</section>
+
+<style>
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:11.5em 1fr 9.5em;gap:12px;align-items:center;font-size:.9rem}
+.bar .track{display:flex;height:22px;border-radius:3px;overflow:hidden;background:var(--c6)}
+.bar .track i{display:block;height:100%}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}.bar .v b{color:var(--accent)}
+.bar.sum{padding-top:10px;border-top:1px solid var(--line);font-weight:700}
+@media (max-width:640px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/-1;order:3}}
+</style>
+<section>
+<h2>流域ごとの内訳</h2>
+<p id="barlead"></p>
+<div class="bars" id="bars"></div>
+</section>
+
+<section>
+<h2>表1　流域全体の面積（km²）</h2>
+<div class="scroll"><table id="t1"></table></div>
+</section>
+
+<section>
+<h2>表2　まだ宅地になっていない土地の面積（km²）</h2>
+<p>田、畑、森林、荒地、ゴルフ場に限った面積です。特定都市河川の流域では、こうした土地を1,000m²以上まとめて宅地などに変えるとき、流出を増やさない対策が義務になります。浸透施設が規制への対応として入るのは、この土地の上です。</p>
+<div class="scroll"><table id="t2"></table></div>
+</section>
+
+<style>
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.read{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.read h3{margin:0;font-size:1.02rem;line-height:1.5}.read p{font-size:.92rem}
+@media (max-width:820px){.reads{grid-template-columns:1fr}}
+</style>
+<section>
+<h2>読み取れること</h2>
+<div class="reads">
+<div class="read"><h3>困っている場所では使えない</h3><p id="r1"></p></div>
+<div class="read"><h3>新しい開発向けの残りは薄い</h3><p id="r2"></p></div>
+<div class="read"><h3>鶴見川は盛土で適地が削られている</h3><p id="r3"></p></div>
+</div>
+</section>
+
+<style>
+.method{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.method h3{margin:0 0 6px;font-size:1rem}.method ul{margin:0;padding-left:1.2em;font-size:.9rem}.method li{margin-bottom:6px}
+@media (max-width:820px){.method{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:.8rem;color:var(--muted)}
+</style>
+<section>
+<h2>作り方と、この数字の限界</h2>
+<div class="method">
+<div><h3>作り方</h3><ul>
+<li>対象は、2014年までに指定された都市型の特定都市河川8流域。全国の指定は44水系512河川（2026年10月1日時点）で、ここに入れたのはその一部です。</li>
+<li>流域の範囲は、国土数値情報の流域メッシュ（約100m）を水系名・河川名で抜き出したもの。</li>
+<li>地形は、国土地理院のベクトルタイル「地形分類」（治水地形分類図の更新版と土地条件図を統合したもの）の自然地形と人工地形。1マスにつき4点で判定。</li>
+<li>土地利用は、国土数値情報の土地利用細分メッシュ（2021年）。</li>
+<li>盛土地・埋立地・干拓地は、もとの地形が台地でも不適とした。丘陵を切土した造成地と、自然堤防・砂州・山麓堆積地形は条件付きとした。</li>
+</ul></div>
+<div><h3>限界</h3><ul>
+<li>地形だけで見た上限です。地下水位、表層の土質と透水係数、擁壁や斜面からの離れ、設置が禁止される区域は入れていません。入れると面積はさらに減ります。</li>
+<li>流域の線は法定の区域図ではなく概略です。新川は本川沿いの一部が抜けていて、実際の流域より小さく出ている可能性があります。割合で読んでください。</li>
+<li>適地・条件付き・不適の振り分けは作成者の判断です。関東ロームの台地と愛知の洪積台地では水の抜け方が違いますが、同じ「台地・段丘」として数えています。</li>
+<li>2021年の法改正のあとに指定された流域（大和川、江の川、六角川など）は入れていません。</li>
+</ul></div>
+</div>
+<p class="note">この地図は、雨水を浸透させやすい地形を数えるためのものです。色から浸水の危険を判断しないでください。お住まいの場所の危険は、自治体のハザードマップで確かめてください。</p>
+<p class="note"><a href="shintou-tekichi-8ryuiki.xlsx">集計表（Excel）</a>　<a href="https://github.com/unnameable-lab/unnameable-lab.github.io/tree/main/shintou">集計の手順とスクリプト</a>　<a href="../">Unnameable Lab のトップへ</a></p>
+<footer>出典：国土地理院 ベクトルタイル「地形分類（自然地形）」「地形分類（人工地形）」／国土交通省 国土数値情報「流域メッシュ」「土地利用細分メッシュ」／国土交通省 特定都市河川ポータルサイト。いずれも出典を明示して加工・利用。Unnameable Lab</footer>
+</section>
+
+</main>
+<script>
+const D=__DATA__;
+const NAMES=['適地','条件付き（切土造成地）','条件付き（微高地・山麓）','不適（低地・谷・水部）','不適（盛土・埋立・干拓）','不適（斜面）','データなし'];
+const HEAD=['流域','適地<br>台地・段丘、扇状地','条件付き<br>丘陵の切土造成地','条件付き<br>自然堤防・砂州・山麓','不適<br>低地・谷・水部','不適<br>盛土・埋立・干拓','不適<br>斜面','データなし','計','適地の割合','条件付き込みの割合'];
+const sum=a=>a.reduce((x,y)=>x+y,0), f1=x=>x.toFixed(1), pc=x=>(x*100).toFixed(0)+'%', pc1=x=>(x*100).toFixed(1)+'%';
+const $=id=>document.getElementById(id);
+const TA=[0,1,2,3,4,5,6].map(i=>sum(D.map(b=>b.all[i]))), TO=[0,1,2,3,4,5,6].map(i=>sum(D.map(b=>b.open[i])));
+const TOT=sum(TA);
+let mode='all';
+function decode(b){const g=new Int8Array(b.nx*b.ny);let i=0,n='';for(const ch of b.rle){if(ch>='0'&&ch<='9'){n+=ch;continue}const k=n?+n:1;n='';const v=ch==='.'?-1:ch.charCodeAt(0)-97;g.fill(v,i,i+k);i+=k}return g}
+D.forEach(b=>b.grid=decode(b));
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function rgb(c){const m=c.match(/^#(..)(..)(..)$/);return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[128,128,128]}
+function drawMaps(){
+  const cols=[0,1,2,3,4,5,6].map(i=>rgb(css('--c'+i))), pan=rgb(css('--panel')), dim=rgb(css('--c6'));
+  D.forEach((b,bi)=>{const cv=$('cv'+bi),ctx=cv.getContext('2d'),im=ctx.createImageData(b.nx,b.ny);
+    for(let i=0;i<b.grid.length;i++){const v=b.grid[i];let c;
+      if(v<0)c=pan;else{const k=v%7,open=v>=7;c=(mode==='open'&&!open)?dim:cols[k]}
+      im.data[i*4]=c[0];im.data[i*4+1]=c[1];im.data[i*4+2]=c[2];im.data[i*4+3]=v<0?0:255}
+    ctx.putImageData(im,0,0)});
+}
+function buildMaps(){
+  $('maps').innerHTML=D.map((b,i)=>{const asp=(b.nx*1.25*Math.cos(b.lat*Math.PI/180))/(b.ny*0.8333*110.95/111.32);
+    return `<div class="map"><div><h3>${b.name}</h3><div class="sub">${b.pref}　${b.year}年指定</div></div><div class="fig"><canvas id="cv${i}" width="${b.nx}" height="${b.ny}" style="aspect-ratio:${asp.toFixed(3)};width:${asp>=1?'100%':'auto'};height:${asp>=1?'auto':'280px'}" role="img" aria-label="${b.name}流域の地形区分の色分け地図"></canvas></div><div class="pct" id="pc${i}"></div></div>`}).join('');
+}
+function refresh(){
+  const key=mode==='all'?'all':'open';
+  D.forEach((b,i)=>{const a=b[key],t=sum(b.all);
+    $('pc'+i).innerHTML=mode==='all'?`適地 <b>${pc(a[0]/t)}</b>　条件付き込み ${pc((a[0]+a[1]+a[2])/t)}`:`適地の未開発地 <b>${f1(a[0])} km²</b>（流域の${pc1(a[0]/t)}）`});
+  const rows=D.map(b=>({n:b.name,a:b[key],t:sum(b.all)})).concat([{n:'8流域計',a:mode==='all'?TA:TO,t:TOT,s:1}]);
+  $('bars').innerHTML=rows.map(r=>`<div class="bar${r.s?' sum':''}"><div>${r.n}</div><div class="track" role="img" aria-label="${r.n}の内訳">${[0,1,2,3,4,5].map(i=>`<i style="width:${(r.a[i]/r.t*100).toFixed(2)}%;background:var(--c${i})" title="${NAMES[i]} ${f1(r.a[i])} km²"></i>`).join('')}</div><div class="v"><b>${mode==='all'?pc(r.a[0]/r.t):pc1(r.a[0]/r.t)}</b>／${mode==='all'?pc((r.a[0]+r.a[1]+r.a[2])/r.t):pc1((r.a[0]+r.a[1]+r.a[2])/r.t)}</div></div>`).join('');
+  $('barlead').textContent=mode==='all'?'帯の長さは流域面積に対する割合です。右の数字は、適地の割合／条件付きまで含めた割合。':'宅地・道路などをのぞいた土地だけを、流域面積に対する割合で描いています。帯の右側の空きは、すでに開発された土地です。';
+  drawMaps();
+}
+function table(id,key,T){
+  const body=D.map(b=>({n:b.name,a:b[key]})).concat([{n:'8流域計',a:T,s:1}]).map(r=>{const t=sum(r.a);
+    return `<tr${r.s?' class="sum"':''}><td>${r.n}</td>${r.a.map(x=>`<td>${f1(x)}</td>`).join('')}<td>${f1(t)}</td><td>${t?pc1(r.a[0]/t):'-'}</td><td>${t?pc1((r.a[0]+r.a[1]+r.a[2])/t):'-'}</td></tr>`}).join('');
+  $(id).innerHTML=`<thead><tr>${HEAD.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
+}
+function texts(){
+  const c3=TA[0]+TA[1]+TA[2], o3=TO[0]+TO[1]+TO[2];
+  $('k1').textContent=pc(TA[0]/TOT);$('k1s').textContent=f1(TA[0])+' km²';
+  $('k2').textContent=pc(c3/TOT);$('k2s').textContent=f1(c3)+' km²';
+  $('k3').textContent=pc1(TO[0]/TOT);$('k3s').textContent=f1(TO[0])+' km²';
+  $('k4').textContent=pc1(o3/TOT);$('k4s').textContent=f1(o3)+' km²';
+  $('ktot').textContent=TOT.toFixed(0).replace(/\B(?=(\d{3})+$)/g,',');
+  const by=n=>D.find(b=>b.name===n), sh=(b,i)=>b.all[i]/sum(b.all);
+  const ne=by('寝屋川'),to=by('巴川'),ts=by('鶴見川'),sa=by('猿渡川'),hi=by('引地川');
+  $('r1').textContent=`低地が広い寝屋川は適地が${pc(sh(ne,0))}、巴川は${pc(sh(to,0))}。台地に乗る猿渡川（${pc(sh(sa,0))}）や引地川（${pc(sh(hi,0))}）とは大きな差があります。浸透は上流の台地で入れて、下流の低地を助ける対策です。`;
+  $('r2').textContent=`適地${f1(TA[0])} km²のうち${f1(TA[0]-TO[0])} km²は、すでに宅地や道路になっています。開発の許可にともなって入る余地は${f1(TO[0])} km²。面積で見れば、既存の宅地への後付けと建替えのほうが大きな市場です。`;
+  $('r3').textContent=`鶴見川は流域の${pc(sh(ts,4))}が盛土地で、適地は${pc(sh(ts,0))}にとどまります。丘陵を切って谷を埋めた造成地なので、切土の側（${pc(sh(ts,1))}）だけが条件付きで使える形です。`;
+}
+buildMaps();table('t1','all',TA);table('t2','open',TO);texts();refresh();
+for(const [id,m] of [['mAll','all'],['mOpen','open']])$(id).addEventListener('click',()=>{mode=m;$('mAll').setAttribute('aria-pressed',m==='all');$('mOpen').setAttribute('aria-pressed',m==='open');refresh()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawMaps);
+new MutationObserver(drawMaps).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+</body>
+</html>
