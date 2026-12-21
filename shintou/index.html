@@ -54,9 +54,12 @@ h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
 </header>
 
 <style>
-.mech figure{margin:0;display:flex;flex-direction:column;gap:6px}
-.mech img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block}
-.mech figcaption{font-size:.82rem;color:var(--muted)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block}
+figcaption{font-size:.82rem;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1.35fr;gap:24px;align-items:center}
+.pair h3{margin:0 0 6px;font-size:1.08rem}.pair p{font-size:.95rem}
+@media (max-width:820px){.pair{grid-template-columns:1fr}}
 .verdict{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c0);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .verdict h3{margin:0;font-family:var(--disp);font-size:1.15rem;line-height:1.5}
 .verdict ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:44em}
@@ -64,14 +67,17 @@ h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
 <section class="mech">
 <h2>縦に掘るのは、水が抜ける層まで雨を届けるため</h2>
 <p>浸透型の施設は、雨水を川や下水へ流さず、地面に染みこませて減らします。浅く広く掘る型（浸透ます、浸透トレンチ）と、縦に深く掘る型（浸透井、縦型の浸透管）があります。この調査は、その施設が働く土地を数えたものです。</p>
-<figure>
-<img src="../img/shintou-3.jpg" alt="左に家で埋まった台地、右に田んぼの低地を描いた断面。台地では残った空き地から雨水が地中深くへ染みこみ、低地では地下水が浅くて染みこめず、水が地表に広がっている。" width="1200" height="630">
-<figcaption>左の台地は、粒の粗い層まで水が落ちていく。右の低地は、地面のすぐ下まで地下水が来ていて、入る場所がない。</figcaption>
-</figure>
-<div class="reads">
-<div class="read"><h3>しくみ</h3><p>屋根や舗装に降った雨を集め、縦穴から地中の砂や礫の層に落とします。水は穴の壁と底から周りの土へ抜けていきます。横に広げなくてよいので狭い敷地に置け、地表が水を通しにくい土でも、下の通しやすい層まで届けば働きます。</p></div>
-<div class="read"><h3>働く条件は2つ</h3><p>届く深さに水が抜ける層があること。そして、地下水面がそれより下にあること。地下水が浅いと穴はすぐ水で満ち、大雨のときほど効かなくなります。斜面や擁壁のそば、盛土の上は、染みこませること自体が崩れのもとになるので置けません。</p></div>
-<div class="read"><h3>だから地形を数えた</h3><p>2つの条件がそろうのは、台地・段丘と扇状地です。低地は地下水が浅く、盛土は水を入れられません。そこで地形分類を「適地・条件付き・不適」に塗り分け、流域ごとに面積を数えました。</p></div>
+<div class="pair">
+<div><h3>しくみ</h3><p>屋根や舗装に降った雨を集め、縦穴から地中の砂や礫の層に落とします。水は穴の壁と底から周りの土へ抜けていきます。横に広げなくてよいので狭い敷地に置け、地表が水を通しにくい土でも、下の通しやすい層まで届けば働きます。</p></div>
+<figure><img src="zu-shikumi.jpg" alt="家の雨どいから升に集めた雨水が、砕石を詰めた縦穴を通り、水を通しにくい層を突き抜けて、下の礫の層で周りへ広がっていく断面図。" width="1200" height="630" loading="lazy"><figcaption>灰青の層は水を通しにくい土。縦穴はそこを突き抜け、下の礫の層で水が周りへ広がる。</figcaption></figure>
+</div>
+<div class="pair">
+<div><h3>働く条件は2つ</h3><p>届く深さに水が抜ける層があること。そして、地下水面がそれより下にあること。地下水が浅いと穴はすぐ水で満ち、大雨のときほど効かなくなります。斜面や擁壁のそば、盛土の上は、染みこませること自体が崩れのもとになるので置けません。</p></div>
+<figure><img src="zu-fumuki.jpg" alt="縦穴を向かない場所に置いた3つの断面図。左は地下水が浅い低地で穴が水で満ちている。中央は擁壁の裏に水がたまり壁がふくらんでいる。右は斜面の中を水が流れ、下で土が崩れている。" width="1200" height="630" loading="lazy"><figcaption>左：地下水が浅く、穴が水で満ちる。中：擁壁の裏に水がたまり、壁を押す。右：斜面の中を水が走り、下で崩れる。</figcaption></figure>
+</div>
+<div class="pair">
+<div><h3>だから地形を数えた</h3><p>2つの条件がそろうのは、台地・段丘と扇状地です。低地は地下水が浅く、盛土は水を入れられません。そこで地形分類を「適地・条件付き・不適」に塗り分け、流域ごとに面積を数えました。</p></div>
+<figure><img src="../img/shintou-3.jpg" alt="左に家で埋まった台地、右に田んぼの低地を描いた断面。台地では残った空き地から雨水が地中深くへ染みこみ、低地では地下水が浅くて染みこめず、水が地表に広がっている。" width="1200" height="630" loading="lazy"><figcaption>左の台地は、粒の粗い層まで水が落ちていく。右の低地は、地面のすぐ下まで地下水が来ていて、入る場所がない。</figcaption></figure>
 </div>
 <div class="verdict">
 <h3>縦型の浸透施設にとっての結論</h3>
@@ -177,6 +183,7 @@ h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
 <section>
 <h2>地方は、置ける土地が残っているのに、置く理由がない</h2>
 <p>同じ数え方を、治水で指定された地方の4流域と、扇状地・台地の上にある2つの町に当てました。地方は山が大きく、地形分類のデータがない範囲も広いので、ここでは平地（斜面とデータなしを除いた面積）に対する割合で比べます。</p>
+<figure class="wide"><img src="zu-toshi-chihou.jpg" alt="よく似た台地の断面を左右に並べた図。左の都市の台地は家で埋まり、すき間に縦穴が2本あって水が染みこんでいる。右の地方の台地は田畑と林が広がり縦穴はなく、雨が台地の端から流れ落ちている。" width="1200" height="630" loading="lazy"><figcaption>左：都市の台地。家で埋まり、すき間に縦に掘るしかない。右：地方の台地。土地は空いているが縦穴はなく、雨は端から流れ落ちる。</figcaption></figure>
 <div class="scroll"><table id="rural"><thead><tr><th>地域</th><th>切り方</th><th>平地（km²）</th><th>適地（km²）</th><th>適地の割合</th><th>条件付き込み</th><th>適地のうち未開発（km²）</th><th>未開発の割合</th><th>データなしの割合</th></tr></thead><tbody><tr><td>六角川（佐賀）</td><td>流域（2023年指定）</td><td>144</td><td>20.9</td><td>15%</td><td>28%</td><td>10.8</td><td>52%</td><td>9%</td></tr><tr><td>一宮川（千葉）</td><td>流域（2023年指定）</td><td>120</td><td>17.8</td><td>15%</td><td>39%</td><td>10.4</td><td>58%</td><td>7%</td></tr><tr><td>吉田川（宮城）</td><td>流域（2023年指定）</td><td>116</td><td>29.0</td><td>25%</td><td>37%</td><td>19.9</td><td>69%</td><td>11%</td></tr><tr><td>大和川（奈良県域）</td><td>流域（2021年指定）</td><td>374</td><td>122.6</td><td>33%</td><td>50%</td><td>53.2</td><td>43%</td><td>31%</td></tr><tr><td>熊本の7市町村</td><td>7市町村</td><td>363</td><td>149.8</td><td>41%</td><td>51%</td><td>56.9</td><td>38%</td><td>36%</td></tr><tr><td>山形盆地の東縁3市</td><td>3市</td><td>228</td><td>98.8</td><td>43%</td><td>50%</td><td>47.6</td><td>48%</td><td>63%</td></tr><tr class="sum"><td>参考：都市8流域</td><td>8流域の計</td><td>1192</td><td>364.5</td><td>31%</td><td>51%</td><td>64.9</td><td>18%</td><td>1%</td></tr></tbody></table></div>
 <div class="reads">
 <div class="read"><h3>治水で指定された流域は、都市より向かない</h3><p>六角川と一宮川は適地が平地の15%で、都市8流域の半分です。低平地の水害で指定された流域なので、浸透は主役になりません。大和川だけは盆地の縁の扇状地が効いて、都市並みです。</p></div>
