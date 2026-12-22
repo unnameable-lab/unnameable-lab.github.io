@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "等流計算", sub: "マニング式（矩形・台形・円形）",
     text: "断面・粗度係数・勾配を入れると、水深から流量、または流量から等流水深を出す。流速・径深・フルード数・限界水深と、断面図・H-Q曲線つき。水深別の一覧はExcelに貼れる形でコピーできます。",
     url: "https://unnameable-lab.github.io/touryu/", repo: "",
-    thumb: "",
+    thumb: "img/touryu-art.jpg",
     tags: ["河川", "水理", "ブラウザで動く"]
   },
   {
