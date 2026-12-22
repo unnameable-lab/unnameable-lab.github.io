@@ -36,7 +36,22 @@ details ul{margin:6px 0;padding-left:18px}
 details p{margin:6px 0 0}
 details a{color:var(--water)}
 #ctl{max-height:calc(100% - 20px);overflow:auto}
-#out{left:10px;bottom:24px;width:min(340px,calc(100% - 20px));padding:10px 12px;display:none}
+#out{left:10px;bottom:24px;width:min(340px,calc(100% - 20px));padding:10px 12px;display:none;max-height:62%;overflow:auto}
+#list{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+#list h2{font-size:12px;margin:0 0 4px;color:var(--sub);font-weight:600;letter-spacing:.08em}
+#items{list-style:none;margin:0;padding:0}
+#items li{display:flex;gap:6px;align-items:center;margin-top:4px}
+#items input{flex:1;font-size:14px;padding:3px 6px}
+#items .a{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+#items button{padding:2px 0;width:30px;flex:none}
+#items button.minus{background:#fff;color:var(--ink)}
+#total{margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+#lwarn{margin-top:4px;font-size:12px;color:var(--warn)}
+#addhint{font-size:12px;color:var(--sub)}
+#fold{float:right;padding:0 10px;line-height:26px}
+#out.folded>:not(.big):not(#fold):not(#list){display:none}
+#out.folded #list{margin-top:4px;border-top:0;padding-top:0}
+#out.folded #list>:not(#total){display:none}
 #status{font-size:12px;color:var(--sub);min-height:18px;margin-top:6px}
 #status.err{color:var(--basin)}
 .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -75,6 +90,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
     <ul>
       <li>標高は国土地理院の10mメッシュ。山地の谷では実用になるが、平地・扇状地・市街地では流域界が当てにならない。</li>
       <li>用水路・導水トンネル・暗渠・排水機場による水の行き来は地形に出ないので、入っていない。</li>
+      <li>導水や流域変更は「足し引きの一覧」で手で合わせる。流域どうしの重なりは、出口が相手の流域に入っているかどうかだけで見ている。</li>
       <li>出口は近くの谷筋へ寄せている。合流点のそばでは本川側へ寄ることがあるので、赤い点の位置と青い谷筋を見て確かめる。</li>
       <li>浸水や土砂災害の危険はこの図から判断しない。ハザードマップで確かめる。</li>
     </ul>
@@ -83,6 +99,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 </div>
 
 <div id="out" class="card">
+  <button id="fold" class="ghost" aria-expanded="true" aria-label="結果をたたむ">－</button>
   <div class="big"><span id="area">–</span><small>km²</small></div>
   <dl>
     <dt>平均標高</dt><dd id="mean">–</dd>
@@ -92,6 +109,16 @@ dd{margin:0;font-variant-numeric:tabular-nums}
     <dt>標高データ</dt><dd id="res">–</dd>
   </dl>
   <div id="note"></div>
+  <div class="row">
+    <button id="add">足し引きの一覧へ</button>
+    <span id="addhint">別の流域を足す・上流を引くときに</span>
+  </div>
+  <div id="list" hidden>
+    <h2>足し引き（＋で足す／−で引く）</h2>
+    <ul id="items"></ul>
+    <div id="total"></div>
+    <div id="lwarn"></div>
+  </div>
   <div class="row">
     <button id="kml" class="ghost">KML</button>
     <button id="gj" class="ghost">GeoJSON</button>
@@ -389,8 +416,9 @@ const RK = (() => {
   const map = L.map('map', { zoomControl: false, layers: [base['標準地図']] }).setView([36.25, 137.64], 11);
   L.control.zoom({ position: 'topright' }).addTo(map);
   const streamLayer = L.layerGroup().addTo(map);
+  const listLayer = L.layerGroup().addTo(map);
   const resultLayer = L.layerGroup().addTo(map);
-  L.control.layers(base, { '谷筋（集水 0.1 km² 以上）': streamLayer, '流域': resultLayer }, { position: 'topright', collapsed: true }).addTo(map);
+  L.control.layers(base, { '谷筋（集水 0.1 km² 以上）': streamLayer, '流域': resultLayer, '足し引きの一覧': listLayer }, { position: 'topright', collapsed: true }).addTo(map);
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
   // ── 標高タイルの読み込み（一度読んだものは使い回す）──
@@ -419,9 +447,14 @@ const RK = (() => {
     const radius = +$('snap').value;
     $('go').disabled = true;
     try {
+      let carry = null; // 一段粗くするとき、直前の格子と同じ範囲から始める
       for (let z = Z_MAX; z >= Z_MIN; z--) {
         const [gx, gy] = RK.lonLatToPixel(lon, lat, z);
         let tx0 = Math.floor(gx / T) - 1, ty0 = Math.floor(gy / T) - 1, nx = 3, ny = 3, done = null;
+        if (carry) {
+          tx0 = Math.min(tx0, carry.tx0 >> 1); ty0 = Math.min(ty0, carry.ty0 >> 1);
+          nx = Math.max(3, ((carry.tx0 + carry.nx + 1) >> 1) - tx0); ny = Math.max(3, ((carry.ty0 + carry.ny + 1) >> 1) - ty0);
+        }
         while (nx * ny <= MAX_TILES) {
           setStatus(`標高データを読み込み中（ズーム${z}・${nx * ny}枚）`);
           const g = RK.makeGrid(z, tx0, ty0, nx, ny);
@@ -445,6 +478,7 @@ const RK = (() => {
         }
         if (my !== job) return;
         if (done) { show(lat, lon, z, radius, done); return; }
+        carry = { tx0, ty0, nx, ny };
       }
       throw new Error('流域が大きすぎて計算範囲に収まりませんでした');
     } catch (e) {
@@ -487,11 +521,12 @@ const RK = (() => {
     $('res').textContent = `ズーム${z}（1セル 約${fmt(cell, 1)} m）`;
     const notes = [];
     if (km2 < 0.05) notes.push('流域がごく小さく出ています。指定地点が谷筋から外れている可能性があります。吸着範囲を広げるか、青い谷筋の上をタップしてみてください。');
-    if (z < Z_MAX) notes.push('流域が大きいため、標高データを一段粗くして計算しています。');
+    if (z < Z_MAX) notes.push('流域が大きいため、標高データを粗くして計算しています（約10 m → 約' + Math.round(cell) + ' m）。');
     $('note').textContent = notes.join(' '); $('note').style.display = notes.length ? 'block' : 'none';
     $('out').style.display = 'block';
     setStatus('');
     last = { g, lat, lon, slat, slon, z, radius, km2, r, polys, moved, cell };
+    $('add').disabled = false;
     $('coord').value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
     try { history.replaceState(null, '', `?p=${lat.toFixed(6)},${lon.toFixed(6)}&r=${radius}`); } catch (e) {}
   }
@@ -502,31 +537,111 @@ const RK = (() => {
     a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
   }
-  const stem = () => `ryuiki_${last.slat.toFixed(4)}_${last.slon.toFixed(4)}`;
   const r6 = v => +v.toFixed(6);
-  function props() {
-    return { area_km2: +last.km2.toFixed(4), mean_elev_m: Math.round(last.r.meanElev), max_elev_m: Math.round(last.r.maxElev), outlet_elev_m: Math.round(last.r.minElev),
-      outlet_lat: r6(last.slat), outlet_lon: r6(last.slon), input_lat: r6(last.lat), input_lon: r6(last.lon), snap_m: last.radius, dem: `地理院標高タイル dem_png z${last.z}` };
-  }
+  const snapOf = x => ({ name: x.name || '流域', sign: x.sign || 1, km2: x.km2, lat: x.lat, lon: x.lon, slat: x.slat, slon: x.slon, z: x.z, radius: x.radius,
+    meanElev: x.r ? x.r.meanElev : x.meanElev, maxElev: x.r ? x.r.maxElev : x.maxElev, minElev: x.r ? x.r.minElev : x.minElev, polys: x.polys });
+  // 書き出す対象：一覧があれば一覧、なければ今の結果
+  const targets = () => items.length ? items : [snapOf(last)];
+  const total = () => items.reduce((t, x) => t + x.sign * x.km2, 0);
+  const stem = () => { const t = targets()[0]; return `ryuiki_${t.slat.toFixed(4)}_${t.slon.toFixed(4)}` + (items.length > 1 ? `_x${items.length}` : ''); };
+  const props = x => ({ name: x.name, sign: x.sign > 0 ? '+' : '-', area_km2: +x.km2.toFixed(4), mean_elev_m: Math.round(x.meanElev), max_elev_m: Math.round(x.maxElev), outlet_elev_m: Math.round(x.minElev),
+    outlet_lat: r6(x.slat), outlet_lon: r6(x.slon), input_lat: r6(x.lat), input_lon: r6(x.lon), snap_m: x.radius, dem: `地理院標高タイル dem_png z${x.z}` });
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   $('gj').onclick = () => {
-    const coords = last.polys.map(p => p.map(ring => ring.map(c => [r6(c[0]), r6(c[1])])));
-    save(stem() + '.geojson', JSON.stringify({ type: 'FeatureCollection', features: [
-      { type: 'Feature', properties: props(), geometry: coords.length === 1 ? { type: 'Polygon', coordinates: coords[0] } : { type: 'MultiPolygon', coordinates: coords } },
-      { type: 'Feature', properties: { name: '出口' }, geometry: { type: 'Point', coordinates: [r6(last.slon), r6(last.slat)] } } ] }), 'application/geo+json');
+    const fs = [];
+    for (const x of targets()) {
+      const coords = x.polys.map(p => p.map(ring => ring.map(c => [r6(c[0]), r6(c[1])])));
+      fs.push({ type: 'Feature', properties: props(x), geometry: coords.length === 1 ? { type: 'Polygon', coordinates: coords[0] } : { type: 'MultiPolygon', coordinates: coords } });
+      fs.push({ type: 'Feature', properties: { name: x.name + ' 出口' }, geometry: { type: 'Point', coordinates: [r6(x.slon), r6(x.slat)] } });
+    }
+    const fc = { type: 'FeatureCollection', features: fs };
+    if (items.length) fc.total_area_km2 = +total().toFixed(4);
+    save(stem() + '.geojson', JSON.stringify(fc), 'application/geo+json');
   };
   $('kml').onclick = () => {
     const ring = r => r.map(c => `${r6(c[0])},${r6(c[1])},0`).join(' ');
-    const pg = last.polys.map(p => `<Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(p[0])}</coordinates></LinearRing></outerBoundaryIs>${p.slice(1).map(h => `<innerBoundaryIs><LinearRing><coordinates>${ring(h)}</coordinates></LinearRing></innerBoundaryIs>`).join('')}</Polygon>`).join('');
+    const pm = x => {
+      const pg = x.polys.map(p => `<Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(p[0])}</coordinates></LinearRing></outerBoundaryIs>${p.slice(1).map(h => `<innerBoundaryIs><LinearRing><coordinates>${ring(h)}</coordinates></LinearRing></innerBoundaryIs>`).join('')}</Polygon>`).join('');
+      const head = `${x.sign > 0 ? '' : '（引く）'}${esc(x.name)} ${x.km2.toFixed(2)} km2`;
+      return `<Placemark><name>${head}</name><description>平均標高 ${Math.round(x.meanElev)} m／最高 ${Math.round(x.maxElev)} m／地理院標高タイル z${x.z}</description><styleUrl>#${x.sign > 0 ? 'b' : 'm'}</styleUrl><MultiGeometry>${pg}</MultiGeometry></Placemark>
+<Placemark><name>${esc(x.name)} 出口</name><Point><coordinates>${r6(x.slon)},${r6(x.slat)},0</coordinates></Point></Placemark>`;
+    };
+    const title = items.length ? `流域 合計 ${total().toFixed(2)} km2` : `流域 ${last.km2.toFixed(2)} km2`;
     save(stem() + '.kml', `<?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>流域 ${last.km2.toFixed(2)} km2</name>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${title}</name>
 <Style id="b"><LineStyle><color>ff5b49d1</color><width>2</width></LineStyle><PolyStyle><color>405b49d1</color></PolyStyle></Style>
-<Placemark><name>流域 ${last.km2.toFixed(2)} km2</name><description>平均標高 ${Math.round(last.r.meanElev)} m／最高 ${Math.round(last.r.maxElev)} m／地理院標高タイル z${last.z}</description><styleUrl>#b</styleUrl><MultiGeometry>${pg}</MultiGeometry></Placemark>
-<Placemark><name>出口</name><Point><coordinates>${r6(last.slon)},${r6(last.slat)},0</coordinates></Point></Placemark>
+<Style id="m"><LineStyle><color>ff2c2416</color><width>2</width></LineStyle><PolyStyle><color>602c2416</color></PolyStyle></Style>
+${targets().map(pm).join('\n')}
 </Document></kml>`, 'application/vnd.google-earth.kml+xml');
   };
   $('cp').onclick = async () => {
-    const t = `流域面積 ${last.km2.toFixed(2)} km²／平均標高 ${Math.round(last.r.meanElev)} m／最高 ${Math.round(last.r.maxElev)} m／出口 ${last.slat.toFixed(6)}, ${last.slon.toFixed(6)}（標高 ${Math.round(last.r.minElev)} m）／地理院標高タイル z${last.z}`;
+    const one = x => `${x.sign > 0 ? '' : '−'}${x.name} ${x.km2.toFixed(2)} km²（平均標高 ${Math.round(x.meanElev)} m／最高 ${Math.round(x.maxElev)} m／出口 ${x.slat.toFixed(6)}, ${x.slon.toFixed(6)}・標高 ${Math.round(x.minElev)} m／地理院標高タイル z${x.z}）`;
+    const t = items.length ? items.map(one).join('\n') + `\n合計 ${total().toFixed(2)} km²` : one(snapOf(last)).replace(/^流域 /, '流域面積 ');
     try { await navigator.clipboard.writeText(t); setStatus('コピーしました'); } catch (e) { setStatus(t); }
+  };
+
+  // ── 足し引きの一覧 ──
+  const items = [];
+  let seq = 0;
+  // 点が多角形群（[外周, 穴...] の配列）の内側か（偶奇則）
+  function inside(lon, lat, polys) {
+    let c = false;
+    for (const p of polys) for (const R of p)
+      for (let i = 0, j = R.length - 1; i < R.length; j = i++)
+        if ((R[i][1] > lat) !== (R[j][1] > lat) && lon < (R[j][0] - R[i][0]) * (lat - R[i][1]) / (R[j][1] - R[i][1]) + R[i][0]) c = !c;
+    return c;
+  }
+  function drawItem(x) {
+    if (x.layer) listLayer.removeLayer(x.layer);
+    const plus = x.sign > 0;
+    x.layer = L.layerGroup([
+      L.polygon(x.polys.map(p => p.map(ring => ring.map(c => [c[1], c[0]]))), plus
+        ? { color: '#2c7a4b', weight: 2, fillColor: '#2c7a4b', fillOpacity: .15 }
+        : { color: '#16242c', weight: 2, dashArray: '6 4', fillColor: '#16242c', fillOpacity: .35 }).bindTooltip(() => `${x.sign > 0 ? '＋' : '−'} ${x.name}　${x.km2.toFixed(2)} km²`, { sticky: true }),
+      L.circleMarker([x.slat, x.slon], { radius: 5, color: '#fff', weight: 2, fillColor: plus ? '#2c7a4b' : '#16242c', fillOpacity: 1 })
+    ]).addTo(listLayer);
+  }
+  function renderList() {
+    const ul = $('items'); ul.textContent = '';
+    for (const x of items) {
+      const li = document.createElement('li');
+      const sg = document.createElement('button');
+      sg.textContent = x.sign > 0 ? '＋' : '−'; sg.className = x.sign > 0 ? '' : 'minus';
+      sg.setAttribute('aria-label', x.name + (x.sign > 0 ? '：足している。押すと引く' : '：引いている。押すと足す'));
+      sg.onclick = () => { x.sign = -x.sign; drawItem(x); renderList(); };
+      const nm = document.createElement('input'); nm.type = 'text'; nm.value = x.name; nm.setAttribute('aria-label', '名前');
+      nm.onchange = () => { x.name = nm.value.trim() || x.name; renderList(); };
+      const ar = document.createElement('span'); ar.className = 'a'; ar.textContent = x.km2.toFixed(2) + ' km²';
+      const del = document.createElement('button'); del.textContent = '×'; del.className = 'ghost'; del.setAttribute('aria-label', x.name + ' を一覧から外す');
+      del.onclick = () => { listLayer.removeLayer(x.layer); items.splice(items.indexOf(x), 1); renderList(); };
+      li.append(sg, nm, ar, del); ul.append(li);
+    }
+    $('list').hidden = !items.length;
+    $('total').textContent = `合計 ${total().toFixed(2)} km²`;
+    // 重なりの見張り：同じ標高データから切った流域どうしは「入れ子」か「別々」のどちらかなので、
+    // 出口が相手の流域に入っているかどうかで判定できる
+    const w = [];
+    for (const x of items) {
+      const inP = items.filter(y => y !== x && y.sign > 0 && inside(x.slon, x.slat, y.polys));
+      const inM = items.filter(y => y !== x && y.sign < 0 && inside(x.slon, x.slat, y.polys));
+      if (x.sign > 0 && inP.length) w.push(`「${x.name}」は「${inP[0].name}」の流域に含まれるので、二重に数えています。`);
+      if (x.sign < 0 && !inP.length) w.push(`「${x.name}」は、足している流域のどれにも含まれていません。`);
+      if (x.sign < 0 && inM.length) w.push(`「${x.name}」は「${inM[0].name}」に含まれるので、二重に引いています。`);
+    }
+    if (total() < 0) w.push('合計がマイナスです。');
+    $('lwarn').textContent = w.join(' ');
+  }
+  $('fold').onclick = () => {
+    const f = $('out').classList.toggle('folded');
+    $('fold').textContent = f ? '＋' : '－'; $('fold').setAttribute('aria-expanded', String(!f)); $('fold').setAttribute('aria-label', f ? '結果をひらく' : '結果をたたむ');
+  };
+  $('add').onclick = () => {
+    if (!last) return;
+    const x = snapOf(last); x.name = '流域' + (++seq);
+    // 既に足してある流域の内側なら「上流を引く」とみなして最初からマイナスにする
+    if (items.some(y => y.sign > 0 && inside(x.slon, x.slat, y.polys))) x.sign = -1;
+    items.push(x); drawItem(x); resultLayer.clearLayers(); renderList();
+    $('add').disabled = true;
   };
 
   // ── 入力 ──
