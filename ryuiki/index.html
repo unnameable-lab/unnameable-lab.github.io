@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流域面積</title>
+<meta name="description" content="地図をタップした地点を出口にして、上流の流域界と流域面積を国土地理院の標高タイルから計算する。平均標高・最高標高つき、KML・GeoJSONで書き出せる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="流域面積">
+<meta property="og:description" content="地図をタップした地点を出口にして、上流の流域界と面積を標高データから計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/ryuiki/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/ryuiki-art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#16242c;--sub:#5d6f79;--line:#d5dde1;--paper:#fbfcfc;--water:#0b6fa4;--basin:#d1495b;--warn:#9a5b00}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--ink);font-size:14px;line-height:1.5}
+#map{position:absolute;inset:0;background:#e8edef}
+.card{position:absolute;z-index:1000;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(22,36,44,.18)}
+#ctl{top:10px;left:10px;width:min(340px,calc(100% - 70px));padding:10px 12px}
+#ctl h1{font-size:15px;margin:0 0 6px;letter-spacing:.08em}
+#ctl p{margin:0 0 8px;color:var(--sub);font-size:12px}
+.row{display:flex;gap:6px;align-items:center;margin-top:6px}
+.row label{font-size:12px;color:var(--sub);white-space:nowrap}
+input[type=text],select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);min-width:0}
+input[type=text]{flex:1}
+button{font:inherit;padding:6px 12px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--water);outline-offset:1px}
+details{margin-top:6px;font-size:12px;color:var(--sub)}
+summary{cursor:pointer}
+details ul{margin:6px 0;padding-left:18px}
+details p{margin:6px 0 0}
+details a{color:var(--water)}
+#ctl{max-height:calc(100% - 20px);overflow:auto}
+#out{left:10px;bottom:24px;width:min(340px,calc(100% - 20px));padding:10px 12px;display:none}
+#status{font-size:12px;color:var(--sub);min-height:18px;margin-top:6px}
+#status.err{color:var(--basin)}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:14px;font-weight:400;margin-left:4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:13px}
+dt{color:var(--sub)}
+dd{margin:0;font-variant-numeric:tabular-nums}
+#note{margin-top:8px;font-size:12px;color:var(--warn);display:none}
+.leaflet-container{font:inherit}
+@media (max-width:520px){#out{bottom:20px}.big{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="ctl" class="card">
+  <h1>流域面積</h1>
+  <p>地図をタップした地点を出口にして、上流の流域を標高データから切り出します。</p>
+  <div class="row">
+    <input id="coord" type="text" inputmode="text" placeholder="緯度, 経度（例 36.2489, 137.6385）" aria-label="緯度と経度">
+    <button id="go">計算</button>
+  </div>
+  <div class="row">
+    <label for="snap">谷筋への吸着範囲</label>
+    <select id="snap">
+      <option value="0">なし</option>
+      <option value="25">25 m</option>
+      <option value="50" selected>50 m</option>
+      <option value="100">100 m</option>
+      <option value="200">200 m</option>
+    </select>
+  </div>
+  <div id="status" role="status"></div>
+  <details>
+    <summary>割り引いて見る点</summary>
+    <ul>
+      <li>標高は国土地理院の10mメッシュ。山地の谷では実用になるが、平地・扇状地・市街地では流域界が当てにならない。</li>
+      <li>用水路・導水トンネル・暗渠・排水機場による水の行き来は地形に出ないので、入っていない。</li>
+      <li>出口は近くの谷筋へ寄せている。合流点のそばでは本川側へ寄ることがあるので、赤い点の位置と青い谷筋を見て確かめる。</li>
+      <li>浸水や土砂災害の危険はこの図から判断しない。ハザードマップで確かめる。</li>
+    </ul>
+    <p>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（標高タイル：基盤地図情報数値標高モデル）を加工して計算。作成：<a href="https://unnameable-lab.github.io/">Unnameable Lab</a></p>
+  </details>
+</div>
+
+<div id="out" class="card">
+  <div class="big"><span id="area">–</span><small>km²</small></div>
+  <dl>
+    <dt>平均標高</dt><dd id="mean">–</dd>
+    <dt>最高標高</dt><dd id="max">–</dd>
+    <dt>出口の標高</dt><dd id="min">–</dd>
+    <dt>出口（吸着後）</dt><dd id="pt">–</dd>
+    <dt>標高データ</dt><dd id="res">–</dd>
+  </dl>
+  <div id="note"></div>
+  <div class="row">
+    <button id="kml" class="ghost">KML</button>
+    <button id="gj" class="ghost">GeoJSON</button>
+    <button id="cp" class="ghost">結果をコピー</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// 流域面積ツールの計算部分（画面に依存しない）
+// 座標系：地理院タイル（Webメルカトル）のピクセル格子。1セル＝標高タイルの1画素。
+const RK = (() => {
+  const A = 6378137.0;                 // GRS80 長半径
+  const E2 = 0.00669438002290;         // GRS80 離心率の2乗
+  const TILE = 256;
+  // 8方向：0=東 1=南東 2=南 3=南西 4=西 5=北西 6=北 7=北東（yは下向き）
+  const DX = [1, 1, 0, -1, -1, -1, 0, 1];
+  const DY = [0, 1, 1, 1, 0, -1, -1, -1];
+  const DIST = [1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2];
+
+  // 経緯度 → ズームzでの全体ピクセル座標
+  function lonLatToPixel(lon, lat, z) {
+    const n = TILE * Math.pow(2, z);
+    const x = (lon + 180) / 360 * n;
+    const s = Math.sin(lat * Math.PI / 180);
+    const y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n;
+    return [x, y];
+  }
+  function pixelToLonLat(x, y, z) {
+    const n = TILE * Math.pow(2, z);
+    const lon = x / n * 360 - 180;
+    const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
+    return [lon, lat];
+  }
+  // 緯度latでの1セルの実面積（m2）。メルカトルの縮尺と楕円体の補正を入れる
+  function cellArea(lat, z) {
+    const res = 2 * Math.PI * A / (TILE * Math.pow(2, z));
+    const p = lat * Math.PI / 180, c = Math.cos(p), s2 = Math.sin(p) ** 2;
+    const w = 1 - E2 * s2;
+    return res * res * c * c * (1 - E2) / (w * w);
+  }
+  // 標高タイル（PNG）のRGBA画素列を格子へ書き込む。無効値はNaN
+  function putTile(grid, rgba, tx, ty) {
+    const ox = (tx - grid.tx0) * TILE, oy = (ty - grid.ty0) * TILE;
+    for (let j = 0; j < TILE; j++) {
+      let o = (oy + j) * grid.w + ox, p = j * TILE * 4;
+      for (let i = 0; i < TILE; i++, p += 4, o++) {
+        const v = rgba[p] * 65536 + rgba[p + 1] * 256 + rgba[p + 2];
+        grid.elev[o] = v === 8388608 ? NaN : (v < 8388608 ? v : v - 16777216) * 0.01;
+      }
+    }
+  }
+  function makeGrid(z, tx0, ty0, nx, ny) {
+    const w = nx * TILE, h = ny * TILE;
+    const elev = new Float32Array(w * h).fill(NaN);
+    return { z, tx0, ty0, nx, ny, w, h, elev };
+  }
+
+  // 窪地を埋めながら全セルに流下方向を与える（Priority-Flood）。
+  // 外周と無効値（海など）を出口として低い順に内側へ広げ、広げた順番を記録する。
+  // 流下方向は「自分より先に処理された隣接セルのうち最急勾配のもの」。
+  // 窪地や平坦地では広げてきた元のセルへ流す。順番が必ず減るので循環しない。
+  function analyze(grid) {
+    const { w, h, elev } = grid, n = w * h;
+    const rank = new Int32Array(n).fill(-1);
+    const order = new Int32Array(n);
+    const dir = new Int8Array(n).fill(-1);
+    // 二分ヒープ。キー＝(水位cm)×2^25＋投入順。同じ水位は先入れ先出し
+    let cap = 1 << 16, hk = new Float64Array(cap), hi = new Int32Array(cap), hn = 0, seq = 0;
+    const SH = 33554432, OFF = 100000; // 標高−1000mまで許容
+    function push(levelCm, idx) {
+      if (hn === cap) {
+        cap *= 2;
+        const k2 = new Float64Array(cap); k2.set(hk); hk = k2;
+        const i2 = new Int32Array(cap); i2.set(hi); hi = i2;
+      }
+      const key = (levelCm + OFF) * SH + (seq++ % SH);
+      let c = hn++;
+      while (c > 0) {
+        const p = (c - 1) >> 1;
+        if (hk[p] <= key) break;
+        hk[c] = hk[p]; hi[c] = hi[p]; c = p;
+      }
+      hk[c] = key; hi[c] = idx;
+    }
+    const queued = new Uint8Array(n);
+    let valid = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (elev[i] !== elev[i]) { queued[i] = 2; continue; }
+      valid++;
+      let seed = x === 0 || y === 0 || x === w - 1 || y === h - 1;
+      if (!seed) for (let d = 0; d < 8; d++) {
+        const j = i + DY[d] * w + DX[d];
+        if (elev[j] !== elev[j]) { seed = true; break; }
+      }
+      if (seed) { queued[i] = 1; push(Math.round(elev[i] * 100), i); }
+    }
+    let cnt = 0;
+    while (hn > 0) {
+      // 最小要素を取り出す
+      const key = hk[0], c = hi[0];
+      hn--;
+      if (hn > 0) {
+        const lk = hk[hn], li = hi[hn];
+        let p = 0;
+        for (;;) {
+          let ch = 2 * p + 1;
+          if (ch >= hn) break;
+          if (ch + 1 < hn && hk[ch + 1] < hk[ch]) ch++;
+          if (hk[ch] >= lk) break;
+          hk[p] = hk[ch]; hi[p] = hi[ch]; p = ch;
+        }
+        hk[p] = lk; hi[p] = li;
+      }
+      const level = Math.floor(key / SH) - OFF;
+      rank[c] = cnt; order[cnt++] = c;
+      const cx = c % w, cy = (c - cx) / w, ec = elev[c];
+      // 流下方向：先に処理済みの隣接セルへの最急勾配
+      let best = -1, bestDrop = 0, parent = -1, parentRank = 2147483647;
+      for (let d = 0; d < 8; d++) {
+        const x = cx + DX[d], y = cy + DY[d];
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        const j = y * w + x;
+        if (queued[j] === 2) continue;
+        if (rank[j] >= 0 && j !== c) {
+          const drop = (ec - elev[j]) / DIST[d];
+          if (drop > bestDrop) { bestDrop = drop; best = d; }
+          if (rank[j] < parentRank) { parentRank = rank[j]; parent = d; }
+        } else if (!queued[j]) {
+          queued[j] = 1;
+          const e = Math.round(elev[j] * 100);
+          push(e > level ? e : level, j);
+        }
+      }
+      dir[c] = best >= 0 ? best : parent; // 最初に処理される出口セルは -1 のまま
+    }
+    // 流域の集水セル数（上流から順に足し込む）
+    const acc = new Int32Array(n);
+    for (let k = cnt - 1; k >= 0; k--) {
+      const c = order[k];
+      acc[c] += 1;
+      const d = dir[c];
+      if (d >= 0) acc[c + DY[d] * w + DX[d]] += acc[c];
+    }
+    grid.dir = dir; grid.acc = acc; grid.valid = valid;
+    return grid;
+  }
+
+  // クリック地点の近くの谷筋へ吸着。範囲内の最大集水セル数の半分以上を持つセルのうち、
+  // クリックに最も近いものを選ぶ（単純に最大を選ぶと常に下流端へ寄ってしまうため）
+  function snap(grid, px, py, radiusCells) {
+    const { w, h, acc, elev } = grid;
+    const cx = Math.floor(px), cy = Math.floor(py);
+    if (cx < 0 || cy < 0 || cx >= w || cy >= h) return -1;
+    const r = Math.ceil(radiusCells), r2 = radiusCells * radiusCells + 1e-9;
+    let maxAcc = -1;
+    for (let pass = 0; pass < 2; pass++) {
+      let best = -1, bestD = Infinity;
+      for (let y = Math.max(0, cy - r); y <= Math.min(h - 1, cy + r); y++)
+        for (let x = Math.max(0, cx - r); x <= Math.min(w - 1, cx + r); x++) {
+          const d2 = (x - cx) ** 2 + (y - cy) ** 2;
+          if (d2 > r2) continue;
+          const i = y * w + x;
+          if (elev[i] !== elev[i]) continue;
+          if (pass === 0) { if (acc[i] > maxAcc) maxAcc = acc[i]; }
+          else if (acc[i] * 2 >= maxAcc && d2 < bestD) { bestD = d2; best = i; }
+        }
+      if (pass === 1) return best;
+    }
+  }
+
+  // 出口セルへ流れ込む全セルを遡って集める
+  function catchment(grid, outlet) {
+    const { w, h, dir, elev, z, ty0 } = grid;
+    const mask = new Uint8Array(w * h);
+    const stack = new Int32Array(w * h);
+    let sp = 0, count = 0, area = 0, sumE = 0, maxE = -Infinity, minE = Infinity, maxIdx = outlet;
+    let edge = false, x0 = w, x1 = 0, y0 = h, y1 = 0;
+    const rowArea = new Float64Array(h);
+    for (let y = 0; y < h; y++) rowArea[y] = cellArea(pixelToLonLat(0, ty0 * TILE + y + 0.5, z)[1], z);
+    const M = 3; // 格子の縁からこのセル数以内に達したら「はみ出し」とみなす
+    stack[sp++] = outlet; mask[outlet] = 1;
+    while (sp > 0) {
+      const c = stack[--sp];
+      const cx = c % w, cy = (c - cx) / w, a = rowArea[cy], e = elev[c];
+      count++; area += a; sumE += e * a;
+      if (e > maxE) { maxE = e; maxIdx = c; }
+      if (e < minE) minE = e;
+      if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy;
+      for (let d = 0; d < 8; d++) {
+        const x = cx + DX[d], y = cy + DY[d];
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        const j = y * w + x;
+        if (mask[j]) continue;
+        const dj = dir[j];
+        if (dj >= 0 && ((dj + 4) & 7) === d) { mask[j] = 1; stack[sp++] = j; }
+      }
+    }
+    const touch = { w: x0 < M, e: x1 >= w - M, n: y0 < M, s: y1 >= h - M };
+    edge = touch.w || touch.e || touch.n || touch.s;
+    return { mask, count, area, meanElev: sumE / area, maxElev: maxE, minElev: minE, maxIdx, edge, touch, bbox: [x0, y0, x1, y1] };
+  }
+
+  // 流域マスクの外周をセルの辺でなぞり、輪（頂点はピクセル座標）にする
+  function traceBoundary(grid, res) {
+    const { w, h } = grid, mask = res.mask, W = w + 1;
+    const [bx0, by0, bx1, by1] = res.bbox;
+    const out = new Map(); // 始点 → 終点の配列
+    const add = (a, b) => { const v = out.get(a); if (v) v.push(b); else out.set(a, [b]); };
+    const m = (x, y) => x >= 0 && y >= 0 && x < w && y < h && mask[y * w + x] === 1;
+    for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) {
+      if (!mask[y * w + x]) continue;
+      if (!m(x, y - 1)) add(y * W + x, y * W + x + 1);
+      if (!m(x + 1, y)) add(y * W + x + 1, (y + 1) * W + x + 1);
+      if (!m(x, y + 1)) add((y + 1) * W + x + 1, (y + 1) * W + x);
+      if (!m(x - 1, y)) add((y + 1) * W + x, y * W + x);
+    }
+    const rings = [];
+    for (const [start, ends0] of out) {
+      while (ends0.length) {
+        const ring = [start];
+        let prev = start, cur = ends0.pop();
+        while (cur !== start) {
+          ring.push(cur);
+          const ends = out.get(cur);
+          let pick = 0;
+          if (ends.length > 1) {
+            // 角だけで接する箇所：右へ曲がる辺を選んで輪を分ける
+            const dxp = (cur % W) - (prev % W), dyp = Math.floor(cur / W) - Math.floor(prev / W);
+            let bestT = -9;
+            for (let k = 0; k < ends.length; k++) {
+              const dxn = (ends[k] % W) - (cur % W), dyn = Math.floor(ends[k] / W) - Math.floor(cur / W);
+              const t = dxp * dyn - dyp * dxn; // 画面座標で正＝右折
+              if (t > bestT) { bestT = t; pick = k; }
+            }
+          }
+          const nxt = ends.splice(pick, 1)[0];
+          prev = cur; cur = nxt;
+        }
+        // 一直線上の頂点を間引く
+        const pts = [];
+        const L = ring.length;
+        for (let k = 0; k < L; k++) {
+          const a = ring[(k + L - 1) % L], b = ring[k], c = ring[(k + 1) % L];
+          const ax = a % W, ay = Math.floor(a / W), bx = b % W, by = Math.floor(b / W), cx = c % W, cy = Math.floor(c / W);
+          if ((bx - ax) * (cy - by) - (by - ay) * (cx - bx) !== 0) pts.push([bx, by]);
+        }
+        let s = 0;
+        for (let k = 0; k < pts.length; k++) { const p = pts[k], q = pts[(k + 1) % pts.length]; s += p[0] * q[1] - q[0] * p[1]; }
+        rings.push({ pts, signed: s / 2 });
+      }
+    }
+    rings.sort((a, b) => Math.abs(b.signed) - Math.abs(a.signed));
+    return rings;
+  }
+  // 輪を経緯度の多角形群（[外周, 穴...] の配列）へ
+  function ringsToPolygons(grid, rings) {
+    const { z, tx0, ty0 } = grid;
+    const ll = r => { const a = r.pts.map(p => pixelToLonLat(tx0 * TILE + p[0], ty0 * TILE + p[1], z)); a.push(a[0]); return a; };
+    const inside = (pt, r) => {
+      let c = false; const P = r.pts;
+      for (let i = 0, j = P.length - 1; i < P.length; j = i++)
+        if ((P[i][1] > pt[1]) !== (P[j][1] > pt[1]) && pt[0] < (P[j][0] - P[i][0]) * (pt[1] - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c;
+      return c;
+    };
+    const outers = rings.filter(r => r.signed > 0), holes = rings.filter(r => r.signed < 0);
+    const polys = outers.map(r => ({ r, rings: [ll(r)] }));
+    for (const hl of holes) {
+      const pt = [hl.pts[0][0] + 0.001, hl.pts[0][1] + 0.001];
+      const host = polys.find(p => inside(pt, p.r)) || polys[0];
+      if (host) host.rings.push(ll(hl));
+    }
+    return polys.map(p => p.rings);
+  }
+
+  return { TILE, DX, DY, lonLatToPixel, pixelToLonLat, cellArea, makeGrid, putTile, analyze, snap, catchment, traceBoundary, ringsToPolygons };
+})();
+
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const T = RK.TILE;
+  const DEM = 'https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png';
+  const MAX_TILES = 120;   // 1回の計算で使うタイル数の上限（約790万セル）。超えたら一段粗くする
+  const Z_MAX = 14, Z_MIN = 10;
+
+  // ── 地図 ──
+  const gsi = (id, ext, maxNative) => L.tileLayer(`https://cyberjapandata.gsi.go.jp/xyz/${id}/{z}/{x}/{y}.${ext}`, {
+    maxZoom: 18, maxNativeZoom: maxNative,
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（標高タイルを加工して流域を計算）'
+  });
+  const base = { '標準地図': gsi('std', 'png', 18), '淡色地図': gsi('pale', 'png', 18), '陰影起伏図': gsi('hillshademap', 'png', 16), '写真': gsi('seamlessphoto', 'jpg', 18) };
+  const map = L.map('map', { zoomControl: false, layers: [base['標準地図']] }).setView([36.25, 137.64], 11);
+  L.control.zoom({ position: 'topright' }).addTo(map);
+  const streamLayer = L.layerGroup().addTo(map);
+  const resultLayer = L.layerGroup().addTo(map);
+  L.control.layers(base, { '谷筋（集水 0.1 km² 以上）': streamLayer, '流域': resultLayer }, { position: 'topright', collapsed: true }).addTo(map);
+  L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
+
+  // ── 標高タイルの読み込み（一度読んだものは使い回す）──
+  const cache = new Map();
+  const cv = document.createElement('canvas'); cv.width = cv.height = T;
+  const cx2 = cv.getContext('2d', { willReadFrequently: true });
+  function loadTile(z, x, y) {
+    const k = z + '/' + x + '/' + y;
+    if (!cache.has(k)) cache.set(k, (async () => {
+      const r = await fetch(DEM.replace('{z}', z).replace('{x}', x).replace('{y}', y));
+      if (r.status === 404) return null;          // 海や国外はタイル自体が無い
+      if (!r.ok) throw new Error('標高タイルを読めませんでした（' + r.status + '）');
+      const bmp = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+      cx2.clearRect(0, 0, T, T); cx2.drawImage(bmp, 0, 0);
+      return cx2.getImageData(0, 0, T, T).data;
+    })().catch(e => { cache.delete(k); throw e; }));
+    return cache.get(k);
+  }
+  const tick = () => new Promise(r => setTimeout(r, 20));
+  const setStatus = (s, err) => { $('status').textContent = s; $('status').className = err ? 'err' : ''; };
+
+  // ── 計算本体：格子を広げながら流域が収まるまで繰り返す ──
+  let job = 0, last = null;
+  async function compute(lat, lon) {
+    const my = ++job;
+    const radius = +$('snap').value;
+    $('go').disabled = true;
+    try {
+      for (let z = Z_MAX; z >= Z_MIN; z--) {
+        const [gx, gy] = RK.lonLatToPixel(lon, lat, z);
+        let tx0 = Math.floor(gx / T) - 1, ty0 = Math.floor(gy / T) - 1, nx = 3, ny = 3, done = null;
+        while (nx * ny <= MAX_TILES) {
+          setStatus(`標高データを読み込み中（ズーム${z}・${nx * ny}枚）`);
+          const g = RK.makeGrid(z, tx0, ty0, nx, ny);
+          const jobs = [];
+          for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
+            jobs.push(loadTile(z, tx0 + i, ty0 + j).then(d => { if (d) RK.putTile(g, d, tx0 + i, ty0 + j); }));
+          await Promise.all(jobs);
+          if (my !== job) return;
+          setStatus(`流れを計算中（${(g.w * g.h / 1e6).toFixed(1)}百万セル）`);
+          await tick();
+          RK.analyze(g);
+          const cell = Math.sqrt(RK.cellArea(lat, z));
+          const o = RK.snap(g, gx - tx0 * T, gy - ty0 * T, radius / cell);
+          if (o < 0) throw new Error('この地点には標高データがありません（海・国外など）');
+          const r = RK.catchment(g, o);
+          if (!r.edge) { done = { g, r, o, cell, gx, gy }; break; }
+          // 流域が格子の縁に届いた側へ広げる（広げ幅は現在の半分、最低1枚）
+          const ex = Math.max(1, nx >> 1), ey = Math.max(1, ny >> 1);
+          if (r.touch.w) { tx0 -= ex; nx += ex; } if (r.touch.e) nx += ex;
+          if (r.touch.n) { ty0 -= ey; ny += ey; } if (r.touch.s) ny += ey;
+        }
+        if (my !== job) return;
+        if (done) { show(lat, lon, z, radius, done); return; }
+      }
+      throw new Error('流域が大きすぎて計算範囲に収まりませんでした');
+    } catch (e) {
+      if (my === job) setStatus(e.message || String(e), true);
+    } finally {
+      if (my === job) $('go').disabled = false;
+    }
+  }
+
+  function show(lat, lon, z, radius, { g, r, o, cell, gx, gy }) {
+    const ox = o % g.w, oy = Math.floor(o / g.w);
+    const [slon, slat] = RK.pixelToLonLat(g.tx0 * T + ox + 0.5, g.ty0 * T + oy + 0.5, z);
+    const moved = Math.hypot(ox + 0.5 - (gx - g.tx0 * T), oy + 0.5 - (gy - g.ty0 * T)) * cell;
+    const polys = RK.ringsToPolygons(g, RK.traceBoundary(g, r));
+    const km2 = r.area / 1e6;
+
+    resultLayer.clearLayers(); streamLayer.clearLayers();
+    const poly = L.polygon(polys.map(p => p.map(ring => ring.map(c => [c[1], c[0]]))), { color: '#d1495b', weight: 2, fillColor: '#d1495b', fillOpacity: .18 }).addTo(resultLayer);
+    L.circleMarker([lat, lon], { radius: 4, color: '#16242c', weight: 1.5, fillColor: '#fff', fillOpacity: 1 }).bindTooltip('指定した地点').addTo(resultLayer);
+    L.circleMarker([slat, slon], { radius: 6, color: '#fff', weight: 2, fillColor: '#d1495b', fillOpacity: 1 }).bindTooltip('出口（吸着後）').addTo(resultLayer);
+
+    // 谷筋の重ね描き
+    const thr = Math.max(2, Math.round(1e5 / (cell * cell)));
+    const c = document.createElement('canvas'); c.width = g.w; c.height = g.h;
+    const ctx = c.getContext('2d'), im = ctx.createImageData(g.w, g.h), d = im.data, acc = g.acc;
+    for (let i = 0, p = 0; i < acc.length; i++, p += 4) if (acc[i] >= thr) { d[p] = 11; d[p + 1] = 111; d[p + 2] = 164; d[p + 3] = 235; }
+    ctx.putImageData(im, 0, 0);
+    const nw = RK.pixelToLonLat(g.tx0 * T, g.ty0 * T, z), se = RK.pixelToLonLat(g.tx0 * T + g.w, g.ty0 * T + g.h, z);
+    c.toBlob(b => { if (last && last.g === g) L.imageOverlay(URL.createObjectURL(b), [[se[1], nw[0]], [nw[1], se[0]]], { opacity: .75 }).addTo(streamLayer); });
+
+    map.fitBounds(poly.getBounds().pad(.15), { paddingTopLeft: [10, 150], paddingBottomRight: [10, 220] });
+
+    const fmt = (v, n) => v.toLocaleString('ja-JP', { minimumFractionDigits: n, maximumFractionDigits: n });
+    const dp = km2 >= 100 ? 1 : km2 >= 1 ? 2 : 3;
+    $('area').textContent = fmt(km2, dp);
+    $('mean').textContent = fmt(r.meanElev, 0) + ' m';
+    $('max').textContent = fmt(r.maxElev, 0) + ' m';
+    $('min').textContent = fmt(r.minElev, 0) + ' m';
+    $('pt').textContent = `${slat.toFixed(6)}, ${slon.toFixed(6)}（${fmt(moved, 0)} m 移動）`;
+    $('res').textContent = `ズーム${z}（1セル 約${fmt(cell, 1)} m）`;
+    const notes = [];
+    if (km2 < 0.05) notes.push('流域がごく小さく出ています。指定地点が谷筋から外れている可能性があります。吸着範囲を広げるか、青い谷筋の上をタップしてみてください。');
+    if (z < Z_MAX) notes.push('流域が大きいため、標高データを一段粗くして計算しています。');
+    $('note').textContent = notes.join(' '); $('note').style.display = notes.length ? 'block' : 'none';
+    $('out').style.display = 'block';
+    setStatus('');
+    last = { g, lat, lon, slat, slon, z, radius, km2, r, polys, moved, cell };
+    $('coord').value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+    try { history.replaceState(null, '', `?p=${lat.toFixed(6)},${lon.toFixed(6)}&r=${radius}`); } catch (e) {}
+  }
+
+  // ── 書き出し ──
+  function save(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  const stem = () => `ryuiki_${last.slat.toFixed(4)}_${last.slon.toFixed(4)}`;
+  const r6 = v => +v.toFixed(6);
+  function props() {
+    return { area_km2: +last.km2.toFixed(4), mean_elev_m: Math.round(last.r.meanElev), max_elev_m: Math.round(last.r.maxElev), outlet_elev_m: Math.round(last.r.minElev),
+      outlet_lat: r6(last.slat), outlet_lon: r6(last.slon), input_lat: r6(last.lat), input_lon: r6(last.lon), snap_m: last.radius, dem: `地理院標高タイル dem_png z${last.z}` };
+  }
+  $('gj').onclick = () => {
+    const coords = last.polys.map(p => p.map(ring => ring.map(c => [r6(c[0]), r6(c[1])])));
+    save(stem() + '.geojson', JSON.stringify({ type: 'FeatureCollection', features: [
+      { type: 'Feature', properties: props(), geometry: coords.length === 1 ? { type: 'Polygon', coordinates: coords[0] } : { type: 'MultiPolygon', coordinates: coords } },
+      { type: 'Feature', properties: { name: '出口' }, geometry: { type: 'Point', coordinates: [r6(last.slon), r6(last.slat)] } } ] }), 'application/geo+json');
+  };
+  $('kml').onclick = () => {
+    const ring = r => r.map(c => `${r6(c[0])},${r6(c[1])},0`).join(' ');
+    const pg = last.polys.map(p => `<Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(p[0])}</coordinates></LinearRing></outerBoundaryIs>${p.slice(1).map(h => `<innerBoundaryIs><LinearRing><coordinates>${ring(h)}</coordinates></LinearRing></innerBoundaryIs>`).join('')}</Polygon>`).join('');
+    save(stem() + '.kml', `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>流域 ${last.km2.toFixed(2)} km2</name>
+<Style id="b"><LineStyle><color>ff5b49d1</color><width>2</width></LineStyle><PolyStyle><color>405b49d1</color></PolyStyle></Style>
+<Placemark><name>流域 ${last.km2.toFixed(2)} km2</name><description>平均標高 ${Math.round(last.r.meanElev)} m／最高 ${Math.round(last.r.maxElev)} m／地理院標高タイル z${last.z}</description><styleUrl>#b</styleUrl><MultiGeometry>${pg}</MultiGeometry></Placemark>
+<Placemark><name>出口</name><Point><coordinates>${r6(last.slon)},${r6(last.slat)},0</coordinates></Point></Placemark>
+</Document></kml>`, 'application/vnd.google-earth.kml+xml');
+  };
+  $('cp').onclick = async () => {
+    const t = `流域面積 ${last.km2.toFixed(2)} km²／平均標高 ${Math.round(last.r.meanElev)} m／最高 ${Math.round(last.r.maxElev)} m／出口 ${last.slat.toFixed(6)}, ${last.slon.toFixed(6)}（標高 ${Math.round(last.r.minElev)} m）／地理院標高タイル z${last.z}`;
+    try { await navigator.clipboard.writeText(t); setStatus('コピーしました'); } catch (e) { setStatus(t); }
+  };
+
+  // ── 入力 ──
+  function parse(s) {
+    const m = (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    if (m.length < 2) return null;
+    let [a, b] = m; if (Math.abs(a) > 90) [a, b] = [b, a];
+    return Math.abs(a) <= 90 && Math.abs(b) <= 180 ? [a, b] : null;
+  }
+  function fromInput() {
+    const p = parse($('coord').value);
+    if (!p) { setStatus('緯度と経度を「36.2489, 137.6385」のように入れてください', true); return; }
+    map.setView(p, Math.max(map.getZoom(), 13)); compute(p[0], p[1]);
+  }
+  $('go').onclick = fromInput;
+  $('coord').addEventListener('keydown', e => { if (e.key === 'Enter') fromInput(); });
+  $('snap').onchange = () => { if (last) compute(last.lat, last.lon); };
+  map.on('click', e => compute(e.latlng.lat, e.latlng.lng));
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('r') && [...$('snap').options].some(o => o.value === q.get('r'))) $('snap').value = q.get('r');
+  const p0 = q.get('p') && parse(q.get('p'));
+  if (p0) { $('coord').value = q.get('p'); map.setView(p0, 13); compute(p0[0], p0[1]); }
+})();
+</script>
+</body>
+</html>
