@@ -79,13 +79,13 @@ dd{margin:0;font-variant-numeric:tabular-nums}
     <button id="go">検索</button>
   </div>
   <div class="row">
-    <label for="snap">谷筋への吸着範囲</label>
+    <label for="snap">川を探す近さ</label>
     <select id="snap">
-      <option value="0">なし</option>
-      <option value="25">25 m</option>
-      <option value="50" selected>50 m</option>
-      <option value="100">100 m</option>
-      <option value="200">200 m</option>
+      <option value="0">探さない（タップした点のまま）</option>
+      <option value="25">25 m 以内</option>
+      <option value="50" selected>50 m 以内</option>
+      <option value="100">100 m 以内</option>
+      <option value="200">200 m 以内</option>
     </select>
   </div>
   <div id="status" role="status"></div>
@@ -97,7 +97,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
       <li>用水路・導水トンネル・暗渠・排水機場による水の行き来は地形に出ないので、入っていない。</li>
       <li>検索の欄に緯度, 経度を入れると、その地点を出口にして計算する。</li>
       <li>導水や流域変更は「足し引きの一覧」で手で合わせる。流域どうしの重なりは、出口が相手の流域に入っているかどうかだけで見ている。</li>
-      <li>出口は近くの谷筋へ寄せている。合流点のそばでは本川側へ寄ることがあるので、赤い点の位置と青い谷筋を見て確かめる。</li>
+      <li>タップが川から少しずれても、「川を探す近さ」の範囲でいちばん近い川筋に出口を合わせる。合流点のそばでは本川側へ寄ることがあるので、赤い点の位置と青い谷筋を見て確かめる。</li>
       <li>浸水や土砂災害の危険はこの図から判断しない。ハザードマップで確かめる。</li>
     </ul>
     <p>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（標高タイル：基盤地図情報数値標高モデル）を加工して計算。場所の検索は国土地理院の地名・住所検索を利用。作成：<a href="https://unnameable-lab.github.io/">Unnameable Lab</a></p>
@@ -111,7 +111,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
     <dt>平均標高</dt><dd id="mean">–</dd>
     <dt>最高標高</dt><dd id="max">–</dd>
     <dt>出口の標高</dt><dd id="min">–</dd>
-    <dt>出口（吸着後）</dt><dd id="pt">–</dd>
+    <dt>出口の位置</dt><dd id="pt">–</dd>
     <dt>標高データ</dt><dd id="res">–</dd>
   </dl>
   <div id="note"></div>
@@ -506,7 +506,7 @@ const RK = (() => {
     resultLayer.clearLayers(); streamLayer.clearLayers();
     const poly = L.polygon(polys.map(p => p.map(ring => ring.map(c => [c[1], c[0]]))), { color: '#d1495b', weight: 2, fillColor: '#d1495b', fillOpacity: .18 }).addTo(resultLayer);
     L.circleMarker([lat, lon], { radius: 4, color: '#16242c', weight: 1.5, fillColor: '#fff', fillOpacity: 1 }).bindTooltip('指定した地点').addTo(resultLayer);
-    L.circleMarker([slat, slon], { radius: 6, color: '#fff', weight: 2, fillColor: '#d1495b', fillOpacity: 1 }).bindTooltip('出口（吸着後）').addTo(resultLayer);
+    L.circleMarker([slat, slon], { radius: 6, color: '#fff', weight: 2, fillColor: '#d1495b', fillOpacity: 1 }).bindTooltip('出口（川に合わせた位置）').addTo(resultLayer);
 
     // 谷筋の重ね描き
     const thr = Math.max(2, Math.round(1e5 / (cell * cell)));
@@ -525,10 +525,10 @@ const RK = (() => {
     $('mean').textContent = fmt(r.meanElev, 0) + ' m';
     $('max').textContent = fmt(r.maxElev, 0) + ' m';
     $('min').textContent = fmt(r.minElev, 0) + ' m';
-    $('pt').textContent = `${slat.toFixed(6)}, ${slon.toFixed(6)}（${fmt(moved, 0)} m 移動）`;
+    $('pt').textContent = `${slat.toFixed(6)}, ${slon.toFixed(6)}（${fmt(moved, 0)} m 寄せた）`;
     $('res').textContent = `ズーム${z}（1セル 約${fmt(cell, 1)} m）`;
     const notes = [];
-    if (km2 < 0.05) notes.push('流域がごく小さく出ています。指定地点が谷筋から外れている可能性があります。吸着範囲を広げるか、青い谷筋の上をタップしてみてください。');
+    if (km2 < 0.05) notes.push('流域がごく小さく出ています。指定地点が谷筋から外れている可能性があります。「川を探す近さ」を広げるか、青い谷筋の上をタップしてみてください。');
     if (z < Z_MAX) notes.push('流域が大きいため、標高データを粗くして計算しています（約10 m → 約' + Math.round(cell) + ' m）。');
     $('note').textContent = notes.join(' '); $('note').style.display = notes.length ? 'block' : 'none';
     $('out').style.display = 'block';
