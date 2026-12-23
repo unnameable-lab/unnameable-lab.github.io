@@ -309,7 +309,7 @@ function measure(){
     document.getElementById("r2").textContent=Math.round(f)+" ミリ秒";
     document.getElementById("hd").textContent="この端末は、1980年代のスーパーコンピュータの約"+fmt(Math.round(cr))+"倍の速さで解いた";
     document.getElementById("h1t").textContent="ENIAC の約"+(en>=1e8?(en/1e8).toFixed(1)+"億":fmt(Math.round(en/1e4))+"万")+"倍。1日半が"+tx(s/1000)+"になった";
-    document.getElementById("cp").value="機種：（ここに書く。例 iPhone 15 Pro / MacBook Air M2）\n連立一次方程式 500元："+s.toFixed(1)+" ms（約"+Math.round(mf)+" MFLOPS）\n窪地埋め 512×512："+f.toFixed(1)+" ms\n"+navigator.userAgent;
+    document.getElementById("cp").value="機種：（ここに書く。例 Pixel 9 / Galaxy S25 / MacBook Air M2）\n連立一次方程式 500元："+s.toFixed(1)+" ms（約"+Math.round(mf)+" MFLOPS）\n窪地埋め 512×512："+f.toFixed(1)+" ms\n"+navigator.userAgent;
     all();go.disabled=false;
   },60);
 }
