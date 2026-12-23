@@ -97,6 +97,8 @@ header p{margin:4px 0 0;color:var(--sub);font-size:14px}
     <div id="rt-err" class="err" aria-live="polite"></div>
     <span class="lab" id="pv-l" style="margin-top:6px">過去の実績から入れる（円換算の年率）</span>
     <div class="seg" id="pv" role="group" aria-labelledby="pv-l" style="grid-template-columns:1fr 1fr"></div>
+    <span class="cap" id="pv10-l" style="margin:4px 0 0">参考（直近の好調期。長い積立の前提には高すぎる数字）</span>
+    <div class="seg" id="pv10" role="group" aria-labelledby="pv10-l" style="grid-template-columns:1fr 1fr"></div>
     <p class="cap" id="rt-warn" style="margin:2px 0 0"></p>
   </div>
   <div class="row">
@@ -224,7 +226,7 @@ const $=id=>document.getElementById(id);
 const KEY='kodomo-nisa-v1';
 const MO=[5000,10000,20000,30000,50000],RT=[3,4,5,6,7];
 const HD=[[12,'12歳','中学'],[15,'15歳','高校'],[18,'18歳','成人'],[20,'20歳',''],[22,'22歳','就職'],[25,'25歳',''],[30,'30歳',''],[40,'40歳','']];
-const PV=[[18.1,'オルカン 10年','全世界株式（MSCI ACWI）の過去10年'],[19.9,'S&P500 10年','S&P500（配当込み）の過去10年'],[10.4,'オルカン 20年','全世界株式（MSCI ACWI）の過去20年'],[12.5,'S&P500 20年','S&P500（配当込み）の過去20年']];
+const PV=[[10.4,'オルカン 20年','全世界株式（MSCI ACWI）の過去20年'],[12.5,'S&P500 20年','S&P500（配当込み）の過去20年']],PV10=[[18.1,'オルカン 10年','全世界株式（MSCI ACWI）の過去10年'],[19.9,'S&P500 10年','S&P500（配当込み）の過去10年']];
 const HIST={lab:['2018末','2019末','2020末','2021末','2022末','2023末','2024末','2025末','2026/12'],all:[9254,11736,12788,16971,16024,20899,27686,33365,36835],sp:[9231,12047,13288,19204,18035,24281,34182,39535,43584]};
 const CAP_M=50000,CAP_T=6000000,END=65;
 let kidSeq=0;
@@ -323,8 +325,8 @@ function render(){
   const hdMin=Math.max(12,C().age+1);
   if(C().hd<hdMin)C().hd=HD.find(h=>h[0]>=hdMin)[0];
   $('age').value=C().age;$('age-o').textContent=C().age+'歳';
-  mark('mo',C().mo);mark('rt',C().rt);mark('hd',C().hd);mark('pv',C().rt);
-  $('rt-warn').textContent=C().rt>10?'年'+C().rt+'%は、過去の良かった時期の実績です。この先の長い期間に当てはめると、額はかなり大きく出ます。':'';
+  mark('mo',C().mo);mark('rt',C().rt);mark('hd',C().hd);mark('pv',C().rt);mark('pv10',C().rt);
+  $('rt-warn').textContent=C().rt>=15?'年'+C().rt+'%は、直近の好調期なみの高さです。この先の長い期間に当てはめると、額はかなり大きく出ます。':C().rt>7?'年'+C().rt+'%は高めの前提です。3〜5%の場合とも見比べておくと、外れたときの幅が分かります。':'';
   $('hd').querySelectorAll('button').forEach(b=>{b.disabled=Number(b.dataset.v)<hdMin;b.style.opacity=b.disabled?.35:1});
   $('hd-n').textContent=C().hd<18?'18歳より前に渡す場合、積立もその年齢で止める計算です。引き出しには本人の同意が要ります。':'積立は18歳まで（または合計600万円まで）。そのあとは足さずに置く計算です。';
   const r=sim(C().age,C().mo,C().rt,C().hd),fv=r.bal[C().hd],pr=r.pri[C().hd];
@@ -391,6 +393,7 @@ function changed(){if(!ready)return;render();save();}
 segs('mo',MO,v=>yen(v),()=>C().mo,v=>{C().mo=v;$('mo-own').value='';$('mo-err').textContent=''});
 segs('rt',RT,v=>v+'%',()=>C().rt,v=>{C().rt=v;$('rt-own').value='';$('rt-err').textContent=''});
 segs('pv',PV,v=>v[1]+' '+v[0]+'%',()=>C().rt,v=>{C().rt=v;$('rt-own').value=v;$('rt-err').textContent=''});
+segs('pv10',PV10,v=>v[1]+' '+v[0]+'%',()=>C().rt,v=>{C().rt=v;$('rt-own').value=v;$('rt-err').textContent=''});
 segs('hd',HD,v=>v[1],()=>C().hd,v=>{C().hd=v});
 $('kid-name').addEventListener('input',()=>{C().name=$('kid-name').value.slice(0,12);changed()});
 let delArm=0;
