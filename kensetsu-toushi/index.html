@@ -112,10 +112,11 @@ td.n,th.n{text-align:right}
 
 <section class="fig">
   <span class="no">前史</span>
-  <h2>戦後の公共事業は、まず災害の後始末だった（1945〜59年）</h2>
+  <h2>戦後の公共事業は、まず災害の後始末だった。いまの値段に直すと年2〜3兆円（1945〜59年）</h2>
   <p class="lead">「建設投資」の推計は1960年度から始まる。それより前は、当時の経済白書（年次経済報告）が書いている国と地方の公共事業の総事業費を拾った。民間の建築や国鉄・電電の工事を含まない、ずっと狭い数字で、図1の建設投資とはつながらない。</p>
+  <div class="chips" role="group" aria-label="金額の表し方"><button type="button" data-m="0" aria-pressed="false">当時の円</button><button type="button" data-m="1" aria-pressed="true">いまの値段に直す（2025年度価格）</button></div>
   <div class="plot" id="f0"></div>
-  <p class="cap">白抜きは、白書の「前年度より○%減」「○億円増」から逆算した値。1950〜52年度は、年度ごとの総事業費を書いた本文が見つからず空けてある。</p>
+  <p class="cap">「いまの値段に直す」は、工事費のデフレーター（土木・公共事業、災害復旧を除く）で1950年代の額を2025年度の値段に引き直したもの。1951年度の10.2から2025年度の121.1まで、土木工事の値段は約12倍になった。直すと1950年代半ばの公共事業は年2兆円台、1959年度で約3.3兆円になる。デフレーターは1951年度からしかないので、1950年度は直せない。白抜きは、白書の「前年度より○%減」「○億円増」から逆算した値。1950〜52年度は、年度ごとの総事業費を書いた本文が見つからず空けてある。</p>
   <ul class="era">
     <li><b class="m">・</b><time>1945〜49年</time><span>戦争で荒れた国土に台風と水害が続いた。1947年に東北・北海道・関東を襲った一連の水害は復旧に307億円が要ったのに、その年度の予算の災害復旧費は50億円しかなく、大半を次の年度へ持ち越した。<small>戦災で失われた建物は、戦前の市部の床面積の3分の1にあたった。</small></span></li>
     <li><b class="m">・</b><time>1950年度</time><span>シャープ勧告を受けて、公共土木施設の災害復旧を国が全額負担する仕組みができた。国の歳出に占める公共事業の割合は、前年度の6.8%から12.9%へ上がった。<small>この年度の総事業費の48%が災害復旧だった。</small></span></li>
@@ -189,6 +190,7 @@ td.n,th.n{text-align:right}
     <li>2015年度から改装・改修の投資が含まれ、2020年度から推計のしかたが変わったため、前後の年をそのまま比べると段差の分だけ多く見える。図1の点線（旧い数え方の2015〜2018年度）は平成30年度の報告書のグラフから読んだ整数の値で、2017・2018年度は当時の見込み。</li>
     <li>実質の額は、国が出している実質値ではなく、名目の額を建設総合のデフレーター（2020年度＝100）で割ってこのページで計算したもの。報告書の実質値とは基準年も方法も違う。</li>
     <li>デフレーターは2026年4月に2020年度基準へ改定された版を使った。2024・2025年度は暫定値。</li>
+    <li>前史の「いまの値段」は、土木の公共事業（災害復旧を除く）のデフレーターで割り戻したもの。災害復旧が4〜5割を占めた年もあり、復旧工事の値段の動きは別の系列なので、その分はずれがある。</li>
     <li>前史の公共事業費は、白書の年ごとの本文から拾った値で、年によって「総事業費」「公共事業支出」と呼び方が違い、範囲がそろっている保証はない。逆算した年は白抜きにした。1960年度以降の建設投資とは数える範囲がまったく違う（1960年度の建設投資は約2.5兆円）。</li>
     <li>年表は大づかみの説明で、山と谷の原因を一つに決めるものではない。政権の帯は、その時期の予算方針の目印として置いた。</li>
   </ul>
@@ -293,19 +295,23 @@ function f3(){var host=document.getElementById("f3"),w=Math.max(290,host.clientW
     s.appendChild(el("text",{x:cx,y:Math.min(Y(dn),Y(dp))-8,"text-anchor":"middle",class:"num"},(dn>=0?"+":"")+f1d(dn)));
     s.appendChild(el("rect",{x:ml+bw*i,y:mt,width:bw,height:h-mt-mb,fill:"transparent","data-tip":y+"年度（2020年度比）　名目 "+(dn>=0?"+":"")+f1d(dn)+"兆円 ＝ 量（実質） "+(dr>=0?"+":"")+f1d(dr)+" ＋ 値上がり "+(dp>=0?"+":"")+f1d(dp)}));});
   var lg=el("g",{});var lx=ml;[["名目の増加","var(--s1)"],["量（実質）","var(--s2)"],["値上がり","var(--s3)"]].forEach(function(l){lg.appendChild(el("rect",{x:lx,y:h-16,width:10,height:10,fill:l[1],rx:2}));lg.appendChild(el("text",{x:lx+14,y:h-7,class:"sub"},l[0]));lx+=nar?88:110;});s.appendChild(lg);}
+var M0=1;
 function f0(){var host=document.getElementById("f0"),w=Math.max(290,host.clientWidth),nar=w<520,h=nar?220:240,ml=nar?40:50,mr=12,mt=22,mb=28,s=svg(host,w,h,"戦後の公共事業の総事業費");
+  var DT={1951:10.2,1952:11.3,1953:12.2,1954:12.3,1955:12.0,1956:13.2,1957:14.0,1958:13.7,1959:14.2},D25=121.1,
+      conv=function(y,v){return M0?v*D25/DT[y]:v;};
   var P=[[1953,2446,1,"1954年度が前年度より9%減、から逆算"],[1954,2226,0,"総事業費 2,226億円"],[1955,2067,0,"総事業費 2,067億円（推計）"],[1956,2300,1,"1957年度が前年度より約300億円増、から逆算"],[1957,2600,0,"総事業費 約2,600億円"],[1958,2889,1,"1959年度が前年度より35%増、から逆算"],[1959,3900,0,"公共事業支出 約3,900億円"]];
-  var ys=[1950,1951,1952,1953,1954,1955,1956,1957,1958,1959],hi=4000;function Y(v){return mt+(h-mt-mb)*(1-v/hi);}
-  var bw=(w-ml-mr)/ys.length;[0,1000,2000,3000,4000].forEach(function(v){s.appendChild(el("line",{x1:ml,y1:Y(v),x2:w-mr,y2:Y(v),class:"grid"}));s.appendChild(el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end",class:"sub"},v.toLocaleString("ja-JP")));});
-  s.appendChild(el("text",{x:ml-6,y:mt-8,"text-anchor":"end",class:"sub"},"億円"));
+  var ys=[1950,1951,1952,1953,1954,1955,1956,1957,1958,1959],hi=M0?40000:4000;function Y(v){return mt+(h-mt-mb)*(1-v/hi);}
+  var bw=(w-ml-mr)/ys.length;(M0?[0,10000,20000,30000,40000]:[0,1000,2000,3000,4000]).forEach(function(v){s.appendChild(el("line",{x1:ml,y1:Y(v),x2:w-mr,y2:Y(v),class:"grid"}));s.appendChild(el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end",class:"sub"},v.toLocaleString("ja-JP")));});
+  s.appendChild(el("text",{x:M0?ml:ml-6,y:mt-8,"text-anchor":M0?"start":"end",class:"sub"},M0?"億円（2025年度価格）":"億円"));
   ys.forEach(function(y,i){var cx=ml+bw*i+bw/2,bb=Math.min(30,bw*0.55);s.appendChild(el("text",{x:cx,y:h-mb+16,"text-anchor":"middle",class:"sub"},nar?String(y).slice(2):y));
     var p=P.filter(function(q){return q[0]==y;})[0];if(!p){s.appendChild(el("text",{x:cx,y:Y(0)-6,"text-anchor":"middle",class:"sub"},"—"));return;}
-    s.appendChild(el("rect",{x:cx-bb/2,y:Y(p[1]),width:bb,height:Y(0)-Y(p[1]),rx:3,fill:p[2]?"var(--card)":"var(--mute)",stroke:"var(--mute)","stroke-width":p[2]?2:0}));
-    if(!nar||!p[2])s.appendChild(el("text",{x:cx,y:Y(p[1])-6,"text-anchor":"middle",class:"num"},(p[2]?"約"+(Math.round(p[1]/10)*10).toLocaleString("ja-JP"):p[1].toLocaleString("ja-JP"))));
-    s.appendChild(el("rect",{x:ml+bw*i,y:mt,width:bw,height:h-mt-mb,fill:"transparent","data-tip":y+"年度　"+p[3]}));});}
+    var v=conv(y,p[1]);s.appendChild(el("rect",{x:cx-bb/2,y:Y(v),width:bb,height:Y(0)-Y(v),rx:3,fill:p[2]?"var(--card)":"var(--mute)",stroke:"var(--mute)","stroke-width":p[2]?2:0}));
+    if(!nar||!p[2])s.appendChild(el("text",{x:cx,y:Y(v)-6,"text-anchor":"middle",class:"num"},M0?(p[2]?"約":"")+(v/10000).toFixed(1)+"兆円":(p[2]?"約"+(Math.round(v/10)*10).toLocaleString("ja-JP"):v.toLocaleString("ja-JP"))));
+    s.appendChild(el("rect",{x:ml+bw*i,y:mt,width:bw,height:h-mt-mb,fill:"transparent","data-tip":y+"年度　"+p[3]+"　→ 2025年度の値段で約"+(p[1]*D25/DT[y]/10000).toFixed(1)+"兆円（工事費 "+DT[y]+"→"+D25+"）"}));});}
 function tbl(){var tb=document.querySelector("#tbl tbody"),h="";for(var y=1960;y<=2025;y++)h+="<tr><td>"+y+"</td><td class='n'>"+f1d(nom(y))+"</td><td class='n'>"+D[y].toFixed(1)+"</td><td class='n'>"+f1d(real(y))+"</td><td>"+(NOTE[y]||"")+"</td></tr>";tb.innerHTML=h;}
 function all(){f0();f1();f2();f3();}
-document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){range=+b.dataset.r;document.querySelectorAll(".chips button").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});f1();f2();});});
+document.querySelectorAll(".chips button[data-m]").forEach(function(b){b.addEventListener("click",function(){M0=+b.dataset.m;document.querySelectorAll(".chips button[data-m]").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});f0();});});
+document.querySelectorAll(".chips button[data-r]").forEach(function(b){b.addEventListener("click",function(){range=+b.dataset.r;document.querySelectorAll(".chips button[data-r]").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});f1();f2();});});
 tbl();all();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(all,120);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
 document.addEventListener("pointermove",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(e.clientX,e.clientY,t.getAttribute("data-tip"));else if(!(e.target.tagName=="rect"&&e.target.closest("#f1,#f2")))hide();});
