@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>資産形成</title>
 <meta name="description" content="使う前に、そのお金の行き先を比べる。高配当株（配当再投資）・投資信託・現金に回した場合の将来の価値、固定費の重さ、FIREまでの年数を出す計算機。入力はこの端末のブラウザにだけ保存。">
-<meta name="claude:search" content="欲しい物や固定費に使うお金を、高配当株（配当再投資）、投資信託、現金のどれかに回した場合の将来の価値を比べる資産形成シミュレーター。値段と年数、三つの運用先の利回り、固定費の一覧、取り崩し率を入れると、将来価値、FIRE目標額、到達までの年数、出費による遅れ、固定費をやめた場合に早まる期間が出る。入力した数字はその端末のブラウザに保存され、書き出しと読み込みもできる。無駄遣い防止、機会費用、複利計算、FIRE試算。">
+<meta name="claude:search" content="欲しい物や固定費に使うお金を、高配当株（配当再投資）、投資信託、現金のどれかに回した場合の将来の価値を比べる資産形成シミュレーター。値段と年数、三つの運用先の利回り、固定費の一覧、取り崩し率を入れると、将来価値、FIRE目標額、到達までの年数、出費による遅れ、固定費をやめた場合に早まる期間が出る。「かんたん」では年代・資産・積立の3つだけで試算でき、「くわしく」では年代ごとの家計調査の平均を固定費に入れられる。入力した数字はその端末のブラウザに保存され、書き出しと読み込みもできる。無駄遣い防止、機会費用、複利計算、FIRE試算。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -34,10 +34,13 @@ button{font:inherit;cursor:pointer}
 .btn{font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px}
 .err{font-size:13px;color:var(--div)}
 :focus-visible{outline:2px solid var(--cash);outline-offset:2px}
+body[data-view="simple"] .adv{display:none}
+body[data-view="full"] .smp{display:none}
+select{font:inherit;font-weight:700;width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-view="simple">
 <main>
 
 <style>
@@ -48,6 +51,10 @@ header p{margin:4px 0 0;color:var(--sub);font-size:14px}
   <h1>資産形成</h1>
   <p>使う前に、そのお金の行き先を比べる。</p>
 </header>
+<div class="seg two" role="group" aria-label="表示の切り替え" style="background:var(--soft)">
+  <button type="button" id="v-simple" aria-pressed="true">かんたん</button>
+  <button type="button" id="v-full" aria-pressed="false">くわしく</button>
+</div>
 
 <style>
 .seg{display:grid;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
@@ -127,7 +134,7 @@ th{font-weight:500;color:var(--sub);font-size:12px}
 tr:last-child td{border-bottom:0}
 tr.now td{font-weight:700}
 </style>
-<section class="card" aria-label="節目の年">
+<section class="card adv" aria-label="節目の年">
   <div class="tw"><table>
     <thead><tr><th>年数</th><th>高配当株</th><th>投資信託</th><th>現金</th></tr></thead>
     <tbody id="tb"></tbody>
@@ -145,7 +152,7 @@ tr.now td{font-weight:700}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
 .chk input{width:18px;height:18px;accent-color:var(--cash)}
 </style>
-<section class="card" aria-label="運用の前提">
+<section class="card adv" aria-label="運用の前提">
   <h2>運用の前提</h2>
   <p class="cap">最初は例の数字です。残高と積立は万円、利回りは年率です。</p>
   <div class="ast">
@@ -184,9 +191,24 @@ tr.now td{font-weight:700}
 .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-variant-numeric:tabular-nums}
 .sum b{font-size:18px}
 </style>
-<section class="card" aria-label="固定費">
+<section class="card smp" aria-label="あなたの条件">
+  <h2>あなたの条件</h2>
+  <p class="cap">3つだけ入れると、下にFIREの試算が出ます。最初は例の数字です。</p>
+  <div class="g">
+    <div><label for="q-age">年代</label><select id="q-age" data-k="q.age"></select></div>
+    <div><label for="q-bal">今の資産（万円）</label><input type="number" id="q-bal" data-k="q.bal" inputmode="decimal" min="0" step="10"></div>
+    <div><label for="q-sav">毎月の積立（万円）</label><input type="number" id="q-sav" data-k="q.sav" inputmode="decimal" min="0" step="0.5"></div>
+  </div>
+  <p class="cap" id="q-lv" style="margin:10px 0 0"></p>
+</section>
+<section class="card adv" aria-label="固定費">
   <h2>固定費</h2>
   <p class="cap">毎月かならず出ていくお金（円）。FIRE後も続くものとして計算します。</p>
+  <div class="g" style="grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-bottom:6px">
+    <div><label for="pre-age">年代の平均から始める</label><select id="pre-age"></select></div>
+    <button type="button" class="btn" id="pre-go">平均を入れる</button>
+  </div>
+  <p class="cap">二人以上の世帯の平均（家計調査2025年）。年代で変えているのは支出の合計で、費目の内訳は全世帯の平均です。住居が小さいのは持ち家の世帯が9割近くを占めるためで、ローンの返済は入っていません。家賃やローンは自分の額に直してください。</p>
   <div class="fx" id="fx"></div>
   <div style="margin-top:12px"><button type="button" class="btn" id="fx-add">固定費を足す</button></div>
   <div class="row">
@@ -206,7 +228,7 @@ tr.now td{font-weight:700}
 </style>
 <section class="card" aria-label="FIRE試算">
   <h2>FIRE試算</h2>
-  <div class="row" style="margin-top:8px">
+  <div class="row adv" style="margin-top:8px">
     <div class="top"><label for="wr">取り崩し率（年）</label><output id="wr-o" for="wr"></output></div>
     <input type="range" id="wr" data-k="wr" min="2" max="6" step="0.5">
   </div>
@@ -237,7 +259,7 @@ tr.now td{font-weight:700}
   <textarea id="io" spellcheck="false" aria-describedby="io-err"></textarea>
   <div id="io-err" class="err" aria-live="polite"></div>
 </section>
-<p class="note">利回りは仮定の数字で、毎年一定で複利が付くものとして計算しています。高配当株は「値上がり＋税引後の配当」を同じ銘柄に再投資し続ける前提です。売却時の税金、手数料、物価の変動は入れていません。実際の運用は増減します。考えるための計算機で、投資の助言ではありません。入力した数字はこの端末のブラウザの中だけに保存され、どこにも送りません。</p>
+<p class="note">利回りは仮定の数字で、毎年一定で複利が付くものとして計算しています。高配当株は「値上がり＋税引後の配当」を同じ銘柄に再投資し続ける前提です。売却時の税金、手数料、物価の変動は入れていません。実際の運用は増減します。年代の平均は総務省「家計調査 家計収支編」2025年平均（二人以上の世帯、世帯主の年齢階級別の消費支出と、全世帯平均の費目別支出）によります。考えるための計算機で、投資の助言ではありません。入力した数字はこの端末のブラウザの中だけに保存され、どこにも送りません。</p>
 
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -247,8 +269,10 @@ const KEY='shisan-keisei-v1';
 const KEYS=['div','fund','cash'];
 const NAME={div:'高配当株',fund:'投資信託',cash:'現金'};
 const TAX=0.20315;
+const AGE={'29':['29歳以下',264285],'30':['30代',303962],'40':['40代',348607],'50':['50代',367643],'60':['60代',327405],'70':['70歳以上',264332]};
+const AVG=[['住居',18665],['光熱・水道',24544],['通信',11661],['自動車関係',28308],['教育',11936]];
 function defaults(){return{
-  mode:'once',amt:30000,yrs:20,dest:'fund',tax:true,wr:4,other:140000,
+  view:'simple',q:{age:'40',bal:1000,sav:10},mode:'once',amt:30000,yrs:20,dest:'fund',tax:true,wr:4,other:140000,
   a:{div:{bal:300,sav:3,yld:4,grw:2},fund:{bal:600,sav:6,ret:5},cash:{bal:100,sav:1,ret:0.2}},
   fixed:[{id:'f1',name:'住居',amt:90000},{id:'f2',name:'通信',amt:8000},{id:'f3',name:'保険',amt:10000},{id:'f4',name:'サブスク',amt:3000}]
 }}
@@ -256,6 +280,8 @@ function n(v,d){const x=Number(v);return v===''||v===null||v===undefined||!isFin
 function norm(o){
   const d=defaults();if(!o||typeof o!=='object')return d;
   const s=d;
+  s.view=o.view==='full'?'full':'simple';
+  const q=o.q||{};s.q={age:AGE[q.age]?String(q.age):'40',bal:Math.max(0,n(q.bal,d.q.bal)),sav:Math.max(0,n(q.sav,d.q.sav))};
   s.mode=o.mode==='month'?'month':'once';
   s.amt=Math.max(0,n(o.amt,d.amt));
   s.yrs=Math.min(40,Math.max(1,Math.round(n(o.yrs,d.yrs))));
@@ -345,7 +371,9 @@ function fill(){
 
 let ch;
 function render(){
-  const a=S.amt,y=S.yrs,once=S.mode==='once';
+  const a=S.amt,y=S.yrs,once=S.mode==='once',simple=S.view==='simple';
+  document.body.dataset.view=S.view;
+  $('v-simple').setAttribute('aria-pressed',simple);$('v-full').setAttribute('aria-pressed',!simple);
   $('m-once').setAttribute('aria-pressed',once);$('m-month').setAttribute('aria-pressed',!once);
   KEYS.forEach(k=>$('d-'+k).setAttribute('aria-pressed',S.dest===k));
   $('amt-l').textContent=once?'欲しい物の値段':'毎月の出費';
@@ -365,7 +393,7 @@ function render(){
     const li=document.createElement('li');li.dataset.on=S.dest===k?'1':'0';
     const dot=document.createElement('i');dot.style.background='var(--'+k+')';
     const nm=document.createElement('span');nm.className='nm';nm.textContent=NAME[k];
-    const rt=document.createElement('span');rt.className='rt';rt.textContent=res[k].pr>0?(res[k].fv/res[k].pr).toFixed(2)+'倍':'';
+    const rt=document.createElement('span');rt.className='rt';rt.textContent='年'+pct(R[k])+(res[k].pr>0?'・'+(res[k].fv/res[k].pr).toFixed(2)+'倍':'');
     const v=document.createElement('b');v.textContent=yen(res[k].fv);
     li.append(dot,nm,rt,v);cmp.appendChild(li);
   });
@@ -381,10 +409,13 @@ function render(){
     tb.appendChild(tr);
   });
 
-  const fixedSum=S.fixed.reduce((t,r)=>t+r.amt,0),L=fixedSum+S.other,wr=S.wr/100;
+  const fixedSum=S.fixed.reduce((t,r)=>t+r.amt,0),wr=simple?0.04:S.wr/100;
+  const L=simple?AGE[S.q.age][1]:fixedSum+S.other;
+  $('q-lv').textContent='FIRE後の生活費は、'+AGE[S.q.age][0]+'の平均の月'+yen(AGE[S.q.age][1])+'、取り崩し率は年4%として計算します。資産と積立は、選んだ回す先（'+NAME[S.dest]+'）で運用するものとします。';
   $('lv').textContent=yen(L);
-  const b=KEYS.map(k=>S.a[k].bal*10000),s=KEYS.map(k=>S.a[k].sav*10000),m=KEYS.map(k=>Math.pow(1+R[k],1/12)-1);
-  const di=KEYS.indexOf(S.dest),T=L*12/wr,now=b[0]+b[1]+b[2];
+  const di=KEYS.indexOf(S.dest);
+  const b=KEYS.map((k,i)=>simple?(i===di?S.q.bal*10000:0):S.a[k].bal*10000),s=KEYS.map((k,i)=>simple?(i===di?S.q.sav*10000:0):S.a[k].sav*10000),m=KEYS.map(k=>Math.pow(1+R[k],1/12)-1);
+  const T=L*12/wr,now=b[0]+b[1]+b[2];
   const base=monthsTo(b,s,m,T);
   let w,T2=T;
   if(once){const b2=b.slice();b2[di]-=A;w=monthsTo(b2,s,m,T);}
@@ -439,7 +470,7 @@ function changed(){if(!ready)return;render();save();}
 document.querySelectorAll('[data-k]').forEach(e=>{
   e.addEventListener('input',()=>{
     const p=e.dataset.k.split('.'),last=p.pop(),o=p.reduce((x,k)=>x[k],S);
-    o[last]=e.type==='checkbox'?e.checked:n(e.value,0);
+    o[last]=e.type==='checkbox'?e.checked:e.tagName==='SELECT'?e.value:n(e.value,0);
     changed();
   });
 });
@@ -447,6 +478,19 @@ function setMode(mo){
   if(S.mode===mo)return;
   S.mode=mo;S.amt=mo==='once'?30000:3000;$('amt').value=S.amt;drawChips();changed();
 }
+['q-age','pre-age'].forEach(id=>{const el=$(id);Object.keys(AGE).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=AGE[k][0];el.appendChild(o)})});
+$('pre-age').value='40';
+$('v-simple').addEventListener('click',()=>{S.view='simple';changed()});
+$('v-full').addEventListener('click',()=>{S.view='full';changed();if(ch)ch.resize()});
+let preArm=0;
+$('pre-go').addEventListener('click',()=>{
+  const b=$('pre-go'),k=$('pre-age').value;
+  if(Date.now()-preArm>4000){preArm=Date.now();b.textContent='もう一度押すと置き換えます';setTimeout(()=>{b.textContent='平均を入れる'},4000);return;}
+  preArm=0;b.textContent='平均を入れる';
+  S.fixed=AVG.map((r,i)=>({id:'p'+i+Date.now().toString(36),name:r[0],amt:r[1]}));
+  S.other=AGE[k][1]-AVG.reduce((t,r)=>t+r[1],0);$('other').value=S.other;drawFixed();changed();
+  $('st').textContent=AGE[k][0]+'の平均を固定費に入れました。';
+});
 $('m-once').addEventListener('click',()=>setMode('once'));
 $('m-month').addEventListener('click',()=>setMode('month'));
 KEYS.forEach(k=>$('d-'+k).addEventListener('click',()=>{S.dest=k;changed()}));
