@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 設計: 結論3点 → 図1〜7（1図1主張、見出しが答え）→ 割り引いて見る点 → 出典。色は機械の種類（基板・ゲーム機・スマホとPC）で全図共通。 */
+/* 設計: 結論3点 → 図5〜7（1図5主張、見出しが答え）→ 割り引いて見る点 → 出典。色は機械の種類（基板・ゲーム機・スマホとPC）で全図共通。 */
 :root{
   --paper:#f4f5f1; --card:#ffffff; --ink:#1b2125; --sub:#5a646b; --line:#d5d9d6; --band:#f0f2ee;
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#9aa3a8;
@@ -76,6 +76,36 @@ td.n,th.n{text-align:right}
 .steps li:nth-child(4){min-height:152px;border-top-color:var(--s2)}
 .steps li:nth-child(5){min-height:172px;border-top-color:var(--s3)}
 @media (max-width:620px){.steps{grid-template-columns:1fr}.steps li{min-height:0!important}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;line-height:1.5}
+.pair a.on{border-color:var(--ink);background:var(--band)}
+.pair small{font-size:11.5px;color:var(--sub);letter-spacing:.06em}
+.pair b{font-size:16px}
+.pair a[href] b{color:var(--s1);text-decoration:underline;text-underline-offset:3px}
+.pair span{font-size:12.5px;color:var(--sub)}
+@media (max-width:620px){.pair{grid-template-columns:1fr}}
+.part{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;margin-top:14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.part span{font-family:var(--num);font-size:20px;background:var(--ink);color:var(--paper);width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.kitchen{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:6px 0 2px;padding:0;list-style:none}
+.kitchen li{position:relative;background:var(--band);border-top:4px solid var(--s1);padding:10px 11px 12px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.55}
+.kitchen li:nth-child(3){border-top-color:var(--s3)}.kitchen li:nth-child(4){border-top-color:var(--s2)}
+.kitchen i{font-style:normal;font-size:11.5px;color:var(--sub);letter-spacing:.08em}
+.kitchen b{font-size:17px}
+.kitchen em{font-style:normal;font-weight:500}
+.kitchen span{color:var(--sub);margin-top:4px}
+.kitchen li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:40%;color:var(--mute);font-size:15px}
+@media (max-width:620px){.kitchen{grid-template-columns:1fr;gap:20px}.kitchen li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-21px}}
+.tl{margin:6px 0 0;padding:0 0 0 0;list-style:none;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:54px 1fr;column-gap:14px;position:relative;padding:0 0 16px}
+.tl li::before{content:"";position:absolute;left:60px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:55px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--s1);border:2px solid var(--card)}
+.tl li:nth-child(n+6)::after{background:var(--s3)}
+.tl time{grid-row:1 / span 2;font-family:var(--num);font-size:20px;font-weight:700;line-height:1.2;text-align:right}
+.tl b{grid-column:2;padding-left:18px;font-size:15.5px;line-height:1.35}
+.tl em{font-style:normal;font-weight:500;font-size:12px;color:var(--paper);background:var(--sub);border-radius:3px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.tl b+em{grid-column:2;justify-self:start;margin:3px 0 0 18px}
+.tl span{grid-column:2;padding-left:18px;font-size:13px;color:var(--sub);margin-top:3px}
 .read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:0;list-style:none}
 .read li{background:var(--band);padding:10px 12px;font-size:13.5px}
 .read b{display:block;font-size:14.5px}
@@ -92,16 +122,29 @@ td.n,th.n{text-align:right}
 <body>
 <main>
 
+<nav class="pair"><a href="rekishi/"><small>先に読むなら</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a class="on" aria-current="page"><small>このページ</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a></nav>
+
 <header class="head">
-  <span class="kicker">研究ノート　計算機のスペックを並べる</span>
+  <span class="kicker">研究ノート　計算機のスペックを並べる（数値の比較）</span>
   <h1>いちばん速いCPUは、ポケットの中にあった</h1>
-  <p>マイコン、ラズパイ、ゲーム機、スマホ、パソコン。大きさも値段も違う計算機を、同じものさしで並べてみた。並べると、速さの順位は「何を測るか」で入れ替わる。</p>
+  <p>マイコン、ラズパイ、ゲーム機、スマホ、パソコン。大きさも値段も違う計算機を、同じ試験の点数で並べた。並べると、速さの順位は「何を測るか」で入れ替わる。CPUやメモリが何をする部品かは、<a href="rekishi/">しくみと歴史のページ</a>に書いた。</p>
   <ul class="sum">
-    <li><b>4,735</b><span>iPhone 18 Pro の1コアの速さ。デスクトップ用の Ryzen 9 9950X3D（3,399）より上</span></li>
+    <li><b>4,735</b><span>iPhone 18 Pro の1コアの速さの点数。デスクトップ用の Ryzen 9 9950X3D（3,399）より上</span></li>
     <li><b>10.28 → 16.7</b><span>PS5 と PS5 Pro のグラフィックの公称値（TFLOPS）。ゲーム機は予算を絵に寄せる</span></li>
-    <li><b>2 KB</b><span>Arduino UNO R3 のメモリ。スマホの12GBとは約600万倍の開き。別の軸で選ぶ機械</span></li>
+    <li><b>2 KB</b><span>Arduino UNO R3 のメモリ。1983年のファミコンと同じで、スマホの12GBとは約600万倍の開き</span></li>
   </ul>
 </header>
+
+<section class="fig">
+  <span class="no">ことば</span>
+  <h2>順位を見る前に、ことばを4つだけ</h2>
+  <ul class="read">
+    <li><b>ベンチマーク</b>どの機械にも同じ課題をやらせて、かかった時間を点数にした試験。ここでは Geekbench 6 という試験の点数を使う。点が2倍なら、おおよそ2倍速い。</li>
+    <li><b>シングルコア</b>料理人1人の腕前。アプリを開く、画面をめくる、といった普段の軽さに効く。</li>
+    <li><b>マルチコア</b>料理人全員でかかったときの力。動画の書き出しや解析のように、分担できる重い仕事に効く。</li>
+    <li><b>マイコン</b>家電やおもちゃの中に入っている、ごく小さい計算機。Arduino（アルドゥイーノ）はその入門用の基板。ラズパイは名刺大の小さなパソコン。</li>
+  </ul>
+</section>
 
 <section class="fig">
   <span class="no">図1</span>
@@ -144,10 +187,10 @@ td.n,th.n{text-align:right}
 
 <section class="fig">
   <span class="no">図5</span>
-  <h2>メモリは、マイコンとスマホで約600万倍ちがう</h2>
-  <p class="lead">作業机の広さにあたるメモリ（RAM）の量。対数目盛で、目盛り1つが1,000倍。</p>
+  <h2>いまのマイコンのメモリは、ファミコンと同じ2KB</h2>
+  <p class="lead">作業台の広さにあたるメモリ（RAM）の量を、昔の機械（灰色）といまの機械で並べた。対数目盛で、目盛り1つが1,000倍。</p>
   <div class="plot" id="f5"></div>
-  <p class="cap">Arduino UNO R3 は2KB。マイコン用の定番ベンチマーク CoreMark でさえ約2.5KBを使うので、UNO では動かない。図1に UNO がいないのはこのため。</p>
+  <p class="cap">Arduino UNO R3 は2KBで、1983年のファミコンと同じ。iPhone 18 Pro の12GBとは約600万倍の開きがある。マイコン用の定番の試験 CoreMark でさえ約2.5KBを使うので、UNO では動かない。図1に UNO がいないのはこのため。</p>
 </section>
 
 <section class="fig">
@@ -174,12 +217,12 @@ td.n,th.n{text-align:right}
 
 <section class="fig">
   <span class="no">読み方</span>
-  <h2>スペック表は、4つの欄を見る</h2>
+  <h2>スペック表は、4つの役を順に見る</h2>
   <ul class="read">
-    <li><b>CPU</b>シングルは操作の軽さ、マルチは書き出しや解析のような重い並列処理に効く。コア数とGHzより、ベンチマークのスコアを見る。</li>
-    <li><b>GPU</b>ゲーム、3D、AIの処理に効く。パソコンならグラフィックボードの型番がこれにあたる。</li>
-    <li><b>メモリ（RAM）</b>同時に開いておける量。足りないと、速いCPUでも待たされる。</li>
-    <li><b>ストレージ</b>保存できる量と読み書きの速さ。起動やファイルを開く時間に効く。</li>
+    <li><b>CPU（料理人）</b>シングルは操作の軽さ、マルチは書き出しや解析のような重い仕事に効く。コア数やGHzの数字より、ベンチマークの点数で比べる。</li>
+    <li><b>GPU（盛り付け係）</b>ゲーム、3D、AIの処理に効く。パソコンならグラフィックボードの型番がこれにあたる。</li>
+    <li><b>メモリ（作業台）</b>同時に開いておける量。足りないと、速いCPUでも待たされる。</li>
+    <li><b>ストレージ（冷蔵庫）</b>保存できる量と読み書きの速さ。起動やファイルを開く時間に効く。</li>
   </ul>
 </section>
 
@@ -197,6 +240,7 @@ td.n,th.n{text-align:right}
 <footer class="foot">
   <p>出典（2026年12月23日に確認）</p>
   <ul>
+    <li>図5の昔の機械　IBM PC：<a href="https://www.computerhistory.org/revolution/personal-computers/17/301/1087?position=1">Computer History Museum</a>　ファミコン：<a href="https://www.nintendo.com/jp/famicom/hardware/index.html">任天堂</a>、<a href="https://www.ifixit.com/Teardown/Nintendo-Family-Computer-Famicom-Teardown/3199/">iFixit</a>、<a href="https://dic.nicovideo.jp/a/%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF">ニコニコ大百科（発売日と価格）</a>　初代 iPhone：<a href="https://carleton.ca/scs/vintage-computing/item/vin168/">Carleton University</a></li>
     <li>iPhone 18 Pro・17 Pro の Geekbench 6：<a href="https://www.tomsguide.com/phones/iphones/iphone-18-pro-benchmarks-apple-just-built-the-most-powerful-phones-weve-ever-seen">Tom's Guide</a>　A20 Pro のクロック：<a href="https://www.notebookcheck.com/Apple-A20-Pro-im-iPhone-18-Pro-begeistert-in-fruehen-Benchmarks.1395575.0.html">Notebookcheck</a>　メモリ12GB：<a href="https://www.gizmochina.com/2026/09/10/iphone-18-pro-max-antutu-geekbench-apple-20-pro-performance/">Gizmochina</a></li>
     <li>M5・Ryzen 9 9950X3D：<a href="https://www.tomshardware.com/pc-components/cpus/apple-m5-chip-smashes-snapdragon-x2-elite-in-early-single-thread-benchmarks-single-core-scores-rival-intels-core-ultra-9-285k-and-beat-amds-9950x3d-teasing-multi-core-potential-of-future-variants">Tom's Hardware</a>　M5 Max：<a href="https://www.tomshardware.com/pc-components/cpus/apples-18-core-m5-max-destroys-96-core-ryzen-threadripper-pro-9995wx-in-geekbench-gpu-performance-is-much-less-impressive">Tom's Hardware</a>　M5 のクロック：<a href="https://wccftech.com/apple-m5-only-5-percent-slower-than-m1-ultra-in-multi-core-performance/">Wccftech</a>　M1 の概数：<a href="https://www.pcgamer.com/hardware/processors/apple-announces-new-m5-chip-with-double-the-per-core-performance-of-the-m1-and-its-got-me-wondering-why-amd-and-intel-cant-keep-up-with-apples-single-core-performance-gains">PC Gamer</a></li>
     <li>ラズパイ4・5：<a href="https://www.raspberrypi.com/news/benchmarking-raspberry-pi-5/">Raspberry Pi 公式の計測</a>　メモリの種類：<a href="https://pc.watch.impress.co.jp/docs/news/2098450.html">PC Watch</a></li>
@@ -301,8 +345,8 @@ function fig4(){
 }
 /* 図5：メモリ（対数の点） */
 function fig5(){
-  var M=[["Arduino UNO R3",2048,"2 KB","var(--mute)"],["ラズパイ5（最小）",1073741824,"1 GB","var(--s1)"],["iPhone 18 Pro",12*1073741824,"12 GB","var(--s3)"],["PS5",16*1073741824,"16 GB","var(--s2)"],["ラズパイ5（最大）",16*1073741824,"16 GB","var(--s1)"]];
-  var host=document.getElementById("f5"),w=Math.max(280,host.clientWidth),lab=Math.min(132,w*0.38),rh=28,mt=6,mb=26,h=M.length*rh+mt+mb,s=svg(host,w,h,"機種ごとのメモリ量");
+  var M=[["Arduino UNO R3",2048,"2 KB","var(--s1)"],["ファミコン（1983）",2048,"2 KB","var(--mute)"],["IBM PC（1981）",16384,"16 KB","var(--mute)"],["初代 iPhone（2007）",128*1048576,"128 MB","var(--mute)"],["ラズパイ5（最小）",1073741824,"1 GB","var(--s1)"],["iPhone 18 Pro",12*1073741824,"12 GB","var(--s3)"],["PS5",16*1073741824,"16 GB","var(--s2)"],["ラズパイ5（最大）",16*1073741824,"16 GB","var(--s1)"]];
+  var host=document.getElementById("f5"),w=Math.max(280,host.clientWidth),lab=Math.min(140,w*0.42),rh=28,mt=6,mb=26,h=M.length*rh+mt+mb,s=svg(host,w,h,"機種ごとのメモリ量");
   var a=1024,b=1024*1024*1024*64;function X(v){return lab+(w-lab-52)*Math.log(v/a)/Math.log(b/a);}
   [[1024,"1KB"],[1048576,"1MB"],[1073741824,"1GB"]].forEach(function(t){s.appendChild(el("line",{x1:X(t[0]),y1:mt,x2:X(t[0]),y2:h-mb,class:"grid"}));s.appendChild(el("text",{x:X(t[0]),y:h-mb+15,"text-anchor":"middle",class:"sub"},t[1]));});
   M.forEach(function(m,i){var y=mt+i*rh+rh/2;
