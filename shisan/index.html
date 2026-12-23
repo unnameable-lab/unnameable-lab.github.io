@@ -96,6 +96,10 @@ input[type=range]{width:100%;accent-color:var(--cash);height:28px}
       <button type="button" id="d-cash" data-d="cash">現金</button>
     </div>
   </div>
+  <div class="row">
+    <span class="lab" id="yld-l">高配当株の配当利回り（年）</span>
+    <div class="seg" id="yld" role="group" aria-labelledby="yld-l" style="grid-template-columns:repeat(6,1fr)"></div>
+  </div>
 </section>
 
 <style>
@@ -154,13 +158,12 @@ tr.now td{font-weight:700}
 </style>
 <section class="card adv" aria-label="運用の前提">
   <h2>運用の前提</h2>
-  <p class="cap">最初は例の数字です。残高と積立は万円、利回りは年率です。</p>
+  <p class="cap">最初は例の数字です。残高と積立は万円、利回りは年率です。高配当株の配当利回りは、いちばん上のカードで選びます。</p>
   <div class="ast">
     <h3><i style="background:var(--div)"></i>高配当株（配当は再投資）<span id="r-div"></span></h3>
     <div class="g">
       <div><label for="a-div-bal">残高（万円）</label><input type="number" id="a-div-bal" data-k="a.div.bal" inputmode="decimal" min="0" step="10"></div>
       <div><label for="a-div-sav">毎月の積立（万円）</label><input type="number" id="a-div-sav" data-k="a.div.sav" inputmode="decimal" min="0" step="0.5"></div>
-      <div><label for="a-div-yld">配当利回り（%）</label><input type="number" id="a-div-yld" data-k="a.div.yld" inputmode="decimal" min="0" step="0.1"></div>
       <div><label for="a-div-grw">値上がり（%）</label><input type="number" id="a-div-grw" data-k="a.div.grw" inputmode="decimal" step="0.1"></div>
     </div>
     <label class="chk"><input type="checkbox" id="tax" data-k="tax">配当に税金20.315%をかける（NISAなら外す）</label>
@@ -269,11 +272,12 @@ const KEY='shisan-keisei-v1';
 const KEYS=['div','fund','cash'];
 const NAME={div:'高配当株',fund:'投資信託',cash:'現金'};
 const TAX=0.20315;
+const YLD=[2,4,5,7,9,10];
 const AGE={'29':['29歳以下',264285],'30':['30代',303962],'40':['40代',348607],'50':['50代',367643],'60':['60代',327405],'70':['70歳以上',264332]};
 const AVG=[['住居',18665],['光熱・水道',24544],['通信',11661],['自動車関係',28308],['教育',11936]];
 function defaults(){return{
   view:'simple',q:{age:'40',bal:1000,sav:10},mode:'once',amt:30000,yrs:20,dest:'fund',tax:true,wr:4,other:140000,
-  a:{div:{bal:300,sav:3,yld:4,grw:2},fund:{bal:600,sav:6,ret:5},cash:{bal:100,sav:1,ret:0.2}},
+  a:{div:{bal:300,sav:3,yld:7,grw:0},fund:{bal:600,sav:6,ret:5},cash:{bal:100,sav:1,ret:0.2}},
   fixed:[{id:'f1',name:'住居',amt:90000},{id:'f2',name:'通信',amt:8000},{id:'f3',name:'保険',amt:10000},{id:'f4',name:'サブスク',amt:3000}]
 }}
 function n(v,d){const x=Number(v);return v===''||v===null||v===undefined||!isFinite(x)?d:x}
@@ -291,6 +295,7 @@ function norm(o){
   s.other=Math.max(0,n(o.other,d.other));
   const a=o.a||{};
   for(const k of KEYS)for(const f in d.a[k])s.a[k][f]=n(a[k]&&a[k][f],d.a[k][f]);
+  if(!YLD.includes(s.a.div.yld))s.a.div.yld=7;
   if(Array.isArray(o.fixed))s.fixed=o.fixed.slice(0,60).map((r,i)=>({id:String(r&&r.id||'f'+i+Date.now()).slice(0,24),name:String(r&&r.name||'').slice(0,40),amt:Math.max(0,n(r&&r.amt,0))}));
   return s;
 }
@@ -376,6 +381,7 @@ function render(){
   $('v-simple').setAttribute('aria-pressed',simple);$('v-full').setAttribute('aria-pressed',!simple);
   $('m-once').setAttribute('aria-pressed',once);$('m-month').setAttribute('aria-pressed',!once);
   KEYS.forEach(k=>$('d-'+k).setAttribute('aria-pressed',S.dest===k));
+  YLD.forEach(v=>$('y-'+v).setAttribute('aria-pressed',S.a.div.yld===v));
   $('amt-l').textContent=once?'欲しい物の値段':'毎月の出費';
   $('amt-u').textContent=once?'円':'円／月';
   $('yrs-o').textContent=y+'年';
@@ -494,6 +500,7 @@ $('pre-go').addEventListener('click',()=>{
 $('m-once').addEventListener('click',()=>setMode('once'));
 $('m-month').addEventListener('click',()=>setMode('month'));
 KEYS.forEach(k=>$('d-'+k).addEventListener('click',()=>{S.dest=k;changed()}));
+YLD.forEach(v=>{const b=document.createElement('button');b.type='button';b.id='y-'+v;b.textContent=v+'%';b.addEventListener('click',()=>{S.a.div.yld=v;changed()});$('yld').appendChild(b)});
 $('fx-add').addEventListener('click',()=>{
   const r={id:'f'+Date.now().toString(36),name:'',amt:0};S.fixed.push(r);drawFixed();changed();
   const f=$('fx-n-'+r.id);if(f)f.focus();
