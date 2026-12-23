@@ -76,7 +76,7 @@ td.n,th.n{text-align:right}
 .steps li:nth-child(4){min-height:152px;border-top-color:var(--s2)}
 .steps li:nth-child(5){min-height:172px;border-top-color:var(--s3)}
 @media (max-width:620px){.steps{grid-template-columns:1fr}.steps li{min-height:0!important}}
-.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .pair a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;line-height:1.5}
 .pair a.on{border-color:var(--ink);background:var(--band)}
 .pair small{font-size:11.5px;color:var(--sub);letter-spacing:.06em}
@@ -133,7 +133,7 @@ td.n,th.n{text-align:right}
 <body>
 <main>
 
-<nav class="pair" aria-label="このシリーズのページ"><a class="on" aria-current="page"><small>1　このページ</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a href="../nou/"><small>4</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a></nav>
+<nav class="pair" aria-label="このシリーズのページ"><a class="on" aria-current="page"><small>1　このページ</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a href="../nou/"><small>4</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a><a href="../chiisaku/"><small>7</small><b>小さくなれた正体</b><span>真空管、トランジスタ、チップ</span></a></nav>
 
 <header class="head">
   <span class="kicker">研究ノート　計算機のスペックを並べる（しくみと歴史）</span>
@@ -187,7 +187,7 @@ td.n,th.n{text-align:right}
   <p class="lead">計算機の正体は、スイッチの集まり。ENIAC のスイッチは電球のようなガラス管（真空管）で、1本ずつ熱を出して切れた。これを砂粒より小さいトランジスタに置き換え、1枚のチップに刷りこむようになって、数が桁違いに増えた。縦は対数目盛で、目盛り1つが1,000倍。</p>
   <figure class="zu"><img src="zu-shinkukan.jpg" alt="左半分に、橙色に光るガラスの真空管が棚にぎっしり並び、右半分に、指先に乗った小さな黒いチップがある絵" width="1200" height="630" loading="lazy"><figcaption>左が真空管、右がチップ。棚いっぱいのスイッチが、指先の1枚に入るようになった。</figcaption></figure>
   <div class="plot" id="h3"></div>
-  <p class="cap">1971年の 4004 は2,300個で、ENIAC の真空管（約18,000本）より少ない。それでも指先に乗った。そこから約2年で2倍の調子で増え続け、2024年の Apple M4 は280億個。ENIAC だけは真空管の本数なので、白抜きにしてある。</p>
+  <p class="cap">1971年の 4004 は2,300個で、ENIAC の真空管（約18,000本）より少ない。それでも指先に乗った。そこから約2年で2倍の調子で増え続け、2024年の Apple M4 は280億個。ENIAC だけは真空管の本数なので、白抜きにしてある。真空管・トランジスタ・チップがそれぞれ何なのかは、<a href="../chiisaku/">小さくなれた正体</a>に書いた。</p>
 </section>
 
 <section class="fig">
@@ -205,7 +205,7 @@ td.n,th.n{text-align:right}
   <p><a href="../">数値の比較のページへ →</a></p>
 </section>
 
-<nav class="pair foot2" aria-label="このシリーズのページ（下）"><a class="on" aria-current="page"><small>1　このページ</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a href="../nou/"><small>4</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a></nav>
+<nav class="pair foot2" aria-label="このシリーズのページ（下）"><a class="on" aria-current="page"><small>1　このページ</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a href="../nou/"><small>4</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a><a href="../chiisaku/"><small>7</small><b>小さくなれた正体</b><span>真空管、トランジスタ、チップ</span></a></nav>
 
 <section class="note">
   <h2>割り引いて見る点</h2>
@@ -237,7 +237,7 @@ var NS="http://www.w3.org/2000/svg";
 function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
 function svg(host,w,h,label){host.innerHTML="";var s=el("svg",{viewBox:"0 0 "+w+" "+h,width:w,height:h,role:"img","aria-label":label});host.appendChild(s);return s;}
 function yearPlot(id,P,y0,y1,ticks,label,ylab){
-  var host=document.getElementById(id),w=Math.max(280,host.clientWidth),h=Math.round(Math.max(360,Math.min(420,w*0.56))),ml=52,mr=18,mt=18,mb=34;
+  var host=document.getElementById(id),w=Math.max(280,host.clientWidth),h=Math.round(Math.max(360,Math.min(420,w*0.56))),ml=66,mr=18,mt=18,mb=34;
   var s=svg(host,w,h,label);
   function X(v){return ml+(w-ml-mr)*(v-1940)/(2032-1940);}
   function Y(v){return h-mb-(h-mt-mb)*Math.log(v/y0)/Math.log(y1/y0);}
@@ -263,7 +263,7 @@ function figH3(){
    {y:2008,v:410000000,n:"Core 2 Duo",t:"4.1億個",c:"var(--s1)",o:[-10,-12,"end"]},
    {y:2020,v:16e9,n:"Apple M1",t:"160億個",c:"var(--s3)",o:[-10,-18,"end"]},
    {y:2024,v:28e9,n:"Apple M4",t:"280億個",c:"var(--s3)",o:[0,24,"middle"]}
-  ],500,3e11,[[1000,"千"],[1e6,"100万"],[1e9,"10億"],[1e11,"1,000億"]],"チップ1個に入るスイッチの数の推移","スイッチの数");
+  ],500,3e11,[[1000,"千個"],[1e6,"100万個"],[1e9,"10億個"],[1e11,"1,000億個"]],"チップ1個に入るスイッチの数の推移","スイッチの数");
 }
 function figH4(){
   yearPlot("h4",[
@@ -272,7 +272,7 @@ function figH4(){
    {y:1983,v:1.79,n:"ファミコン",t:"1.79MHz",c:"var(--s2)",o:[10,10,"start"]},
    {y:2007,v:412,n:"初代 iPhone",t:"412MHz",c:"var(--s3)",o:[-10,-14,"end"]},
    {y:2026,v:4930,n:"iPhone 18 Pro",t:"4.93GHz",c:"var(--s3)",o:[-10,-18,"end"]}
-  ],0.008,30000,[[0.1,"10万"],[1,"100万"],[100,"1億"],[10000,"100億"]],"クロック周波数の推移","1秒に刻む回数");
+  ],0.008,30000,[[0.1,"10万回"],[1,"100万回"],[100,"1億回"],[10000,"100億回"]],"クロック周波数の推移","1秒に刻む回数");
 }
 function all(){figH3();figH4();}
 all();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(all,120);});

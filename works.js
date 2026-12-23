@@ -27,8 +27,8 @@ window.ITEMS = [
   },
   {
     date: "2026-12-23", kind: "study",
-    title: "計算機のスペックを並べる", sub: "6つの角度から",
-    text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した6ページ。パソコンに詳しくなければ「壱」から。",
+    title: "計算機のスペックを並べる", sub: "7つの角度から",
+    text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した7ページ。パソコンに詳しくなければ「壱」から。",
     url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "", thumb: "img/spec-rekishi-art-2.jpg",
     tags: ["コンピュータ", "図解", "入口"], note: "2026年12月時点の公開値。歴史の数字は丸めた値",
     children: [
@@ -49,7 +49,10 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/spec/nedan/" },
       { no: "陸", date: "2026-12-23", title: "測る", thumb: "img/spec-hakaru-art.jpg",
         text: "ENIACなら1日半かかる連立方程式を、いまの機械は一瞬で解く。開くとその場で測る",
-        url: "https://unnameable-lab.github.io/spec/hakaru/" }
+        url: "https://unnameable-lab.github.io/spec/hakaru/" },
+      { no: "柒", date: "2026-12-23", title: "小さくなれた正体", thumb: "spec/rekishi/zu-shinkukan.jpg",
+        text: "スイッチの作り方が2回変わって、計算機はポケットに入った。真空管、トランジスタ、チップとは何だったのか",
+        url: "https://unnameable-lab.github.io/spec/chiisaku/" }
     ]
   },
   {

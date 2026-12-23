@@ -76,7 +76,7 @@ td.n,th.n{text-align:right}
 .steps li:nth-child(4){min-height:152px;border-top-color:var(--s2)}
 .steps li:nth-child(5){min-height:172px;border-top-color:var(--s3)}
 @media (max-width:620px){.steps{grid-template-columns:1fr}.steps li{min-height:0!important}}
-.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .pair a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;line-height:1.5}
 .pair a.on{border-color:var(--ink);background:var(--band)}
 .pair small{font-size:11.5px;color:var(--sub);letter-spacing:.06em}
@@ -138,7 +138,7 @@ td.n,th.n{text-align:right}
 <body>
 <main>
 
-<nav class="pair" aria-label="このシリーズのページ"><a href="../rekishi/"><small>1</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a class="on" aria-current="page"><small>4　このページ</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a></nav>
+<nav class="pair" aria-label="このシリーズのページ"><a href="../rekishi/"><small>1</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a class="on" aria-current="page"><small>4　このページ</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a><a href="../chiisaku/"><small>7</small><b>小さくなれた正体</b><span>真空管、トランジスタ、チップ</span></a></nav>
 
 <header class="head">
   <span class="kicker">研究ノート　計算機のスペックを並べる（脳と並べる）</span>
@@ -197,7 +197,7 @@ td.n,th.n{text-align:right}
   <p class="cap">線虫（302個）のあと、ハエの幼虫（3,016個）を経て、2024年にハエの成虫の脳（139,255個、つながり約5,450万）の地図が公開された。次の目標のマウスは約7,100万個で、ハエの約500倍。チップは自分たちで描いた設計図があるが、脳は出来上がったものを薄く切って読み解くしかない。この公開されたハエの脳を体の模型につないで動かした記録は、<a href="https://unnameable-lab.github.io/works/fly.mp4">ハエの全脳で、水から逃げる</a>にある。</p>
 </section>
 
-<nav class="pair foot2" aria-label="このシリーズのページ（下）"><a href="../rekishi/"><small>1</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a class="on" aria-current="page"><small>4　このページ</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a></nav>
+<nav class="pair foot2" aria-label="このシリーズのページ（下）"><a href="../rekishi/"><small>1</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>2</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a><a href="../denki/"><small>3</small><b>電気で数える</b><span>計算機を、発電所の何基ぶんかで見る</span></a><a class="on" aria-current="page"><small>4　このページ</small><b>脳と並べる</b><span>スイッチの数と、神経細胞の数</span></a><a href="../nedan/"><small>5</small><b>値段で比べる</b><span>1ドルで、どれだけ買えるか</span></a><a href="../hakaru/"><small>6</small><b>測る</b><span>手もとの機械で、同じ計算を解く</span></a><a href="../chiisaku/"><small>7</small><b>小さくなれた正体</b><span>真空管、トランジスタ、チップ</span></a></nav>
 
 <section class="note">
   <h2>割り引いて見る点</h2>
@@ -256,20 +256,20 @@ function hbars(id,rows,max,label,labw){
   s.appendChild(el("line",{x1:lab,y1:pad,x2:lab,y2:h-pad,class:"grid"}));
 }
 var L="var(--tree)",C="var(--s1)",K="var(--s3)";
-var T3=[[1000,"千"],[1e6,"100万"],[1e9,"10億"],[1e12,"1兆"]];
+var T3=[[1000,"千個"],[1e6,"100万個"],[1e9,"10億個"],[1e12,"1兆個"]];
 function b1(){
   logdots("b1",[
-   ["線虫",302,"302",L],["Intel 4004（1971）",2300,"2,300",C],["IBM PC のチップ（1981）",29000,"2.9万",C],["ハエ（脳）",139255,"約14万",L],
-   ["ミツバチ",960000,"約96万",L],["Pentium（1993）",3.1e6,"310万",C],["マウス",7.1e7,"約7,100万",L],["Core 2 Duo（2008）",4.1e8,"4.1億",C],
-   ["Apple M1（2020）",1.6e10,"160億",C],["チンパンジー",2.8e10,"約280億",L],["Apple M4（2024）",2.8e10,"280億",C],["ヒト",8.6e10,"約860億",L],
-   ["Apple M3 Ultra",1.84e11,"1,840億",C],["アフリカゾウ",2.57e11,"約2,570億",L]
+   ["線虫",302,"302個",L],["Intel 4004（1971）",2300,"2,300個",C],["IBM PC のチップ（1981）",29000,"2.9万個",C],["ハエ（脳）",139255,"約14万個",L],
+   ["ミツバチ",960000,"約96万個",L],["Pentium（1993）",3.1e6,"310万個",C],["マウス",7.1e7,"約7,100万個",L],["Core 2 Duo（2008）",4.1e8,"4.1億個",C],
+   ["Apple M1（2020）",1.6e10,"160億個",C],["チンパンジー",2.8e10,"約280億個",L],["Apple M4（2024）",2.8e10,"280億個",C],["ヒト",8.6e10,"約860億個",L],
+   ["Apple M3 Ultra",1.84e11,"1,840億個",C],["アフリカゾウ",2.57e11,"約2,570億個",L]
   ],60,2e13,T3,"神経細胞の数とスイッチの数",200);
 }
 function b2(){
   logdots("b2",[
-   ["線虫のつながり",7500,"約7,500",L,1],["ハエのつながり",5.45e7,"約5,450万",L,1],["Apple M4 のスイッチ",2.8e10,"280億",C],["Apple M3 Ultra のスイッチ",1.84e11,"1,840億",C],
-   ["マウスのつながり",1e12,"約1兆",L,1],["ヒトのつながり",1e14,"約100兆",L,1]
-  ],1000,2e16,[[1e6,"100万"],[1e9,"10億"],[1e12,"1兆"],[1e15,"1,000兆"]],"つながりの数とスイッチの数",200);
+   ["線虫のつながり",7500,"約7,500個",L,1],["ハエのつながり",5.45e7,"約5,450万個",L,1],["Apple M4 のスイッチ",2.8e10,"280億個",C],["Apple M3 Ultra のスイッチ",1.84e11,"1,840億個",C],
+   ["マウスのつながり",1e12,"約1兆個",L,1],["ヒトのつながり",1e14,"約100兆個",L,1]
+  ],1000,2e16,[[1e6,"100万個"],[1e9,"10億個"],[1e12,"1兆個"],[1e15,"1,000兆個"]],"つながりの数とスイッチの数",200);
 }
 function b3(){
   logdots("b3",[
