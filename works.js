@@ -50,7 +50,7 @@ window.ITEMS = [
       { no: "陸", date: "2026-12-23", title: "測る", thumb: "img/spec-hakaru-art.jpg",
         text: "ENIACなら1日半かかる連立方程式を、いまの機械は一瞬で解く。開くとその場で測る",
         url: "https://unnameable-lab.github.io/spec/hakaru/" },
-      { no: "柒", date: "2026-12-23", title: "小さくなれた正体", thumb: "spec/rekishi/zu-shinkukan.jpg",
+      { no: "柒", date: "2026-12-23", title: "小さくなれた正体", thumb: "img/spec-chiisaku-art.jpg",
         text: "スイッチの作り方が2回変わって、計算機はポケットに入った。真空管、トランジスタ、チップとは何だったのか",
         url: "https://unnameable-lab.github.io/spec/chiisaku/" }
     ]
