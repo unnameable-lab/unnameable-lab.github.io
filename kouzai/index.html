@@ -101,19 +101,21 @@ details>summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:14p
 .lease label small{margin-left:4px}
 .lease input{width:100%}
 @media (max-width:640px){.lease .row{grid-template-columns:1fr 1fr 1fr}.lease .row>div{grid-column:1/-1;font-weight:600}}
-.cmp .lane{margin:10px 0 0}
-.cmp .lane .ln{font-size:12.5px;color:var(--sub);display:flex;justify-content:space-between;gap:8px}
-.cmp .trk{position:relative;height:26px;border-bottom:1px solid var(--line);margin:0 7px}
-.cmp .trk i{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--rust)}
-.cmp .trk button{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:1.5px solid var(--steel);background:var(--panel);padding:0;cursor:pointer}
-.cmp .trk button::after{content:"";position:absolute;inset:-9px -3px}
-.cmp .trk button.nb{border-color:var(--rust);background:var(--rust);z-index:2}
-.cmp .trk button.me{border-color:var(--accent);background:var(--accent);width:15px;height:15px;margin:-7.5px 0 0 -7.5px;z-index:3}
-.cmp .axis{position:relative;height:20px;margin:2px 7px 0;font:11px var(--num);color:var(--sub)}
-.cmp .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cmp{--s-sp:#2a78d6;--s-pp:#eb6834;--s-h:#1baf7a}
+@media (prefers-color-scheme:dark){.cmp{--s-sp:#3987e5;--s-pp:#d95926;--s-h:#199e70}}
+.cmp .sctop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 6px}
+.cmp .leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink)}
+.cmp .leg span{display:inline-flex;align-items:center;gap:5px}
+.cmp #cmpPlot svg{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.cmp #cmpPlot text{font-family:var(--body);fill:var(--sub);font-size:11px}
+.cmp #cmpPlot .tk{font-family:var(--num)}
+.cmp #cmpPlot .lb{fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.cmp #cmpPlot .lb.b{font-weight:700;font-size:12px}
+.cmp .pt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:42px;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px}
+.cmp .pt .btn{padding:5px 10px;font-size:13px}
 .cmp .say{margin:12px 0 0;padding:10px 12px;background:var(--pick);border-radius:8px;font-size:14px}
 .cmp .say b{font-family:var(--num)}
-.cmp .ctl{display:grid;gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);align-items:end;margin-top:10px}
+.cmp .ctl{display:grid;gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end;margin-top:10px}
 @media (max-width:700px){.cmp .ctl{grid-template-columns:1fr 1fr}.cmp .ctl .w2{grid-column:1/-1}}
 .cmp select{font-family:var(--body);font-weight:500}
 #cmpTbl th,#cmpTbl td{white-space:normal}
@@ -177,12 +179,13 @@ footer{font-size:12.5px;color:var(--sub)} footer p{margin:0 0 6px} footer a{colo
   <div class="opts" style="margin-top:0"><span class="seg" id="cmpMode"><button type="button" data-v="w" aria-pressed="true">壁1mあたり</button><button type="button" data-v="m" aria-pressed="false">1本・1枚あたり</button></span><span class="hint" id="cmpWhat" style="margin:0"></span></div>
   <div class="ctl">
     <div class="w2"><label for="cmpSel">基準にする断面</label><select id="cmpSel"></select></div>
-    <div id="cmpPitchBox"><label for="cmpPitch">H形鋼を並べる間隔 (m)</label><input id="cmpPitch" type="number" value="1.5" min="0.1" step="0.1" inputmode="decimal"></div>
     <div id="cmpEffBox"><label class="chk"><input type="checkbox" id="cmpEff"> U形の継手効率を掛ける</label><input id="cmpEffV" type="number" value="0.6" min="0.1" max="1" step="0.05" inputmode="decimal" aria-label="継手効率（Zに掛ける値）"></div>
   </div>
   <p class="say" id="cmpSay"></p>
-  <div id="cmpLanes"></div>
-  <p class="hint">横軸は断面係数 Z（対数目盛）。丸を押すと、その断面が基準になります。青が基準、赤がすぐ下とすぐ上。</p>
+  <div class="sctop"><span class="seg" id="cmpView"><button type="button" data-v="near" aria-pressed="true">基準の近く</button><button type="button" data-v="all" aria-pressed="false">全体</button></span><div class="leg" id="cmpLeg"></div></div>
+  <div id="cmpPlot"></div>
+  <div class="pt" id="cmpPt" aria-live="polite"></div>
+  <p class="hint">縦が断面係数 Z、横が質量。破線が基準の高さで、それより上にある点は基準より Z が大きい断面です。左上にあるほど、軽くて Z が大きい。「全体」は縦横とも対数目盛。</p>
   <div class="tw" style="max-height:none;margin-top:12px"><table id="cmpTbl"><thead></thead><tbody></tbody></table></div>
   <details style="margin-top:12px"><summary>Zの順に全部並べる</summary><div class="tw" style="max-height:60vh;margin-top:8px"><table id="cmpAll"><thead></thead><tbody></tbody></table></div></details>
   <p class="hint" id="cmpNote"></p>
@@ -484,19 +487,18 @@ function renderPB(){
 $("#pbReset").onclick=()=>{PB=Object.fromEntries(PB0.map(r=>[r[0],r[3]])); LS.set("kouzai.pb",{}); renderPB(); render(); detail(); renderList()};
 
 /* ---- 断面係数の比較 ---- */
-const C = {mode:"w", sel:"pp|φ600×t9"};
+const C = {mode:"w", sel:"pp|φ600×t9", view:"near", hot:null, pts:[]};
 const LANES = {
-  w:[["sp","U形","鋼矢板 U形"],["sp","広幅","鋼矢板 広幅"],["sp","ハット形","鋼矢板 ハット形"],["pp",null,"鋼管矢板"],["h","広幅","H形鋼 広幅（並べたとき）"]],
-  m:[["h","細幅","H形鋼 細幅"],["h","中幅","H形鋼 中幅"],["h","広幅","H形鋼 広幅"],["c",null,"溝形鋼"],["l","等辺","山形鋼 等辺"],["sp",null,"鋼矢板（1枚）"],["pp",null,"鋼管矢板（1本）"]]};
+  w:[["sp","U形","鋼矢板 U形"],["sp","広幅","鋼矢板 広幅"],["sp","ハット形","鋼矢板 ハット形"],["pp",null,"鋼管矢板"]],
+  m:[["sp","U形","鋼矢板 U形（1枚）"],["sp","広幅","鋼矢板 広幅（1枚）"],["sp","ハット形","鋼矢板 ハット形（1枚）"],["pp",null,"鋼管矢板（1本）"],["ym",null,"山留め材（1本）"]]};
 const cid = it => it.k+"|"+it.n;
 const inLane = (it,[k,s]) => it.k===k && (s==null || it.s===s || (k==="pp"&&true));
 function cz(it){
   if(C.mode==="m") return it.Zx;
-  if(it.k==="h") return sig(it.Zx/(+$("#cmpPitch").value||1.5));
   if(it.k==="sp" && it.s!=="ハット形" && $("#cmpEff").checked) return sig(it.Zw*(+$("#cmpEffV").value||0.6));
   return it.Zw;
 }
-function cw(it){ if(C.mode==="m") return it.W; if(it.k==="h") return sig(it.W/(+$("#cmpPitch").value||1.5)); return it.Ww; }
+function cw(it){ const w=C.mode==="w"; if(it.k==="pp") return w?it.Wjw:it.Wj; return w?it.Ww:it.W; } // 鋼管矢板は継手込み
 const cname = it => (it.k==="sp"?it.n.replace("鋼矢板 ",""):it.n);
 function renderCmp(){
   const lanes = LANES[C.mode], all = ALL();
@@ -505,7 +507,7 @@ function renderCmp(){
   let me = flat.find(x=>cid(x.it)===C.sel);
   if(!me){ me = flat.find(x=>x.it.k==="pp") || flat[0]; C.sel = cid(me.it); }
   const wm = C.mode==="w", u = wm?"cm³/m":"cm³", wu = wm?"kg/m²":"kg/m";
-  $("#cmpPitchBox").hidden = !wm; $("#cmpEffBox").hidden = !wm;
+  $("#cmpEffBox").hidden = !wm;
   $("#cmpWhat").textContent = wm ? "壁として並べたときの、幅1mあたりのZで比べます。" : "部材1本（鋼矢板は1枚）の強軸まわりのZで比べます。";
   $("#cmpSel").innerHTML = lanes.map((L,i)=>`<optgroup label="${L[2]}">${pool[i].map(x=>`<option value="${cid(x.it)}"${cid(x.it)===C.sel?" selected":""}>${cname(x.it)}　Z=${fmt(x.z)}</option>`).join("")}</optgroup>`).join("");
   // 前後
@@ -515,13 +517,7 @@ function renderCmp(){
   const part = (L,i)=>{ const {lo,hi}=nb[i]; const nm=x=>`${cname(x.it)}（<b>${fmt(x.z)}</b>）`;
     return `${L[2]}では ` + (lo&&hi ? `${nm(lo)} と ${nm(hi)} の間` : lo ? `いちばん大きい ${nm(lo)} より上` : hi ? `いちばん小さい ${nm(hi)} より下` : "比べる相手なし"); };
   $("#cmpSay").innerHTML = `<b>${lanes[myLane][2].replace(/（.*/,"")} ${cname(me.it)}</b> の Z は <b>${fmt(me.z)}</b> ${u}。<br>` + lanes.map((L,i)=>i===myLane?null:part(L,i)).filter(Boolean).join("。<br>") + "。";
-  // 物差し
-  const zs = flat.map(x=>x.z), lmin=Math.log10(Math.min(...zs))-0.03, lmax=Math.log10(Math.max(...zs))+0.03;
-  const pos = z => ((Math.log10(z)-lmin)/(lmax-lmin)*100).toFixed(2);
-  const ticks=[]; for(let e=Math.floor(lmin); e<=Math.ceil(lmax); e++) for(const m of [1,2,5]){ const v=m*10**e; if(Math.log10(v)>=lmin&&Math.log10(v)<=lmax) ticks.push(v) }
-  const few = (lmax-lmin)>=1.6 ? ticks.filter(v=>String(v)[0]==="1") : ticks;
-  $("#cmpLanes").innerHTML = lanes.map((L,i)=>`<div class="lane"><div class="ln"><span>${L[2]}</span><span class="num">${pool[i].length?fmt(pool[i][0].z)+"〜"+fmt(pool[i][pool[i].length-1].z):""}</span></div><div class="trk"><i style="left:${pos(me.z)}%"></i>${pool[i].map(x=>`<button type="button" data-id="${cid(x.it)}" class="${x===me?"me":(x===nb[i].lo||x===nb[i].hi)?"nb":""}" style="left:${pos(x.z)}%" title="${cname(x.it)}　Z=${fmt(x.z)} ${u}" aria-label="${L[2]} ${cname(x.it)} Z ${fmt(x.z)}"></button>`).join("")}</div></div>`).join("")
-    + `<div class="axis">${few.map(v=>`<span style="left:${pos(v)}%">${v.toLocaleString("ja-JP")}</span>`).join("")}</div>`;
+  C.data = {lanes,pool,nb,me,u,wu}; C.hot = null; drawCmp();
   // 前後の表
   const cell = x => x ? `<td style="text-align:left;white-space:normal"><span style="font-family:var(--body);font-weight:500">${cname(x.it)}</span><br>${fmt(x.z)}<small style="color:var(--sub)">　${Math.round(x.z/me.z*100)}%　${fmt(x.w)} ${wu}</small></td>` : `<td style="text-align:left">—</td>`;
   $("#cmpTbl thead").innerHTML = `<tr><th>種類</th><th style="text-align:left">すぐ下<small>Z ${u}・基準との比・質量</small></th><th style="text-align:left">すぐ上<small>Z ${u}・基準との比・質量</small></th></tr>`;
@@ -532,15 +528,71 @@ function renderCmp(){
   $("#cmpAll thead").innerHTML = `<tr><th>断面</th><th>Z<small>${u}</small></th><th>基準との比</th><th>質量<small>${wu}</small></th></tr>`;
   $("#cmpAll tbody").innerHTML = flat.slice().sort((a,b)=>a.z-b.z).map(x=>`<tr data-id="${cid(x.it)}" class="${x===me?"me":""}"><td><span class="tag">${laneOf(x).replace(/（.*/,"")}</span>${cname(x.it)}</td><td>${fmt(x.z)}</td><td>${Math.round(x.z/me.z*100)}%</td><td>${fmt(x.w)}</td></tr>`).join("");
   $("#cmpNote").textContent = wm
-    ? "鋼矢板の壁1mあたりのZはカタログ値（継手が完全にかみ合った場合）。U形は設計で継手効率を掛けるので、チェックを入れるとその値で比べます（ハット形と鋼管矢板には掛けません）。鋼管矢板は鋼管だけのZを中心間隔（D＋247.8mm）で割った値で、継手は入れていません。任意の寸法は上の「鋼管矢板」で足すとここにも出ます。H形鋼は強軸のZを並べる間隔で割った値です。質量が小さいほうが、同じZを軽く出せる断面です。"
-    : "すべて強軸まわりのZ。鋼矢板1枚・山形鋼は断面が非対称なので、小さい側の値です。Zが近くても、座屈や局部の強さ、たわみ（I）は別に見る必要があります。";
+    ? "鋼矢板の壁1mあたりのZはカタログ値（継手が完全にかみ合った場合）。U形は設計で継手効率を掛けるので、チェックを入れるとその値で比べます（ハット形と鋼管矢板には掛けません）。鋼管矢板は鋼管だけのZを中心間隔（D＋247.8mm）で割った値で、Zに継手は入れていません。質量はP-P継手（φ165.2×t11を2本）込みの計算値です。任意の寸法は上の「鋼管矢板」で足すとここにも出ます。建築・一般構造用の鋼材は、この比較には入れていません。質量が小さいほうが、同じZを軽く出せる断面です。"
+    : "すべて強軸まわりのZ。鋼矢板1枚は断面が非対称なので、小さい側の値です。鋼管矢板の質量はP-P継手（φ165.2×t11を2本）込みの計算値です。山留め材はボルト孔を引いた値で、質量はリース材の公称値（付属のプレートなどを含む）です。建築・一般構造用の鋼材は、この比較には入れていません。Zが近くても、座屈や局部の強さ、たわみ（I）は別に見る必要があります。";
 }
 function cmpPick(it){ if(!it) return; const id=cid(it); const ok = Object.entries(LANES).find(([m,ls])=>m===C.mode&&ls.some(L=>inLane(it,L))) || Object.entries(LANES).find(([m,ls])=>ls.some(L=>inLane(it,L))); if(!ok) return; if(ok[0]!==C.mode){ C.mode=ok[0]; $("#cmpMode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===C.mode)); } C.sel=id; renderCmp(); }
 $("#cmpMode").onclick=e=>{const b=e.target.closest("button"); if(!b) return; C.mode=b.dataset.v; $("#cmpMode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderCmp()};
 $("#cmpSel").onchange=e=>{C.sel=e.target.value; renderCmp()};
-$("#cmpLanes").onclick=e=>{const b=e.target.closest("button[data-id]"); if(b){C.sel=b.dataset.id; renderCmp()}};
+$("#cmpView").onclick=e=>{const b=e.target.closest("button"); if(!b) return; C.view=b.dataset.v; $("#cmpView").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); C.hot=null; drawCmp()};
+/* 散布図：色は種類（鋼矢板・鋼管矢板・山留め材）、形は系列 */
+const MK = {"sp|U形":["sp","circle"],"sp|広幅":["sp","square"],"sp|ハット形":["sp","tri"],"sp|":["sp","circle"],"pp|":["pp","dia"],"ym|":["h","down"]};
+const mk = L => MK[L[0]+"|"+(L[1]||"")];
+function mark([c,shape],x,y,r){
+  const q=v=>v.toFixed(1), P=a=>"M"+a.map(([dx,dy])=>q(x+dx*r)+","+q(y+dy*r)).join("L")+"Z", f=`fill="var(--s-${c})" stroke="var(--panel)" stroke-width="1.5"`;
+  if(shape==="circle") return `<circle cx="${q(x)}" cy="${q(y)}" r="${r}" ${f}/>`;
+  if(shape==="square") return `<path d="${P([[-.9,-.9],[.9,-.9],[.9,.9],[-.9,.9]])}" ${f}/>`;
+  if(shape==="tri") return `<path d="${P([[0,-1.15],[1.1,.85],[-1.1,.85]])}" ${f}/>`;
+  if(shape==="down") return `<path d="${P([[0,1.15],[1.1,-.85],[-1.1,-.85]])}" ${f}/>`;
+  if(shape==="dia") return `<path d="${P([[0,-1.25],[1.25,0],[0,1.25],[-1.25,0]])}" ${f}/>`;
+}
+const sname = it => it.k==="ym" ? it.n.replace(/（.*/,"") : cname(it);
+function niceTicks(a,b,n){ const st=(b-a)/n, e=10**Math.floor(Math.log10(st)), k=[1,2,5,10].find(m=>m*e>=st)*e, o=[]; for(let v=Math.ceil(a/k)*k; v<=b+k*1e-6; v+=k) o.push(+v.toPrecision(8)); return o; }
+function drawCmp(){
+  const {lanes,pool,nb,me,u,wu}=C.data, box=$("#cmpPlot"), W=Math.max(300,box.clientWidth||600), H=W<560?Math.round(W*1.05):440;
+  const mL=50,mR=14,mT=24,mB=40, near=C.view==="near";
+  const nbs=new Set(nb.flatMap(o=>[o.lo,o.hi]).filter(Boolean));
+  let pts=pool.flatMap((p,i)=>p.map(x=>({x,i})));
+  if(near) pts=pts.filter(o=>o.x===me||(o.x.z>=me.z*0.6&&o.x.z<=me.z*1.5));
+  const zs=pts.map(o=>o.x.z), ws=pts.map(o=>o.x.w); let y0,y1,x0,x1,f;
+  if(near){ f=v=>v; y0=Math.min(...zs,me.z*0.8); y1=Math.max(...zs,me.z*1.2); x0=Math.min(...ws,me.w*0.85); x1=Math.max(...ws,me.w*1.15); const py=(y1-y0)*.07, px=(x1-x0)*.07; y0-=py;y1+=py;x0-=px;x1+=px; x0=Math.max(0,x0); y0=Math.max(0,y0); }
+  else { f=Math.log10; y0=Math.min(...zs)*.8; y1=Math.max(...zs)*1.25; x0=Math.min(...ws)*.85; x1=Math.max(...ws)*1.18; }
+  const X=v=>mL+(f(v)-f(x0))/(f(x1)-f(x0))*(W-mL-mR), Y=v=>H-mB-(f(v)-f(y0))/(f(y1)-f(y0))*(H-mT-mB);
+  const lt=(a,b)=>{const full=[]; for(let e=-1;e<6;e++) for(const m of [1,2,5]){const v=+(m*10**e).toPrecision(3); if(v>=a&&v<=b) full.push(v)} return full.length>7?full.filter(v=>/^0*\.?0*1/.test(String(v))):full};
+  const tx=near?niceTicks(x0,x1,W<560?4:7):lt(x0,x1), ty=near?niceTicks(y0,y1,6):lt(y0,y1), nf=v=>v.toLocaleString("ja-JP");
+  let g="";
+  for(const v of ty) g+=`<line x1="${mL}" x2="${W-mR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="tk" x="${mL-6}" y="${Y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  for(const v of tx) g+=`<line y1="${mT}" y2="${H-mB}" x1="${X(v)}" x2="${X(v)}" stroke="var(--line)"/><text class="tk" y="${H-mB+15}" x="${X(v)}" text-anchor="middle">${nf(v)}</text>`;
+  g+=`<text x="4" y="13">断面係数 Z（${u}）</text><text x="${W-mR}" y="${H-6}" text-anchor="end">質量（${wu}）</text>`;
+  g+=`<line x1="${mL}" x2="${W-mR}" y1="${Y(me.z)}" y2="${Y(me.z)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  C.pts=pts.map(o=>({...o,px:X(o.x.w),py:Y(o.x.z)}));
+  const mo=C.pts.find(o=>o.x===me), rank=o=>o.x===me?0:nbs.has(o.x)?1:2;
+  const ord=C.pts.slice().sort((a,b)=>rank(b)-rank(a));
+  for(const o of ord) g+=mark(mk(lanes[o.i]),o.px,o.py,o.x===me?6.5:5);
+  g+=`<circle cx="${mo.px}" cy="${mo.py}" r="11" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  // 名札：基準 → すぐ上下 → 残り（近くの表示だけ）の順に、重ならない所へ置く
+  const used=C.pts.map(o=>[o.px-5,o.py-5,o.px+5,o.py+5]); used.push([mo.px-12,mo.py-12,mo.px+12,mo.py+12]);
+  const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  let lb="";
+  for(const o of ord.slice().reverse()){
+    const r=rank(o); if(r===2&&!near) continue;
+    const t=sname(o.x.it), fs=r===0?12:11, w=[...t].reduce((n,c)=>n+(/[\u3000-\u9fff\u2160-\u217f]/.test(c)?1:.68),0)*fs+2, d=r===0?14:8;
+    const own=[o.px-5,o.py-5,o.px+5,o.py+5].join(), cand=[[o.px+d,o.py-fs/2],[o.px-d-w,o.py-fs/2],[o.px-w/2,o.py-d-fs],[o.px-w/2,o.py+d],[o.px+d-3,o.py-fs-5],[o.px+d-3,o.py+5],[o.px-d-w+3,o.py-fs-5],[o.px-d-w+3,o.py+5]];
+    for(const [x,y] of cand){ const b=[x,y,x+w,y+fs+1]; if(b[0]<mL+1||b[2]>W-1||b[1]<mT-6||b[3]>H-mB) continue; if(used.some(k=>k.join()!==own&&!(r===0&&k===used[C.pts.length])&&hit(b,k))) continue; used.push(b); lb+=`<text class="lb${r===0?" b":""}" x="${x.toFixed(1)}" y="${(y+fs-1).toFixed(1)}">${t}</text>`; break; }
+  }
+  if(C.hot){ const h=C.pts.find(o=>cid(o.x.it)===C.hot); if(h) g+=`<circle cx="${h.px}" cy="${h.py}" r="9" fill="none" stroke="var(--rust)" stroke-width="2"/>`; }
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="質量と断面係数の散布図。値は下の表にあります">${g}${lb}</svg>`;
+  $("#cmpLeg").innerHTML=lanes.map((L,i)=>`<span><svg width="14" height="14" aria-hidden="true">${mark(mk(L),7,7,5)}</svg>${L[2]}</span>`).join("");
+  const h=C.hot&&C.pts.find(o=>cid(o.x.it)===C.hot);
+  $("#cmpPt").innerHTML = h ? `<span><b>${cname(h.x.it)}</b>　Z <span class="num">${fmt(h.x.z)}</span> ${u}（基準の${Math.round(h.x.z/me.z*100)}%）　質量 <span class="num">${fmt(h.x.w)}</span> ${wu}（${Math.round(h.x.w/me.w*100)}%）</span>${h.x===me?"":`<button class="btn ghost" type="button" data-id="${C.hot}">これを基準にする</button>`}` : `<span style="color:var(--sub)">点を押すと、名前と値が出ます。</span>`;
+}
+function cmpNear(e){ const sv=$("#cmpPlot svg"); if(!sv) return null; const r=sv.getBoundingClientRect(), k=sv.viewBox.baseVal.width/r.width, x=(e.clientX-r.left)*k, y=(e.clientY-r.top)*k; let best=null,bd=26; for(const o of C.pts){const d=Math.hypot(o.px-x,o.py-y); if(d<bd){bd=d;best=o}} return best&&cid(best.x.it); }
+$("#cmpPlot").onclick=e=>{const id=cmpNear(e); if(id){C.hot=id; drawCmp()}};
+$("#cmpPlot").onpointermove=e=>{ if(e.pointerType!=="mouse") return; const id=cmpNear(e); if(id&&id!==C.hot){C.hot=id; drawCmp()}};
+$("#cmpPt").onclick=e=>{const b=e.target.closest("button[data-id]"); if(b){C.sel=b.dataset.id; renderCmp()}};
+{let w=0; addEventListener("resize",()=>{const n=$("#cmpPlot").clientWidth; if(n!==w&&C.data){w=n; drawCmp()}})}
 $("#cmpAll").onclick=e=>{const tr=e.target.closest("tr[data-id]"); if(tr){C.sel=tr.dataset.id; renderCmp()}};
-["cmpPitch","cmpEff","cmpEffV"].forEach(id=>$("#"+id).oninput=renderCmp);
+["cmpEff","cmpEffV"].forEach(id=>$("#"+id).oninput=renderCmp);
 
 /* ---- 操作 ---- */
 function renderCats(){
