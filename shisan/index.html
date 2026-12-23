@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資産形成</title>
+<meta name="description" content="使う前に、そのお金の行き先を比べる。高配当株（配当再投資）・投資信託・現金に回した場合の将来の価値、固定費の重さ、FIREまでの年数を出す計算機。入力はこの端末のブラウザにだけ保存。">
+<meta name="claude:search" content="欲しい物や固定費に使うお金を、高配当株（配当再投資）、投資信託、現金のどれかに回した場合の将来の価値を比べる資産形成シミュレーター。値段と年数、三つの運用先の利回り、固定費の一覧、取り崩し率を入れると、将来価値、FIRE目標額、到達までの年数、出費による遅れ、固定費をやめた場合に早まる期間が出る。入力した数字はその端末のブラウザに保存され、書き出しと読み込みもできる。無駄遣い防止、機会費用、複利計算、FIRE試算。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 一列の計算機。出費→三つの行き先の比較→前提→固定費→FIRE→データ。藍を基調に、行き先ごとに錆・緑・青の三色 */
+:root{
+  --bg:#eef1f4; --card:#ffffff; --ink:#16242f; --sub:#5a6a76; --line:#d5dce2;
+  --div:#a8501c; --fund:#0f7a5c; --cash:#1f4e79; --soft:#e4ebf0;
+  --f-disp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10171d; --card:#18222a; --ink:#e6edf2; --sub:#9aabb7; --line:#2b3944;
+  --div:#e09a63; --fund:#4fc3a0; --cash:#8fbbe6; --soft:#212e38; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10171d; --card:#18222a; --ink:#e6edf2; --sub:#9aabb7; --line:#2b3944;
+  --div:#e09a63; --fund:#4fc3a0; --cash:#8fbbe6; --soft:#212e38; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7}
+main{max-width:580px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-family:var(--f-disp);font-weight:700;font-size:19px;margin:0 0 2px}
+.cap{font-size:12px;color:var(--sub);margin:0 0 10px}
+input[type=number],input[type=text],textarea{font:inherit;width:100%;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]{font-weight:700}
+button{font:inherit;cursor:pointer}
+.btn{font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px}
+.err{font-size:13px;color:var(--div)}
+:focus-visible{outline:2px solid var(--cash);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-family:var(--f-disp);font-weight:700;font-size:28px;line-height:1.3;margin:0}
+header p{margin:4px 0 0;color:var(--sub);font-size:14px}
+</style>
+<header>
+  <h1>資産形成</h1>
+  <p>使う前に、そのお金の行き先を比べる。</p>
+</header>
+
+<style>
+.seg{display:grid;gap:6px;background:var(--bg);padding:4px;border-radius:10px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg button{font-size:14px;font-weight:500;border:0;border-radius:7px;padding:9px 4px;background:transparent;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.row .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row label,.row .lab{font-size:14px;color:var(--sub)}
+.row output{font-weight:700;font-variant-numeric:tabular-nums}
+.amt{display:flex;align-items:center;gap:8px}
+.amt input{font-size:22px;padding:8px 12px}
+.amt span{font-weight:500;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px}
+input[type=range]{width:100%;accent-color:var(--cash);height:28px}
+</style>
+<section class="card" aria-label="出費">
+  <div class="seg two" role="group" aria-label="出費の種類">
+    <button type="button" id="m-once" aria-pressed="true">一回きりの買い物</button>
+    <button type="button" id="m-month" aria-pressed="false">毎月の出費</button>
+  </div>
+  <div class="row">
+    <label for="amt" id="amt-l">欲しい物の値段</label>
+    <div class="amt"><input type="number" id="amt" data-k="amt" inputmode="numeric" min="0" step="1000" aria-describedby="err"><span id="amt-u">円</span></div>
+    <div id="err" class="err" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="row">
+    <div class="top"><label for="yrs">寝かせる年数</label><output id="yrs-o" for="yrs"></output></div>
+    <input type="range" id="yrs" data-k="yrs" min="1" max="40" step="1">
+  </div>
+  <div class="row">
+    <span class="lab" id="dest-l">使わなければ回す先</span>
+    <div class="seg three" role="group" aria-labelledby="dest-l">
+      <button type="button" id="d-div" data-d="div">高配当株</button>
+      <button type="button" id="d-fund" data-d="fund">投資信託</button>
+      <button type="button" id="d-cash" data-d="cash">現金</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.ans .lead{font-size:14px;color:var(--sub);margin:0}
+.ans .big{font-family:var(--f-disp);font-weight:700;font-size:44px;line-height:1.2;margin:2px 0 12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cmp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmp li{display:grid;grid-template-columns:10px 1fr auto auto;gap:10px;align-items:baseline;background:var(--bg);border-radius:10px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.cmp i{width:10px;height:10px;border-radius:50%;align-self:center}
+.cmp .nm{font-size:14px}
+.cmp .rt{font-size:12px;color:var(--sub)}
+.cmp b{font-weight:700}
+.cmp li[data-on="1"]{box-shadow:0 0 0 1.5px var(--ink) inset}
+#say{margin:12px 0 0;font-size:14px}
+</style>
+<section class="card ans" aria-label="結果">
+  <p class="lead" id="lead"></p>
+  <p class="big" id="fv"></p>
+  <ul class="cmp" id="cmp"></ul>
+  <p id="say" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<style>
+.chart{position:relative;height:230px}
+</style>
+<section class="card" aria-label="推移グラフ">
+  <p class="cap">年ごとの価値の推移。点線は元本。</p>
+  <div class="chart"><canvas id="cv" role="img" aria-label="将来価値の推移"></canvas></div>
+</section>
+
+<style>
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--sub);font-size:12px}
+tr:last-child td{border-bottom:0}
+tr.now td{font-weight:700}
+</style>
+<section class="card" aria-label="節目の年">
+  <div class="tw"><table>
+    <thead><tr><th>年数</th><th>高配当株</th><th>投資信託</th><th>現金</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</section>
+
+<style>
+.ast{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.ast:first-of-type{border-top:0;padding-top:0}
+.ast h3{font-size:15px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.ast h3 i{width:10px;height:10px;border-radius:50%}
+.ast h3 span{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.g label{display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
+.chk input{width:18px;height:18px;accent-color:var(--cash)}
+</style>
+<section class="card" aria-label="運用の前提">
+  <h2>運用の前提</h2>
+  <p class="cap">最初は例の数字です。残高と積立は万円、利回りは年率です。</p>
+  <div class="ast">
+    <h3><i style="background:var(--div)"></i>高配当株（配当は再投資）<span id="r-div"></span></h3>
+    <div class="g">
+      <div><label for="a-div-bal">残高（万円）</label><input type="number" id="a-div-bal" data-k="a.div.bal" inputmode="decimal" min="0" step="10"></div>
+      <div><label for="a-div-sav">毎月の積立（万円）</label><input type="number" id="a-div-sav" data-k="a.div.sav" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="a-div-yld">配当利回り（%）</label><input type="number" id="a-div-yld" data-k="a.div.yld" inputmode="decimal" min="0" step="0.1"></div>
+      <div><label for="a-div-grw">値上がり（%）</label><input type="number" id="a-div-grw" data-k="a.div.grw" inputmode="decimal" step="0.1"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="tax" data-k="tax">配当に税金20.315%をかける（NISAなら外す）</label>
+  </div>
+  <div class="ast">
+    <h3><i style="background:var(--fund)"></i>投資信託<span id="r-fund"></span></h3>
+    <div class="g">
+      <div><label for="a-fund-bal">残高（万円）</label><input type="number" id="a-fund-bal" data-k="a.fund.bal" inputmode="decimal" min="0" step="10"></div>
+      <div><label for="a-fund-sav">毎月の積立（万円）</label><input type="number" id="a-fund-sav" data-k="a.fund.sav" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="a-fund-ret">利回り（%）</label><input type="number" id="a-fund-ret" data-k="a.fund.ret" inputmode="decimal" step="0.1"></div>
+    </div>
+  </div>
+  <div class="ast">
+    <h3><i style="background:var(--cash)"></i>現金<span id="r-cash"></span></h3>
+    <div class="g">
+      <div><label for="a-cash-bal">残高（万円）</label><input type="number" id="a-cash-bal" data-k="a.cash.bal" inputmode="decimal" min="0" step="10"></div>
+      <div><label for="a-cash-sav">毎月の積立（万円）</label><input type="number" id="a-cash-sav" data-k="a.cash.sav" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="a-cash-ret">金利（%）</label><input type="number" id="a-cash-ret" data-k="a.cash.ret" inputmode="decimal" min="0" step="0.05"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fx{display:flex;flex-direction:column;gap:10px}
+.fx .it{display:grid;grid-template-columns:minmax(0,1fr) 108px 36px;gap:6px;align-items:center}
+.fx .it .ef{grid-column:1/-1;font-size:12px;color:var(--sub);margin-top:-2px}
+.fx .del{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:10px;height:38px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-variant-numeric:tabular-nums}
+.sum b{font-size:18px}
+</style>
+<section class="card" aria-label="固定費">
+  <h2>固定費</h2>
+  <p class="cap">毎月かならず出ていくお金（円）。FIRE後も続くものとして計算します。</p>
+  <div class="fx" id="fx"></div>
+  <div style="margin-top:12px"><button type="button" class="btn" id="fx-add">固定費を足す</button></div>
+  <div class="row">
+    <label for="other">固定費以外の生活費（円／月）</label>
+    <input type="number" id="other" data-k="other" inputmode="numeric" min="0" step="1000">
+  </div>
+  <div class="sum"><span>FIRE後の生活費（月）</span><b id="lv"></b></div>
+</section>
+
+<style>
+.fres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 0}
+.fres div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.fres dt{font-size:12px;color:var(--sub)}
+.fres dd{margin:0;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.fres .warn dd{color:var(--div)}
+#f-say{margin:12px 0 0;font-size:14px}
+</style>
+<section class="card" aria-label="FIRE試算">
+  <h2>FIRE試算</h2>
+  <div class="row" style="margin-top:8px">
+    <div class="top"><label for="wr">取り崩し率（年）</label><output id="wr-o" for="wr"></output></div>
+    <input type="range" id="wr" data-k="wr" min="2" max="6" step="0.5">
+  </div>
+  <dl class="fres">
+    <div><dt>今の資産合計</dt><dd id="f-now"></dd></div>
+    <div><dt>FIRE目標額</dt><dd id="f-tg"></dd></div>
+    <div><dt>到達まで（使わない場合）</dt><dd id="f-base"></dd></div>
+    <div class="warn"><dt>上の出費による遅れ</dt><dd id="f-delay"></dd></div>
+  </dl>
+  <p id="f-say" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<style>
+.dt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#io{margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;height:90px;resize:vertical}
+#st{font-size:13px;color:var(--sub);margin:0}
+.note{font-size:12px;color:var(--sub);margin:0}
+</style>
+<section class="card" aria-label="データ">
+  <h2>データ</h2>
+  <p id="st" aria-live="polite">入力した数字は、この端末のブラウザに自動で保存されます。</p>
+  <div class="dt">
+    <button type="button" class="btn" id="exp">書き出す</button>
+    <button type="button" class="btn" id="imp">読み込む</button>
+    <button type="button" class="btn" id="rst">例の数字に戻す</button>
+  </div>
+  <label for="io" class="cap" style="display:block;margin:10px 0 0">書き出した文字をここに出します。別の端末では、ここに貼って「読み込む」を押します。</label>
+  <textarea id="io" spellcheck="false" aria-describedby="io-err"></textarea>
+  <div id="io-err" class="err" aria-live="polite"></div>
+</section>
+<p class="note">利回りは仮定の数字で、毎年一定で複利が付くものとして計算しています。高配当株は「値上がり＋税引後の配当」を同じ銘柄に再投資し続ける前提です。売却時の税金、手数料、物価の変動は入れていません。実際の運用は増減します。考えるための計算機で、投資の助言ではありません。入力した数字はこの端末のブラウザの中だけに保存され、どこにも送りません。</p>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='shisan-keisei-v1';
+const KEYS=['div','fund','cash'];
+const NAME={div:'高配当株',fund:'投資信託',cash:'現金'};
+const TAX=0.20315;
+function defaults(){return{
+  mode:'once',amt:30000,yrs:20,dest:'fund',tax:true,wr:4,other:140000,
+  a:{div:{bal:300,sav:3,yld:4,grw:2},fund:{bal:600,sav:6,ret:5},cash:{bal:100,sav:1,ret:0.2}},
+  fixed:[{id:'f1',name:'住居',amt:90000},{id:'f2',name:'通信',amt:8000},{id:'f3',name:'保険',amt:10000},{id:'f4',name:'サブスク',amt:3000}]
+}}
+function n(v,d){const x=Number(v);return v===''||v===null||v===undefined||!isFinite(x)?d:x}
+function norm(o){
+  const d=defaults();if(!o||typeof o!=='object')return d;
+  const s=d;
+  s.mode=o.mode==='month'?'month':'once';
+  s.amt=Math.max(0,n(o.amt,d.amt));
+  s.yrs=Math.min(40,Math.max(1,Math.round(n(o.yrs,d.yrs))));
+  s.dest=KEYS.includes(o.dest)?o.dest:'fund';
+  s.tax=o.tax!==false;
+  s.wr=Math.min(6,Math.max(2,n(o.wr,d.wr)));
+  s.other=Math.max(0,n(o.other,d.other));
+  const a=o.a||{};
+  for(const k of KEYS)for(const f in d.a[k])s.a[k][f]=n(a[k]&&a[k][f],d.a[k][f]);
+  if(Array.isArray(o.fixed))s.fixed=o.fixed.slice(0,60).map((r,i)=>({id:String(r&&r.id||'f'+i+Date.now()).slice(0,24),name:String(r&&r.name||'').slice(0,40),amt:Math.max(0,n(r&&r.amt,0))}));
+  return s;
+}
+let S=defaults();
+let saveOk=true;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}
+  $('st').textContent=saveOk?'この端末のブラウザに保存しました。':'このブラウザでは保存できませんでした。「書き出す」で控えを取ってください。';
+}
+function load(){try{const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}}
+
+function yen(v){
+  const neg=v<0;v=Math.abs(Math.round(v));let s;
+  if(v>=100000000)s=(Math.round(v/1000000)/100).toLocaleString('ja-JP')+'億円';
+  else if(v>=10000)s=(Math.round(v/1000)/10).toLocaleString('ja-JP')+'万円';
+  else s=v.toLocaleString('ja-JP')+'円';
+  return (neg?'−':'')+s;
+}
+function pct(r){return (Math.round(r*1000)/10)+'%'}
+function rate(k){
+  const a=S.a[k];
+  return k==='div'?(a.grw+a.yld*(S.tax?1-TAX:1))/100:a.ret/100;
+}
+function fvOf(a,r,y){
+  if(S.mode==='once')return{fv:a*Math.pow(1+r,y),pr:a};
+  const k=12*y,m=Math.pow(1+r,1/12)-1;
+  return{fv:Math.abs(m)<1e-12?a*k:a*(Math.pow(1+m,k)-1)/m,pr:a*k};
+}
+function monthsTo(b,s,m,T){
+  b=b.slice();let tot=b[0]+b[1]+b[2];
+  if(tot>=T)return 0;
+  for(let k=0;k<1200;k++){
+    for(let i=0;i<3;i++)b[i]=b[i]*(1+m[i])+s[i];
+    const nt=b[0]+b[1]+b[2];
+    if(nt>=T)return k+(T-tot)/(nt-tot);
+    tot=nt;
+  }
+  return Infinity;
+}
+function dur(mo){
+  if(!isFinite(mo))return '届きません';
+  if(mo<2)return Math.round(mo*30.44)+'日';
+  if(mo<12)return mo.toFixed(1)+'ヶ月';
+  const t=Math.round(mo);return Math.floor(t/12)+'年'+(t%12?t%12+'ヶ月':'');
+}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+const CHIPS={once:[3000,10000,30000,100000,300000],month:[500,1000,3000,5000,10000]};
+function drawChips(){
+  const box=$('chips');box.textContent='';
+  CHIPS[S.mode].forEach(v=>{
+    const b=document.createElement('button');b.type='button';b.textContent=yen(v);
+    b.addEventListener('click',()=>{S.amt=v;$('amt').value=v;changed()});
+    box.appendChild(b);
+  });
+}
+function drawFixed(){
+  const box=$('fx');box.textContent='';
+  S.fixed.forEach(r=>{
+    const it=document.createElement('div');it.className='it';it.dataset.id=r.id;
+    const nm=document.createElement('input');nm.type='text';nm.id='fx-n-'+r.id;nm.value=r.name;nm.placeholder='名前';nm.setAttribute('aria-label','固定費の名前');
+    nm.addEventListener('input',()=>{r.name=nm.value;changed()});
+    const am=document.createElement('input');am.type='number';am.id='fx-a-'+r.id;am.inputMode='numeric';am.min='0';am.step='500';am.value=r.amt;am.setAttribute('aria-label','月額（円）');
+    am.addEventListener('input',()=>{r.amt=Math.max(0,n(am.value,0));changed()});
+    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='×';del.setAttribute('aria-label','この固定費を消す');
+    del.addEventListener('click',()=>{S.fixed=S.fixed.filter(x=>x.id!==r.id);drawFixed();changed()});
+    const ef=document.createElement('div');ef.className='ef';ef.id='fx-e-'+r.id;
+    it.append(nm,am,del,ef);box.appendChild(it);
+  });
+}
+function fill(){
+  document.querySelectorAll('[data-k]').forEach(e=>{
+    const v=e.dataset.k.split('.').reduce((o,k)=>o[k],S);
+    if(e.type==='checkbox')e.checked=!!v;else e.value=v;
+  });
+  drawChips();drawFixed();
+}
+
+let ch;
+function render(){
+  const a=S.amt,y=S.yrs,once=S.mode==='once';
+  $('m-once').setAttribute('aria-pressed',once);$('m-month').setAttribute('aria-pressed',!once);
+  KEYS.forEach(k=>$('d-'+k).setAttribute('aria-pressed',S.dest===k));
+  $('amt-l').textContent=once?'欲しい物の値段':'毎月の出費';
+  $('amt-u').textContent=once?'円':'円／月';
+  $('yrs-o').textContent=y+'年';
+  $('wr-o').textContent=(Math.round(S.wr*10)/10)+'%';
+  const R={};KEYS.forEach(k=>{R[k]=rate(k);$('r-'+k).textContent='年'+pct(R[k])+'で計算'});
+  $('err').textContent=a>0?'':'金額を1円以上の数字で入れてください。';
+  const A=a>0?a:0;
+
+  const res={};KEYS.forEach(k=>res[k]=fvOf(A,R[k],y));
+  const me=res[S.dest];
+  $('lead').textContent=y+'年後の価値（'+NAME[S.dest]+'に回した場合）';
+  const big=$('fv');big.textContent=yen(me.fv);big.style.color='var(--'+S.dest+')';
+  const cmp=$('cmp');cmp.textContent='';
+  KEYS.forEach(k=>{
+    const li=document.createElement('li');li.dataset.on=S.dest===k?'1':'0';
+    const dot=document.createElement('i');dot.style.background='var(--'+k+')';
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=NAME[k];
+    const rt=document.createElement('span');rt.className='rt';rt.textContent=res[k].pr>0?(res[k].fv/res[k].pr).toFixed(2)+'倍':'';
+    const v=document.createElement('b');v.textContent=yen(res[k].fv);
+    li.append(dot,nm,rt,v);cmp.appendChild(li);
+  });
+  $('say').textContent=A<=0?'':once
+    ?'いま'+yen(A)+'を使うことは、'+y+'年後の'+yen(me.fv)+'を使うことと同じです。増えるはずだった分は'+yen(me.fv-me.pr)+'。'
+    :'毎月'+yen(A)+'を'+y+'年続けると合計'+yen(me.pr)+'。'+NAME[S.dest]+'に回していれば'+yen(me.fv)+'になっています。';
+
+  const marks=[...new Set([5,10,20,30,40,y])].sort((p,q)=>p-q);
+  const tb=$('tb');tb.textContent='';
+  marks.forEach(t=>{
+    const tr=document.createElement('tr');if(t===y)tr.className='now';
+    [t+'年',...KEYS.map(k=>yen(fvOf(A,R[k],t).fv))].forEach(s=>{const td=document.createElement('td');td.textContent=s;tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+
+  const fixedSum=S.fixed.reduce((t,r)=>t+r.amt,0),L=fixedSum+S.other,wr=S.wr/100;
+  $('lv').textContent=yen(L);
+  const b=KEYS.map(k=>S.a[k].bal*10000),s=KEYS.map(k=>S.a[k].sav*10000),m=KEYS.map(k=>Math.pow(1+R[k],1/12)-1);
+  const di=KEYS.indexOf(S.dest),T=L*12/wr,now=b[0]+b[1]+b[2];
+  const base=monthsTo(b,s,m,T);
+  let w,T2=T;
+  if(once){const b2=b.slice();b2[di]-=A;w=monthsTo(b2,s,m,T);}
+  else{const s2=s.slice();s2[di]-=A;T2=T+A*12/wr;w=monthsTo(b,s2,m,T2);}
+  const d=w-base;
+  $('f-now').textContent=yen(now);
+  $('f-tg').textContent=L>0?yen(T):'－';
+  $('f-base').textContent=L<=0?'－':base===0?'到達済み':dur(base);
+  $('f-delay').textContent=L<=0||A<=0||!isFinite(base)?'－':!isFinite(w)?'届かなくなります':d<=0?'なし':'＋'+dur(d);
+  let fs;
+  if(L<=0)fs='固定費か生活費を入れると、目標額と到達までの期間が出ます。';
+  else if(!isFinite(base))fs='この条件では100年たっても目標に届きません。積立、利回り、生活費のどれかを動かしてみてください。';
+  else if(A<=0)fs='';
+  else if(once)fs=isFinite(w)&&d>0?yen(A)+'の買い物1回で、FIREが'+dur(d)+'遅れます。':'この買い物はFIREの時期にほぼ影響しません。';
+  else fs='毎月'+yen(A)+'をFIRE後も続けると、目標額が'+yen(T2-T)+'増えて'+yen(T2)+'になります。'+(isFinite(w)?'到達は'+dur(d)+'遅れます。':'この積立額では届かなくなります。');
+  $('f-say').textContent=fs;
+
+  S.fixed.forEach(r=>{
+    const el=$('fx-e-'+r.id);if(!el)return;
+    if(r.amt<=0){el.textContent='';return;}
+    let t='目標額のうち'+yen(r.amt*12/wr)+'がこの分';
+    if(isFinite(base)&&base>0){
+      const s3=s.slice();s3[di]+=r.amt;
+      const e=base-monthsTo(b,s3,m,T-r.amt*12/wr);
+      if(e>0)t+='。やめて'+NAME[S.dest]+'に回すと'+dur(e)+'早まる';
+    }
+    el.textContent=t;
+  });
+
+  if(typeof Chart==='undefined')return;
+  const xs=[],ds=KEYS.map(()=>[]),ps=[];
+  for(let i=0;i<=y;i++){xs.push(i);KEYS.forEach((k,j)=>ds[j].push(Math.round(fvOf(A,R[k],i).fv)));ps.push(Math.round(once?A:A*12*i));}
+  $('cv').setAttribute('aria-label',y+'年後の価値。'+KEYS.map(k=>NAME[k]+yen(res[k].fv)).join('、')+'。元本'+yen(me.pr)+'。');
+  if(ch){
+    ch.data.labels=xs;ds.forEach((d,j)=>{ch.data.datasets[j].data=d;ch.data.datasets[j].borderWidth=KEYS[j]===S.dest?3:1.5});
+    ch.data.datasets[3].data=ps;ch.update('none');return;
+  }
+  const sub=css('--sub'),line=css('--line');
+  ch=new Chart($('cv'),{type:'line',
+    data:{labels:xs,datasets:[
+      ...KEYS.map((k,j)=>({label:NAME[k],data:ds[j],borderColor:css('--'+k),pointRadius:0,borderWidth:k===S.dest?3:1.5,tension:.2,fill:false})),
+      {label:'元本',data:ps,borderColor:sub,borderDash:[4,4],pointRadius:0,borderWidth:1.5,fill:false}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,position:'bottom',labels:{color:sub,boxWidth:12,boxHeight:2,font:{size:12}}},
+        tooltip:{callbacks:{title:t=>t[0].label+'年後',label:c=>c.dataset.label+' '+yen(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:sub,maxTicksLimit:6,callback:function(v){return this.getLabelForValue(v)+'年'}}},
+              y:{beginAtZero:true,grid:{color:line},ticks:{color:sub,maxTicksLimit:5,callback:v=>yen(v)}}}}});
+}
+let ready=false;
+function changed(){if(!ready)return;render();save();}
+
+document.querySelectorAll('[data-k]').forEach(e=>{
+  e.addEventListener('input',()=>{
+    const p=e.dataset.k.split('.'),last=p.pop(),o=p.reduce((x,k)=>x[k],S);
+    o[last]=e.type==='checkbox'?e.checked:n(e.value,0);
+    changed();
+  });
+});
+function setMode(mo){
+  if(S.mode===mo)return;
+  S.mode=mo;S.amt=mo==='once'?30000:3000;$('amt').value=S.amt;drawChips();changed();
+}
+$('m-once').addEventListener('click',()=>setMode('once'));
+$('m-month').addEventListener('click',()=>setMode('month'));
+KEYS.forEach(k=>$('d-'+k).addEventListener('click',()=>{S.dest=k;changed()}));
+$('fx-add').addEventListener('click',()=>{
+  const r={id:'f'+Date.now().toString(36),name:'',amt:0};S.fixed.push(r);drawFixed();changed();
+  const f=$('fx-n-'+r.id);if(f)f.focus();
+});
+$('exp').addEventListener('click',()=>{
+  const t=JSON.stringify(S);$('io').value=t;$('io-err').textContent='';
+  try{navigator.clipboard.writeText(t).then(()=>{$('st').textContent='書き出して、クリップボードにコピーしました。'},()=>{$('st').textContent='下の欄に書き出しました。全部選んでコピーしてください。'})}
+  catch(e){$('st').textContent='下の欄に書き出しました。全部選んでコピーしてください。'}
+});
+$('imp').addEventListener('click',()=>{
+  const t=$('io').value.trim();
+  if(!t){$('io-err').textContent='先に、書き出した文字を上の欄に貼ってください。';return;}
+  let o;try{o=JSON.parse(t)}catch(e){$('io-err').textContent='読み取れませんでした。書き出した文字を、最初から最後までそのまま貼ってください。';return;}
+  if(!o||typeof o!=='object'||!o.a){$('io-err').textContent='このページで書き出したデータではないようです。';return;}
+  $('io-err').textContent='';S=norm(o);fill();changed();$('st').textContent='読み込んで、この端末に保存しました。';
+});
+$('io').addEventListener('input',()=>{$('io-err').textContent=''});
+let armed=0;
+$('rst').addEventListener('click',()=>{
+  const b=$('rst');
+  if(Date.now()-armed>4000){armed=Date.now();b.textContent='もう一度押すと、入力が消えます';setTimeout(()=>{b.textContent='例の数字に戻す'},4000);return;}
+  armed=0;b.textContent='例の数字に戻す';S=defaults();fill();changed();$('st').textContent='例の数字に戻しました。';
+});
+
+function start(d){
+  const src=d&&d.a?d:load();
+  S=norm(src);fill();ready=true;render();
+  if(src)$('st').textContent='前回の数字を読み込みました。変更は自動で保存されます。';
+}
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
