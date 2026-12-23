@@ -3,7 +3,7 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art 純アート / gesaku 戯作（げさく、遊びの作品） / manga 読み物（漫画・文章） / study 研究 / tool 道具 / life 生活 / muen 無縁塚
+    kind:  "map",                 // map 地図 / art 純アート / gesaku 戯作（げさく、遊びの作品） / manga 読み物（漫画・文章） / survey 調べもの（調査・分析：公開データで問いに答えたもの） / study 研究（研究材料：モデル・シミュレーション・模型の素材） / tool 道具 / life 生活 / muen 無縁塚
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
@@ -19,14 +19,14 @@
 */
 window.ITEMS = [
   {
-    date: "2026-12-23", kind: "study",
+    date: "2026-12-23", kind: "survey",
     title: "建設投資と工事費の65年", sub: "名目は84兆円の9割まで戻った。実質では、まだ6割",
     text: "1960〜2025年度の建設投資を、建設工事費デフレーターで割り戻して実質にし、政権と政策の時期を帯で重ねた。ここ数年の名目の伸びは、ほとんどが値上がりの分。山と谷には年表の番号をつけた。",
     url: "https://unnameable-lab.github.io/kensetsu-toushi/", repo: "", thumb: "img/kensetsu-toushi-art.jpg",
     tags: ["建設", "統計", "物価"], note: "国土交通省の公表値をつないだもの。2015年度に系列の段差あり"
   },
   {
-    date: "2026-12-23", kind: "study",
+    date: "2026-12-23", kind: "survey",
     title: "計算機のスペックを並べる", sub: "7つの角度から",
     text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した7ページ。パソコンに詳しくなければ「壱」から。",
     url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "", thumb: "img/spec-rekishi-art-2.jpg",
@@ -112,7 +112,7 @@ window.ITEMS = [
     tags: ["地形", "標高", "3D", "山形"], note: "紺の線は、同じ範囲を21枚に分けて3Dプリントする地形模型の区画です"
   },
   {
-    date: "2026-12-21", kind: "study",
+    date: "2026-12-21", kind: "survey",
     title: "効く場所は、もう空いていない。空いている場所には、入れる理由がない", sub: "浸透型の雨水施設が使える地形を数える",
     text: "雨水を地面に染みこませる施設は、水害で困る低地では使えず、効くのは上流の台地と扇状地だけ。都市の8流域ではその8割がもう宅地で、地方では半分空いているのに入れる理由がない。色分け地図と表つき。",
     url: "https://unnameable-lab.github.io/shintou/", repo: "",
@@ -237,7 +237,7 @@ window.ITEMS = [
     tags: ["ライフゲーム", "地層", "阿蘇"], note: ""
   },
   {
-    date: "2026-12-08", kind: "study",
+    date: "2026-12-08", kind: "survey",
     title: "黒は黒い片岩、赤は火山岩、白は花崗岩の上に", sub: "色地名の答え合わせ（地質）",
     text: "黒岩・赤岩・白石のように岩の色を呼んだ地名が、本当にその色の岩の上にあるかを全国の地質図で確かめた。黒は結晶片岩に1.9倍、赤は玄武岩・安山岩に1.6倍、白は花崗岩に1.4倍。青だけはどの岩にも寄らなかった。",
     url: "https://unnameable-lab.github.io/iro-chimei/maps/11-chishitsu/", repo: "iro-chimei",
@@ -245,7 +245,7 @@ window.ITEMS = [
     tags: ["地名", "地質"], note: "地図の澱 壱「色地名」の11枚目"
   },
   {
-    date: "2026-12-08", kind: "study",
+    date: "2026-12-08", kind: "survey",
     title: "雨が山から海へ落ちる力の、2割を電気にしている", sub: "川の理論上の力と、包蔵水力・既開発の比較",
     text: "全国の標高と雨量から、川が海へ落ちるまでに持っている理論上の力を計算した。年に約4,100億kWh。資源エネルギー庁が使えると数える包蔵水力は33%、もう取っているのは22%。富山は61%を取り、香川や大阪はほぼ0%。",
     url: "https://unnameable-lab.github.io/suiryoku/torishiro/", repo: "suiryoku",
@@ -253,7 +253,7 @@ window.ITEMS = [
     tags: ["水力", "流域", "包蔵水力"], note: "地図の澱 弐「水力」の答え合わせ"
   },
   {
-    date: "2026-12-08", kind: "study",
+    date: "2026-12-08", kind: "survey",
     title: "沼と池の田には、50年たっても家が建たなかった", sub: "水の地名の答え合わせ②（1976→2021年の土地利用）",
     text: "1976年に田や水辺だった町が、2021年までに宅地になったかを比べた。沼・潟・池の町は同じ県の町の半分から3分の2しか家が建たず、台の町は1.4倍建っていた。同じ市町村の中で比べても変わらない。",
     url: "https://unnameable-lab.github.io/mizu-chimei/takuchi/", repo: "mizu-chimei",
@@ -277,7 +277,7 @@ window.ITEMS = [
     tags: ["河川", "水理", "ブラウザで動く"]
   },
   {
-    date: "2026-12-08", kind: "study",
+    date: "2026-12-08", kind: "survey",
     title: "水の地名は今も低いか", sub: "沼と潟の町は田の上に、沢と滝の町は谷の底にある",
     text: "水の字を持つ全国24,569の町を、標高と1976年の土地利用で答え合わせ。ひとまとめにすると何も言えないが、字ごとに分けると、沼・潟・江・溝は平らな低地の田と水辺に、沢・滝は山の谷底に、はっきり寄っていた。",
     url: "https://unnameable-lab.github.io/mizu-chimei/kotae/", repo: "mizu-chimei",
