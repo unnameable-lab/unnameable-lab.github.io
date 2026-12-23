@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>こどもNISAの設計</title>
 <meta name="description" content="こどもNISAで毎月いくら積み立てると、子どもに渡すときにいくらになるか。渡す年齢と、渡したあと放置した場合の額、目標額からの逆算を出す計算機。入力はこの端末のブラウザにだけ保存。">
-<meta name="claude:search" content="こどもNISAの積立を設計する計算機。子どもの年齢、毎月の積立額、利回り、渡す年齢を入れると、渡すときの額と元本、そのあと放置した場合の年齢ごとの額がグラフと表で出る。目標額から必要な毎月の積立を逆算でき、年60万円と総額600万円の上限も反映する。入力した数字はその端末のブラウザに保存される。教育資金、ジュニアNISA、積立シミュレーション。">
+<meta name="claude:search" content="こどもNISAの積立を設計する計算機。子どもの年齢、毎月の積立額、利回り、渡す年齢を入れると、渡すときの額と元本、そのあと放置した場合の年齢ごとの額がグラフと表で出る。子どもは6人まで足せて、全員の毎月の合計と渡すときの額の合計も出る。目標額から必要な毎月の積立を逆算でき、年60万円と総額600万円の上限も反映する。入力した数字はその端末のブラウザに保存される。教育資金、ジュニアNISA、積立シミュレーション。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,20 @@ header p{margin:4px 0 0;color:var(--sub);font-size:14px}
   <p>いくら積み立てて、何歳で渡すか。渡したあと放置するとどうなるか。</p>
 </header>
 
+<style>
+.kids{display:flex;flex-wrap:wrap;gap:6px}
+.kids button{font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 14px}
+.kids button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kids .add{border-style:dashed}
+.nm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.nm input{font:inherit;font-weight:700;width:100%;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+</style>
+<div class="kids" id="kids" role="group" aria-label="子どもを選ぶ"></div>
 <section class="card" aria-label="条件">
+  <div class="row">
+    <label for="kid-name">呼び名（入れなくてもよい）</label>
+    <div class="nm"><input type="text" id="kid-name" maxlength="12" placeholder="1人目"><button type="button" class="btn" id="kid-del">この子を消す</button></div>
+  </div>
   <div class="row">
     <div class="top"><label for="age">子どもの今の年齢</label><output id="age-o" for="age"></output></div>
     <input type="range" id="age" min="0" max="17" step="1">
@@ -103,6 +116,15 @@ header p{margin:4px 0 0;color:var(--sub);font-size:14px}
     <div><dt>積立が終わる年齢</dt><dd id="end"></dd></div>
   </dl>
   <p id="say" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<section class="card" id="sum-card" aria-label="全員の合計">
+  <h2>全員の合計</h2>
+  <p class="cap">渡すときの額は、それぞれの子に渡す時点の額です。合計は、時期の違う額をそのまま足したものです。</p>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>子ども</th><th>毎月</th><th>渡す年齢</th><th>渡すときの額</th></tr></thead>
+    <tbody id="sum-tb"></tbody>
+  </table></div>
 </section>
 
 <style>
@@ -186,10 +208,21 @@ const KEY='kodomo-nisa-v1';
 const MO=[5000,10000,20000,30000,50000],RT=[3,4,5,6,7];
 const HD=[[12,'12歳','中学'],[15,'15歳','高校'],[18,'18歳','成人'],[20,'20歳',''],[22,'22歳','就職'],[25,'25歳',''],[30,'30歳',''],[40,'40歳','']];
 const CAP_M=50000,CAP_T=6000000,END=65;
-function defaults(){return{age:3,mo:30000,rt:5,hd:18,tg:500}}
+let kidSeq=0;
+function kidDefaults(){return{id:'k'+Date.now().toString(36)+(kidSeq++),name:'',age:3,mo:30000,rt:5,hd:18,tg:500}}
+function defaults(){return{kids:[kidDefaults()],cur:0}}
 function n(v,d){const x=Number(v);return v===''||v===null||v===undefined||!isFinite(x)?d:x}
 function norm(o){
-  const d=defaults();if(!o||typeof o!=='object')return d;
+  if(!o||typeof o!=='object')return defaults();
+  const src=Array.isArray(o.kids)?o.kids:('hd' in o?[o]:[]);
+  const kids=src.slice(0,6).map(normKid);
+  if(!kids.length)return defaults();
+  return{kids,cur:Math.min(kids.length-1,Math.max(0,Math.round(n(o.cur,0))))};
+}
+function normKid(o){
+  const d=kidDefaults();if(!o||typeof o!=='object')return d;
+  if(typeof o.id==='string'&&o.id)d.id=o.id.slice(0,24);
+  d.name=String(o.name||'').slice(0,12);
   d.age=Math.min(17,Math.max(0,Math.round(n(o.age,d.age))));
   d.mo=Math.min(CAP_M,Math.max(0,Math.round(n(o.mo,d.mo))));
   d.rt=Math.min(15,Math.max(0,n(o.rt,d.rt)));
@@ -198,6 +231,8 @@ function norm(o){
   return d;
 }
 let S=defaults();
+const C=()=>S.kids[S.cur];
+const kidName=(k,i)=>k.name||(i+1)+'人目';
 function save(){
   let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}
   $('st').textContent=ok?'この端末のブラウザに保存しました。':'このブラウザでは保存できませんでした。「書き出す」で控えを取ってください。';
@@ -239,37 +274,63 @@ function segs(id,list,label,get,set){
 function mark(id,val){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.v)===val))}
 
 let ch,ready=false;
+function drawKids(){
+  const box=$('kids');box.textContent='';
+  S.kids.forEach((k,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=kidName(k,i);b.setAttribute('aria-pressed',i===S.cur);
+    b.addEventListener('click',()=>{S.cur=i;fill();changed()});box.appendChild(b);
+  });
+  if(S.kids.length<6){
+    const b=document.createElement('button');b.type='button';b.className='add';b.textContent='＋ 子どもを足す';
+    b.addEventListener('click',()=>{S.kids.push(kidDefaults());S.cur=S.kids.length-1;fill();changed();$('st').textContent=S.kids.length+'人目を足しました。';});
+    box.appendChild(b);
+  }
+}
 function render(){
-  const hdMin=Math.max(12,S.age+1);
-  if(S.hd<hdMin)S.hd=HD.find(h=>h[0]>=hdMin)[0];
-  $('age').value=S.age;$('age-o').textContent=S.age+'歳';
-  mark('mo',S.mo);mark('rt',S.rt);mark('hd',S.hd);
+  drawKids();
+  $('kid-name').placeholder=(S.cur+1)+'人目';
+  $('kid-del').style.display=S.kids.length>1?'':'none';
+  $('sum-card').style.display=S.kids.length>1?'':'none';
+  if(S.kids.length>1){
+    const tb=$('sum-tb');tb.textContent='';let tm=0,tf=0;
+    const rowOf=(cells,cls)=>{const tr=document.createElement('tr');if(cls)tr.className=cls;cells.forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)};
+    S.kids.forEach((k,i)=>{
+      const hm=Math.max(12,k.age+1),hd=k.hd<hm?HD.find(h=>h[0]>=hm)[0]:k.hd,f=sim(k.age,k.mo,k.rt,hd).bal[hd];
+      const active=k.age<Math.min(18,hd)?k.mo:0;tm+=active;tf+=f;
+      rowOf([kidName(k,i)+'（'+k.age+'歳）',yen(k.mo),hd+'歳',yen(f)]);
+    });
+    rowOf(['合計',yen(tm),'',yen(tf)],'now');
+  }
+  const hdMin=Math.max(12,C().age+1);
+  if(C().hd<hdMin)C().hd=HD.find(h=>h[0]>=hdMin)[0];
+  $('age').value=C().age;$('age-o').textContent=C().age+'歳';
+  mark('mo',C().mo);mark('rt',C().rt);mark('hd',C().hd);
   $('hd').querySelectorAll('button').forEach(b=>{b.disabled=Number(b.dataset.v)<hdMin;b.style.opacity=b.disabled?.35:1});
-  $('hd-n').textContent=S.hd<18?'18歳より前に渡す場合、積立もその年齢で止める計算です。引き出しには本人の同意が要ります。':'積立は18歳まで（または合計600万円まで）。そのあとは足さずに置く計算です。';
-  const r=sim(S.age,S.mo,S.rt,S.hd),fv=r.bal[S.hd],pr=r.pri[S.hd];
-  $('lead').textContent=S.hd+'歳で渡すときの額';
+  $('hd-n').textContent=C().hd<18?'18歳より前に渡す場合、積立もその年齢で止める計算です。引き出しには本人の同意が要ります。':'積立は18歳まで（または合計600万円まで）。そのあとは足さずに置く計算です。';
+  const r=sim(C().age,C().mo,C().rt,C().hd),fv=r.bal[C().hd],pr=r.pri[C().hd];
+  $('lead').textContent=C().hd+'歳で渡すときの額';
   $('fv').textContent=yen(fv);$('pr').textContent=yen(pr);$('gn').textContent=yen(fv-pr);
   $('end').textContent=r.endAge===null?'－':(Math.floor(r.endAge+1e-9))+'歳'+(pr>=CAP_T?'（600万円に到達）':'');
-  $('say').textContent=S.mo<=0?'毎月の積立を入れると、渡すときの額が出ます。':
-    '毎月'+yen(S.mo)+'を'+S.age+'歳から積み立てると、'+S.hd+'歳で'+yen(fv)+'。そのうち'+yen(fv-pr)+'が運用で増えた分です。';
-  const marks=[...new Set([S.hd,18,22,30,40,50,60,65])].filter(a=>a>=S.hd).sort((p,q)=>p-q);
+  $('say').textContent=C().mo<=0?'毎月の積立を入れると、渡すときの額が出ます。':
+    '毎月'+yen(C().mo)+'を'+C().age+'歳から積み立てると、'+C().hd+'歳で'+yen(fv)+'。そのうち'+yen(fv-pr)+'が運用で増えた分です。';
+  const marks=[...new Set([C().hd,18,22,30,40,50,60,65])].filter(a=>a>=C().hd).sort((p,q)=>p-q);
   const tb=$('tb');tb.textContent='';
   marks.forEach(a=>{
-    const tr=document.createElement('tr');if(a===S.hd)tr.className='now';
-    [a+'歳'+(a===S.hd?'（渡す）':''),yen(r.bal[a]),r.pri[a]>0?(r.bal[a]/r.pri[a]).toFixed(2)+'倍':'－'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td)});
+    const tr=document.createElement('tr');if(a===C().hd)tr.className='now';
+    [a+'歳'+(a===C().hd?'（渡す）':''),yen(r.bal[a]),r.pri[a]>0?(r.bal[a]/r.pri[a]).toFixed(2)+'倍':'－'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td)});
     tb.appendChild(tr);
   });
-  if($('tg').value===''||document.activeElement!==$('tg'))$('tg').value=S.tg;
-  if(S.tg>0){
-    const q=need(S.age,S.rt,S.hd,S.tg*10000);
+  if($('tg').value===''||document.activeElement!==$('tg'))$('tg').value=C().tg;
+  if(C().tg>0){
+    const q=need(C().age,C().rt,C().hd,C().tg*10000);
     $('tg-say').textContent=q.ok
-      ?S.hd+'歳で'+yen(S.tg*10000)+'にするには、毎月およそ'+yen(q.mo)+'の積立が要ります。'
-      :'上限の月5万円で積み立てても、'+S.hd+'歳で'+yen(q.top)+'までです。'+yen(S.tg*10000)+'には、渡す年齢を後ろにするか、利回りの前提を上げるかが要ります。';
+      ?C().hd+'歳で'+yen(C().tg*10000)+'にするには、毎月およそ'+yen(q.mo)+'の積立が要ります。'
+      :'上限の月5万円で積み立てても、'+C().hd+'歳で'+yen(q.top)+'までです。'+yen(C().tg*10000)+'には、渡す年齢を後ろにするか、利回りの前提を上げるかが要ります。';
   }else $('tg-say').textContent='';
   if(typeof Chart==='undefined')return;
   const xs=[],bs=[],ps=[],pt=[];
-  for(let a=S.age;a<=END;a++){xs.push(a);bs.push(Math.round(r.bal[a]));ps.push(Math.round(r.pri[a]));pt.push(a===S.hd?Math.round(r.bal[a]):null);}
-  $('cv').setAttribute('aria-label','年齢ごとの額。'+S.hd+'歳で'+yen(fv)+'、元本'+yen(pr)+'、放置すると'+END+'歳で'+yen(r.bal[END])+'。');
+  for(let a=C().age;a<=END;a++){xs.push(a);bs.push(Math.round(r.bal[a]));ps.push(Math.round(r.pri[a]));pt.push(a===C().hd?Math.round(r.bal[a]):null);}
+  $('cv').setAttribute('aria-label','年齢ごとの額。'+C().hd+'歳で'+yen(fv)+'、元本'+yen(pr)+'、放置すると'+END+'歳で'+yen(r.bal[END])+'。');
   if(ch){ch.data.labels=xs;ch.data.datasets[0].data=bs;ch.data.datasets[1].data=ps;ch.data.datasets[2].data=pt;ch.update('none');return;}
   const sub=css('--sub'),line=css('--line');
   ch=new Chart($('cv'),{type:'line',
@@ -284,33 +345,43 @@ function render(){
               y:{beginAtZero:true,grid:{color:line},ticks:{color:sub,maxTicksLimit:5,callback:v=>yen(v)}}}}});
 }
 function fill(){
-  $('mo-own').value=MO.includes(S.mo)?'':S.mo;
-  $('rt-own').value=RT.includes(S.rt)?'':S.rt;
-  $('tg').value=S.tg;
+  $('kid-name').value=C().name;
+  $('mo-own').value=MO.includes(C().mo)?'':C().mo;
+  $('rt-own').value=RT.includes(C().rt)?'':C().rt;
+  $('tg').value=C().tg;
 }
 function changed(){if(!ready)return;render();save();}
 
-segs('mo',MO,v=>yen(v),()=>S.mo,v=>{S.mo=v;$('mo-own').value='';$('mo-err').textContent=''});
-segs('rt',RT,v=>v+'%',()=>S.rt,v=>{S.rt=v;$('rt-own').value='';$('rt-err').textContent=''});
-segs('hd',HD,v=>v[1],()=>S.hd,v=>{S.hd=v});
-$('age').addEventListener('input',()=>{S.age=Number($('age').value);changed()});
+segs('mo',MO,v=>yen(v),()=>C().mo,v=>{C().mo=v;$('mo-own').value='';$('mo-err').textContent=''});
+segs('rt',RT,v=>v+'%',()=>C().rt,v=>{C().rt=v;$('rt-own').value='';$('rt-err').textContent=''});
+segs('hd',HD,v=>v[1],()=>C().hd,v=>{C().hd=v});
+$('kid-name').addEventListener('input',()=>{C().name=$('kid-name').value.slice(0,12);changed()});
+let delArm=0;
+$('kid-del').addEventListener('click',()=>{
+  const b=$('kid-del');
+  if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='もう一度押すと消えます';setTimeout(()=>{b.textContent='この子を消す'},4000);return;}
+  delArm=0;b.textContent='この子を消す';
+  if(S.kids.length<2)return;
+  S.kids.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);fill();changed();$('st').textContent='1人分を消しました。';
+});
+$('age').addEventListener('input',()=>{C().age=Number($('age').value);changed()});
 $('mo-own').addEventListener('input',()=>{
   const t=$('mo-own').value;if(t===''){$('mo-err').textContent='';return;}
   const v=Number(t);
   if(!isFinite(v)||v<0){$('mo-err').textContent='0以上の数字で入れてください。';return;}
   if(v>CAP_M){$('mo-err').textContent='こどもNISAの上限は月5万円（年60万円）です。5万円までで入れてください。';return;}
-  $('mo-err').textContent='';S.mo=Math.round(v);changed();
+  $('mo-err').textContent='';C().mo=Math.round(v);changed();
 });
 $('rt-own').addEventListener('input',()=>{
   const t=$('rt-own').value;if(t===''){$('rt-err').textContent='';return;}
   const v=Number(t);
   if(!isFinite(v)||v<0||v>15){$('rt-err').textContent='0から15までの数字で入れてください。';return;}
-  $('rt-err').textContent='';S.rt=Math.round(v*100)/100;changed();
+  $('rt-err').textContent='';C().rt=Math.round(v*100)/100;changed();
 });
 $('tg').addEventListener('input',()=>{
   const t=$('tg').value,v=Number(t);
   if(t!==''&&(!isFinite(v)||v<0)){$('tg-err').textContent='0以上の数字で入れてください。';return;}
-  $('tg-err').textContent='';S.tg=t===''?0:v;changed();
+  $('tg-err').textContent='';C().tg=t===''?0:v;changed();
 });
 $('exp').addEventListener('click',()=>{
   const t=JSON.stringify(S);$('io').value=t;$('io-err').textContent='';
@@ -321,7 +392,7 @@ $('imp').addEventListener('click',()=>{
   const t=$('io').value.trim();
   if(!t){$('io-err').textContent='先に、書き出した文字を上の欄に貼ってください。';return;}
   let o;try{o=JSON.parse(t)}catch(e){$('io-err').textContent='読み取れませんでした。書き出した文字を、最初から最後までそのまま貼ってください。';return;}
-  if(!o||typeof o!=='object'||!('hd' in o)){$('io-err').textContent='このページで書き出したデータではないようです。';return;}
+  if(!o||typeof o!=='object'||!(Array.isArray(o.kids)||('hd' in o))){$('io-err').textContent='このページで書き出したデータではないようです。';return;}
   $('io-err').textContent='';S=norm(o);fill();changed();$('st').textContent='読み込んで、この端末に保存しました。';
 });
 $('io').addEventListener('input',()=>{$('io-err').textContent=''});
@@ -332,7 +403,7 @@ $('rst').addEventListener('click',()=>{
   armed=0;b.textContent='例の数字に戻す';S=defaults();fill();changed();$('st').textContent='例の数字に戻しました。';
 });
 function start(d){
-  const src=d&&('hd' in d)?d:load();
+  const src=d&&(Array.isArray(d.kids)||('hd' in d))?d:load();
   S=norm(src);fill();ready=true;render();
   if(src)$('st').textContent='前回の数字を読み込みました。変更は自動で保存されます。';
 }
