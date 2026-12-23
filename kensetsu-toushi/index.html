@@ -114,11 +114,11 @@ td.n,th.n{text-align:right}
   <span class="no">図1</span>
   <h2>名目は戻ったが、物価を除いた量は2000年代半ばの水準にとどまる</h2>
   <p class="lead">青が名目の額、橙が工事費の物価（建設総合のデフレーター）で割った実質の額（2020年度価格）。帯は政権・政策の時期、下の番号は図のあとの年表と対応する。線に触れると、その年度の値が出る。</p>
-  <div class="legend"><span><i style="background:var(--s1)"></i>建設投資（名目）</span><span><i style="background:var(--s2)"></i>建設投資（実質・2020年度価格）</span></div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>建設投資（名目）</span><span><i style="background:var(--s2)"></i>建設投資（実質・2020年度価格）</span><span><i style="background:none;border-top:2px dashed var(--sub);height:0;border-radius:0;vertical-align:3px"></i>点線＝改装・改修を含まない旧い数え方（2015〜18年度）</span></div>
   <div class="chips" role="group" aria-label="表示する期間"><button type="button" data-r="1960" aria-pressed="true">1960〜</button><button type="button" data-r="1985" aria-pressed="false">1985〜</button><button type="button" data-r="2000" aria-pressed="false">2000〜</button></div>
   <div class="legend bandlg"><span><i style="background:rgba(152,135,239,.45)"></i>非自民連立（1993〜94）・民主党政権（2009〜12）</span><span><i style="background:rgba(154,163,168,.4)"></i>小泉 構造改革（2001〜06）</span><span><i style="background:rgba(51,140,237,.3)"></i>第2次安倍政権（2012〜20）</span></div>
   <div class="plot" id="f1"></div>
-  <p class="cap">2014年度と2015年度のあいだで線を切ってある。2015年度から、建物の改装・改修の投資が数に入ったためで、段差は実際の増減ではない。2020年度からは推計のしかたも変わった。2024年度は見込み、2025年度は見通し。</p>
+  <p class="cap">2014年度と2015年度のあいだで実線を切ってある。2015年度から、建物の改装・改修の投資が数に入ったためで、段差は実際の増減ではない。点線は、改装・改修を含まない旧い数え方での2015〜2018年度で、2015年度は約51兆円と前の年とほぼ同じだった。実線と点線の差（5兆円前後）が、数える範囲が広がった分にあたる。2020年度からは推計のしかたも変わった。2024年度は見込み、2025年度は見通し。</p>
 </section>
 
 <section class="fig">
@@ -171,7 +171,7 @@ td.n,th.n{text-align:right}
   <h2>割り引いて見る点</h2>
   <ul>
     <li>建設投資の額は、年度ごとの報告書で後から直される。1960〜2007年度は平成22年度版の表、2008〜2014年度は各年度の報告書と業界団体のハンドブック、2015年度以降は令和の報告書から拾ってつないだ。2015・2016年度は報告書のグラフの値（丸めた値）。2023年度は令和5年度時点の見通しのまま。</li>
-    <li>2015年度から改装・改修の投資が含まれ、2020年度から推計のしかたが変わったため、前後の年をそのまま比べると段差の分だけ多く見える。</li>
+    <li>2015年度から改装・改修の投資が含まれ、2020年度から推計のしかたが変わったため、前後の年をそのまま比べると段差の分だけ多く見える。図1の点線（旧い数え方の2015〜2018年度）は平成30年度の報告書のグラフから読んだ整数の値で、2017・2018年度は当時の見込み。</li>
     <li>実質の額は、国が出している実質値ではなく、名目の額を建設総合のデフレーター（2020年度＝100）で割ってこのページで計算したもの。報告書の実質値とは基準年も方法も違う。</li>
     <li>デフレーターは2026年4月に2020年度基準へ改定された版を使った。2024・2025年度は暫定値。</li>
     <li>年表は大づかみの説明で、山と谷の原因を一つに決めるものではない。政権の帯は、その時期の予算方針の目印として置いた。</li>
@@ -201,6 +201,8 @@ var NOM={};OKU.forEach(function(v,i){NOM[1960+i]=Math.round(v/100)/100;});
 [[2008,48.2],[2009,43.0],[2010,41.9],[2011,43.3],[2012,45.3],[2013,51.3],[2014,51.1]].forEach(function(r){NOM[r[0]]=r[1];});
 /* 2015〜：改装・改修を含む系列（2020〜推計方法変更） */
 var NOM2={2015:56.6,2016:58.7,2017:61.3,2018:61.8,2019:62.5,2020:66.4,2021:67.8,2022:68.8,2023:70.3,2024:73.2,2025:75.6};
+/* 改装・改修を含まない旧い数え方の2015〜2018年度（平成30年度 建設投資見通しの図1から読んだ丸めた値、2017・2018年度は見込み） */
+var OLD={2014:51.1,2015:51,2016:54,2017:56,2018:57};
 var NOTE={2015:"改装・改修を含む系列に",2016:"グラフの丸めた値",2020:"推計方法の変更",2023:"令和5年度時点の見通し",2024:"見込み",2025:"見通し"};
 /* 建設工事費デフレーター 建設総合（2020年度＝100） */
 var DF=[17.4,19.3,19.6,20.2,21.1,21.8,23.3,24.7,25.7,27.2,29.0,29.4,32.0,40.5,48.0,48.5,52.6,54.8,57.8,64.1,69.8,70.1,70.3,70.3,71.9,71.5,71.0,72.3,73.7,77.6,80.3,82.3,83.5,83.9,84.2,84.3,84.5,85.1,83.5,82.7,82.9,81.5,80.7,81.1,82.1,83.1,84.7,86.9,89.7,86.5,86.6,87.7,87.2,89.4,92.4,92.6,92.9,94.8,97.8,100.0,100.0,105.0,111.3,113.8,118.7,121.9];
@@ -235,7 +237,8 @@ function lineChart(id,o){
     s.appendChild(el("text",{x:X(m[0]),y:h-mb+33+(nar&&mi%2?15:0),"text-anchor":"middle",class:"mk"},m[1]));});
   if(o.marks){var sx=X(2025);}
   o.series.forEach(function(sr){sr.segs.forEach(function(seg){var d="";seg.forEach(function(y,i){if(y<x0)return;d+=(d?"L":"M")+X(y).toFixed(1)+" "+Y(sr.f(y)).toFixed(1);});
-      if(d)s.appendChild(el("path",{d:d,fill:"none",stroke:sr.c,"stroke-width":2.2,"stroke-linejoin":"round"}));});
+      if(d)s.appendChild(el("path",{d:d,fill:"none",stroke:sr.c,"stroke-width":sr.dash?1.8:2.2,"stroke-dasharray":sr.dash?"5 4":"none","stroke-linejoin":"round"}));});
+    if(sr.noEnd){if(sr.lab&&2018>=x0){var ly=Y(sr.f(2018));s.appendChild(el("text",{x:X(2018)+6,y:ly+(sr.ldy||0),class:"bl"},sr.lab));}return;}
     var e=sr.end;s.appendChild(el("circle",{cx:X(2025),cy:Y(sr.f(2025)),r:4.5,fill:sr.c,stroke:"var(--card)","stroke-width":2}));
     s.appendChild(el("text",{x:X(2025)+7,y:Y(sr.f(2025))+5+(sr.dy||0),class:"num"},f1d(sr.f(2025))));});
   (o.notes||[]).forEach(function(n){if(n[0]<x0)return;var v=n[1];s.appendChild(el("circle",{cx:X(n[0]),cy:Y(v),r:4.5,fill:n[3],stroke:"var(--card)","stroke-width":2}));
@@ -249,11 +252,14 @@ function lineChart(id,o){
   hit.addEventListener("pointerleave",function(){cr.setAttribute("visibility","hidden");hide();});
 }
 var Y1=[],Y2=[];for(var y=1960;y<=2014;y++)Y1.push(y);for(y=2015;y<=2025;y++)Y2.push(y);
+var YO=[2014,2015,2016,2017,2018];
 var range=1960;
-function tipAll(y){return y+"年度　名目 "+f1d(nom(y))+"兆円　実質 "+f1d(real(y))+"兆円　工事費 "+D[y].toFixed(1)+(NOTE[y]?"（"+NOTE[y]+"）":"");}
+function tipAll(y){return y+"年度　名目 "+f1d(nom(y))+"兆円　実質 "+f1d(real(y))+"兆円　工事費 "+D[y].toFixed(1)+(NOTE[y]?"（"+NOTE[y]+"）":"")+(y>=2015&&OLD[y]?"　／旧い数え方なら名目 約"+OLD[y]+"兆円":"");}
 function f1(){var nar=document.getElementById("f1").clientWidth<520;
   lineChart("f1",{x0:range-0.5,ymax:115,yt:[0,20,40,60,80,100],bands:1,marks:1,label:"建設投資の名目と実質の推移",tip:tipAll,
-   series:[{c:"var(--s1)",segs:[Y1,Y2],f:nom,dy:-4},{c:"var(--s2)",segs:[Y1,Y2],f:real,dy:6}],
+   series:[{c:"var(--s1)",segs:[Y1,Y2],f:nom,dy:-4},{c:"var(--s2)",segs:[Y1,Y2],f:real,dy:6},
+     {c:"var(--s1)",segs:[YO],f:function(y){return OLD[y];},dash:1,noEnd:1,lab:nar?"":"旧い数え方",ldy:14},
+     {c:"var(--s2)",segs:[YO],f:function(y){return OLD[y]/D[y]*100;},dash:1,noEnd:1}],
    notes:[[1992,84.0,"84.0",  "var(--s1)",0,-10],[2010,41.9,"41.9","var(--s1)",0,20],[1990,real(1990),"101.4","var(--s2)",0,-10]]});}
 function f2(){lineChart("f2",{x0:range-0.5,ymax:140,yt:[0,50,100],ref:100,bands:1,label:"建設工事費デフレーターの推移",h:240,
    tip:function(y){return y+"年度　工事費 "+D[y].toFixed(1)+"（2020年度＝100）";},
