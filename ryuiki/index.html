@@ -133,7 +133,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script>
+<script id="core">
 // 流域面積ツールの計算部分（画面に依存しない）
 // 座標系：地理院タイル（Webメルカトル）のピクセル格子。1セル＝標高タイルの1画素。
 const RK = (() => {
@@ -187,90 +187,63 @@ const RK = (() => {
   // 外周と無効値（海など）を出口として低い順に内側へ広げ、広げた順番を記録する。
   // 流下方向は「自分より先に処理された隣接セルのうち最急勾配のもの」。
   // 窪地や平坦地では広げてきた元のセルへ流す。順番が必ず減るので循環しない。
+  // 待ち行列は標高1cmごとの棚（先入れ先出し）。二分ヒープと処理順が同じで、出し入れが一定時間で済む。
   function analyze(grid) {
     const { w, h, elev } = grid, n = w * h;
     const rank = new Int32Array(n).fill(-1);
     const order = new Int32Array(n);
     const dir = new Int8Array(n).fill(-1);
-    // 二分ヒープ。キー＝(水位cm)×2^25＋投入順。同じ水位は先入れ先出し
-    let cap = 1 << 16, hk = new Float64Array(cap), hi = new Int32Array(cap), hn = 0, seq = 0;
-    const SH = 33554432, OFF = 100000; // 標高−1000mまで許容
-    function push(levelCm, idx) {
-      if (hn === cap) {
-        cap *= 2;
-        const k2 = new Float64Array(cap); k2.set(hk); hk = k2;
-        const i2 = new Int32Array(cap); i2.set(hi); hi = i2;
-      }
-      const key = (levelCm + OFF) * SH + (seq++ % SH);
-      let c = hn++;
-      while (c > 0) {
-        const p = (c - 1) >> 1;
-        if (hk[p] <= key) break;
-        hk[c] = hk[p]; hi[c] = hi[p]; c = p;
-      }
-      hk[c] = key; hi[c] = idx;
-    }
     const queued = new Uint8Array(n);
-    let valid = 0;
+    let lo = Infinity, hiE = -Infinity, valid = 0;
+    for (let i = 0; i < n; i++) { const e = elev[i]; if (e === e) { valid++; if (e < lo) lo = e; if (e > hiE) hiE = e; } else queued[i] = 2; }
+    const acc = new Int32Array(n);
+    grid.dir = dir; grid.acc = acc; grid.valid = valid;
+    if (!valid) return grid;
+    const base = Math.round(lo * 100), nl = Math.round(hiE * 100) - base + 1;
+    const head = new Int32Array(nl).fill(-1), tail = new Int32Array(nl), next = new Int32Array(n);
+    const push = (l, i) => { next[i] = -1; if (head[l] < 0) head[l] = i; else next[tail[l]] = i; tail[l] = i; };
+    const OF = DX.map((dx, d) => DY[d] * w + dx);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = y * w + x;
-      if (elev[i] !== elev[i]) { queued[i] = 2; continue; }
-      valid++;
+      if (queued[i] === 2) continue;
       let seed = x === 0 || y === 0 || x === w - 1 || y === h - 1;
-      if (!seed) for (let d = 0; d < 8; d++) {
-        const j = i + DY[d] * w + DX[d];
-        if (elev[j] !== elev[j]) { seed = true; break; }
-      }
-      if (seed) { queued[i] = 1; push(Math.round(elev[i] * 100), i); }
+      if (!seed) for (let d = 0; d < 8; d++) if (queued[i + OF[d]] === 2) { seed = true; break; }
+      if (seed) { queued[i] = 1; push(Math.round(elev[i] * 100) - base, i); }
     }
     let cnt = 0;
-    while (hn > 0) {
-      // 最小要素を取り出す
-      const key = hk[0], c = hi[0];
-      hn--;
-      if (hn > 0) {
-        const lk = hk[hn], li = hi[hn];
-        let p = 0;
-        for (;;) {
-          let ch = 2 * p + 1;
-          if (ch >= hn) break;
-          if (ch + 1 < hn && hk[ch + 1] < hk[ch]) ch++;
-          if (hk[ch] >= lk) break;
-          hk[p] = hk[ch]; hi[p] = hi[ch]; p = ch;
+    for (let level = 0; level < nl; level++) {
+      let c;
+      while ((c = head[level]) >= 0) {
+        head[level] = next[c];
+        rank[c] = cnt; order[cnt++] = c;
+        const cx = c % w, inner = cx > 0 && cx < w - 1 && c >= w && c < n - w, ec = elev[c];
+        // 流下方向：先に処理済みの隣接セルへの最急勾配。無ければ最も早く処理されたセルへ
+        let best = -1, bestDrop = 0, parent = -1, parentRank = 2147483647;
+        for (let d = 0; d < 8; d++) {
+          const j = c + OF[d];
+          if (!inner) { const x = cx + DX[d]; if (x < 0 || x >= w || j < 0 || j >= n) continue; }
+          const q = queued[j];
+          if (q === 2) continue;
+          const rj = rank[j];
+          if (rj >= 0) {
+            const drop = (d & 1) ? (ec - elev[j]) / Math.SQRT2 : ec - elev[j];
+            if (drop > bestDrop) { bestDrop = drop; best = d; }
+            if (rj < parentRank) { parentRank = rj; parent = d; }
+          } else if (!q) {
+            queued[j] = 1;
+            const l = Math.round(elev[j] * 100) - base;
+            push(l > level ? l : level, j);
+          }
         }
-        hk[p] = lk; hi[p] = li;
+        dir[c] = best >= 0 ? best : parent; // 最初に処理される出口セルは -1 のまま
       }
-      const level = Math.floor(key / SH) - OFF;
-      rank[c] = cnt; order[cnt++] = c;
-      const cx = c % w, cy = (c - cx) / w, ec = elev[c];
-      // 流下方向：先に処理済みの隣接セルへの最急勾配
-      let best = -1, bestDrop = 0, parent = -1, parentRank = 2147483647;
-      for (let d = 0; d < 8; d++) {
-        const x = cx + DX[d], y = cy + DY[d];
-        if (x < 0 || y < 0 || x >= w || y >= h) continue;
-        const j = y * w + x;
-        if (queued[j] === 2) continue;
-        if (rank[j] >= 0 && j !== c) {
-          const drop = (ec - elev[j]) / DIST[d];
-          if (drop > bestDrop) { bestDrop = drop; best = d; }
-          if (rank[j] < parentRank) { parentRank = rank[j]; parent = d; }
-        } else if (!queued[j]) {
-          queued[j] = 1;
-          const e = Math.round(elev[j] * 100);
-          push(e > level ? e : level, j);
-        }
-      }
-      dir[c] = best >= 0 ? best : parent; // 最初に処理される出口セルは -1 のまま
     }
     // 流域の集水セル数（上流から順に足し込む）
-    const acc = new Int32Array(n);
     for (let k = cnt - 1; k >= 0; k--) {
-      const c = order[k];
+      const c = order[k], d = dir[c];
       acc[c] += 1;
-      const d = dir[c];
-      if (d >= 0) acc[c + DY[d] * w + DX[d]] += acc[c];
+      if (d >= 0) acc[c + OF[d]] += acc[c];
     }
-    grid.dir = dir; grid.acc = acc; grid.valid = valid;
     return grid;
   }
 
@@ -401,7 +374,43 @@ const RK = (() => {
     return polys.map(p => p.rings);
   }
 
-  return { TILE, DX, DY, lonLatToPixel, pixelToLonLat, cellArea, makeGrid, putTile, analyze, snap, catchment, traceBoundary, ringsToPolygons };
+  // ── 1回ぶんの計算（裏側のスレッドで動かす）──
+  const tiles = new Map(); // "z/x/y" → 標高の配列。海などタイルが無い所は null
+  function engine(m) {
+    if (m.type === 'tile') { tiles.set(m.key, m.elev); return null; }
+    if (m.type === 'drop') { for (const k of m.keys) tiles.delete(k); return null; }
+    const { z, tx0, ty0, nx, ny, lat, lon, radius } = m;
+    const g = makeGrid(z, tx0, ty0, nx, ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const k = z + '/' + (tx0 + i) + '/' + (ty0 + j);
+      if (!tiles.has(k)) throw new Error('標高データがそろっていません');
+      const t = tiles.get(k);
+      if (t) for (let y = 0; y < TILE; y++) g.elev.set(t.subarray(y * TILE, (y + 1) * TILE), (j * TILE + y) * g.w + i * TILE);
+    }
+    analyze(g);
+    const [gx, gy] = lonLatToPixel(lon, lat, z), px = gx - tx0 * TILE, py = gy - ty0 * TILE;
+    const cell = Math.sqrt(cellArea(lat, z)), o = snap(g, px, py, radius / cell);
+    if (o < 0) return { none: true };
+    const r = catchment(g, o), res = { z, tx0, ty0, nx, ny, cell, edge: r.edge, touch: r.touch };
+    if (r.edge) return res;
+    // 流域と指定地点を囲む範囲（全体ピクセル座標）。細かい標高で計算し直すときの当たりに使う
+    const pad = radius / cell + 2;
+    res.box = [Math.min(r.bbox[0], px - pad) + tx0 * TILE, Math.min(r.bbox[1], py - pad) + ty0 * TILE, Math.max(r.bbox[2] + 1, px + pad) + tx0 * TILE, Math.max(r.bbox[3] + 1, py + pad) + ty0 * TILE];
+    const ox = o % g.w, oy = Math.floor(o / g.w);
+    [res.slon, res.slat] = pixelToLonLat(tx0 * TILE + ox + 0.5, ty0 * TILE + oy + 0.5, z);
+    res.moved = Math.hypot(ox + 0.5 - px, oy + 0.5 - py) * cell;
+    res.area = r.area; res.meanElev = r.meanElev; res.maxElev = r.maxElev; res.minElev = r.minElev;
+    res.polys = ringsToPolygons(g, traceBoundary(g, r));
+    // 谷筋の絵（大きいときは 2×2 や 4×4 をまとめて縮める）
+    const thr = Math.max(2, Math.round(1e5 / (cell * cell)));
+    let q = 1; while (g.w * g.h / (q * q) > 2.5e6) q *= 2;
+    const sw = g.w / q, sh = g.h / q, px32 = new Uint32Array(sw * sh), acc = g.acc;
+    for (let y = 0, i = 0; y < g.h; y++) for (let x = 0; x < g.w; x++, i++) if (acc[i] >= thr) px32[Math.floor(y / q) * sw + Math.floor(x / q)] = 0xEBA46F0B; // ABGR
+    res.stream = { w: sw, h: sh, data: px32.buffer };
+    return res;
+  }
+
+  return { engine, TILE, DX, DY, lonLatToPixel, pixelToLonLat, cellArea, makeGrid, putTile, analyze, snap, catchment, traceBoundary, ringsToPolygons };
 })();
 
 </script>
@@ -428,80 +437,118 @@ const RK = (() => {
   L.control.layers(base, { '谷筋（集水 0.1 km² 以上）': streamLayer, '流域': resultLayer, '足し引きの一覧': listLayer }, { position: 'topright', collapsed: true }).addTo(map);
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
+  // ── 計算は裏側（Web Worker）で行い、画面を固めない。使えない環境ではその場で計算する ──
+  let worker = null, mid = 0;
+  const waits = new Map();
+  try {
+    worker = new Worker(URL.createObjectURL(new Blob([$('core').textContent + `
+onmessage = e => { const m = e.data; let v = null, err = null; try { v = RK.engine(m); } catch (x) { err = x.message || String(x); }
+  if (m.id) postMessage({ id: m.id, v, err }, v && v.stream ? [v.stream.data] : []); };`], { type: 'text/javascript' })));
+    worker.onmessage = e => { const w = waits.get(e.data.id); waits.delete(e.data.id); e.data.err ? w[1](new Error(e.data.err)) : w[0](e.data.v); };
+    worker.onerror = () => { for (const w of waits.values()) w[1](new Error('計算が止まりました。ページを再読み込みすると直ることがあります')); waits.clear(); };
+  } catch (e) { worker = null; }
+  const send = (m, tr) => { if (worker) worker.postMessage(m, tr || []); else RK.engine(m); };
+  const ask = m => worker ? new Promise((ok, ng) => { m.id = ++mid; waits.set(m.id, [ok, ng]); worker.postMessage(m); }) : tick().then(() => RK.engine(m));
+
   // ── 標高タイルの読み込み（一度読んだものは使い回す）──
-  const cache = new Map();
+  const cache = new Map(), KEEP = 200; // 使い回すタイル数の上限（約50MB）
   const cv = document.createElement('canvas'); cv.width = cv.height = T;
   const cx2 = cv.getContext('2d', { willReadFrequently: true });
   function loadTile(z, x, y) {
     const k = z + '/' + x + '/' + y;
-    if (!cache.has(k)) cache.set(k, (async () => {
+    if (cache.has(k)) { const v = cache.get(k); cache.delete(k); cache.set(k, v); return v; } // 使った順に並べ直す
+    const v = (async () => {
       const r = await fetch(DEM.replace('{z}', z).replace('{x}', x).replace('{y}', y));
-      if (r.status === 404) return null;          // 海や国外はタイル自体が無い
+      if (r.status === 404) { send({ type: 'tile', key: k, elev: null }); return; } // 海や国外はタイル自体が無い
       if (!r.ok) throw new Error('標高タイルを読めませんでした（' + r.status + '）');
       const bmp = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-      cx2.clearRect(0, 0, T, T); cx2.drawImage(bmp, 0, 0);
-      return cx2.getImageData(0, 0, T, T).data;
-    })().catch(e => { cache.delete(k); throw e; }));
-    return cache.get(k);
+      cx2.clearRect(0, 0, T, T); cx2.drawImage(bmp, 0, 0); if (bmp.close) bmp.close();
+      const t = { elev: new Float32Array(T * T), w: T, tx0: x, ty0: y };
+      RK.putTile(t, cx2.getImageData(0, 0, T, T).data, x, y);
+      send({ type: 'tile', key: k, elev: t.elev }, [t.elev.buffer]);
+    })().catch(e => { cache.delete(k); throw e; });
+    cache.set(k, v);
+    return v;
+  }
+  function trimCache() {
+    const keys = [...cache.keys()].slice(0, Math.max(0, cache.size - KEEP));
+    keys.forEach(k => cache.delete(k));
+    if (keys.length) send({ type: 'drop', keys });
   }
   const tick = () => new Promise(r => setTimeout(r, 20));
   const setStatus = (s, err) => { $('status').textContent = s; $('status').className = err ? 'err' : ''; };
 
-  // ── 計算本体：格子を広げながら流域が収まるまで繰り返す ──
+  // ── 計算の進め方 ──
+  // 1) 細かい標高で周囲3×3枚だけ計算。収まればそれで終わり
+  // 2) 収まらなければ粗い標高（ズーム12以下）で流域の範囲の当たりをつける
+  // 3) その範囲が上限の枚数に入る、いちばん細かい標高で計算し直す
+  const Z_ROUGH = 12, STOP = {};
   let job = 0, last = null;
   async function compute(lat, lon) {
     const my = ++job;
     closeHits(); placeLayer.clearLayers();
     const radius = +$('snap').value;
     $('go').disabled = true;
+    const run = async (z, b) => {
+      setStatus('標高データを読み込み中');
+      const jobs = [];
+      for (let j = 0; j < b.ny; j++) for (let i = 0; i < b.nx; i++) jobs.push(loadTile(z, b.tx0 + i, b.ty0 + j));
+      await Promise.all(jobs);
+      if (my !== job) throw STOP;
+      setStatus('流れを計算中');
+      const r = await ask({ type: 'run', z, ...b, lat, lon, radius });
+      if (my !== job) throw STOP;
+      if (r.none) throw new Error('この地点には標高データがありません（海・国外など）');
+      return r;
+    };
+    const around = z => { const [gx, gy] = RK.lonLatToPixel(lon, lat, z); return { tx0: Math.floor(gx / T) - 1, ty0: Math.floor(gy / T) - 1, nx: 3, ny: 3 }; };
+    // 流域が格子の縁に届いた側へ広げる
+    const widen = (b, t, ex, ey) => ({ tx0: b.tx0 - (t.w ? ex : 0), ty0: b.ty0 - (t.n ? ey : 0), nx: b.nx + (t.w ? ex : 0) + (t.e ? ex : 0), ny: b.ny + (t.n ? ey : 0) + (t.s ? ey : 0) });
+    // 別のズームで得た範囲を、ズームzのタイルに直す（粗い標高のずれを見込んで余白をとる）
+    const cover = (r, z) => { const k = Math.pow(2, z - r.z), p = Math.max(24, 3 * k), f = v => Math.floor(v / T);
+      const x0 = f(r.box[0] * k - p), y0 = f(r.box[1] * k - p); return { tx0: x0, ty0: y0, nx: f(r.box[2] * k + p) - x0 + 1, ny: f(r.box[3] * k + p) - y0 + 1 }; };
     try {
-      let carry = null; // 一段粗くするとき、直前の格子と同じ範囲から始める
-      for (let z = Z_MAX; z >= Z_MIN; z--) {
-        const [gx, gy] = RK.lonLatToPixel(lon, lat, z);
-        let tx0 = Math.floor(gx / T) - 1, ty0 = Math.floor(gy / T) - 1, nx = 3, ny = 3, done = null;
-        if (carry) {
-          tx0 = Math.min(tx0, carry.tx0 >> 1); ty0 = Math.min(ty0, carry.ty0 >> 1);
-          nx = Math.max(3, ((carry.tx0 + carry.nx + 1) >> 1) - tx0); ny = Math.max(3, ((carry.ty0 + carry.ny + 1) >> 1) - ty0);
+      let best = await run(Z_MAX, around(Z_MAX));
+      if (best.edge) {
+        best = null;
+        let carry = null; // 一段粗くするとき、直前の格子と同じ範囲から始める
+        for (let z = Z_ROUGH; z >= Z_MIN && !best; z--) {
+          let b = around(z);
+          if (carry) {
+            const x = Math.min(b.tx0, carry.tx0 >> 1), y = Math.min(b.ty0, carry.ty0 >> 1);
+            b = { tx0: x, ty0: y, nx: Math.max(3, ((carry.tx0 + carry.nx + 1) >> 1) - x), ny: Math.max(3, ((carry.ty0 + carry.ny + 1) >> 1) - y) };
+          }
+          while (b.nx * b.ny <= MAX_TILES) {
+            const r = await run(z, b);
+            if (!r.edge) { best = r; break; }
+            b = widen(b, r.touch, Math.max(1, b.nx >> 1), Math.max(1, b.ny >> 1));
+          }
+          carry = b;
         }
-        while (nx * ny <= MAX_TILES) {
-          setStatus(`標高データを読み込み中（ズーム${z}・${nx * ny}枚）`);
-          const g = RK.makeGrid(z, tx0, ty0, nx, ny);
-          const jobs = [];
-          for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
-            jobs.push(loadTile(z, tx0 + i, ty0 + j).then(d => { if (d) RK.putTile(g, d, tx0 + i, ty0 + j); }));
-          await Promise.all(jobs);
-          if (my !== job) return;
-          setStatus(`流れを計算中（${(g.w * g.h / 1e6).toFixed(1)}百万セル）`);
-          await tick();
-          RK.analyze(g);
-          const cell = Math.sqrt(RK.cellArea(lat, z));
-          const o = RK.snap(g, gx - tx0 * T, gy - ty0 * T, radius / cell);
-          if (o < 0) throw new Error('この地点には標高データがありません（海・国外など）');
-          const r = RK.catchment(g, o);
-          if (!r.edge) { done = { g, r, o, cell, gx, gy }; break; }
-          // 流域が格子の縁に届いた側へ広げる（広げ幅は現在の半分、最低1枚）
-          const ex = Math.max(1, nx >> 1), ey = Math.max(1, ny >> 1);
-          if (r.touch.w) { tx0 -= ex; nx += ex; } if (r.touch.e) nx += ex;
-          if (r.touch.n) { ty0 -= ey; ny += ey; } if (r.touch.s) ny += ey;
+        if (!best) throw new Error('流域が大きすぎて計算範囲に収まりませんでした');
+        // 細かい標高へ上げる。結果の範囲が縮んで、さらに細かくできるならもう一度上げる
+        for (let z = Z_MAX; z > best.z; z--) {
+          let b = cover(best, z), up = null;
+          for (let k = 0; k < 4 && b.nx * b.ny <= MAX_TILES; k++) {
+            const r = await run(z, b);
+            if (!r.edge) { up = r; break; }
+            b = widen(b, r.touch, 1 + k, 1 + k);
+          }
+          if (up) { best = up; z = Z_MAX + 1; }
         }
-        if (my !== job) return;
-        if (done) { show(lat, lon, z, radius, done); return; }
-        carry = { tx0, ty0, nx, ny };
       }
-      throw new Error('流域が大きすぎて計算範囲に収まりませんでした');
+      show(lat, lon, radius, best);
+      trimCache();
     } catch (e) {
-      if (my === job) setStatus(e.message || String(e), true);
+      if (my === job && e !== STOP) setStatus(e.message || String(e), true);
     } finally {
       if (my === job) $('go').disabled = false;
     }
   }
 
-  function show(lat, lon, z, radius, { g, r, o, cell, gx, gy }) {
-    const ox = o % g.w, oy = Math.floor(o / g.w);
-    const [slon, slat] = RK.pixelToLonLat(g.tx0 * T + ox + 0.5, g.ty0 * T + oy + 0.5, z);
-    const moved = Math.hypot(ox + 0.5 - (gx - g.tx0 * T), oy + 0.5 - (gy - g.ty0 * T)) * cell;
-    const polys = RK.ringsToPolygons(g, RK.traceBoundary(g, r));
-    const km2 = r.area / 1e6;
+  let streamUrl = null;
+  function show(lat, lon, radius, r) {
+    const { z, cell, slat, slon, moved, polys } = r, km2 = r.area / 1e6;
 
     resultLayer.clearLayers(); streamLayer.clearLayers();
     const poly = L.polygon(polys.map(p => p.map(ring => ring.map(c => [c[1], c[0]]))), { color: '#d1495b', weight: 2, fillColor: '#d1495b', fillOpacity: .18 }).addTo(resultLayer);
@@ -509,13 +556,12 @@ const RK = (() => {
     L.circleMarker([slat, slon], { radius: 6, color: '#fff', weight: 2, fillColor: '#d1495b', fillOpacity: 1 }).bindTooltip('出口（川に合わせた位置）').addTo(resultLayer);
 
     // 谷筋の重ね描き
-    const thr = Math.max(2, Math.round(1e5 / (cell * cell)));
-    const c = document.createElement('canvas'); c.width = g.w; c.height = g.h;
-    const ctx = c.getContext('2d'), im = ctx.createImageData(g.w, g.h), d = im.data, acc = g.acc;
-    for (let i = 0, p = 0; i < acc.length; i++, p += 4) if (acc[i] >= thr) { d[p] = 11; d[p + 1] = 111; d[p + 2] = 164; d[p + 3] = 235; }
-    ctx.putImageData(im, 0, 0);
-    const nw = RK.pixelToLonLat(g.tx0 * T, g.ty0 * T, z), se = RK.pixelToLonLat(g.tx0 * T + g.w, g.ty0 * T + g.h, z);
-    c.toBlob(b => { if (last && last.g === g) L.imageOverlay(URL.createObjectURL(b), [[se[1], nw[0]], [nw[1], se[0]]], { opacity: .75 }).addTo(streamLayer); });
+    const st = r.stream, c = document.createElement('canvas'); c.width = st.w; c.height = st.h;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(st.data), st.w, st.h), 0, 0);
+    r.stream = null;
+    const nw = RK.pixelToLonLat(r.tx0 * T, r.ty0 * T, z), se = RK.pixelToLonLat((r.tx0 + r.nx) * T, (r.ty0 + r.ny) * T, z);
+    if (streamUrl) { URL.revokeObjectURL(streamUrl); streamUrl = null; }
+    c.toBlob(b => { if (last && last.r === r) L.imageOverlay(streamUrl = URL.createObjectURL(b), [[se[1], nw[0]], [nw[1], se[0]]], { opacity: .75 }).addTo(streamLayer); });
 
     map.fitBounds(poly.getBounds().pad(.15), { paddingTopLeft: [10, 150], paddingBottomRight: [10, 220] });
 
@@ -534,7 +580,7 @@ const RK = (() => {
     $('out').style.display = 'block';
     if (autoFold) { autoFold = false; if ($('out').classList.contains('folded')) $('fold').click(); }
     setStatus('');
-    last = { g, lat, lon, slat, slon, z, radius, km2, r, polys, moved, cell };
+    last = { lat, lon, slat, slon, z, radius, km2, r, polys, moved, cell };
     $('add').disabled = false;
     try { history.replaceState(null, '', `?p=${lat.toFixed(6)},${lon.toFixed(6)}&r=${radius}`); } catch (e) {}
   }
