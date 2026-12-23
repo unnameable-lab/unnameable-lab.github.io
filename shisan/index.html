@@ -97,7 +97,7 @@ input[type=range]{width:100%;accent-color:var(--cash);height:28px}
     </div>
   </div>
   <div class="row">
-    <span class="lab" id="yld-l">高配当株の配当利回り（年）</span>
+    <span class="lab" id="yld-l">高配当株の配当利回り（年・税引き前）</span>
     <div class="seg" id="yld" role="group" aria-labelledby="yld-l" style="grid-template-columns:repeat(6,1fr)"></div>
   </div>
 </section>
@@ -166,7 +166,7 @@ tr.now td{font-weight:700}
       <div><label for="a-div-sav">毎月の積立（万円）</label><input type="number" id="a-div-sav" data-k="a.div.sav" inputmode="decimal" min="0" step="0.5"></div>
       <div><label for="a-div-grw">値上がり（%）</label><input type="number" id="a-div-grw" data-k="a.div.grw" inputmode="decimal" step="0.1"></div>
     </div>
-    <label class="chk"><input type="checkbox" id="tax" data-k="tax">配当に税金20.315%をかける（NISAなら外す）</label>
+    <label class="chk"><input type="checkbox" id="tax" data-k="tax">配当から税金20.315%を引いて再投資する（入れなければ税引き前のまま）</label>
   </div>
   <div class="ast">
     <h3><i style="background:var(--fund)"></i>投資信託<span id="r-fund"></span></h3>
@@ -262,7 +262,7 @@ tr.now td{font-weight:700}
   <textarea id="io" spellcheck="false" aria-describedby="io-err"></textarea>
   <div id="io-err" class="err" aria-live="polite"></div>
 </section>
-<p class="note">利回りは仮定の数字で、毎年一定で複利が付くものとして計算しています。高配当株は「値上がり＋税引後の配当」を同じ銘柄に再投資し続ける前提です。売却時の税金、手数料、物価の変動は入れていません。実際の運用は増減します。年代の平均は総務省「家計調査 家計収支編」2025年平均（二人以上の世帯、世帯主の年齢階級別の消費支出と、全世帯平均の費目別支出）によります。考えるための計算機で、投資の助言ではありません。入力した数字はこの端末のブラウザの中だけに保存され、どこにも送りません。</p>
+<p class="note">利回りは仮定の数字で、毎年一定で複利が付くものとして計算しています。高配当株は「値上がり＋配当」を同じ銘柄に再投資し続ける前提で、配当は税引き前のまま計算しています（「くわしく」で税引き後に切り替えられます）。売却時の税金、手数料、物価の変動は入れていません。実際の運用は増減します。年代の平均は総務省「家計調査 家計収支編」2025年平均（二人以上の世帯、世帯主の年齢階級別の消費支出と、全世帯平均の費目別支出）によります。考えるための計算機で、投資の助言ではありません。入力した数字はこの端末のブラウザの中だけに保存され、どこにも送りません。</p>
 
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -276,7 +276,7 @@ const YLD=[2,4,5,7,9,10];
 const AGE={'29':['29歳以下',264285],'30':['30代',303962],'40':['40代',348607],'50':['50代',367643],'60':['60代',327405],'70':['70歳以上',264332]};
 const AVG=[['住居',18665],['光熱・水道',24544],['通信',11661],['自動車関係',28308],['教育',11936]];
 function defaults(){return{
-  view:'simple',q:{age:'40',bal:1000,sav:10},mode:'once',amt:30000,yrs:20,dest:'fund',tax:true,wr:4,other:140000,
+  view:'simple',q:{age:'40',bal:1000,sav:10},v:2,mode:'once',amt:30000,yrs:20,dest:'fund',tax:false,wr:4,other:140000,
   a:{div:{bal:300,sav:3,yld:7,grw:0},fund:{bal:600,sav:6,ret:5},cash:{bal:100,sav:1,ret:0.2}},
   fixed:[{id:'f1',name:'住居',amt:90000},{id:'f2',name:'通信',amt:8000},{id:'f3',name:'保険',amt:10000},{id:'f4',name:'サブスク',amt:3000}]
 }}
@@ -290,7 +290,7 @@ function norm(o){
   s.amt=Math.max(0,n(o.amt,d.amt));
   s.yrs=Math.min(40,Math.max(1,Math.round(n(o.yrs,d.yrs))));
   s.dest=KEYS.includes(o.dest)?o.dest:'fund';
-  s.tax=o.tax!==false;
+  s.tax=o.v===2&&o.tax===true;
   s.wr=Math.min(6,Math.max(2,n(o.wr,d.wr)));
   s.other=Math.max(0,n(o.other,d.other));
   const a=o.a||{};
