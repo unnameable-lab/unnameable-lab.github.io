@@ -27,7 +27,7 @@ git -c push.negotiate=true push
 ## このリポジトリの作り
 - `index.html`：トップ。暗いテーマ。ヒーロー（hero.jpg）→「このノートの目的」→ 種類のバランス（引き出し線つきドーナツ＋年ごとの柱）→ 絞り込みチップ → カード。
 - `works.js`：`window.ITEMS` の配列。1件＝`{date, kind, title, sub, text, url, repo, thumb, tags, note, children}`。
-  - `kind`：`map`（地図）/ `art`（作品）/ `manga`（表示名は「読み物」）/ `study`（研究）/ `tool`（道具）。
+  - `kind`：`map`（地図）/ `art`（純アート）/ `gesaku`（戯作。ふりがな「げさく」つきで表示。遊びの作品：すずしろの花・Semi・Oroshi）/ `manga`（表示名は「読み物」）/ `study`（研究）/ `tool`（道具）/ `life`（生活：お金の道具・子ども向けの防災ゲームなど）/ `muen`（無縁塚）。
   - `children` が2件以上ならシリーズカード（地図の澱）として横いっぱいに出る。
   - 日付は表示では年だけ。新しいものを配列の先頭近くに入れる（並びは日付順に自動）。
 - `img/`：サムネ 1200×630 JPEG（q80前後）。差し替えるときは**新しいファイル名**にする（Pages のキャッシュが max-age=600 のため）。`works.js` はトップから `?t=Date.now()` 付きで読むのでキャッシュの心配なし。

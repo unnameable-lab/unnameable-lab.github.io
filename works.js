@@ -3,7 +3,7 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art 作品 / manga 読み物（漫画・文章） / study 研究 / tool 道具 / muen 無縁塚
+    kind:  "map",                 // map 地図 / art 純アート / gesaku 戯作（げさく、遊びの作品） / manga 読み物（漫画・文章） / study 研究 / tool 道具 / life 生活 / muen 無縁塚
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
@@ -19,7 +19,7 @@
 */
 window.ITEMS = [
   {
-    date: "2026-12-23", kind: "tool",
+    date: "2026-12-23", kind: "life",
     title: "こどもNISAの設計", sub: "いくら積み立てて、何歳で渡すか",
     text: "子どもの年齢・毎月の積立・利回り・渡す年齢から、渡すときの額と、そのあと放置した場合の年齢ごとの額を出す。目標額から必要な積立も逆算できる。子どもは複数人並べられる。年60万円・合計600万円の上限と、18歳で積立が止まることを計算に入れている。",
     url: "https://unnameable-lab.github.io/kodomo-nisa/", repo: "",
@@ -27,7 +27,7 @@ window.ITEMS = [
     tags: ["お金", "複利", "ブラウザで動く"], note: "利回りは仮定。投資の助言ではない"
   },
   {
-    date: "2026-12-23", kind: "tool",
+    date: "2026-12-23", kind: "life",
     title: "資産形成", sub: "使う前に、そのお金の行き先を比べる",
     text: "欲しい物の値段や毎月の出費を、高配当株（配当は再投資）・投資信託・現金に回した場合の将来の価値で比べる。固定費を並べると、FIREの目標額のうちいくらがその分か、やめると何ヶ月早まるかが出る。年代・資産・積立の3つだけで試せる「かんたん」つき。入れた数字はその端末のブラウザにだけ残る。",
     url: "https://unnameable-lab.github.io/shisan/", repo: "",
@@ -83,7 +83,7 @@ window.ITEMS = [
     tags: ["解けなかったこと", "記録"], note: "土地にかかわるものは町の名前を伏せています"
   },
   {
-    date: "2026-12-16", kind: "art",
+    date: "2026-12-16", kind: "gesaku",
     title: "すずしろの花", sub: "障子が、曲で開く",
     text: "障子紙に白い花の影が大きく映り、曲の場面ごとに引き戸・市松・雪見・丸窓・波・両開きと開き方が変わる。突くか押さえ続けると、白・藍・紅・金・墨・花・霧の七つの場へ、色と仕掛けが丸ごと入れ替わる。外は桜島、江戸の夜の海、霧島の朝。",
     url: "https://unnameable-lab.github.io/unnameable-lab-suzushiro/", repo: "unnameable-lab-suzushiro",
@@ -107,7 +107,7 @@ window.ITEMS = [
     tags: ["流体", "結晶", "WebGL", "触って遊ぶ"], note: "落合陽一氏「リキッドユニバース」から着想した同人作品（非公式）"
   },
   {
-    date: "2026-12-11", kind: "art",
+    date: "2026-12-11", kind: "gesaku",
     title: "Semi", sub: "セミロングって、僕のことですか。",
     text: "約三分で終わる、蝉の羽化のホラー短編。土の中の幼虫が丁寧語の皮肉を言いながら地上へ上がり、夜の幹で羽化し、抜け殻だけが残って話し続ける。画面を叩くと、地中の何かが一つ多く叩き返してくる。音つき。",
     url: "https://unnameable-lab.github.io/unnameable-lab-semi/", repo: "unnameable-lab-semi",
@@ -168,7 +168,7 @@ window.ITEMS = [
     tags: ["海岸", "漂砂", "WebGPU"], note: ""
   },
   {
-    date: "2026-11-30", kind: "art",
+    date: "2026-11-30", kind: "gesaku",
     title: "Oroshi", sub: "",
     text: "わさびを一本、鮫皮でおろす。削るたびに、わさびが少しずつ本音を言います。辛みは細胞を壊した瞬間に生まれ、数分で消えていく。",
     url: "https://unnameable-lab.github.io/unnameable-lab-oroshi/", repo: "unnameable-lab-oroshi",
@@ -296,7 +296,7 @@ window.ITEMS = [
     tags: ["脳", "防災", "動画"], note: "防災訓練で大人向けに上映"
   },
   {
-    date: "2026-10-04", kind: "art",
+    date: "2026-10-04", kind: "life",
     title: "みまもり隊 ぼうさいミッション", sub: "子ども向けの防災ゲーム",
     text: "大雨のとき、水はどこにたまる？ 停電でポンプが止まったアンダーパスを守るミッションと、雨を降らせてハザードマップを読み解くミッションの2本。ふりがな付きで、オフラインでも動きます。",
     url: "https://unnameable-lab.github.io/mamore-underpass/", repo: "mamore-underpass",
