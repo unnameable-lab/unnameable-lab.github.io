@@ -58,6 +58,7 @@ a{color:var(--s1)} a:focus-visible,summary:focus-visible{outline:2px solid var(-
 .plot .guide{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sub)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.dash{width:16px;height:0;border-top:2px dashed var(--mute);border-radius:0;vertical-align:3px}
 details{font-size:13px}
 summary{cursor:pointer;color:var(--sub)}
 .scroll{overflow-x:auto}
@@ -174,13 +175,30 @@ td.n,th.n{text-align:right}
 </section>
 
 <section class="fig">
+  <span class="no">図4</span>
+  <h2>2021年度からの値上がりは、資材が先に跳ね、人件費があとから追ってきた</h2>
+  <p class="lead">工事費（建設総合）を、材料・機械・労務の値段の動きと並べた。どれも2020年度＝100。工事費のデフレーターそのものは内訳を出していないので、ここの3本は別の統計から持ってきた目安。</p>
+  <div class="legend" aria-hidden="true"><span><i style="background:var(--s2)"></i>材料（建設用材料の物価）</span><span><i style="background:var(--s1)"></i>労務（公共工事設計労務単価）</span><span><i style="background:var(--s3)"></i>機械（土木・建設機械リース料）</span><span><i class="dash"></i>工事費（建設総合）</span></div>
+  <div class="plot" id="f4"></div>
+  <p class="cap">1997〜2012年度に、労務単価は3割下がった（19,121円→13,072円）。その間、材料はゆっくり上がっていた。2013年度の段差は、社会保険料の事業主負担分（法定福利費）を単価に入れた改定によるもの。材料の2022年度以降は、日本銀行の「建設用材料」が2022年4月で止まったため、同じ内訳の重みで類別の物価をつないだこのページの推計（つなぎ方を2020〜22年度で試すと、実際より約2%低く出る）。</p>
+</section>
+
+<section class="fig">
+  <span class="no">図5</span>
+  <h2>資材は最初の2年で28ポイント、人件費はそのあとの3年で19ポイント上がった</h2>
+  <p class="lead">2020年度＝100から2025年度までの上がり幅を、2022年度までの2年（濃い色）と、そのあとの3年（薄い色）に分けた。</p>
+  <div class="plot" id="f5"></div>
+  <p class="cap">工事費（建設総合）の上がり幅は、前の2年と後の3年でほぼ半々。材料の値上がりが先に効き、あとを人件費と機械が引き継いだ形になっている。</p>
+</section>
+
+<section class="fig">
   <span class="no">数値</span>
   <h2>使った値</h2>
   <details>
     <summary>年度ごとの表を開く（名目・デフレーター・実質）</summary>
     <div class="scroll"><table id="tbl"><thead><tr><th>年度</th><th class="n">名目（兆円）</th><th class="n">デフレーター</th><th class="n">実質（兆円）</th><th>注</th></tr></thead><tbody></tbody></table></div>
   </details>
-  <p class="cap">同じ値を <a href="kensetsu-toushi.xlsx">Excel（実質の計算式つき）</a> と <a href="data.csv">CSV</a> でも置いた。</p>
+  <p class="cap">同じ値を <a href="kensetsu-toushi.xlsx">Excel（実質の計算式つき）</a> と <a href="data.csv">CSV</a> でも置いた。図4・図5の値は Excel の「材料・機械・労務」シートと <a href="parts.csv">parts.csv</a>。</p>
 </section>
 
 <section class="note">
@@ -192,6 +210,7 @@ td.n,th.n{text-align:right}
     <li>デフレーターは2026年4月に2020年度基準へ改定された版を使った。2024・2025年度は暫定値。</li>
     <li>前史の「いまの値段」は、土木の公共事業（災害復旧を除く）のデフレーターで割り戻したもの。災害復旧が4〜5割を占めた年もあり、復旧工事の値段の動きは別の系列なので、その分はずれがある。</li>
     <li>前史の公共事業費は、白書の年ごとの本文から拾った値で、年によって「総事業費」「公共事業支出」と呼び方が違い、範囲がそろっている保証はない。逆算した年は白抜きにした。1960年度以降の建設投資とは数える範囲がまったく違う（1960年度の建設投資は約2.5兆円）。</li>
+    <li>図4・図5の3本は工事費のデフレーターの内訳ではない。材料は日本銀行の企業物価指数「建設用材料（中間財）」の年度平均、機械は企業向けサービス価格指数「土木・建設機械リース」の年度平均（短期の「建設機械レンタル」は2025年度で106.6と、リースより上がり方が小さい）、労務は国の公共工事設計労務単価の全国全職種平均（その年の3月〜4月から使う単価をその年度に当てた。2020年度以降は標本の数え方が変わっている）。労務単価は公共工事の積算に使う額で、実際に払われた賃金とは違う。</li>
     <li>年表は大づかみの説明で、山と谷の原因を一つに決めるものではない。政権の帯は、その時期の予算方針の目印として置いた。</li>
   </ul>
 </section>
@@ -202,6 +221,8 @@ td.n,th.n{text-align:right}
     <li>建設投資：国土交通省「<a href="https://www.mlit.go.jp/common/000117159.pdf">平成22年度 建設投資見通し</a>」（1960〜2007年度の表）、「<a href="https://www.mlit.go.jp/common/001240814.pdf">平成30年度</a>」「<a href="https://www.mlit.go.jp/report/press/content/001427868.pdf">令和3年度</a>」「令和5年度」「<a href="https://www.mlit.go.jp/report/press/content/001907483.pdf">令和7年度 建設投資見通し</a>」、日本建設業連合会「<a href="https://nikkenren.com/publication/pdf/handbook/2015/2015_03.pdf">建設業ハンドブック2015</a>」</li>
     <li>工事費：国土交通省「建設工事費デフレーター（2020年度基準）」年度別（2026年11月13日付け）</li>
     <li>前史（1945〜59年）：経済企画庁「年次経済報告」昭和23年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je48/wp-je48-010217.html">建設事業</a>）・昭和30年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je55/wp-je55-020301.html">公共事業</a>）・昭和31年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je56/wp-je56-020302.html">公共事業</a>）・昭和32年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je57/wp-je57-020802.html">財政と公共事業</a>）・昭和33年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je58/wp-je58-020402.html">公共事業</a>）・昭和34年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je59/wp-je59-020401.html">建設</a>）・昭和35年（<a href="https://www5.cao.go.jp/keizai3/keizaiwp/wp-je60/wp-je60-020602.html">建設</a>）</li>
+    <li>材料・機械：日本銀行「<a href="https://www.stat-search.boj.or.jp/">時系列統計データ検索サイト</a>」の企業物価指数（建設用材料 中間財、2015年基準・2022年4月まで。以降は2020年基準の類別指数でつないだ）と企業向けサービス価格指数（土木・建設機械リース、建設機械レンタル、2020年基準）。2026年12月に取得</li>
+    <li>労務：国土交通省「<a href="https://www.mlit.go.jp/report/press/content/001981942.pdf">令和8年3月から適用する公共工事設計労務単価について</a>」資料2（全国全職種平均値の推移）</li>
     <li>予算の動き：内閣府「<a href="https://www5.cao.go.jp/j-j/cr/cr04/chr04_2-1-5-1.html">公共投資削減の影響</a>」、国土交通省「<a href="https://www1.mlit.go.jp/common/000222787.pdf">公共事業関係費の推移</a>」</li>
   </ul>
   <p class="back"><a href="https://unnameable-lab.github.io/">← Unnameable Lab のトップへ</a></p>
@@ -270,6 +291,41 @@ function lineChart(id,o){
   hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);
   hit.addEventListener("pointerleave",function(){cr.setAttribute("visibility","hidden");hide();});
 }
+/* 材料・機械・労務（2020年度＝100、1997〜2025年度） */
+var MAT=[78.1,75.9,75.1,74.8,74.3,74.3,75.6,79.6,81.9,84.8,87.3,92.8,87.2,87.9,89.3,88.6,93.4,95.7,94.9,93.5,96.9,100.3,100.9,100.0,113.8,127.5,130.5,133.7,135.6];
+var MAC=[97.5,96.1,95.3,94.2,91.9,91.1,90.5,89.0,88.9,90.3,90.4,94.4,93.6,93.6,94.3,94.7,93.6,96.2,95.8,94.5,95.8,96.1,97.5,100.0,99.7,105.8,110.9,115.1,117.5];
+var LAB=[94.6,94.6,91.9,80.5,78.5,76.2,73.0,70.1,68.6,67.9,67.2,66.0,66.0,65.1,64.5,64.7,75.1,80.1,82.5,87.6,89.4,92.2,95.9,100.0,101.0,104.3,110.0,116.8,122.9];
+var LABY=[19121,19116,18584,16263,15871,15394,14754,14166,13870,13723,13577,13351,13344,13154,13047,13072,15175,16190,16678,17704,18078,18632,19392,20214,20409,21084,22227,23600,24852];
+var PARTS=[["材料",MAT,"var(--s2)"],["労務",LAB,"var(--s1)"],["機械",MAC,"var(--s3)"],["工事費",null,"var(--mute)"]];
+function pv(k,y){return k[1]?k[1][y-1997]:D[y];}
+function f4(){var host=document.getElementById("f4"),w=Math.max(290,host.clientWidth),nar=w<520,h=nar?300:360,ml=nar?30:40,mr=nar?84:104,mt=12,mb=28,s=svg(host,w,h,"材料・機械・労務の値段の推移");
+  var x0=1996.5,x1=2025.5,lo=60,hi=140;function X(y){return ml+(w-ml-mr)*(y-x0)/(x1-x0);}function Y(v){return mt+(h-mt-mb)*(hi-v)/(hi-lo);}
+  [60,80,100,120,140].forEach(function(v){s.appendChild(el("line",{x1:ml,y1:Y(v),x2:w-mr,y2:Y(v),class:v==100?"guide":"grid"}));s.appendChild(el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end",class:"sub"},v));});
+  for(var yy=2000;yy<=2025;yy+=(nar?10:5))s.appendChild(el("text",{x:X(yy),y:h-mb+16,"text-anchor":"middle",class:"sub"},yy));
+  s.appendChild(el("line",{x1:X(2012.5),y1:mt,x2:X(2012.5),y2:h-mb,class:"guide"}));
+  s.appendChild(el("text",{x:X(2012.5)+4,y:mt+12,class:"bl"},"労務単価の改定"));
+  var ends=[];
+  PARTS.slice().reverse().forEach(function(k){var d="";for(var y=1997;y<=2025;y++)d+=(d?"L":"M")+X(y).toFixed(1)+" "+Y(pv(k,y)).toFixed(1);
+    s.appendChild(el("path",{d:d,fill:"none",stroke:k[2],"stroke-width":k[1]?2.2:1.8,"stroke-dasharray":k[1]?"none":"5 4","stroke-linejoin":"round"}));
+    s.appendChild(el("circle",{cx:X(2025),cy:Y(pv(k,2025)),r:4,fill:k[2],stroke:"var(--card)","stroke-width":2}));ends.push([Y(pv(k,2025)),k]);});
+  ends.sort(function(a,b){return a[0]-b[0];});for(var i=1;i<ends.length;i++)if(ends[i][0]-ends[i-1][0]<15)ends[i][0]=ends[i-1][0]+15;
+  ends.forEach(function(e){s.appendChild(el("text",{x:X(2025)+9,y:e[0]+4,class:"num"},e[1][0]+" "+pv(e[1],2025).toFixed(1)));});
+  var cr=el("line",{x1:0,y1:mt,x2:0,y2:h-mb,class:"cross",visibility:"hidden"});s.appendChild(cr);
+  var hit=el("rect",{x:ml,y:mt,width:w-ml-mr,height:h-mt-mb,fill:"transparent"});s.appendChild(hit);
+  function mv(ev){var r=s.getBoundingClientRect(),px=(ev.clientX-r.left)*w/r.width,y=Math.round(x0+(px-ml)/(w-ml-mr)*(x1-x0));y=Math.max(1997,Math.min(2025,y));
+    cr.setAttribute("x1",X(y));cr.setAttribute("x2",X(y));cr.setAttribute("visibility","visible");
+    showTip(ev.clientX,ev.clientY,y+"年度　材料 "+f1d(MAT[y-1997])+"　労務 "+f1d(LAB[y-1997])+"（"+LABY[y-1997].toLocaleString("ja-JP")+"円）　機械 "+f1d(MAC[y-1997])+"　工事費 "+f1d(D[y]));}
+  hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);hit.addEventListener("pointerleave",function(){cr.setAttribute("visibility","hidden");hide();});}
+function f5(){var host=document.getElementById("f5"),w=Math.max(290,host.clientWidth),nar=w<520,rh=nar?40:44,ml=nar?52:64,mr=nar?44:56,mt=22,mb=8,h=mt+mb+rh*4,s=svg(host,w,h,"2020年度からの上がり幅の内訳");
+  var hi=40;function X(v){return ml+(w-ml-mr)*v/hi;}
+  [0,10,20,30,40].forEach(function(v){s.appendChild(el("line",{x1:X(v),y1:mt-4,x2:X(v),y2:h-mb,class:v?"grid":"guide"}));s.appendChild(el("text",{x:X(v),y:mt-8,"text-anchor":"middle",class:"sub"},v+(v==40?"pt":"")));});
+  PARTS.forEach(function(k,i){var a=pv(k,2022)-100,b=pv(k,2025)-pv(k,2022),y=mt+rh*i+8,bh=rh-18;
+    s.appendChild(el("text",{x:ml-8,y:y+bh/2+5,"text-anchor":"end",class:"sub"},k[0]));
+    s.appendChild(el("rect",{x:X(0),y:y,width:X(a)-X(0),height:bh,fill:k[2],rx:3}));
+    s.appendChild(el("rect",{x:X(a)+2,y:y,width:Math.max(1,X(a+b)-X(a)-2),height:bh,fill:k[2],"fill-opacity":0.4,rx:3}));
+    s.appendChild(el("text",{x:X(a+b)+6,y:y+bh/2+5,class:"num"},"+"+(a+b).toFixed(1)));
+    var hb=el("rect",{x:0,y:y-4,width:w,height:bh+8,fill:"transparent","data-tip":k[0]+"　2020→2022年度 +"+a.toFixed(1)+"pt、2022→2025年度 +"+b.toFixed(1)+"pt"});s.appendChild(hb);
+    hb.addEventListener("pointermove",function(ev){showTip(ev.clientX,ev.clientY,hb.getAttribute("data-tip"));});hb.addEventListener("pointerdown",function(ev){showTip(ev.clientX,ev.clientY,hb.getAttribute("data-tip"));});hb.addEventListener("pointerleave",hide);});}
 var Y1=[],Y2=[];for(var y=1960;y<=2014;y++)Y1.push(y);for(y=2015;y<=2025;y++)Y2.push(y);
 var YO=[2014,2015,2016,2017,2018];
 var range=1960;
@@ -309,7 +365,7 @@ function f0(){var host=document.getElementById("f0"),w=Math.max(290,host.clientW
     if(!nar||!p[2])s.appendChild(el("text",{x:cx,y:Y(v)-6,"text-anchor":"middle",class:"num"},M0?(p[2]?"約":"")+(v/10000).toFixed(1)+"兆円":(p[2]?"約"+(Math.round(v/10)*10).toLocaleString("ja-JP"):v.toLocaleString("ja-JP"))));
     s.appendChild(el("rect",{x:ml+bw*i,y:mt,width:bw,height:h-mt-mb,fill:"transparent","data-tip":y+"年度　"+p[3]+"　→ 2025年度の値段で約"+(p[1]*D25/DT[y]/10000).toFixed(1)+"兆円（工事費 "+DT[y]+"→"+D25+"）"}));});}
 function tbl(){var tb=document.querySelector("#tbl tbody"),h="";for(var y=1960;y<=2025;y++)h+="<tr><td>"+y+"</td><td class='n'>"+f1d(nom(y))+"</td><td class='n'>"+D[y].toFixed(1)+"</td><td class='n'>"+f1d(real(y))+"</td><td>"+(NOTE[y]||"")+"</td></tr>";tb.innerHTML=h;}
-function all(){f0();f1();f2();f3();}
+function all(){f0();f1();f2();f3();f4();f5();}
 document.querySelectorAll(".chips button[data-m]").forEach(function(b){b.addEventListener("click",function(){M0=+b.dataset.m;document.querySelectorAll(".chips button[data-m]").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});f0();});});
 document.querySelectorAll(".chips button[data-r]").forEach(function(b){b.addEventListener("click",function(){range=+b.dataset.r;document.querySelectorAll(".chips button[data-r]").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});f1();f2();});});
 tbl();all();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(all,120);});
