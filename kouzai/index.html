@@ -176,7 +176,7 @@ footer{font-size:12.5px;color:var(--sub)} footer p{margin:0 0 6px} footer a{colo
 
 <section class="card cmp" id="cmp" aria-label="断面係数の比較">
   <h2>断面係数の比較（どれとどれの間か）</h2>
-  <div class="opts" style="margin-top:0"><span class="seg" id="cmpMode"><button type="button" data-v="w" aria-pressed="true">壁1mあたり</button><button type="button" data-v="m" aria-pressed="false">1本・1枚あたり</button></span><span class="hint" id="cmpWhat" style="margin:0"></span></div>
+  <div class="opts" style="margin-top:0"><span class="seg" id="cmpMode"><button type="button" data-v="m" aria-pressed="true">1本・1枚あたり</button><button type="button" data-v="w" aria-pressed="false">壁1mあたり</button></span><span class="hint" id="cmpWhat" style="margin:0"></span></div>
   <div class="ctl">
     <div class="w2"><label for="cmpSel">基準にする断面</label><select id="cmpSel"></select></div>
     <div id="cmpPitchBox"><label for="cmpPitch">H形鋼を並べる間隔 (m)</label><input id="cmpPitch" type="number" value="1.5" min="0.1" step="0.1" inputmode="decimal"></div>
@@ -503,7 +503,7 @@ function renderPB(){
 $("#pbReset").onclick=()=>{PB=Object.fromEntries(PB0.map(r=>[r[0],r[3]])); LS.set("kouzai.pb",{}); renderPB(); render(); detail(); renderList()};
 
 /* ---- 断面係数の比較 ---- */
-const C = {mode:"w", sel:"pp|φ600×t9", view:"near", hot:null, pts:[]};
+const C = {mode:"m", sels:{m:"h|H-200×200×8×12",w:"pp|φ600×t9"}, get sel(){return this.sels[this.mode]}, set sel(v){this.sels[this.mode]=v}, view:"near", hot:null, pts:[]};
 const LANES = {
   w:[["sp","U形","鋼矢板 U形"],["sp","広幅","鋼矢板 広幅"],["sp","ハット形","鋼矢板 ハット形"],["pp",null,"鋼管矢板"],["h","正方形","H形鋼 生材（並べたとき）"]],
   m:[["sp","U形","鋼矢板 U形（1枚）"],["sp","広幅","鋼矢板 広幅（1枚）"],["sp","ハット形","鋼矢板 ハット形（1枚）"],["pp",null,"鋼管矢板（1本）"],["ym",null,"山留め材（1本）"],["h","正方形","H形鋼 生材（1本）"],["c",null,"溝形鋼（1本）"],["l","等辺","山形鋼 等辺（1本）"],["b","正方形","角形鋼管 正方形（1本）"]]};
@@ -525,7 +525,7 @@ function renderCmp(){
   if(!me){ me = flat.find(x=>x.it.k==="pp") || flat[0]; C.sel = cid(me.it); }
   const wm = C.mode==="w", u = wm?"cm³/m":"cm³", wu = wm?"kg/m²":"kg/m";
   $("#cmpPitchBox").hidden = !wm; $("#cmpEffBox").hidden = !wm;
-  $("#cmpWhat").textContent = wm ? "壁として並べたときの、幅1mあたりのZで比べます。" : "部材1本（鋼矢板は1枚）の強軸まわりのZで比べます。";
+  $("#cmpWhat").textContent = wm ? "壁として並べたときの、幅1mあたりのZ。鋼矢板・鋼管矢板・H形鋼だけです。" : "部材1本（鋼矢板は1枚）の強軸まわりのZ。溝形鋼・山形鋼・角形鋼管も入っています。";
   $("#cmpSel").innerHTML = lanes.map((L,i)=>`<optgroup label="${L[2]}">${pool[i].map(x=>`<option value="${cid(x.it)}"${cid(x.it)===C.sel?" selected":""}>${cname(x.it)}　Z=${fmt(x.z)}</option>`).join("")}</optgroup>`).join("");
   // 前後
   const nb = pool.map(p=>{ const o=p.filter(x=>x!==me); let lo=null,hi=null; for(const x of o){ if(x.z<=me.z) lo=x; else {hi=x; break} } return {lo,hi} });
