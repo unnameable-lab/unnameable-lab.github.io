@@ -31,7 +31,7 @@ window.ITEMS = [
       { no: "弐", date: "2026-12-24", title: "虫の目", thumb: "",
         text: "1km先の高さ100mのダムは、ミツバチには縦4粒、トンボには24粒",
         url: "https://unnameable-lab.github.io/mushi/me/" },
-      { no: "参", date: "2026-12-24", title: "虫の弔い", thumb: "",
+      { no: "参", date: "2026-12-24", title: "虫の弔い", thumb: "img/mushi-tomurai-art.jpg",
         text: "水の字を持つ町は2万4千。虫の字を持つ町は112しかない",
         url: "https://unnameable-lab.github.io/mushi/tomurai/" }
     ]
