@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "30トンの機械が、80年でポケットに入った", sub: "計算機のスペックを並べる（しくみと歴史）",
     text: "最初の計算機は、部屋ひとつを埋める30トンの機械だった。CPU・メモリ・ストレージ・GPUを台所の4つの役にたとえ、1946年のENIACからいまのスマホまでを年表でたどる。小さくなれた理由を、スイッチの数と刻む速さの図で見る。パソコンに詳しくない人向けの入口。",
     url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "",
-    thumb: "img/spec-rekishi-art.jpg",
+    thumb: "img/spec-rekishi-art-2.jpg",
     tags: ["コンピュータ", "歴史", "図解"], note: "歴史の数字は資料によって少し違う。丸めた値を使っている"
   },
   {

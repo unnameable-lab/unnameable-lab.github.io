@@ -9,7 +9,7 @@
 <meta property="og:title" content="30トンの機械が、80年でポケットに入った">
 <meta property="og:description" content="台所のたとえ、年表、スイッチの数、刻む速さ。計算機のしくみと80年を4枚の図でたどる。">
 <meta property="og:url" content="https://unnameable-lab.github.io/spec/rekishi/">
-<meta property="og:image" content="https://unnameable-lab.github.io/img/spec-rekishi-art.jpg">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/spec-rekishi-art-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -88,6 +88,9 @@ td.n,th.n{text-align:right}
 .kitchen li .ic{position:absolute;right:8px;top:8px;width:40px;height:40px}
 .tl li{grid-template-columns:54px 1fr 46px}
 .tl .ic{grid-column:3;grid-row:1 / span 3;align-self:start;justify-self:end;margin-top:2px}
+.zu{margin:4px 0 2px}
+.zu img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.zu figcaption{font-size:12px;color:var(--sub);margin-top:5px}
 .hero{margin:0;border:1px solid var(--line);background:#0c1012}
 .hero img{display:block;width:100%;height:auto}
 .hero figcaption{font-size:12px;color:#9aa5ab;padding:6px 12px}
@@ -143,7 +146,7 @@ td.n,th.n{text-align:right}
   </ul>
 </header>
 
-<figure class="hero"><img src="../../img/spec-rekishi-art.jpg" alt="左に壁一面の真空管の機械とそれを見上げる人、中央に箱型のパソコンと家庭用ゲーム機、右の机に光るスマートフォン。一本の光の線が左から右へ貫いている絵" width="1200" height="630"><figcaption>壁一面の機械から、机の上、茶の間、ポケットへ。光の線が80年をつなぐ。</figcaption></figure>
+<figure class="hero"><img src="../../img/spec-rekishi-art-2.jpg" alt="左に壁一面の真空管の機械とそれを見上げる人、中央に箱型のパソコンと家庭用ゲーム機、右の机に光るスマートフォン。一本の光の線が左から右へ貫いている絵" width="1200" height="630"><figcaption>壁一面の機械から、机の上、茶の間、ポケットへ。光の線が80年をつなぐ。</figcaption></figure>
 
 <h2 class="part"><span>1</span>しくみ　コンピュータは何をしている機械か</h2>
 
@@ -151,6 +154,7 @@ td.n,th.n{text-align:right}
   <span class="no">図1</span>
   <h2>台所にたとえると、4つの役がいる</h2>
   <p class="lead">コンピュータは、スイッチの入・切（1と0）をものすごい速さで切り替えて計算する機械。中身は大きく4つの役に分かれる。スペック表は、この4つの腕前を書いた表にあたる。</p>
+  <figure class="zu"><img src="zu-daidokoro.jpg" alt="夜の厨房の断面。左に大きな冷蔵庫、中央に材料をひろげた作業台と料理人が1人、右に同じ格好の盛り付け係が大勢並んで皿を仕上げている絵" width="1200" height="630" loading="lazy"><figcaption>左から、冷蔵庫（ストレージ）、作業台（メモリ）、料理人（CPU）、大勢の盛り付け係（GPU）。</figcaption></figure>
   <ol class="kitchen">
     <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="2"/><path d="M14 19h20M18 10v5M18 24v7"/></svg><i>しまう</i><b>ストレージ</b><em>冷蔵庫</em><span>材料をしまっておく場所。電源を切っても消えない。写真やアプリの置き場</span></li>
     <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="22" width="38" height="4" rx="1"/><path d="M10 26v16M38 26v16"/><circle cx="15" cy="16" r="4"/><rect x="24" y="13" width="11" height="7" rx="1"/></svg><i>ひろげる</i><b>メモリ</b><em>作業台</em><span>いま使う材料をひろげる台。広いほど、同時にたくさん開ける。電源を切ると消える</span></li>
@@ -181,6 +185,7 @@ td.n,th.n{text-align:right}
   <span class="no">図3</span>
   <h2>小さくなれたのは、スイッチが1,200万倍に増えたから</h2>
   <p class="lead">計算機の正体は、スイッチの集まり。ENIAC のスイッチは電球のようなガラス管（真空管）で、1本ずつ熱を出して切れた。これを砂粒より小さいトランジスタに置き換え、1枚のチップに刷りこむようになって、数が桁違いに増えた。縦は対数目盛で、目盛り1つが1,000倍。</p>
+  <figure class="zu"><img src="zu-shinkukan.jpg" alt="左半分に、橙色に光るガラスの真空管が棚にぎっしり並び、右半分に、指先に乗った小さな黒いチップがある絵" width="1200" height="630" loading="lazy"><figcaption>左が真空管、右がチップ。棚いっぱいのスイッチが、指先の1枚に入るようになった。</figcaption></figure>
   <div class="plot" id="h3"></div>
   <p class="cap">1971年の 4004 は2,300個で、ENIAC の真空管（約18,000本）より少ない。それでも指先に乗った。そこから約2年で2倍の調子で増え続け、2024年の Apple M4 は280億個。ENIAC だけは真空管の本数なので、白抜きにしてある。</p>
 </section>
