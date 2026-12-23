@@ -84,6 +84,15 @@ td.n,th.n{text-align:right}
 .pair a[href] b{color:var(--s1);text-decoration:underline;text-underline-offset:3px}
 .pair span{font-size:12.5px;color:var(--sub)}
 @media (max-width:620px){.pair{grid-template-columns:1fr}}
+.ic{width:44px;height:44px;flex:none;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kitchen li .ic{position:absolute;right:8px;top:8px;width:40px;height:40px}
+.tl li{grid-template-columns:54px 1fr 46px}
+.tl .ic{grid-column:3;grid-row:1 / span 3;align-self:start;justify-self:end;margin-top:2px}
+.read li.wi{display:flex;gap:12px;align-items:flex-start}
+.hero{margin:0;border:1px solid var(--line);background:#0c1012}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:12px;color:#9aa5ab;padding:6px 12px}
+.pair.foot2{margin-top:6px}
 .part{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;margin-top:14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .part span{font-family:var(--num);font-size:20px;background:var(--ink);color:var(--paper);width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
 .kitchen{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:6px 0 2px;padding:0;list-style:none}
@@ -134,6 +143,8 @@ td.n,th.n{text-align:right}
     <li><b>2 KB</b><span>Arduino UNO R3 のメモリ。1983年のファミコンと同じで、スマホの12GBとは約600万倍の開き</span></li>
   </ul>
 </header>
+
+<figure class="hero"><img src="../img/spec-art.jpg" alt="夜の机に、マイコン基板、名刺大の基板、携帯ゲーム機、スマートフォン、ノートパソコンが小さい順に並び、スマートフォンがいちばん明るく光っている絵" width="1200" height="630"><figcaption>小さい順に並べた5つの計算機。いちばん明るいのは、右から2番目。</figcaption></figure>
 
 <section class="fig">
   <span class="no">ことば</span>
@@ -219,12 +230,14 @@ td.n,th.n{text-align:right}
   <span class="no">読み方</span>
   <h2>スペック表は、4つの役を順に見る</h2>
   <ul class="read">
-    <li><b>CPU（料理人）</b>シングルは操作の軽さ、マルチは書き出しや解析のような重い仕事に効く。コア数やGHzの数字より、ベンチマークの点数で比べる。</li>
-    <li><b>GPU（盛り付け係）</b>ゲーム、3D、AIの処理に効く。パソコンならグラフィックボードの型番がこれにあたる。</li>
-    <li><b>メモリ（作業台）</b>同時に開いておける量。足りないと、速いCPUでも待たされる。</li>
-    <li><b>ストレージ（冷蔵庫）</b>保存できる量と読み書きの速さ。起動やファイルを開く時間に効く。</li>
+    <li class="wi"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 24c-7 0-7-10 0-10c1-8 17-8 18 0c7 0 7 10 0 10z"/><path d="M15 24v8h18v-8M15 28h18"/><path d="M19 38h10"/></svg><div><b>CPU（料理人）</b>シングルは操作の軽さ、マルチは書き出しや解析のような重い仕事に効く。コア数やGHzの数字より、ベンチマークの点数で比べる。</div></li>
+    <li class="wi"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><circle cx="24" cy="10" r="3.2"/><circle cx="38" cy="10" r="3.2"/><circle cx="10" cy="24" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="38" cy="24" r="3.2"/><circle cx="10" cy="38" r="3.2"/><circle cx="24" cy="38" r="3.2"/><circle cx="38" cy="38" r="3.2"/></svg><div><b>GPU（盛り付け係）</b>ゲーム、3D、AIの処理に効く。パソコンならグラフィックボードの型番がこれにあたる。</div></li>
+    <li class="wi"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="22" width="38" height="4" rx="1"/><path d="M10 26v16M38 26v16"/><circle cx="15" cy="16" r="4"/><rect x="24" y="13" width="11" height="7" rx="1"/></svg><div><b>メモリ（作業台）</b>同時に開いておける量。足りないと、速いCPUでも待たされる。</div></li>
+    <li class="wi"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="2"/><path d="M14 19h20M18 10v5M18 24v7"/></svg><div><b>ストレージ（冷蔵庫）</b>保存できる量と読み書きの速さ。起動やファイルを開く時間に効く。</div></li>
   </ul>
 </section>
+
+<nav class="pair foot2" aria-label="ページの行き来（下）"><a href="rekishi/"><small>もう一方のページ</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a class="on" aria-current="page"><small>このページ</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a></nav>
 
 <section class="note">
   <h2>割り引いて見る点</h2>

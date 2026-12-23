@@ -83,6 +83,14 @@ td.n,th.n{text-align:right}
 .pair a[href] b{color:var(--s1);text-decoration:underline;text-underline-offset:3px}
 .pair span{font-size:12.5px;color:var(--sub)}
 @media (max-width:620px){.pair{grid-template-columns:1fr}}
+.ic{width:44px;height:44px;flex:none;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kitchen li .ic{position:absolute;right:8px;top:8px;width:40px;height:40px}
+.tl li{grid-template-columns:54px 1fr 46px}
+.tl .ic{grid-column:3;grid-row:1 / span 3;align-self:start;justify-self:end;margin-top:2px}
+.hero{margin:0;border:1px solid var(--line);background:#0c1012}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:12px;color:#9aa5ab;padding:6px 12px}
+.pair.foot2{margin-top:6px}
 .part{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;margin-top:14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .part span{font-family:var(--num);font-size:20px;background:var(--ink);color:var(--paper);width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
 .kitchen{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:6px 0 2px;padding:0;list-style:none}
@@ -141,10 +149,10 @@ td.n,th.n{text-align:right}
   <h2>台所にたとえると、4つの役がいる</h2>
   <p class="lead">コンピュータは、スイッチの入・切（1と0）をものすごい速さで切り替えて計算する機械。中身は大きく4つの役に分かれる。スペック表は、この4つの腕前を書いた表にあたる。</p>
   <ol class="kitchen">
-    <li><i>しまう</i><b>ストレージ</b><em>冷蔵庫</em><span>材料をしまっておく場所。電源を切っても消えない。写真やアプリの置き場</span></li>
-    <li><i>ひろげる</i><b>メモリ</b><em>作業台</em><span>いま使う材料をひろげる台。広いほど、同時にたくさん開ける。電源を切ると消える</span></li>
-    <li><i>計算する</i><b>CPU</b><em>料理人</em><span>手順どおりに計算する人。「コア」は料理人の人数、「GHz」は1秒に手を動かす回数</span></li>
-    <li><i>絵にする</i><b>GPU</b><em>盛り付け係</em><span>単純な作業を大人数でいっせいにこなす係。画面の絵、3D、AIの計算が得意</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="2"/><path d="M14 19h20M18 10v5M18 24v7"/></svg><i>しまう</i><b>ストレージ</b><em>冷蔵庫</em><span>材料をしまっておく場所。電源を切っても消えない。写真やアプリの置き場</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="22" width="38" height="4" rx="1"/><path d="M10 26v16M38 26v16"/><circle cx="15" cy="16" r="4"/><rect x="24" y="13" width="11" height="7" rx="1"/></svg><i>ひろげる</i><b>メモリ</b><em>作業台</em><span>いま使う材料をひろげる台。広いほど、同時にたくさん開ける。電源を切ると消える</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 24c-7 0-7-10 0-10c1-8 17-8 18 0c7 0 7 10 0 10z"/><path d="M15 24v8h18v-8M15 28h18"/><path d="M19 38h10"/></svg><i>計算する</i><b>CPU</b><em>料理人</em><span>手順どおりに計算する人。「コア」は料理人の人数、「GHz」は1秒に手を動かす回数</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><circle cx="24" cy="10" r="3.2"/><circle cx="38" cy="10" r="3.2"/><circle cx="10" cy="24" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="38" cy="24" r="3.2"/><circle cx="10" cy="38" r="3.2"/><circle cx="24" cy="38" r="3.2"/><circle cx="38" cy="38" r="3.2"/></svg><i>絵にする</i><b>GPU</b><em>盛り付け係</em><span>単純な作業を大人数でいっせいにこなす係。画面の絵、3D、AIの計算が得意</span></li>
   </ol>
   <p class="cap">料理人がいくら速くても、作業台が狭ければ材料の出し入れで待たされる。スペックは、どれか1つではなく4つの釣り合いで見る。</p>
 </section>
@@ -156,13 +164,13 @@ td.n,th.n{text-align:right}
   <h2>30トンの機械が、80年でポケットに入った</h2>
   <p class="lead">節目になった7台。置き場所が「部屋」から「机」、「茶の間」、「ポケット」へ移っていく。</p>
   <ol class="tl">
-    <li><time>1946</time><b>ENIAC</b><em>部屋ひとつ</em><span>床 約170㎡、重さ 約30トン、真空管 約18,000本、電力 150kW。1秒に足し算を5,000回。配線をつなぎ替えて使った</span></li>
-    <li><time>1971</time><b>Intel 4004</b><em>指先のチップ</em><span>計算する部分が、はじめてチップ1個に収まった。中のスイッチ（トランジスタ）は2,300個</span></li>
-    <li><time>1977</time><b>Apple II</b><em>机の上</em><span>組み立てずに買ってすぐ使える、個人向けの完成品。メモリは4KB</span></li>
-    <li><time>1981</time><b>IBM PC</b><em>事務所の机</em><span>いまの Windows パソコンの直系の先祖。4.77MHz、メモリ16KB、1,565ドルから</span></li>
-    <li><time>1983</time><b>ファミコン</b><em>茶の間</em><span>8ビット・1.79MHz、メモリ2KB、14,800円。計算機が遊び道具として家に入った</span></li>
-    <li><time>2007</time><b>初代 iPhone</b><em>ポケット</em><span>412MHz、メモリ128MB。指でさわる画面と通信がひとつになった</span></li>
-    <li><time>2026</time><b>iPhone 18 Pro</b><em>ポケットのまま、最速に</em><span>4.93GHz、メモリ12GB。1コアの速さでデスクトップのパソコンを上回る</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="11" height="30"/><rect x="18.5" y="8" width="11" height="30"/><rect x="32" y="8" width="11" height="30"/><path d="M3 42h42M8 14h5M8 20h5M8 26h5M21.5 14h5M21.5 20h5M21.5 26h5M35 14h5M35 20h5M35 26h5"/></svg><time>1946</time><b>ENIAC</b><em>部屋ひとつ</em><span>床 約170㎡、重さ 約30トン、真空管 約18,000本、電力 150kW。1秒に足し算を5,000回。配線をつなぎ替えて使った</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="15" width="18" height="18" rx="2"/><path d="M20 15v-6M28 15v-6M20 39v-6M28 39v-6M15 20h-6M15 28h-6M39 20h-6M39 28h-6"/><circle cx="20" cy="20" r="1"/></svg><time>1971</time><b>Intel 4004</b><em>指先のチップ</em><span>計算する部分が、はじめてチップ1個に収まった。中のスイッチ（トランジスタ）は2,300個</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="6" width="22" height="17" rx="2"/><path d="M9 28h30l4 13H5z"/><path d="M13 34h22M11 38h26"/></svg><time>1977</time><b>Apple II</b><em>机の上</em><span>組み立てずに買ってすぐ使える、個人向けの完成品。メモリは4KB</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="15" rx="2"/><rect x="7" y="22" width="34" height="11" rx="1"/><path d="M26 27.500h10"/><rect x="10" y="37" width="28" height="5" rx="1"/></svg><time>1981</time><b>IBM PC</b><em>事務所の机</em><span>いまの Windows パソコンの直系の先祖。4.77MHz、メモリ16KB、1,565ドルから</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="17" width="32" height="14" rx="2"/><rect x="18" y="10" width="12" height="7"/><path d="M13 31v5"/><rect x="5" y="36" width="16" height="7" rx="2"/><path d="M9 39.500h3M16.500 39.500h.5"/></svg><time>1983</time><b>ファミコン</b><em>茶の間</em><span>8ビット・1.79MHz、メモリ2KB、14,800円。計算機が遊び道具として家に入った</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="3"/><path d="M22 38h4"/></svg><time>2007</time><b>初代 iPhone</b><em>ポケット</em><span>412MHz、メモリ128MB。指でさわる画面と通信がひとつになった</span></li>
+    <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="7" width="18" height="36" rx="3"/><path d="M19 38h4"/><path d="M36 5v6M33 8h6M40 15v4M38 17h4"/></svg><time>2026</time><b>iPhone 18 Pro</b><em>ポケットのまま、最速に</em><span>4.93GHz、メモリ12GB。1コアの速さでデスクトップのパソコンを上回る</span></li>
   </ol>
 </section>
 
@@ -188,6 +196,8 @@ td.n,th.n{text-align:right}
   <p class="lead">ラズパイ、ゲーム機、スマホ、パソコンを同じ試験の点数で並べると、1コアの速さはスマホが先頭に立つ。</p>
   <p><a href="../">数値の比較のページへ →</a></p>
 </section>
+
+<nav class="pair foot2" aria-label="ページの行き来（下）"><a class="on" aria-current="page"><small>このページ</small><b>しくみと歴史</b><span>30トンの機械が、80年でポケットに入った</span></a><a href="../"><small>つづき</small><b>数値の比較</b><span>いま、どれがどれだけ速いのか</span></a></nav>
 
 <section class="note">
   <h2>割り引いて見る点</h2>
