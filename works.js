@@ -20,51 +20,30 @@
 window.ITEMS = [
   {
     date: "2026-12-23", kind: "study",
-    title: "ENIACなら1日半かかる連立方程式を、いまの機械は一瞬で解く", sub: "計算機のスペックを並べる（測る）",
-    text: "開くとその場で、500元の連立一次方程式（骨組み解析の芯）と窪地埋め（流域面積の芯）を解いて、かかった時間を測る。同じ計算が ENIAC や1980年代のスーパーコンピュータなら何秒かかるかと並べ、手もとの機械が昔の何倍速いかを出す。結果はどこにも送らない。",
-    url: "https://unnameable-lab.github.io/spec/hakaru/", repo: "",
-    thumb: "img/spec-hakaru-art.jpg",
-    tags: ["コンピュータ", "ベンチマーク", "ブラウザで動く"], note: "ブラウザの中の素朴なプログラムで測る。専用のプログラムならもっと速い"
-  },
-  {
-    date: "2026-12-23", kind: "study",
-    title: "80年下がり続けた計算機の値段が、2026年に上がった", sub: "計算機のスペックを並べる（値段で比べる）",
-    text: "1946年に48万ドルした計算機が、いまは45ドルの基板になった。1ドルで買えるメモリは45年で約1,000万倍。ところが2026年はメモリ不足で、ラズパイ5（16GB）が4か月で2.1倍になり、Switch 2 も PS5 も値上がりした。値段の側から並べる。",
-    url: "https://unnameable-lab.github.io/spec/nedan/", repo: "",
-    thumb: "img/spec-nedan-art.jpg",
-    tags: ["コンピュータ", "値段", "メモリ", "図解"], note: "当時の値段のままで、物価の変化は直していない。米国での価格"
-  },
-  {
-    date: "2026-12-23", kind: "study",
-    title: "スイッチの数はチンパンジーの脳に並んだ。つながりの数では、まだハエとマウスのあいだ", sub: "計算機のスペックを並べる（脳と並べる）",
-    text: "チップの中のスイッチの数と、生き物の神経細胞の数を同じ目盛りに置いた。数だけなら2024年のチップはチンパンジーの脳と同じ280億。ところが細胞どうしのつながりで数えると、ヒトの脳は約100兆で、まだ3,500倍先にいる。しかも20ワットで動く。",
-    url: "https://unnameable-lab.github.io/spec/nou/", repo: "",
-    thumb: "img/spec-nou-art.jpg",
-    tags: ["コンピュータ", "脳", "昆虫", "図解"], note: "数の大きさを並べただけで、賢さの比較ではない。神経細胞の数は推定値"
-  },
-  {
-    date: "2026-12-23", kind: "study",
-    title: "最初の計算機1台は、小さな水力発電所を1基まるごと使っていた", sub: "計算機のスペックを並べる（電気で数える）",
-    text: "計算機が使う電気を、水力発電所の出力と同じ目盛りに置いた。1946年のENIACは小水力1基ぶんの150kW。同じ電気でいまはPS5が700台動く。いっぽうデータセンターが東京電力の管内で確保した接続枠は、同社の水力ぜんぶの約1.5倍になった。",
-    url: "https://unnameable-lab.github.io/spec/denki/", repo: "",
-    thumb: "img/spec-denki-art.jpg",
-    tags: ["コンピュータ", "水力", "電力", "図解"], note: "発電所は最大出力で比べている。1年ぶんの電気の量の比較ではない"
-  },
-  {
-    date: "2026-12-23", kind: "study",
-    title: "30トンの機械が、80年でポケットに入った", sub: "計算機のスペックを並べる（しくみと歴史）",
-    text: "最初の計算機は、部屋ひとつを埋める30トンの機械だった。CPU・メモリ・ストレージ・GPUを台所の4つの役にたとえ、1946年のENIACからいまのスマホまでを年表でたどる。小さくなれた理由を、スイッチの数と刻む速さの図で見る。パソコンに詳しくない人向けの入口。",
-    url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "",
-    thumb: "img/spec-rekishi-art-2.jpg",
-    tags: ["コンピュータ", "歴史", "図解"], note: "歴史の数字は資料によって少し違う。丸めた値を使っている"
-  },
-  {
-    date: "2026-12-23", kind: "study",
-    title: "いちばん速いCPUは、ポケットの中にあった", sub: "計算機のスペックを並べる（数値の比較）",
-    text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコンを同じ試験の点数で並べた。1コアの速さはスマホが先頭、束ねた力とグラフィックはPCと据え置き機、マイコンは別の軸で選ぶ機械。作って使うまでに出るCO2も、スギの木が吸う量と並べた。10枚の図で、スペック表のどこを見ればいいかをまとめた。",
-    url: "https://unnameable-lab.github.io/spec/", repo: "",
-    thumb: "img/spec-art.jpg",
-    tags: ["コンピュータ", "ベンチマーク", "図解"], note: "2026年12月時点の公開値。短い計測のスコアなので、長い作業での順位とは違う"
+    title: "計算機のスペックを並べる", sub: "6つの角度から",
+    text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した6ページ。パソコンに詳しくなければ「壱」から。",
+    url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "", thumb: "img/spec-rekishi-art-2.jpg",
+    tags: ["コンピュータ", "図解", "入口"], note: "2026年12月時点の公開値。歴史の数字は丸めた値",
+    children: [
+      { no: "壱", date: "2026-12-23", title: "しくみと歴史", thumb: "img/spec-rekishi-art-2.jpg",
+        text: "30トンの機械が、80年でポケットに入った。台所のたとえと年表でたどる、詳しくない人向けの入口",
+        url: "https://unnameable-lab.github.io/spec/rekishi/" },
+      { no: "弐", date: "2026-12-23", title: "数値の比較", thumb: "img/spec-art.jpg",
+        text: "いちばん速いCPUは、ポケットの中にあった。同じ試験の点数とCO2で並べた10枚の図",
+        url: "https://unnameable-lab.github.io/spec/" },
+      { no: "参", date: "2026-12-23", title: "電気で数える", thumb: "img/spec-denki-art.jpg",
+        text: "最初の計算機1台は、小さな水力発電所を1基まるごと使っていた。使う電気を発電所の出力と並べる",
+        url: "https://unnameable-lab.github.io/spec/denki/" },
+      { no: "肆", date: "2026-12-23", title: "脳と並べる", thumb: "img/spec-nou-art.jpg",
+        text: "スイッチの数はチンパンジーの脳に並んだ。つながりの数では、まだハエとマウスのあいだ",
+        url: "https://unnameable-lab.github.io/spec/nou/" },
+      { no: "伍", date: "2026-12-23", title: "値段で比べる", thumb: "img/spec-nedan-art.jpg",
+        text: "80年下がり続けた計算機の値段が、2026年に上がった。1ドルで買える速さとメモリ",
+        url: "https://unnameable-lab.github.io/spec/nedan/" },
+      { no: "陸", date: "2026-12-23", title: "測る", thumb: "img/spec-hakaru-art.jpg",
+        text: "ENIACなら1日半かかる連立方程式を、いまの機械は一瞬で解く。開くとその場で測る",
+        url: "https://unnameable-lab.github.io/spec/hakaru/" }
+    ]
   },
   {
     date: "2026-12-23", kind: "tool",
