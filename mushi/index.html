@@ -146,7 +146,7 @@ td.n,th.n{text-align:right}
 .out span{font-size:12px;color:var(--sub)}
 .out li.key{border-left:4px solid var(--s2)}
 @media (max-width:620px){.out{grid-template-columns:1fr 1fr}}
-.chap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.chap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0;padding:0;list-style:none}
 .chap li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--s1);padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px}
 .chap li:nth-child(2){border-top-color:var(--s2)}.chap li:nth-child(3){border-top-color:var(--s3)}
 .chap small{font-family:var(--num);font-size:14px;color:var(--sub);letter-spacing:.1em}
@@ -157,7 +157,8 @@ td.n,th.n{text-align:right}
 @media (max-width:620px){.chap{grid-template-columns:1fr}}
 .read{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
 .read b{display:block}
-.pair.three{grid-template-columns:repeat(4,1fr)}
+.pair.three{grid-template-columns:repeat(5,1fr)}
+@media (max-width:620px){.pair.three{grid-template-columns:1fr 1fr}}
 td.w,th.w{white-space:normal}
 .foot{font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
 .foot h2{font-size:14px;color:var(--ink)}
@@ -167,7 +168,7 @@ td.w,th.w{white-space:normal}
 <body>
 <main>
 
-<nav class="pair three " aria-label="このシリーズのページ"><a class="on" aria-current="page"><small>入口　このページ</small><b>虫から見た土木</b><span>3話の目次と、素材の棚</span></a><a href="./te/"><small>壱</small><b>虫の手</b><span>川では石を縛り、水路では発電を止める</span></a><a href="./me/"><small>弐</small><b>虫の目</b><span>ダムは、複眼に何粒で映るか</span></a><a href="./tomurai/"><small>参</small><b>虫の弔い</b><span>虫の字の町と、虫塚の地図</span></a></nav>
+<nav class="pair three " aria-label="このシリーズのページ"><a class="on" aria-current="page"><small>入口　このページ</small><b>虫から見た土木</b><span>3話の目次と、素材の棚</span></a><a href="./te/"><small>壱</small><b>虫の手</b><span>川では石を縛り、水路では発電を止める</span></a><a href="./me/"><small>弐</small><b>虫の目</b><span>ダムは、複眼に何粒で映るか</span></a><a href="./tomurai/"><small>参</small><b>虫の弔い</b><span>虫の字の町と、虫塚の地図</span></a><a href="./nise/"><small>肆</small><b>にせの水面</b><span>太陽光パネルは、水辺に寄っているか</span></a></nav>
 
 <header class="head">
   <span class="kicker">研究ノート　虫から見た土木（入口）</span>
@@ -178,7 +179,7 @@ td.w,th.w{white-space:normal}
 
 <section class="fig">
   <span class="no">目次</span>
-  <h2>手・目・弔いの3話</h2>
+  <h2>手・目・弔いの3話と、答え合わせ</h2>
   <ul class="chap">
     <li><small>壱</small><b><a href="te/">虫の手</a></b>
       <p>同じ虫が、川では石を縛り、水路では発電を1割止める。</p>
@@ -189,6 +190,9 @@ td.w,th.w{white-space:normal}
     <li><small>参</small><b><a href="tomurai/">虫の弔い</a></b>
       <p>水の字を持つ町は2万4千。虫の字を持つ町は112しかない。</p>
       <span>虫の字を含む全国の町と、駆除した虫や描くために死なせた虫を弔った塚・行事8か所を、1枚の地図に置いた。</span></li>
+    <li><small>肆</small><b><a href="nise/">にせの水面</a></b>
+      <p>大規模太陽光は、水辺に寄ってはいない。それでも半分以上が、水面から300m以内にある。</p>
+      <span>弐の続き。水面と取り違えられることのある太陽光パネルが、水辺の近くにどれだけあるかを、全国382か所で数えた。</span></li>
   </ul>
 </section>
 
@@ -230,7 +234,7 @@ td.w,th.w{white-space:normal}
   </ul>
 </section>
 
-<nav class="pair three foot2" aria-label="このシリーズのページ"><a class="on" aria-current="page"><small>入口　このページ</small><b>虫から見た土木</b><span>3話の目次と、素材の棚</span></a><a href="./te/"><small>壱</small><b>虫の手</b><span>川では石を縛り、水路では発電を止める</span></a><a href="./me/"><small>弐</small><b>虫の目</b><span>ダムは、複眼に何粒で映るか</span></a><a href="./tomurai/"><small>参</small><b>虫の弔い</b><span>虫の字の町と、虫塚の地図</span></a></nav>
+<nav class="pair three foot2" aria-label="このシリーズのページ"><a class="on" aria-current="page"><small>入口　このページ</small><b>虫から見た土木</b><span>3話の目次と、素材の棚</span></a><a href="./te/"><small>壱</small><b>虫の手</b><span>川では石を縛り、水路では発電を止める</span></a><a href="./me/"><small>弐</small><b>虫の目</b><span>ダムは、複眼に何粒で映るか</span></a><a href="./tomurai/"><small>参</small><b>虫の弔い</b><span>虫の字の町と、虫塚の地図</span></a><a href="./nise/"><small>肆</small><b>にせの水面</b><span>太陽光パネルは、水辺に寄っているか</span></a></nav>
 
 <footer class="foot">
   <h2>出典</h2>

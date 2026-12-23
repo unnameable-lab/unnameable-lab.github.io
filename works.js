@@ -20,7 +20,7 @@
 window.ITEMS = [
   {
     date: "2026-12-24", kind: "study",
-    title: "虫から見た土木", sub: "手・目・弔いの3話",
+    title: "虫から見た土木", sub: "手・目・弔いの3話と、答え合わせ",
     text: "川とダムと導水路を、そこに住む虫の側から見直す。壱は、川底に網を張るトビケラの手。弐は、ダムを粒に落とす複眼の目。参は、虫の字の町と虫塚の地図。",
     url: "https://unnameable-lab.github.io/mushi/", repo: "", thumb: "img/mushi-art.jpg",
     tags: ["虫", "川", "水力", "地図"], note: "導水路の試算は、虫の密度を仮に置いた値",
@@ -33,7 +33,10 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/mushi/me/" },
       { no: "参", date: "2026-12-24", title: "虫の弔い", thumb: "img/mushi-tomurai-art.jpg",
         text: "水の字を持つ町は2万4千。虫の字を持つ町は112しかない",
-        url: "https://unnameable-lab.github.io/mushi/tomurai/" }
+        url: "https://unnameable-lab.github.io/mushi/tomurai/" },
+      { no: "肆", date: "2026-12-24", title: "にせの水面", thumb: "",
+        text: "大規模太陽光は、水辺に寄ってはいない。それでも半分以上が、水面から300m以内にある",
+        url: "https://unnameable-lab.github.io/mushi/nise/" }
     ]
   },
   {
