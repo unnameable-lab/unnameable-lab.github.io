@@ -99,6 +99,8 @@ input[type=range]{width:100%;accent-color:var(--cash);height:28px}
   <div class="row">
     <span class="lab" id="yld-l">高配当株の配当利回り（年・税引き前）</span>
     <div class="seg" id="yld" role="group" aria-labelledby="yld-l" style="grid-template-columns:repeat(6,1fr)"></div>
+    <div class="amt" style="margin-top:2px"><label for="y-own" style="white-space:nowrap">自分で入れる</label><input type="number" id="y-own" inputmode="decimal" min="0" max="30" step="0.1" placeholder="例 6.8" style="font-size:16px;padding:7px 10px" aria-describedby="y-err"><span>%</span></div>
+    <div id="y-err" class="err" aria-live="polite"></div>
   </div>
 </section>
 
@@ -295,7 +297,7 @@ function norm(o){
   s.other=Math.max(0,n(o.other,d.other));
   const a=o.a||{};
   for(const k of KEYS)for(const f in d.a[k])s.a[k][f]=n(a[k]&&a[k][f],d.a[k][f]);
-  if(!YLD.includes(s.a.div.yld))s.a.div.yld=7;
+  if(!(s.a.div.yld>=0&&s.a.div.yld<=30))s.a.div.yld=7;
   if(Array.isArray(o.fixed))s.fixed=o.fixed.slice(0,60).map((r,i)=>({id:String(r&&r.id||'f'+i+Date.now()).slice(0,24),name:String(r&&r.name||'').slice(0,40),amt:Math.max(0,n(r&&r.amt,0))}));
   return s;
 }
@@ -371,6 +373,7 @@ function fill(){
     const v=e.dataset.k.split('.').reduce((o,k)=>o[k],S);
     if(e.type==='checkbox')e.checked=!!v;else e.value=v;
   });
+  $('y-own').value=YLD.includes(S.a.div.yld)?'':S.a.div.yld;
   drawChips();drawFixed();
 }
 
@@ -500,7 +503,13 @@ $('pre-go').addEventListener('click',()=>{
 $('m-once').addEventListener('click',()=>setMode('once'));
 $('m-month').addEventListener('click',()=>setMode('month'));
 KEYS.forEach(k=>$('d-'+k).addEventListener('click',()=>{S.dest=k;changed()}));
-YLD.forEach(v=>{const b=document.createElement('button');b.type='button';b.id='y-'+v;b.textContent=v+'%';b.addEventListener('click',()=>{S.a.div.yld=v;changed()});$('yld').appendChild(b)});
+YLD.forEach(v=>{const b=document.createElement('button');b.type='button';b.id='y-'+v;b.textContent=v+'%';b.addEventListener('click',()=>{S.a.div.yld=v;$('y-own').value='';$('y-err').textContent='';changed()});$('yld').appendChild(b)});
+$('y-own').addEventListener('input',()=>{
+  const t=$('y-own').value;if(t===''){$('y-err').textContent='';return;}
+  const v=Number(t);
+  if(!isFinite(v)||v<0||v>30){$('y-err').textContent='0から30までの数字で入れてください。';return;}
+  $('y-err').textContent='';S.a.div.yld=Math.round(v*100)/100;changed();
+});
 $('fx-add').addEventListener('click',()=>{
   const r={id:'f'+Date.now().toString(36),name:'',amt:0};S.fixed.push(r);drawFixed();changed();
   const f=$('fx-n-'+r.id);if(f)f.focus();
