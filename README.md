@@ -20,7 +20,7 @@ https://unnameable-lab.github.io/
 | `index.html` | ページ本体 |
 | `works.js` | 積もったものの一覧（ここだけ直せばよい） |
 | `hero-2.jpg` | トップの絵（前の版は `hero.jpg`） |
-| `ogp.jpg` | SNSでリンクを貼ったときの絵 |
+| `ogp-2.jpg` | SNSでリンクを貼ったときの絵（hero-2.jpg と文字を組んだもの。前の版は `ogp.jpg`） |
 
 サムネは `img/` に 1200×630 の JPEG で置いています（別リポジトリの作品は、その公開ページの絵を読むこともあります）。
 
