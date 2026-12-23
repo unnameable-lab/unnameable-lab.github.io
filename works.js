@@ -20,6 +20,13 @@
 window.ITEMS = [
   {
     date: "2026-12-23", kind: "study",
+    title: "建設投資と工事費の65年", sub: "名目は84兆円の9割まで戻った。実質では、まだ6割",
+    text: "1960〜2025年度の建設投資を、建設工事費デフレーターで割り戻して実質にし、政権と政策の時期を帯で重ねた。ここ数年の名目の伸びは、ほとんどが値上がりの分。山と谷には年表の番号をつけた。",
+    url: "https://unnameable-lab.github.io/kensetsu-toushi/", repo: "", thumb: "",
+    tags: ["建設", "統計", "物価"], note: "国土交通省の公表値をつないだもの。2015年度に系列の段差あり"
+  },
+  {
+    date: "2026-12-23", kind: "study",
     title: "計算機のスペックを並べる", sub: "6つの角度から",
     text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した6ページ。パソコンに詳しくなければ「壱」から。",
     url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "", thumb: "img/spec-rekishi-art-2.jpg",

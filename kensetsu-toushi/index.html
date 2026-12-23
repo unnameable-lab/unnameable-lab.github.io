@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建設投資は名目で84兆円の9割まで戻った。実質では、まだピークの6割 ── 建設投資と工事費の65年</title>
+<meta name="description" content="1960〜2025年度の建設投資（名目・実質）と建設工事費デフレーターを、政権と政策の時期と重ねて並べた。いまの名目の伸びは、ほとんどが物価の上昇によるもの。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="建設投資は名目で84兆円の9割まで戻った。実質では、まだピークの6割">
+<meta property="og:description" content="1960〜2025年度の建設投資と建設工事費デフレーターを、政権と政策の時期と重ねて並べた。">
+<meta property="og:url" content="https://unnameable-lab.github.io/kensetsu-toushi/">
+<meta property="og:image" content="https://unnameable-lab.github.io/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 結論3点 → 図1（名目・実質＋時期の帯＋番号）→ 年表①〜⑫ → 図2（工事費）→ 図3（名目の伸びの内訳）→ 数値の表 → 割り引いて見る点 → 出典。色は 名目=s1・実質=s2・工事費=s3 で全図共通。 */
+
+/* 設計: 結論3点 → 図5〜7（1図5主張、見出しが答え）→ 割り引いて見る点 → 出典。色は機械の種類（基板・ゲーム機・スマホとPC）で全図共通。 */
+:root{
+  --paper:#f4f5f1; --card:#ffffff; --ink:#1b2125; --sub:#5a646b; --line:#d5d9d6; --band:#f0f2ee;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#9aa3a8; --tree:#008a17;
+  --num:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --tree:#0aac23;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --tree:#0aac23;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:26px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+a{color:var(--s1)} a:focus-visible,summary:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
+.head{border-top:6px solid var(--s1);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.head .kicker{font-size:13px;color:var(--sub);letter-spacing:.08em}
+.head h1{font-size:28px;font-weight:700}
+.head p{color:var(--sub);max-width:42em}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.sum li{background:var(--card);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sum b{font-family:var(--num);font-size:30px;line-height:1.1}
+.sum span{font-size:13px;color:var(--sub)}
+@media (max-width:620px){.sum{grid-template-columns:1fr}.head h1{font-size:23px}}
+.fig{background:var(--card);border:1px solid var(--line);padding:16px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.fig .no{font-family:var(--num);font-size:14px;color:var(--sub);letter-spacing:.1em}
+.fig h2{font-size:19px;font-weight:700}
+.fig .lead{color:var(--sub);font-size:14px}
+.fig .cap{color:var(--sub);font-size:12.5px;line-height:1.6}
+.plot{width:100%;position:relative}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{font-family:var(--body);fill:var(--ink);font-size:12px}
+.plot text.sub{fill:var(--sub);font-size:11px}
+.plot text.num{font-family:var(--num);font-size:14px;font-weight:500}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .guide{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+details{font-size:13px}
+summary{cursor:pointer;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--sub);font-size:12px}
+td.n,th.n{text-align:right}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;line-height:1.5;padding:6px 9px;border-radius:4px;max-width:240px;display:none}
+.note{font-size:13.5px;color:var(--sub);display:flex;flex-direction:column;gap:8px}
+.note h2{font-size:16px;color:var(--ink)}
+.note ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.foot{font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
+.foot ul{margin:0;padding-left:1.2em}
+.back{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.plot .band{opacity:1}
+.plot text.bl{fill:var(--sub);font-size:10.5px}
+.plot text.mk{font-family:var(--num);font-size:13px;font-weight:700;fill:var(--ink)}
+.plot .cross{stroke:var(--sub);stroke-width:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;padding:3px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bandlg{display:none}
+@media (max-width:620px){.bandlg{display:flex}}
+.era{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
+.era li{display:grid;grid-template-columns:34px 118px 1fr;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.era b.m{font-family:var(--num);font-size:19px;line-height:1}
+.era time{font-weight:700;font-size:13.5px}
+.era span{font-size:14px}
+.era span small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+@media (max-width:620px){.era li{grid-template-columns:30px 1fr}.era span{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="head">
+  <span class="kicker">研究ノート　建設投資と工事費の65年（1960〜2025年度）</span>
+  <h1>建設投資は名目で84兆円の9割まで戻った。実質では、まだピークの6割</h1>
+  <p>国の「建設投資見通し」が毎年出している建設投資の額と、工事費の物価にあたる建設工事費デフレーターを、1960年度から並べた。名目の額を工事費の物価で割り戻すと、ここ数年の伸びのほとんどは、量が増えたのではなく値段が上がった分だとわかる。政権や政策の時期を帯で重ね、山と谷に番号をつけた。</p>
+  <ul class="sum">
+    <li><b>84.0兆円</b><span>名目のピーク（1992年度）。2010年度には41.9兆円と、ほぼ半分まで減った</span></li>
+    <li><b>75.6兆円</b><span>2025年度の見通し（名目）。工事費の物価で割り戻すと約62兆円（2020年度価格）</span></li>
+    <li><b>＋21.9%</b><span>2020年度から2025年度までの工事費の上昇。オイルショック以来の急な上がり方</span></li>
+  </ul>
+</header>
+
+<section class="fig">
+  <span class="no">図1</span>
+  <h2>名目は戻ったが、物価を除いた量は2000年代半ばの水準にとどまる</h2>
+  <p class="lead">青が名目の額、橙が工事費の物価（建設総合のデフレーター）で割った実質の額（2020年度価格）。帯は政権・政策の時期、下の番号は図のあとの年表と対応する。線に触れると、その年度の値が出る。</p>
+  <div class="legend"><span><i style="background:var(--s1)"></i>建設投資（名目）</span><span><i style="background:var(--s2)"></i>建設投資（実質・2020年度価格）</span></div>
+  <div class="chips" role="group" aria-label="表示する期間"><button type="button" data-r="1960" aria-pressed="true">1960〜</button><button type="button" data-r="1985" aria-pressed="false">1985〜</button><button type="button" data-r="2000" aria-pressed="false">2000〜</button></div>
+  <div class="legend bandlg"><span><i style="background:rgba(152,135,239,.45)"></i>非自民連立（1993〜94）・民主党政権（2009〜12）</span><span><i style="background:rgba(154,163,168,.4)"></i>小泉 構造改革（2001〜06）</span><span><i style="background:rgba(51,140,237,.3)"></i>第2次安倍政権（2012〜20）</span></div>
+  <div class="plot" id="f1"></div>
+  <p class="cap">2014年度と2015年度のあいだで線を切ってある。2015年度から、建物の改装・改修の投資が数に入ったためで、段差は実際の増減ではない。2020年度からは推計のしかたも変わった。2024年度は見込み、2025年度は見通し。</p>
+</section>
+
+<section class="fig">
+  <span class="no">年表</span>
+  <h2>山と谷に、何があったか</h2>
+  <p class="lead">図1の番号と対応する。帯の色は時期の目印で、投資額の増減をその時期の政権だけのせいにするものではない。民間の建築や景気、災害の影響も大きい。</p>
+  <ol class="era">
+    <li><b class="m">①</b><time>1960〜70年代前半</time><span>高度成長。所得倍増計画、東京五輪に向けた新幹線と高速道路。<small>名目の投資額は1960年度の2.5兆円から、10年で約6倍の14.6兆円に。</small></span></li>
+    <li><b class="m">②</b><time>1972〜74年度</time><span>日本列島改造論で建設需要が急に増え、第1次石油危機で資材と労賃が高騰した。<small>工事費のデフレーターは2年で1.5倍。名目は大きく伸びたが、実質は1974年度に落ちた。</small></span></li>
+    <li><b class="m">③</b><time>1986〜91年度</time><span>プラザ合意後の金融緩和でバブル景気。民間の建築とリゾート開発が投資を押し上げた。<small>実質のピークは1990年度の約101兆円。</small></span></li>
+    <li><b class="m">④</b><time>1992年度</time><span>バブルが崩れたあとも、景気対策の公共事業で投資は増え、名目84.0兆円で過去最大になった。<small>1993〜94年は非自民の連立政権（細川・羽田）。</small></span></li>
+    <li><b class="m">⑤</b><time>1997年度</time><span>財政構造改革、消費税5%、金融危機。民間の投資が落ち、長い減少が始まる。</span></li>
+    <li><b class="m">⑥</b><time>2001〜06年度</time><span>小泉政権の構造改革。公共投資の予算を2002年度に前年から1割削り、その後も毎年3%ほど削った。</span></li>
+    <li><b class="m">⑦</b><time>2008年度</time><span>リーマンショックで民間の投資が急に減った。鋼材などの値上がりで、工事費は一時的に上がった。</span></li>
+    <li><b class="m">⑧</b><time>2009〜12年度</time><span>民主党政権。「コンクリートから人へ」を掲げ、2010年度の公共事業関係費（当初予算）は前年から18%減った。<small>建設投資は2010年度に41.9兆円で底をつけた。</small></span></li>
+    <li><b class="m">⑨</b><time>2011年度〜</time><span>東日本大震災の復旧・復興で政府の投資が増え、回復に向かう。</span></li>
+    <li><b class="m">⑩</b><time>2013年度〜</time><span>第2次安倍政権。経済対策の補正予算と国土強靱化、東京五輪の準備で投資が戻った。</span></li>
+    <li><b class="m">⑪</b><time>2018年度〜</time><span>防災・減災、国土強靱化の3か年緊急対策（2018〜20年度）と5か年加速化対策（2021〜25年度）。</span></li>
+    <li><b class="m">⑫</b><time>2021年度〜</time><span>ウッドショック、ウクライナ侵攻、円安で資材が高騰した。2024年度からは建設業にも残業の上限が適用された。<small>名目は1990年代後半の水準まで戻ったが、実質はピークの6割ほど。</small></span></li>
+  </ol>
+</section>
+
+<section class="fig">
+  <span class="no">図2</span>
+  <h2>工事費は30年近く横ばいだったが、2021年度から5年で2割上がった</h2>
+  <p class="lead">建設工事費デフレーター（建設総合、2020年度＝100）。工事の中身を固定したときの値段の動き。</p>
+  <div class="plot" id="f2"></div>
+  <p class="cap">1990〜2013年度は80〜90のあいだにとどまり、工事費はほとんど動かなかった。それより前の急な上がり方は、1973〜74年度の石油危機のときだけ。2024・2025年度は暫定値。</p>
+</section>
+
+<section class="fig">
+  <span class="no">図3</span>
+  <h2>2020年度からの名目の伸びは、ほとんどが値上がりの分</h2>
+  <p class="lead">2020年度を基準に、名目の額がどれだけ増えたかを、量が増えた分（実質）と値段が上がった分に分けた。</p>
+  <div class="plot" id="f3"></div>
+  <p class="cap">2025年度の名目は2020年度より9.2兆円多いが、量で見ると約4.4兆円少ない。値段が上がった分が約13.6兆円あり、その差し引き。分け方は「実質の差（2020年度価格）」と「名目−実質」の2つで、厳密な寄与分解ではない。</p>
+</section>
+
+<section class="fig">
+  <span class="no">数値</span>
+  <h2>使った値</h2>
+  <details>
+    <summary>年度ごとの表を開く（名目・デフレーター・実質）</summary>
+    <div class="scroll"><table id="tbl"><thead><tr><th>年度</th><th class="n">名目（兆円）</th><th class="n">デフレーター</th><th class="n">実質（兆円）</th><th>注</th></tr></thead><tbody></tbody></table></div>
+  </details>
+  <p class="cap">同じ値を <a href="kensetsu-toushi.xlsx">Excel（実質の計算式つき）</a> と <a href="data.csv">CSV</a> でも置いた。</p>
+</section>
+
+<section class="note">
+  <h2>割り引いて見る点</h2>
+  <ul>
+    <li>建設投資の額は、年度ごとの報告書で後から直される。1960〜2007年度は平成22年度版の表、2008〜2014年度は各年度の報告書と業界団体のハンドブック、2015年度以降は令和の報告書から拾ってつないだ。2015・2016年度は報告書のグラフの値（丸めた値）。2023年度は令和5年度時点の見通しのまま。</li>
+    <li>2015年度から改装・改修の投資が含まれ、2020年度から推計のしかたが変わったため、前後の年をそのまま比べると段差の分だけ多く見える。</li>
+    <li>実質の額は、国が出している実質値ではなく、名目の額を建設総合のデフレーター（2020年度＝100）で割ってこのページで計算したもの。報告書の実質値とは基準年も方法も違う。</li>
+    <li>デフレーターは2026年4月に2020年度基準へ改定された版を使った。2024・2025年度は暫定値。</li>
+    <li>年表は大づかみの説明で、山と谷の原因を一つに決めるものではない。政権の帯は、その時期の予算方針の目印として置いた。</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <p>出典（2026年12月に確認）</p>
+  <ul>
+    <li>建設投資：国土交通省「<a href="https://www.mlit.go.jp/common/000117159.pdf">平成22年度 建設投資見通し</a>」（1960〜2007年度の表）、「<a href="https://www.mlit.go.jp/common/001240814.pdf">平成30年度</a>」「<a href="https://www.mlit.go.jp/report/press/content/001427868.pdf">令和3年度</a>」「令和5年度」「<a href="https://www.mlit.go.jp/report/press/content/001907483.pdf">令和7年度 建設投資見通し</a>」、日本建設業連合会「<a href="https://nikkenren.com/publication/pdf/handbook/2015/2015_03.pdf">建設業ハンドブック2015</a>」</li>
+    <li>工事費：国土交通省「建設工事費デフレーター（2020年度基準）」年度別（2026年11月13日付け）</li>
+    <li>予算の動き：内閣府「<a href="https://www5.cao.go.jp/j-j/cr/cr04/chr04_2-1-5-1.html">公共投資削減の影響</a>」、国土交通省「<a href="https://www1.mlit.go.jp/common/000222787.pdf">公共事業関係費の推移</a>」</li>
+  </ul>
+  <p class="back"><a href="https://unnameable-lab.github.io/">← Unnameable Lab のトップへ</a></p>
+</footer>
+
+</main>
+<div id="tip" role="status"></div>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg";
+/* 建設投資（名目、億円→兆円）。1960〜2007：平成22年度 建設投資見通しの表 */
+var OKU=[25078,33418,37772,44979,54750,59531,67820,84928,101915,125251,146341,166768,214625,286673,293944,316241,341965,387986,426860,479219,494753,502198,500689,475988,485472,499645,535631,615257,666555,731146,814395,824036,839708,816933,787523,790169,828077,751906,714269,685039,661948,612875,568401,536880,528246,515676,513281,476961];
+var NOM={};OKU.forEach(function(v,i){NOM[1960+i]=Math.round(v/100)/100;});
+/* 2008〜2014：改装・改修を含まない旧い系列 */
+[[2008,48.2],[2009,43.0],[2010,41.9],[2011,43.3],[2012,45.3],[2013,51.3],[2014,51.1]].forEach(function(r){NOM[r[0]]=r[1];});
+/* 2015〜：改装・改修を含む系列（2020〜推計方法変更） */
+var NOM2={2015:56.6,2016:58.7,2017:61.3,2018:61.8,2019:62.5,2020:66.4,2021:67.8,2022:68.8,2023:70.3,2024:73.2,2025:75.6};
+var NOTE={2015:"改装・改修を含む系列に",2016:"グラフの丸めた値",2020:"推計方法の変更",2023:"令和5年度時点の見通し",2024:"見込み",2025:"見通し"};
+/* 建設工事費デフレーター 建設総合（2020年度＝100） */
+var DF=[17.4,19.3,19.6,20.2,21.1,21.8,23.3,24.7,25.7,27.2,29.0,29.4,32.0,40.5,48.0,48.5,52.6,54.8,57.8,64.1,69.8,70.1,70.3,70.3,71.9,71.5,71.0,72.3,73.7,77.6,80.3,82.3,83.5,83.9,84.2,84.3,84.5,85.1,83.5,82.7,82.9,81.5,80.7,81.1,82.1,83.1,84.7,86.9,89.7,86.5,86.6,87.7,87.2,89.4,92.4,92.6,92.9,94.8,97.8,100.0,100.0,105.0,111.3,113.8,118.7,121.9];
+var D={};DF.forEach(function(v,i){D[1960+i]=v;});
+function nom(y){return y>=2015?NOM2[y]:NOM[y];}
+function real(y){return nom(y)/D[y]*100;}
+var BANDS=[[1993.6,1994.5,"非自民連立","rgba(152,135,239,.22)"],[2001.3,2006.7,"小泉 構造改革","rgba(154,163,168,.18)"],[2009.7,2012.95,"民主党政権","rgba(152,135,239,.22)"],[2012.95,2020.7,"第2次安倍政権","rgba(51,140,237,.13)"]];
+var MARKS=[[1964,"①"],[1973,"②"],[1986,"③"],[1992,"④"],[1997,"⑤"],[2001,"⑥"],[2008,"⑦"],[2009.7,"⑧"],[2011,"⑨"],[2013,"⑩"],[2018,"⑪"],[2021,"⑫"]];
+function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+function svg(host,w,h,label){host.innerHTML="";var s=el("svg",{viewBox:"0 0 "+w+" "+h,width:w,height:h,role:"img","aria-label":label});host.appendChild(s);return s;}
+function f1d(v){return v.toFixed(1);}
+var tip=document.getElementById("tip");
+function showTip(x,y,txt){tip.textContent=txt;tip.style.display="block";var l=Math.min(window.innerWidth-tip.offsetWidth-8,x+12),t=y-tip.offsetHeight-10;if(t<4)t=y+16;tip.style.left=Math.max(4,l)+"px";tip.style.top=t+"px";}
+function hide(){tip.style.display="none";}
+document.addEventListener("scroll",hide,{passive:true});
+
+/* 年を横にとった折れ線：series=[{c,segs:[[年...]],f}] */
+function lineChart(id,o){
+  var host=document.getElementById(id),w=Math.max(290,host.clientWidth),nar=w<520,h=o.h||(nar?300:380),
+      ml=nar?34:42,mr=nar?40:52,mt=o.bands?34:10,mb=o.marks?(nar?54:40):26,s=svg(host,w,h,o.label);
+  var x0=o.x0,x1=2025.5;
+  function X(y){return ml+(w-ml-mr)*(y-x0)/(x1-x0);}
+  function Y(v){return mt+(h-mt-mb)*(1-v/o.ymax);}
+  if(o.bands)BANDS.forEach(function(b,i){if(b[1]<x0)return;var a=Math.max(X(b[0]),ml),z=X(b[1]);
+    s.appendChild(el("rect",{x:a,y:mt,width:z-a,height:h-mt-mb,fill:b[3]}));
+    if(!nar){var t=el("text",{x:(a+z)/2,y:mt-6-(i%2?13:0),"text-anchor":"middle",class:"bl"},nar&&b[2]=="非自民連立"?"非自民":b[2]);s.appendChild(t);}});
+  o.yt.forEach(function(v){s.appendChild(el("line",{x1:ml,y1:Y(v),x2:w-mr,y2:Y(v),class:"grid"}));s.appendChild(el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end",class:"sub"},v));});
+  if(o.ref)s.appendChild(el("line",{x1:ml,y1:Y(o.ref),x2:w-mr,y2:Y(o.ref),class:"guide"}));
+  var step=(x1-x0)>40?(nar?20:10):(nar?10:5);
+  for(var yy=Math.ceil(x0/step)*step;yy<=2025;yy+=step)s.appendChild(el("text",{x:X(yy),y:h-mb+16,"text-anchor":"middle",class:"sub"},yy));
+  if(o.marks)MARKS.forEach(function(m,mi){if(m[0]<x0)return;s.appendChild(el("line",{x1:X(m[0]),y1:h-mb,x2:X(m[0]),y2:h-mb+4,stroke:"var(--sub)"}));
+    s.appendChild(el("text",{x:X(m[0]),y:h-mb+33+(nar&&mi%2?15:0),"text-anchor":"middle",class:"mk"},m[1]));});
+  if(o.marks){var sx=X(2025);}
+  o.series.forEach(function(sr){sr.segs.forEach(function(seg){var d="";seg.forEach(function(y,i){if(y<x0)return;d+=(d?"L":"M")+X(y).toFixed(1)+" "+Y(sr.f(y)).toFixed(1);});
+      if(d)s.appendChild(el("path",{d:d,fill:"none",stroke:sr.c,"stroke-width":2.2,"stroke-linejoin":"round"}));});
+    var e=sr.end;s.appendChild(el("circle",{cx:X(2025),cy:Y(sr.f(2025)),r:4.5,fill:sr.c,stroke:"var(--card)","stroke-width":2}));
+    s.appendChild(el("text",{x:X(2025)+7,y:Y(sr.f(2025))+5+(sr.dy||0),class:"num"},f1d(sr.f(2025))));});
+  (o.notes||[]).forEach(function(n){if(n[0]<x0)return;var v=n[1];s.appendChild(el("circle",{cx:X(n[0]),cy:Y(v),r:4.5,fill:n[3],stroke:"var(--card)","stroke-width":2}));
+    s.appendChild(el("text",{x:X(n[0])+(n[4]||0),y:Y(v)+(n[5]||0),"text-anchor":n[6]||"middle",class:"num"},n[2]));});
+  /* 触れたときの縦線と吹き出し */
+  var cr=el("line",{x1:0,y1:mt,x2:0,y2:h-mb,class:"cross",visibility:"hidden"});s.appendChild(cr);
+  var hit=el("rect",{x:ml,y:mt,width:w-ml-mr,height:h-mt-mb,fill:"transparent"});s.appendChild(hit);
+  function mv(ev){var r=s.getBoundingClientRect(),px=(ev.clientX-r.left)*w/r.width,y=Math.round(x0+(px-ml)/(w-ml-mr)*(x1-x0));y=Math.max(Math.ceil(x0),Math.min(2025,y));
+    cr.setAttribute("x1",X(y));cr.setAttribute("x2",X(y));cr.setAttribute("visibility","visible");showTip(ev.clientX,ev.clientY,o.tip(y));}
+  hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);
+  hit.addEventListener("pointerleave",function(){cr.setAttribute("visibility","hidden");hide();});
+}
+var Y1=[],Y2=[];for(var y=1960;y<=2014;y++)Y1.push(y);for(y=2015;y<=2025;y++)Y2.push(y);
+var range=1960;
+function tipAll(y){return y+"年度　名目 "+f1d(nom(y))+"兆円　実質 "+f1d(real(y))+"兆円　工事費 "+D[y].toFixed(1)+(NOTE[y]?"（"+NOTE[y]+"）":"");}
+function f1(){var nar=document.getElementById("f1").clientWidth<520;
+  lineChart("f1",{x0:range-0.5,ymax:115,yt:[0,20,40,60,80,100],bands:1,marks:1,label:"建設投資の名目と実質の推移",tip:tipAll,
+   series:[{c:"var(--s1)",segs:[Y1,Y2],f:nom,dy:-4},{c:"var(--s2)",segs:[Y1,Y2],f:real,dy:6}],
+   notes:[[1992,84.0,"84.0",  "var(--s1)",0,-10],[2010,41.9,"41.9","var(--s1)",0,20],[1990,real(1990),"101.4","var(--s2)",0,-10]]});}
+function f2(){lineChart("f2",{x0:range-0.5,ymax:140,yt:[0,50,100],ref:100,bands:1,label:"建設工事費デフレーターの推移",h:240,
+   tip:function(y){return y+"年度　工事費 "+D[y].toFixed(1)+"（2020年度＝100）";},
+   series:[{c:"var(--s3)",segs:[Y1.concat(Y2)],f:function(y){return D[y];}}]});}
+function f3(){var host=document.getElementById("f3"),w=Math.max(290,host.clientWidth),nar=w<520,h=nar?260:280,ml=nar?36:44,mr=16,mt=14,mb=46,s=svg(host,w,h,"2020年度からの名目の増え方の内訳");
+  var ys=[2021,2022,2023,2024,2025],lo=-8,hi=16;function Y(v){return mt+(h-mt-mb)*(hi-v)/(hi-lo);}
+  var bw=(w-ml-mr)/ys.length;[-5,0,5,10,15].forEach(function(v){s.appendChild(el("line",{x1:ml,y1:Y(v),x2:w-mr,y2:Y(v),class:v?"grid":"guide"}));s.appendChild(el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end",class:"sub"},v));});
+  s.appendChild(el("text",{x:ml-6,y:mt-2,"text-anchor":"end",class:"sub"},"兆円"));
+  ys.forEach(function(y,i){var dn=nom(y)-nom(2020),dr=real(y)-real(2020),dp=dn-dr,cx=ml+bw*i+bw/2,bb=Math.min(34,bw*0.32);
+    function bar(x,v,c){var a=Y(Math.max(v,0)),z=Y(Math.min(v,0));s.appendChild(el("rect",{x:x,y:a,width:bb,height:Math.max(1,z-a),fill:c,rx:3}));}
+    bar(cx-bb-1,dr,"var(--s2)");bar(cx+1,dp,"var(--s3)");
+    s.appendChild(el("line",{x1:cx-bb-6,y1:Y(dn),x2:cx+bb+6,y2:Y(dn),stroke:"var(--s1)","stroke-width":3}));
+    s.appendChild(el("text",{x:cx,y:h-mb+16,"text-anchor":"middle",class:"sub"},y+(y>=2024?(y==2024?"見込":"見通"):"")));
+    s.appendChild(el("text",{x:cx,y:Math.min(Y(dn),Y(dp))-8,"text-anchor":"middle",class:"num"},(dn>=0?"+":"")+f1d(dn)));
+    s.appendChild(el("rect",{x:ml+bw*i,y:mt,width:bw,height:h-mt-mb,fill:"transparent","data-tip":y+"年度（2020年度比）　名目 "+(dn>=0?"+":"")+f1d(dn)+"兆円 ＝ 量（実質） "+(dr>=0?"+":"")+f1d(dr)+" ＋ 値上がり "+(dp>=0?"+":"")+f1d(dp)}));});
+  var lg=el("g",{});var lx=ml;[["名目の増加","var(--s1)"],["量（実質）","var(--s2)"],["値上がり","var(--s3)"]].forEach(function(l){lg.appendChild(el("rect",{x:lx,y:h-16,width:10,height:10,fill:l[1],rx:2}));lg.appendChild(el("text",{x:lx+14,y:h-7,class:"sub"},l[0]));lx+=nar?88:110;});s.appendChild(lg);}
+function tbl(){var tb=document.querySelector("#tbl tbody"),h="";for(var y=1960;y<=2025;y++)h+="<tr><td>"+y+"</td><td class='n'>"+f1d(nom(y))+"</td><td class='n'>"+D[y].toFixed(1)+"</td><td class='n'>"+f1d(real(y))+"</td><td>"+(NOTE[y]||"")+"</td></tr>";tb.innerHTML=h;}
+function all(){f1();f2();f3();}
+document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){range=+b.dataset.r;document.querySelectorAll(".chips button").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});f1();f2();});});
+tbl();all();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(all,120);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+document.addEventListener("pointermove",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(e.clientX,e.clientY,t.getAttribute("data-tip"));else if(!(e.target.tagName=="rect"&&e.target.closest("#f1,#f2")))hide();});
+})();
+</script>
+</body>
+</html>
