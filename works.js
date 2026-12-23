@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "虫から見た土木", sub: "手・目・弔いの3話と、答え合わせ",
     text: "川とダムと導水路を、そこに住む虫の側から見直す。壱は、川底に網を張るトビケラの手。弐は、ダムを粒に落とす複眼の目。参は、虫の字の町と虫塚の地図。",
     url: "https://unnameable-lab.github.io/mushi/", repo: "", thumb: "img/mushi-art.jpg",
-    tags: ["虫", "川", "水力", "地図"], note: "導水路の試算は、虫の密度を仮に置いた値",
+    tags: ["虫", "川", "水力", "地図"], note: "導水路の試算は、虫の密度に川底の値を借りた目安",
     children: [
       { no: "壱", date: "2026-12-24", title: "虫の手", thumb: "img/mushi-te-art.jpg",
         text: "同じ虫が、川では石を縛り、水路では発電を1割止める",
