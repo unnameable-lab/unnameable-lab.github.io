@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>いちばん速いCPUは、ポケットの中にあった ── 計算機のスペックを並べる</title>
-<meta name="description" content="マイコン、ラズパイ、ゲーム機、スマホ、パソコンを同じものさしで並べた。CPUはスマホが先頭、グラフィックは据え置き機とPC、マイコンは別の軸。7枚の図で見る。">
+<meta name="description" content="マイコン、ラズパイ、ゲーム機、スマホ、パソコンを同じものさしで並べた。CPUはスマホが先頭、グラフィックは据え置き機とPC、マイコンは別の軸。10枚の図で見る。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="いちばん速いCPUは、ポケットの中にあった">
-<meta property="og:description" content="マイコン、ラズパイ、ゲーム機、スマホ、パソコンを同じものさしで並べた。7枚の図で見る。">
+<meta property="og:description" content="マイコン、ラズパイ、ゲーム機、スマホ、パソコンを同じものさしで並べた。10枚の図で見る。">
 <meta property="og:url" content="https://unnameable-lab.github.io/spec/">
 <meta property="og:image" content="https://unnameable-lab.github.io/img/spec-art.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -233,31 +233,33 @@ td.n,th.n{text-align:right}
   <p class="cap">段の高さは概念図で、実際の差の大きさではない。マイコンの2段とラズパイ以上は同じベンチマークで測れないので、間の倍率は書いていない。</p>
 </section>
 
-<h2 class="part"><span>＋</span>CO2で比べる　作って使うと、どれだけ出るのか</h2>
+<h2 class="part"><span>＋</span>炭素で量る　地球の上で、計算機はどれだけの重さか</h2>
 
 <section class="fig">
   <span class="no">図8</span>
-  <h2>スマホ1台の一生は63kg。車で370km走るのと同じ</h2>
-  <p class="lead">機械を作り、運び、使い、捨てるまでに出るCO2の量（メーカー公表値）を、身近なものと並べた。緑の輪だけは出す量ではなく、スギ1本が1年に吸う量。対数目盛で、目盛り1つが10倍。</p>
+  <h2>地球は植物の星。ヒトは、棒が見えない</h2>
+  <p class="lead">生き物の体をつくる炭素の重さで、地球の生き物を並べた。単位は GtC（ギガトンカーボン）で、1 GtC は炭素10億トン。</p>
   <div class="plot" id="f8"></div>
-  <p class="cap">iPhone 18 Pro（256GB）は一生で63kg、3年使うとして1年あたり約21kg。ノートパソコンはその3倍ほど。いちばん右の ENIAC は、電力150kWで1年動かし続けた電気だけを、1kWhあたり0.4kgと仮定して計算した値（約530トン）で、白抜きにしてある。iPhone 18 Pro 約8,300台の一生にあたる。</p>
+  <p class="cap">生き物ぜんぶで約550 GtC。その8割が植物で、動物はぜんぶ合わせても2 GtC。ヒトは約0.06 GtC で、全体の1万分の1ほどしかない。家畜（約0.1 GtC）はヒトより重く、野生の哺乳類（約0.007 GtC）はヒトの10分の1。</p>
 </section>
 
 <section class="fig">
   <span class="no">図9</span>
-  <h2>スギ7本が1年かけて吸う量で、スマホ1台ぶん</h2>
-  <p class="lead">木1本は、36〜40年生のスギが1年に吸うCO2（約8.8kg）。機械1台の一生ぶんを吸うのに、何本が1年かかるかを木の数で描いた。</p>
-  <div class="trees" id="f9"></div>
-  <p class="cap">同じ数え方で、日本の1世帯が1年に出す量（約3,700kg）はスギ420本ぶん、図8の ENIAC の1年はおよそ6万本ぶんになる。</p>
+  <h2>1年に生まれる数は、スマホがヒトの約10倍</h2>
+  <p class="lead">上の2本は1年に生まれる数、下の2本はいま地球にある数（上と下で目盛りは別）。緑がヒト、青緑がスマホ。</p>
+  <div class="legend"><span><i style="background:var(--tree)"></i>ヒト</span><span><i style="background:var(--s3)"></i>スマホ</span></div>
+  <div class="plot" id="f9"></div>
+  <div class="plot" id="f9b" style="margin-top:10px"></div>
+  <p class="cap">2025年に出荷されたスマホは約12.6億台で、同じ年に生まれた赤ちゃん（約1.3億人）の約10倍。スマホの回線契約は約73億で、世界の人口（約82億人）に近づいている。スマホ1台にスイッチが100億個入っていると置くと、1年に生まれるスイッチは約1,300京個（1.3×10<sup>19</sup>）。赤ちゃん1.3億人の神経細胞の合計（約1,100京個）と同じ桁になる。地球は植物の星で、同時に、半導体が生まれ続ける星でもある。</p>
 </section>
 
 <section class="fig">
   <span class="no">図10</span>
-  <h2>7割は、使いはじめる前に出ている</h2>
-  <p class="lead">iPhone 18 Pro（256GB）の63kgの内訳。作るときの46kgが全体の73%を占め、3年間の充電は13kg。</p>
+  <h2>重さで量ると、1年ぶんのスマホは、1年ぶんの赤ちゃんの半分ちょっと</h2>
+  <p class="lead">こんどは重さ（トン）で並べた。炭素だけでなく、もの全体の重さ。対数目盛で、目盛り1つが1,000倍。白抜きは、台数や人数に1つあたりの重さを掛けた目安。</p>
+  <div class="legend"><span><i style="background:var(--tree)"></i>生き物</span><span><i style="background:var(--s3)"></i>スマホ</span><span><i style="background:var(--mute)"></i>人が作ったもの</span></div>
   <div class="plot" id="f10"></div>
-  <div class="legend" id="lg10"></div>
-  <p class="cap">充電の電気は1年あたり4kgほどで、スギ半本ぶん。出る量のほとんどは工場で決まるので、効くのは省エネより長く使うこと。ゲームの1時間あたりは、PS4で約25g、ゲーム用のパソコンで約90gという見積もりがある。</p>
+  <p class="cap">人が作ったものの重さ（建物、道路、機械など）は、2020年ごろに生き物ぜんぶの重さ（乾かした重さで約1.1兆トン）に並んだ。その中でスマホは、いま使われているぶんを全部集めても150万トンほどで、100万分の1くらい。数では人に並んだスマホも、重さではまだ赤ちゃんの桁にいる。軽いのに数が多く、中のスイッチはさらに多い。小さくなれた理由は<a href="chiisaku/">小さくなれた正体</a>に書いた。</p>
 </section>
 
 <section class="fig">
@@ -280,8 +282,9 @@ td.n,th.n{text-align:right}
     <li>ゲーム機では Geekbench が動かない。Switch 2 は同じCPUを積んだ別の機械での再現、PS5 は記事中の推定値。</li>
     <li>スコアは計測ごとに数%ぶれる。iPhone 18 Pro と M5 の差のような小さい差は、順位として読まないほうがいい。</li>
     <li>発売直後の値は、報道やデータベースに出た個別の計測。平均ではない。</li>
-    <li>CO2の数字は、メーカーが自分で計算して公表した値。会社ごとに数え方が違うので、他社の機械とは並べにくい。ここでは Apple の3機種だけを使った。MacBook Pro は2023年の M3 機の値で、図1の M5 機の値ではない。</li>
-    <li>車の17kgは2011年度の原単位（1人を1km運ぶのに170g）から出した。いまの車はこれより少ない。スギの8.8kgは36〜40年生の目安で、若い木や老いた木では違う。</li>
+    <li>図8の生き物の重さは、世界中の調査を集めて推し量った値。植物は1.2倍ほどの幅だが、細菌は10倍の幅がある。大半が地下深くにいて、数えにくいため。</li>
+    <li>図9のスマホは「出荷された台数」と「回線の契約数」で、どちらも生きている個体の数とは違う。1人が2回線持つこともあるし、引き出しで眠っている古い端末は入っていない。スイッチの数は、1台100億個と置いた目安（上位機種は約200億個、安い機種はもっと少ない）。神経細胞は1人860億個で計算した。</li>
+    <li>図10は、ものさしがそろっていない。生き物ぜんぶと人が作ったものは乾かした重さ、ヒト・赤ちゃん・スマホは生の重さ。スマホは1台約200g、赤ちゃんは約3.3kg、ヒトは子どもを含めて1人約50kgと置いた。桁を見るための図として読んでほしい。</li>
     <li>ENIAC の約530トンは、いまの日本の電気に近い係数を仮に当てた計算で、当時の実際の排出量ではない。作るときの分も入っていない。</li>
     <li>2026年12月時点。来年の新機種で順位は変わる。</li>
   </ul>
@@ -296,7 +299,10 @@ td.n,th.n{text-align:right}
     <li>ラズパイ4・5：<a href="https://www.raspberrypi.com/news/benchmarking-raspberry-pi-5/">Raspberry Pi 公式の計測</a>　メモリの種類：<a href="https://pc.watch.impress.co.jp/docs/news/2098450.html">PC Watch</a></li>
     <li>Switch 2 の再現実験：<a href="https://beebom.com/nintendo-switch-2-graphics-performance-cpu-hardware-specs/">Beebom（Geekerwan の検証）</a>　PS5 のシングル推定：<a href="https://www.giga.de/entertainment/switch-2-fast-so-schnell-wie-die-ps5-so-ein-bloedsinn--01JRDNEJ77DRZTR7ZKSG4ATCKR">GIGA</a></li>
     <li>ゲーム機のクロックとTFLOPS：<a href="https://www.pushsquare.com/guides/ps5-vs-switch-2-full-tech-specs-comparison">Push Square</a>、<a href="https://www.notebookcheck.net/Full-PS6-specs-performance-and-release-date-leak-PS6-APU-is-up-to-8x-faster-vs-PS5-but-falls-short-of-Xbox-Magnus.1112928.0.html">Notebookcheck</a>、<a href="https://www.pcgameshardware.de/Nintendo-Switch-Konsolen-260784/News/Nvidia-Tegra-T239-mit-Ampere-GPU-im-Detail-1433233/">PC Games Hardware</a>、<a href="https://streamersplaybook.com/?p=8560">Streamers Playbook</a>　PCの部品との対応：<a href="https://www.bgr.com/2233620/nvidia-gpu-equivalent-to-playstation-5/">BGR</a>、<a href="https://www.slashgear.com/1906373/playstation-5-pro-gpu-equivalent/">SlashGear</a></li>
-    <li>CO2：<a href="https://www.macobserver.com/news/iphone-18-pro-carbon-storage-versus-bigger-screen/">The Mac Observer（iPhone 18 Pro の製品環境報告書の内訳）</a>、<a href="https://www.apple.com/jp/environment/pdf/products/notebooks/14-inch_MacBook_Pro_PER_Oct2023_J.pdf">Apple 製品環境報告書（14インチ MacBook Pro、2023年10月）</a>、<a href="https://images.apple.com/id/environment/pdf/products/ipad/iPad_Pro_11_and_13_inch_PER_Oct2025.pdf">同（iPad Pro M5）</a>、<a href="https://www.rinya.maff.go.jp/j/sin_riyou/ondanka/20141113_topics2_2.html">林野庁（スギの吸収量と1世帯の排出量）</a>、<a href="https://www.mlit.go.jp/common/001018156.pdf">国土交通省（輸送量あたりの排出量、2011年度）</a>、<a href="https://policies.env.go.jp/earth/ghg-santeikohyo/files/calc/r08_denki_coefficient.pdf">環境省・経済産業省（電気事業者別排出係数）</a>、<a href="https://www.playstation.com/en-gb/corporate/playstation-and-the-environment/our-products">PlayStation（ゲーム1時間あたり）</a></li>
+    <li>生き物の重さ（GtC）：<a href="https://pmc.ncbi.nlm.nih.gov/articles/6016768">Bar-On・Phillips・Milo「The biomass distribution on Earth」PNAS 115（2018）</a></li>
+    <li>人が作ったものの重さ：<a href="https://www.nature.com/articles/s41586-020-3010-5">Elhacham ほか「Global human-made mass exceeds all living biomass」Nature 588（2020）</a>、<a href="https://nationalgeographic.com/environment/article/human-made-materials-now-equal-weight-of-all-life-on-earth">National Geographic（動物とプラスチックの重さ）</a></li>
+    <li>スマホの出荷台数（2025年、12.6億台）：<a href="https://www.idc.com/?p=107472">IDC</a>。回線契約（約73億）：<a href="https://www.statista.com/statistics/330695/number-of-smartphone-users">Ericsson の集計（Statista）</a></li>
+    <li>生まれた数と人口：<a href="https://ourworldindata.org/births-and-deaths">Our World in Data</a>、<a href="https://www.un.org/en/node/219445">国連「World Population Prospects 2024」</a></li>
     <li>Arduino UNO R3 の諸元：<a href="https://instructables.com/Arduino-Comparison-in-Detail-UNO-R3-Leonardo-UNO-R">Instructables</a>　CoreMark の必要メモリ：<a href="https://github.com/lindevs/arduino-coremark">arduino-coremark</a>　ESP32 の CoreMark：<a href="https://kreier.github.io/benchmark/CoreMark/">kreier/benchmark</a></li>
   </ul>
   <p class="back"><a href="https://unnameable-lab.github.io/">← Unnameable Lab のトップへ</a></p>
@@ -424,29 +430,45 @@ function fig6(){
     s.appendChild(el("rect",{x:0,y:y-30,width:w,height:rh-6,fill:"transparent","data-tip":tip}));
   });
 }
+/* 棒（行ごとに表示の文字を持つ）：rows=[{n,v,c,t,tip}] */
+function tbars(id,rows,max,label){
+  var host=document.getElementById(id),w=Math.max(260,host.clientWidth),lab=Math.min(128,w*0.36),rh=26,pad=4,h=rows.length*rh+pad*2,s=svg(host,w,h,label),pw=w-lab-92;
+  rows.forEach(function(r,i){var y=pad+i*rh,bw=Math.max(1.5,pw*r.v/max),rr=Math.min(4,bw/2),bb=bw-rr;
+    s.appendChild(el("text",{x:lab-8,y:y+rh/2+4,"text-anchor":"end"},r.n));
+    s.appendChild(el("path",{d:"M"+lab+" "+(y+5)+"h"+bb+"a"+rr+" "+rr+" 0 0 1 "+rr+" "+rr+"v"+(rh-10-rr*2)+"a"+rr+" "+rr+" 0 0 1 "+(-rr)+" "+rr+"h"+(-bb)+"z",fill:r.c}));
+    s.appendChild(el("text",{x:lab+bw+6,y:y+rh/2+5,class:"num"},r.t));
+    s.appendChild(el("rect",{x:0,y:y,width:w,height:rh,fill:"transparent","data-tip":r.tip||(r.n+"　"+r.t)}));
+  });
+  s.appendChild(el("line",{x1:lab,y1:pad,x2:lab,y2:h-pad,class:"grid"}));
+}
 function fig8(){
-  var M=[["スギ1本が1年に吸う量",8.8,"8.8kg","var(--tree)",1],["車で100km（1人）",17,"17kg","var(--mute)"],["iPhone 18 Pro の1年ぶん",21,"21kg","var(--s3)"],["iPhone 18 Pro の一生",63,"63kg","var(--s3)"],["iPad Pro（M5）の一生",120,"120kg","var(--s3)"],["MacBook Pro 14（M3）の一生",202,"202kg","var(--s3)"],["日本の1世帯の1年",3700,"3.7トン","var(--mute)"],["ENIAC を1年動かす電気",525600,"約530トン","var(--mute)",1]];
-  var host=document.getElementById("f8"),w=Math.max(280,host.clientWidth),nar=w<480,lab=nar?10:190,rh=nar?46:30,mt=6,mb=26,h=M.length*rh+mt+mb,s=svg(host,w,h,"CO2の量の比較");
-  var a=4,b=3e6;function X(v){return lab+(w-lab-78)*Math.log(v/a)/Math.log(b/a);}
-  (nar?[[10,"10kg"],[1000,"1トン"],[1e5,"100トン"]]:[[10,"10kg"],[100,"100kg"],[1000,"1トン"],[1e5,"100トン"]]).forEach(function(t){s.appendChild(el("line",{x1:X(t[0]),y1:mt,x2:X(t[0]),y2:h-mb,class:"grid"}));s.appendChild(el("text",{x:X(t[0]),y:h-mb+15,"text-anchor":"middle",class:"sub"},t[1]));});
+  var T="var(--tree)",B=[["植物",450],["細菌",70],["菌類",12],["古細菌",7],["原生生物",4],["動物ぜんぶ",2],["ウイルス",0.2],["うちヒト",0.06]];
+  tbars("f8",B.map(function(b){return{n:b[0],v:b[1],c:b[0]=="うちヒト"?"var(--s2)":T,t:b[1]+" GtC",tip:b[0]+"　約"+b[1]+" GtC（炭素 約"+fmt(b[1]*10)+"億トン）"};}),450,"生き物の重さ（炭素の量）");
+}
+function fig9(){
+  var T="var(--tree)",P="var(--s3)";
+  tbars("f9",[
+   {n:"生まれた赤ちゃん",v:1.32,c:T,t:"約1.3億人／年",tip:"2025年に生まれた赤ちゃん　約1億3,200万人"},
+   {n:"出荷されたスマホ",v:12.6,c:P,t:"約12.6億台／年",tip:"2025年に出荷されたスマホ　約12億6,000万台"}
+  ],12.6,"1年に生まれるヒトとスマホの数");
+  tbars("f9b",[
+   {n:"世界の人口",v:82,c:T,t:"約82億人",tip:"世界の人口（2024年）　約82億人"},
+   {n:"スマホの回線契約",v:73,c:P,t:"約73億回線",tip:"スマホの回線契約（2025年）　約73億"}
+  ],82,"ヒトとスマホの数");
+}
+function fig10(){
+  var M=[["1年に生まれるスマホ",2.5e5,"約25万トン","var(--s3)",1],["1年に生まれる赤ちゃん",4.4e5,"約44万トン","var(--tree)",1],["いま使われているスマホ",1.5e6,"約150万トン","var(--s3)",1],["ヒトぜんぶ",4e8,"約4億トン","var(--tree)",1],
+    ["動物ぜんぶ",4e9,"約40億トン","var(--tree)"],["これまでに作ったプラスチック",8e9,"80億トン超","var(--mute)"],["生き物ぜんぶ（乾かした重さ）",1.1e12,"約1.1兆トン","var(--tree)"],["人が作ったものぜんぶ",1.1e12,"約1.1兆トン","var(--mute)"]];
+  var host=document.getElementById("f10"),w=Math.max(280,host.clientWidth),nar=w<480,lab=nar?10:210,rh=nar?46:30,mt=6,mb=26,h=M.length*rh+mt+mb,s=svg(host,w,h,"重さの比較");
+  function X(v){return lab+(w-lab-92)*Math.log(v/5e4)/Math.log(5e12/5e4);}
+  [[1e6,"100万トン"],[1e9,"10億トン"],[1e12,"1兆トン"]].forEach(function(t){s.appendChild(el("line",{x1:X(t[0]),y1:mt,x2:X(t[0]),y2:h-mb,class:"grid"}));s.appendChild(el("text",{x:X(t[0]),y:h-mb+15,"text-anchor":"middle",class:"sub"},t[1]));});
   M.forEach(function(m,i){var y=mt+i*rh+(nar?rh-14:rh/2);
     if(nar)s.appendChild(el("text",{x:2,y:y-16},m[0]));else s.appendChild(el("text",{x:lab-8,y:y+4,"text-anchor":"end"},m[0]));
     s.appendChild(el("line",{x1:lab,y1:y,x2:w-8,y2:y,class:"grid","stroke-dasharray":"1 4"}));
     s.appendChild(el("circle",{cx:X(m[1]),cy:y,r:6,fill:m[4]?"var(--card)":m[3],stroke:m[4]?m[3]:"var(--card)","stroke-width":m[4]?2.5:2}));
     s.appendChild(el("text",{x:X(m[1])+11,y:y+5,class:"num"},m[2]));
-    s.appendChild(el("rect",{x:0,y:mt+i*rh,width:w,height:rh,fill:"transparent","data-tip":m[0]+"　"+m[2]+"（スギ "+fmt(Math.round(m[1]/8.8))+"本の1年ぶん）"}));
+    s.appendChild(el("rect",{x:0,y:mt+i*rh,width:w,height:rh,fill:"transparent","data-tip":m[0]+"　"+m[2]+(m[4]?"（目安）":"")}));
   });
-}
-function fig9(){
-  var T=[["iPhone 18 Pro",63],["iPad Pro（M5）",120],["MacBook Pro 14（M3）",202]],tree='<svg viewBox="0 0 17 22" aria-hidden="true"><path d="M8.5 1l6 8h-3l4.500 6h-6v6h-3v-6h-6l4.500-6h-3z"/></svg>';
-  document.getElementById("f9").innerHTML=T.map(function(t){var n=Math.round(t[1]/8.8);return '<div class="row"><b>'+t[0]+'<small>'+t[1]+'kg ＝ スギ約'+n+'本</small></b><div role="img" aria-label="スギ約'+n+'本">'+new Array(n+1).join(tree)+'</div></div>';}).join("");
-}
-function fig10(){
-  var P=[["作る",46,"var(--s1)"],["使う（3年間の充電）",13,"var(--s2)"],["運ぶ",3,"var(--s3)"],["再エネ設備",1,"var(--mute)"]],tot=63;
-  var host=document.getElementById("f10"),w=Math.max(280,host.clientWidth),h=46,s=svg(host,w,h,"iPhone 18 Pro のCO2の内訳"),x=0,gap=2,bw=w-gap*(P.length-1);
-  P.forEach(function(p,i){var ww=bw*p[1]/tot;
-    s.appendChild(el("rect",{x:x,y:6,width:ww,height:34,rx:i==0||i==P.length-1?3:0,fill:p[2],"data-tip":p[0]+"　"+p[1]+"kg（"+Math.round(p[1]/tot*100)+"%）"}));x+=ww+gap;});
-  document.getElementById("lg10").innerHTML=P.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+" "+p[1]+"kg（"+Math.round(p[1]/tot*100)+"%）</span>";}).join("")+"<span>捨てる 1kg未満</span>";
 }
 function all(){fig1();fig2();fig3();fig4();fig5();fig6();fig8();fig9();fig10();}
 all();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(all,120);});

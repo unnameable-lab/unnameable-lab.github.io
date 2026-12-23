@@ -36,7 +36,7 @@ window.ITEMS = [
         text: "30トンの機械が、80年でポケットに入った。台所のたとえと年表でたどる、詳しくない人向けの入口",
         url: "https://unnameable-lab.github.io/spec/rekishi/" },
       { no: "弐", date: "2026-12-23", title: "数値の比較", thumb: "img/spec-art.jpg",
-        text: "いちばん速いCPUは、ポケットの中にあった。同じ試験の点数とCO2で並べた10枚の図",
+        text: "いちばん速いCPUは、ポケットの中にあった。同じ試験の点数で並べ、地球の生き物の重さとも比べた10枚の図",
         url: "https://unnameable-lab.github.io/spec/" },
       { no: "参", date: "2026-12-23", title: "電気で数える", thumb: "img/spec-denki-art.jpg",
         text: "最初の計算機1台は、小さな水力発電所を1基まるごと使っていた。使う電気を発電所の出力と並べる",
