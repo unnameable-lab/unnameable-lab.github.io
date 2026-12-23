@@ -120,6 +120,9 @@ details>summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:14p
 .cmp select{font-family:var(--body);font-weight:500}
 #cmpTbl th,#cmpTbl td{white-space:normal}
 #cmpTbl small{white-space:normal}
+#cmpTbl{table-layout:fixed}
+#cmpTbl th:first-child{width:27%}
+#cmpTbl td,#cmpTbl th{overflow-wrap:break-word;padding-left:8px;padding-right:4px}
 .cmp td.me{font-weight:700;color:var(--accent)}
 .cmp tr.me td{background:var(--pick)}
 .cmp .chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink);margin:0}
@@ -536,10 +539,10 @@ function renderCmp(){
   $("#cmpSay").innerHTML = `<b>${lanes[myLane][2].replace(/（.*/,"")} ${cname(me.it)}</b> の Z は <b>${fmt(me.z)}</b> ${u}。<br>` + lanes.map((L,i)=>i===myLane?null:part(L,i)).filter(Boolean).join("。<br>") + "。";
   C.data = {lanes,pool,nb,me,u,wu}; C.hot = null; drawCmp();
   // 前後の表
-  const cell = x => x ? `<td style="text-align:left;white-space:normal"><span style="font-family:var(--body);font-weight:500">${cname(x.it)}</span><br>${fmt(x.z)}<small style="color:var(--sub)">　${Math.round(x.z/me.z*100)}%　${fmt(x.w)} ${wu}</small></td>` : `<td style="text-align:left">—</td>`;
-  $("#cmpTbl thead").innerHTML = `<tr><th>種類</th><th style="text-align:left">すぐ下<small>Z ${u}・基準との比・質量</small></th><th style="text-align:left">すぐ上<small>Z ${u}・基準との比・質量</small></th></tr>`;
+  const cell = x => x ? `<td style="text-align:left;white-space:normal"><span style="font-family:var(--body);font-weight:500">${cname(x.it).replace(/-/g,"\u2011").replace(/×/g,"<wbr>×").replace("（","<wbr>（")}</span><br>${fmt(x.z)}<small style="color:var(--sub)">　${Math.round(x.z/me.z*100)}%<br>${fmt(x.w)} ${wu}</small></td>` : `<td style="text-align:left">—</td>`;
+  $("#cmpTbl thead").innerHTML = `<tr><th>種類</th><th style="text-align:left">すぐ下<small>Z ${u}・比・質量</small></th><th style="text-align:left">すぐ上<small>Z ${u}・比・質量</small></th></tr>`;
   $("#cmpTbl tbody").innerHTML = `<tr class="me"><td style="white-space:normal">基準</td><td colspan="2" style="text-align:left"><span class="me" style="font-family:var(--body);font-weight:700;color:var(--accent)">${cname(me.it)}</span><br>${fmt(me.z)}<small style="color:var(--sub)">　100%　${fmt(me.w)} ${wu}</small></td></tr>`
-    + lanes.map((L,i)=>`<tr><td style="white-space:normal">${L[2]}</td>${cell(nb[i].lo)}${cell(nb[i].hi)}</tr>`).join("");
+    + lanes.map((L,i)=>`<tr><td style="white-space:normal">${L[2].replace(/（.*/,"")}</td>${cell(nb[i].lo)}${cell(nb[i].hi)}</tr>`).join("");
   // 通しの一覧
   const laneOf = x => lanes[pool.findIndex(p=>p.includes(x))][2];
   $("#cmpAll thead").innerHTML = `<tr><th>断面</th><th>Z<small>${u}</small></th><th>基準との比</th><th>質量<small>${wu}</small></th></tr>`;
@@ -566,7 +569,7 @@ function mark([c,shape],x,y,r){
   const k=shape==="plus"?[[-1,0,1,0],[0,-1,0,1]]:[[-.8,-.8,.8,.8],[-.8,.8,.8,-.8]];
   return k.map(a=>`<line x1="${q(x+a[0]*r)}" y1="${q(y+a[1]*r)}" x2="${q(x+a[2]*r)}" y2="${q(y+a[3]*r)}" stroke="var(--s-${c})" stroke-width="2.4"/>`).join("");
 }
-const sname = it => it.k==="ym" ? it.n.replace(/（.*/,"") : it.k==="h" ? `H-${it.g[0]}×${it.g[1]}` : it.k==="b" ? it.n.replace("□-","角") : cname(it);
+const sname = it => it.k==="ym" ? it.n.replace(/（.*/,"") : it.k==="h" ? `H-${it.g[0]}×${it.g[1]}` : it.k==="b" ? `角${it.g[0]}×${it.g[2]}` : it.k==="c" ? `[${it.g[0]}×${it.g[1]}×${it.g[2]}` : it.k==="l" ? `L${it.g[0]}×${it.g[2]}` : cname(it);
 function niceTicks(a,b,n){ const st=(b-a)/n, e=10**Math.floor(Math.log10(st)), k=[1,2,5,10].find(m=>m*e>=st)*e, o=[]; for(let v=Math.ceil(a/k)*k; v<=b+k*1e-6; v+=k) o.push(+v.toPrecision(8)); return o; }
 function drawCmp(){
   const {lanes,pool,nb,me,u,wu}=C.data, box=$("#cmpPlot"), W=Math.max(300,box.clientWidth||600), H=W<560?Math.round(W*1.05):440;
