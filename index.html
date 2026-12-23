@@ -42,7 +42,7 @@ nav .in{pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,2.4vw
 nav .logo{font-family:"Zen Old Mincho",serif;font-weight:900;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
 nav .lk{text-decoration:none;color:var(--mute);white-space:nowrap}nav .lk:hover{color:var(--ink)}
 nav .gh{text-decoration:none;color:#fff;background:var(--grad);padding:7px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
-@media(max-width:560px){nav .lk.opt{display:none}nav .in{padding-left:16px}}
+@media(max-width:760px){nav .lk.opt{display:none}}@media(max-width:560px){nav .in{padding-left:16px;gap:12px}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,8vw,100px) clamp(40px,6vw,80px)}
@@ -175,7 +175,10 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
 
 <nav><div class="in">
   <a class="logo" href="#top">Unnameable Lab</a>
-  <a class="lk" href="#list">積もった順</a>
+  <a class="lk" href="#list" data-k="tool">道具</a>
+  <a class="lk" href="#list" data-k="survey">考証</a>
+  <a class="lk" href="#list" data-k="study">研究</a>
+  <a class="lk opt" href="#list" data-k="all">積もった順</a>
   <a class="lk opt" href="https://unnameable-lab.github.io/chizu/">地図の澱</a>
   <a class="gh" href="https://github.com/unnameable-lab">GitHub</a>
 </div></nav>
@@ -185,7 +188,7 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
   <div>
     <p class="pill"><i></i>自由研究ノート ── 水と土のかたわらで</p>
     <h1>調べたものが、<br><span class="g">積もっていく。</span></h1>
-    <p class="sub">MAPS ・ ART ・ READING ・ STUDY ・ TOOLS</p>
+    <p class="sub">MAPS ・ ART ・ INQUIRY ・ STUDY ・ TOOLS</p>
     <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や読み物にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
     <div class="aim">
       <h2>このノートの目的</h2>
@@ -202,7 +205,8 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
     <div class="frame"><img src="hero.jpg" width="1000" height="1000" alt="夜の海の下に、砂や石、色の粒、苔むした鉄管と石積、虹色の膜、わさびが、ところどころ光る層になって沈んでいる断面の絵"></div>
     <span class="float" style="--c:var(--k-map);top:12%;left:-6%">地図</span>
     <span class="float" style="--c:var(--k-art);top:40%;right:-5%">作品</span>
-    <span class="float" style="--c:var(--k-manga);bottom:16%;left:-4%">読み物</span>
+    <span class="float" style="--c:var(--k-tool);top:-3%;right:14%">道具</span>
+    <span class="float" style="--c:var(--k-survey);bottom:16%;left:-4%">考証</span>
     <span class="float" style="--c:var(--k-study);bottom:-3%;right:16%">研究</span>
   </figure>
 </section>
@@ -343,6 +347,7 @@ function setFilter(k){
   grid.querySelectorAll(".card").forEach(c=>c.hidden = !(k==="all"||c.dataset.kind===k));
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFilter(b.dataset.k)});
+document.querySelectorAll("nav [data-k]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.k)));
 }
 </script>
 </body>
