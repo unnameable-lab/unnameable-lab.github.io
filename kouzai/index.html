@@ -290,11 +290,11 @@ function render(){
   const ax = S.axis.toUpperCase(), u = wallMode ? "/m" : "";
   $("#lZ").textContent = `Z（断面係数）以上 cm³${u}`; $("#lI").textContent = `I（断面二次M）以上 cm⁴${u}`; $("#lA").textContent = `A（断面積）以上 cm²${u}`;
   const sub = wallMode ? "" : ax.toLowerCase();
-  $("#tbl thead").innerHTML = `<tr><th>断面</th><th>A<small>cm²${u}</small></th><th>質量<small>${wallMode?"kg/m²":"kg/m"}</small></th><th>I${sub}<small>cm⁴${u}</small></th><th>Z${sub}<small>cm³${u}</small></th><th>i${sub}<small>cm</small></th><th>材料費<small>${wallMode?"円/m²":"円/m"}</small></th></tr>`;
+  $("#tbl thead").innerHTML = `<tr><th>断面</th>${S.cat==="sp"?`<th>有効幅 W<small>mm</small></th><th>有効高さ h<small>mm</small></th><th>厚さ t<small>mm</small></th>`:""}<th>A<small>cm²${u}</small></th><th>質量<small>${wallMode?"kg/m²":"kg/m"}</small></th><th>I${sub}<small>cm⁴${u}</small></th><th>Z${sub}<small>cm³${u}</small></th><th>i${sub}<small>cm</small></th><th>材料費<small>${wallMode?"円/m²":"円/m"}</small></th></tr>`;
   const r = rows();
   $("#count").textContent = `${r.length} 件` + (wallMode?"　（壁1mあたりの値）":"");
   const tb = $("#tbl tbody");
-  if(!r.length){ tb.innerHTML = `<tr><td colspan="7" class="none">当てはまる断面がありません。条件をゆるめてみてください。</td></tr>`; return; }
+  if(!r.length){ tb.innerHTML = `<tr><td colspan="12" class="none">当てはまる断面がありません。条件をゆるめてみてください。</td></tr>`; return; }
   const std = $("#sort").value==="std", mixed = S.cat==="all"||S.cat.startsWith("g:");
   let last = "";
   tb.innerHTML = r.map(it=>{
@@ -302,10 +302,10 @@ function render(){
     let head = "";
     if(std){
       const ser = it.k==="h"||it.k==="sp"||it.k==="l" ? it.s : "", key = it.k+"|"+ser;
-      if(key!==last){ last=key; head = `<tr class="gh"><td colspan="7">${KIND[it.k]}${ser?"・"+ser:""}${SERIES[ser]&&it.k==="h"?`<small>${SERIES[ser]}</small>`:""}</td></tr>`; }
+      if(key!==last){ last=key; head = `<tr class="gh"><td colspan="12">${KIND[it.k]}${ser?"・"+ser:""}${SERIES[ser]&&it.k==="h"?`<small>${SERIES[ser]}</small>`:""}</td></tr>`; }
     }
     const tag = std ? "" : mixed ? `<span class="tag">${it.k==="sp"?it.s:KIND[it.k]}</span>` : (it.s&&it.k!=="c"&&it.k!=="pp"&&it.k!=="i"?`<span class="tag">${it.s}</span>`:"");
-    return head+`<tr data-n="${it.k}|${it.n}" class="${S.sel&&S.sel.k===it.k&&S.sel.n===it.n?"on":""}"><td>${tag}${it.n}</td><td>${fmt(val(it,"A"))}</td><td>${fmt(val(it,"W"))}</td><td>${fmt(val(it,"I"))}</td><td>${fmt(val(it,"Z"))}</td><td>${fmt(val(it,"i"))}</td><td class="${it.pe&&p!=null?"est":""}">${yen(c)}</td></tr>`;
+    return head+`<tr data-n="${it.k}|${it.n}" class="${S.sel&&S.sel.k===it.k&&S.sel.n===it.n?"on":""}"><td>${tag}${it.n}</td>${S.cat==="sp"?`<td>${it.g[0]}</td><td>${it.g[1]}</td><td>${it.g[2]}</td>`:""}<td>${fmt(val(it,"A"))}</td><td>${fmt(val(it,"W"))}</td><td>${fmt(val(it,"I"))}</td><td>${fmt(val(it,"Z"))}</td><td>${fmt(val(it,"i"))}</td><td class="${it.pe&&p!=null?"est":""}">${yen(c)}</td></tr>`;
   }).join("");
 }
 $("#tbl tbody").addEventListener("click",e=>{
