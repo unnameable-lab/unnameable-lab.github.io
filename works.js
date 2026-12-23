@@ -21,15 +21,16 @@ window.ITEMS = [
   {
     date: "2026-12-24", kind: "study",
     title: "虫から見た土木", sub: "手・目・弔いの3話",
-    text: "川とダムと導水路を、そこに住む虫の側から見直す。壱は、川底に網を張るトビケラ。川では石を縛り、水力発電所の導水路では発電を1割止める。動かせる計算つき。",
-    url: "https://unnameable-lab.github.io/mushi/", repo: "", thumb: "",
+    text: "川とダムと導水路を、そこに住む虫の側から見直す。壱は、川底に網を張るトビケラの手。弐は、ダムを粒に落とす複眼の目。どちらも数字を動かせる。",
+    url: "https://unnameable-lab.github.io/mushi/", repo: "", thumb: "img/mushi-art.jpg",
     tags: ["虫", "川", "水力"], note: "導水路の試算は、虫の密度を仮に置いた値",
     children: [
-      { no: "壱", date: "2026-12-24", title: "虫の手", thumb: "",
+      { no: "壱", date: "2026-12-24", title: "虫の手", thumb: "img/mushi-te-art.jpg",
         text: "同じ虫が、川では石を縛り、水路では発電を1割止める",
         url: "https://unnameable-lab.github.io/mushi/te/" },
-      { no: "弐", date: "", title: "虫の目", thumb: "",
-        text: "複眼の粗さで、ダムと川を描き直す", url: "" },
+      { no: "弐", date: "2026-12-24", title: "虫の目", thumb: "",
+        text: "1km先の高さ100mのダムは、ミツバチには縦4粒、トンボには24粒",
+        url: "https://unnameable-lab.github.io/mushi/me/" },
       { no: "参", date: "", title: "虫の弔い", thumb: "",
         text: "虫の地名と、虫塚を地図に置く", url: "" }
     ]
