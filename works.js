@@ -28,7 +28,7 @@ window.ITEMS = [
       { no: "壱", date: "2026-12-24", title: "虫の手", thumb: "img/mushi-te-art.jpg",
         text: "同じ虫が、川では石を縛り、水路では発電を1割止める",
         url: "https://unnameable-lab.github.io/mushi/te/" },
-      { no: "弐", date: "2026-12-24", title: "虫の目", thumb: "",
+      { no: "弐", date: "2026-12-24", title: "虫の目", thumb: "img/mushi-me-art.jpg",
         text: "1km先の高さ100mのダムは、ミツバチには縦4粒、トンボには24粒",
         url: "https://unnameable-lab.github.io/mushi/me/" },
       { no: "参", date: "2026-12-24", title: "虫の弔い", thumb: "img/mushi-tomurai-art.jpg",
