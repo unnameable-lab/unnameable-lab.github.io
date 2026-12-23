@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ虫が、川では石を縛り、水路では発電を1割止める ── 虫から見た土木（壱　虫の手）</title>
+<meta name="description" content="川底に絹の網を張るトビケラの幼虫は、川では石を動きにくくし、水力発電所の導水路では流れを鈍らせる。河床と導水路の両方を、動かせる計算つきで数字にした。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="同じ虫が、川では石を縛り、水路では発電を1割止める">
+<meta property="og:description" content="川底に絹の網を張るトビケラの幼虫は、川では石を動きにくくし、水力発電所の導水路では流れを鈍らせる。河床と導水路の両方を、動かせる計算つきで数字にした。">
+<meta property="og:url" content="https://unnameable-lab.github.io/mushi/te/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 結論3点 → 図5〜7（1図5主張、見出しが答え）→ 割り引いて見る点 → 出典。色は機械の種類（基板・ゲーム機・スマホとPC）で全図共通。 */
+:root{
+  --paper:#f4f5f1; --card:#ffffff; --ink:#1b2125; --sub:#5a646b; --line:#d5d9d6; --band:#f0f2ee;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#9aa3a8; --tree:#008a17;
+  --num:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --tree:#0aac23;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --tree:#0aac23;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:26px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+a{color:var(--s1)} a:focus-visible,summary:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
+.head{border-top:6px solid var(--s1);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.head .kicker{font-size:13px;color:var(--sub);letter-spacing:.08em}
+.head h1{font-size:28px;font-weight:700}
+.head p{color:var(--sub);max-width:42em}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.sum li{background:var(--card);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sum b{font-family:var(--num);font-size:30px;line-height:1.1}
+.sum span{font-size:13px;color:var(--sub)}
+@media (max-width:620px){.sum{grid-template-columns:1fr}.head h1{font-size:23px}}
+.fig{background:var(--card);border:1px solid var(--line);padding:16px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.fig .no{font-family:var(--num);font-size:14px;color:var(--sub);letter-spacing:.1em}
+.fig h2{font-size:19px;font-weight:700}
+.fig .lead{color:var(--sub);font-size:14px}
+.fig .cap{color:var(--sub);font-size:12.5px;line-height:1.6}
+.plot{width:100%;position:relative}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{font-family:var(--body);fill:var(--ink);font-size:12px}
+.plot text.sub{fill:var(--sub);font-size:11px}
+.plot text.num{font-family:var(--num);font-size:14px;font-weight:500}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .guide{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two h3{font-size:13.5px;font-weight:500;color:var(--sub);margin-bottom:2px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+details{font-size:13px}
+summary{cursor:pointer;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--sub);font-size:12px}
+td.n,th.n{text-align:right}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;line-height:1.5;padding:6px 9px;border-radius:4px;max-width:240px;display:none}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;margin:6px 0 0;padding:0;list-style:none}
+.steps li{background:var(--band);border-top:4px solid var(--mute);padding:9px 9px 10px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.5}
+.steps li b{font-size:14px}
+.steps li span{color:var(--sub)}
+.steps li:nth-child(1){min-height:92px}.steps li:nth-child(2){min-height:112px}
+.steps li:nth-child(3){min-height:132px;border-top-color:var(--s1)}
+.steps li:nth-child(4){min-height:152px;border-top-color:var(--s2)}
+.steps li:nth-child(5){min-height:172px;border-top-color:var(--s3)}
+@media (max-width:620px){.steps{grid-template-columns:1fr}.steps li{min-height:0!important}}
+.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pair a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;line-height:1.5}
+.pair a.on{border-color:var(--ink);background:var(--band)}
+.pair small{font-size:11.5px;color:var(--sub);letter-spacing:.06em}
+.pair b{font-size:16px}
+.pair a[href] b{color:var(--s1);text-decoration:underline;text-underline-offset:3px}
+.pair span{font-size:12.5px;color:var(--sub)}
+@media (max-width:620px){.pair{grid-template-columns:1fr 1fr;gap:6px}.pair a{padding:7px 10px}.pair span{display:none}.pair b{font-size:14px}}
+.ic{width:44px;height:44px;flex:none;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kitchen li .ic{position:absolute;right:8px;top:8px;width:40px;height:40px}
+.tl li{grid-template-columns:54px 1fr 46px}
+.tl .ic{grid-column:3;grid-row:1 / span 3;align-self:start;justify-self:end;margin-top:2px}
+.read li.wi{display:flex;gap:12px;align-items:flex-start}
+.hero{margin:0;border:1px solid var(--line);background:#0c1012}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:12px;color:#9aa5ab;padding:6px 12px}
+.pair.foot2{margin-top:6px}
+.part{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;margin-top:14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.part span{font-family:var(--num);font-size:20px;background:var(--ink);color:var(--paper);width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.kitchen{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:6px 0 2px;padding:0;list-style:none}
+.kitchen li{position:relative;background:var(--band);border-top:4px solid var(--s1);padding:10px 11px 12px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.55}
+.kitchen li:nth-child(3){border-top-color:var(--s3)}.kitchen li:nth-child(4){border-top-color:var(--s2)}
+.kitchen i{font-style:normal;font-size:11.5px;color:var(--sub);letter-spacing:.08em}
+.kitchen b{font-size:17px}
+.kitchen em{font-style:normal;font-weight:500}
+.kitchen span{color:var(--sub);margin-top:4px}
+.kitchen li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:40%;color:var(--mute);font-size:15px}
+@media (max-width:620px){.kitchen{grid-template-columns:1fr;gap:20px}.kitchen li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-21px}}
+.tl{margin:6px 0 0;padding:0 0 0 0;list-style:none;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:54px 1fr;column-gap:14px;position:relative;padding:0 0 16px}
+.tl li::before{content:"";position:absolute;left:60px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:55px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--s1);border:2px solid var(--card)}
+.tl li:nth-child(n+6)::after{background:var(--s3)}
+.tl time{grid-row:1 / span 2;font-family:var(--num);font-size:20px;font-weight:700;line-height:1.2;text-align:right}
+.tl b{grid-column:2;padding-left:18px;font-size:15.5px;line-height:1.35}
+.tl em{font-style:normal;font-weight:500;font-size:12px;color:var(--paper);background:var(--sub);border-radius:3px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.tl b+em{grid-column:2;justify-self:start;margin:3px 0 0 18px}
+.tl span{grid-column:2;padding-left:18px;font-size:13px;color:var(--sub);margin-top:3px}
+.trees{display:flex;flex-direction:column;gap:12px;margin:6px 0 2px}
+.trees .row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start}
+.trees .row b{font-size:13.5px;font-weight:500;line-height:1.4}
+.trees .row b small{display:block;font-family:var(--num);font-size:15px;color:var(--sub);font-weight:500}
+.trees .row div{display:flex;flex-wrap:wrap;gap:3px 2px}
+.trees svg{width:17px;height:22px;fill:var(--tree)}
+@media (max-width:620px){.trees .row{grid-template-columns:1fr;gap:4px}}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.read li{background:var(--band);padding:10px 12px;font-size:13.5px}
+.read b{display:block;font-size:14.5px}
+@media (max-width:620px){.read{grid-template-columns:1fr}}
+.note{font-size:13.5px;color:var(--sub);display:flex;flex-direction:column;gap:8px}
+.note h2{font-size:16px;color:var(--ink)}
+.note ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.foot{font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
+.foot ul{margin:0;padding-left:1.2em}
+.back{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 虫から見た土木：入力欄と結果の枠 */
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 10px;margin:4px 0}
+.calc label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);line-height:1.4}
+.calc input,.calc select{font:inherit;font-size:15px;font-family:var(--num);padding:5px 7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:3px;width:100%}
+.calc label.kari input{border-style:dashed;border-color:var(--s2)}
+@media (max-width:620px){.calc{grid-template-columns:1fr 1fr}}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0;padding:0;list-style:none}
+.out li{background:var(--band);padding:9px 11px;display:flex;flex-direction:column;gap:1px}
+.out b{font-family:var(--num);font-size:24px;line-height:1.15}
+.out span{font-size:12px;color:var(--sub)}
+.out li.key{border-left:4px solid var(--s2)}
+@media (max-width:620px){.out{grid-template-columns:1fr 1fr}}
+.chap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.chap li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--s1);padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.chap li:nth-child(2){border-top-color:var(--s2)}.chap li:nth-child(3){border-top-color:var(--s3)}
+.chap small{font-family:var(--num);font-size:14px;color:var(--sub);letter-spacing:.1em}
+.chap b{font-size:20px}
+.chap p{font-size:13.5px}
+.chap span{font-size:12.5px;color:var(--sub)}
+.chap .wip{align-self:flex-start;font-size:11.5px;background:var(--band);color:var(--sub);padding:1px 8px;border-radius:3px}
+@media (max-width:620px){.chap{grid-template-columns:1fr}}
+.read{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.read b{display:block}
+.pair.three{grid-template-columns:repeat(4,1fr)}
+td.w,th.w{white-space:normal}
+.foot{font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
+.foot h2{font-size:14px;color:var(--ink)}
+.foot ul{margin:0;padding-left:1.2em}
+</style>
+</head>
+<body>
+<main>
+
+<nav class="pair three " aria-label="このシリーズのページ"><a href="../"><small>入口</small><b>虫から見た土木</b><span>3話の目次と、素材の棚</span></a><a class="on" aria-current="page"><small>壱　このページ</small><b>虫の手</b><span>川では石を縛り、水路では発電を止める</span></a><a><small>弐</small><b>虫の目</b><span>複眼には、ダムはどう映るか（準備中）</span></a><a><small>参</small><b>虫の弔い</b><span>虫の地名と、虫塚（準備中）</span></a></nav>
+
+<header class="head">
+  <span class="kicker">研究ノート　虫から見た土木（壱　虫の手）</span>
+  <h1>同じ虫が、川では石を縛り、水路では発電を1割止める</h1>
+  <p>シマトビケラの仲間の幼虫は、川底の石に巣を貼りつけ、上流側に絹の網を張って、流れてくる餌を待つ。その糸が石と石をつなぐので、川底は動きにくくなる。同じことを水力発電所の導水路でやると、壁がざらついて水が流れにくくなる。虫は同じ仕事をしているだけで、守り手になるか邪魔者になるかは、場所が決めている。</p>
+  <ul class="sum">
+    <li><b>2割〜2倍超</b><span>網があるとき、石が動き出すのに要る力の増え方。野外に近い水路の平均で2割、実験室の水路では2倍を超えた例がある</span></li>
+    <li><b>約10%</b><span>導水路に幼虫が付いた水力発電所の、出力の落ち方（電力中央研究所の聞き取り）</span></li>
+    <li><b>約0.5円</b><span>仮の導水路で、幼虫1匹が1年に止める電気の値段。虫の密度は仮に置いた値</span></li>
+  </ul>
+</header>
+
+<section class="fig">
+  <span class="no">ことば</span>
+  <h2>読む前に、3つだけ</h2>
+  <ul class="read">
+    <li><b>造網性のトビケラ</b>幼虫が水中で糸を出し、網を張る仲間。シマトビケラ科やヒゲナガカワトビケラ科がこれにあたる。成虫は蛾に似た姿で、川岸の灯りに集まる。</li>
+    <li><b>石が動き出す力（限界掃流力）</b>流れが川底を引きずる力が、ある大きさを超えると石が動き出す。その境目の力。石の大きさで割って目盛りをそろえたものを、無次元限界掃流力という。</li>
+    <li><b>粗度係数</b>水路の壁のざらつきを表す数。大きいほど、同じ水深・同じ勾配でも水が遅くなる。きれいなコンクリートで0.013〜0.015くらい。</li>
+  </ul>
+</section>
+
+<h2 class="part"><span>1</span>川で：床固めをする虫</h2>
+
+<section class="fig">
+  <span class="no">図1</span>
+  <h2>網が2割効くと、石が動き出す流量は約36%大きくなる</h2>
+  <p class="lead">石の大きさと川の勾配を決めて、石が動き出す水深と、そのときの幅1mあたりの流量を出した。網の効き方は、資料にある2つの値で比べる。数字は書き換えられる。</p>
+  <div class="calc">
+    <label>石の大きさ（cm）<input id="rD" type="number" value="5" min="0.5" max="50" step="0.5"></label>
+    <label>川の勾配（1／○）<input id="rS" type="number" value="100" min="10" max="2000" step="10"></label>
+    <label>無次元限界掃流力<input id="rT" type="number" value="0.05" min="0.02" max="0.1" step="0.005"></label>
+    <label>川底の粗度係数<input id="rN" type="number" value="0.035" min="0.02" max="0.06" step="0.001"></label>
+  </div>
+  <div class="plot" id="f1"></div>
+  <p class="cap" id="c1"></p>
+  <p class="cap">動き出す水深は網の効き方に比例し、流量はその5/3乗で増える。だから2割の効きが流量では約36%、2倍の効きは約3.2倍になる。この比は、石の大きさや勾配を変えても変わらない。動き出す流量が大きくなるということは、石が動く出水の回数が減るということ。</p>
+  <details><summary>計算のしかた</summary>
+    <p>動き出す水深 h ＝ 網の効き × 無次元限界掃流力 × 1.65 × 石の大きさ ÷ 勾配（1.65 は石と水の重さの差。石の比重を2.65とした）。幅1mあたりの流量 q ＝ h<sup>5/3</sup> × 勾配<sup>1/2</sup> ÷ 粗度係数（マニング式、川幅が水深よりずっと広い場合）。</p>
+  </details>
+</section>
+
+<h2 class="part"><span>2</span>導水路で：水を止める虫</h2>
+
+<section class="fig">
+  <span class="no">図2</span>
+  <h2>仮の導水路1本で、年に約110万kWh。幼虫1匹あたりにすると約0.5円</h2>
+  <p class="lead">作りものの導水路を1本置いて、出力が1割落ちたときに失う電気を出した。それを付いている幼虫の数で割る。点線の枠は、資料がなく仮に置いた値。</p>
+  <div class="calc">
+    <label>水路の幅（m）<input id="cB" type="number" value="3" min="0.5" max="10" step="0.1"></label>
+    <label>水深（m）<input id="cH" type="number" value="2" min="0.2" max="8" step="0.1"></label>
+    <label>延長（km）<input id="cL" type="number" value="3" min="0.1" max="30" step="0.1"></label>
+    <label>勾配（1／○）<input id="cS" type="number" value="1500" min="200" max="5000" step="50"></label>
+    <label>きれいな壁の粗度係数<input id="cN" type="number" value="0.014" min="0.01" max="0.03" step="0.001"></label>
+    <label>落差（m）<input id="cHd" type="number" value="50" min="2" max="800" step="1"></label>
+    <label>水車と発電機の効率<input id="cE" type="number" value="0.85" min="0.5" max="0.95" step="0.01"></label>
+    <label>出力の落ち方（%）<input id="cR" type="number" value="10" min="0" max="40" step="1"></label>
+    <label class="kari">落ちている月数<input id="cM" type="number" value="6" min="1" max="12" step="1"></label>
+    <label class="kari">その間の稼働の割合（%）<input id="cU" type="number" value="60" min="5" max="100" step="5"></label>
+    <label class="kari">電気の値段（円/kWh）<input id="cP" type="number" value="10" min="1" max="50" step="1"></label>
+    <label class="kari">幼虫の密度（匹/m²）<input id="cDn" type="number" value="1000" min="10" max="100000" step="10"></label>
+  </div>
+  <ul class="out" id="o2"></ul>
+  <div class="plot" id="f2"></div>
+  <p class="cap">図は、幼虫の密度を変えたときの1匹あたりの値段。密度が分からないので、10匹から10万匹まで桁ごとに並べた。同じ損失を多い虫で割れば、1匹は安くなる。現地で数えた密度が手に入れば、どの点が本当かが決まる。</p>
+  <details><summary>計算のしかた</summary>
+    <p>流量 ＝ 断面積 × 径深<sup>2/3</sup> × 勾配<sup>1/2</sup> ÷ 粗度係数（マニング式、四角い断面の開水路）。出力 ＝ 9.8 × 流量 × 落差 × 効率。失う電気 ＝ 出力 × 稼働の割合 × 出力の落ち方 × 月数 × 730時間。幼虫の数 ＝ 水にふれる壁と底の面積（（幅＋水深×2）× 延長）× 密度。出力の落ち方を粗度に直すときは、水深と勾配は同じまま流量だけが同じ割合で減ったとみなした。</p>
+  </details>
+</section>
+
+<h2 class="part"><span>3</span>並べる</h2>
+
+<section class="fig">
+  <span class="no">表</span>
+  <h2>虫は同じ仕事をしている。呼び名を変えているのは人間のほう</h2>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="w">川の石の上</th><th class="w">導水路の壁</th></tr></thead>
+    <tbody>
+      <tr><td>虫がしていること</td><td class="w">巣を貼りつけ、網を張って餌を待つ</td><td class="w">同じ</td></tr>
+      <tr><td>虫にとっての良さ</td><td class="w">流れが餌を運んでくる瀬</td><td class="w">流量が安定し、壁はコンクリートで動かない。巣が層になるまで育つ</td></tr>
+      <tr><td>起きること</td><td class="w">糸が石をつなぎ、川底が動きにくくなる</td><td class="w">壁がざらつき、流れが遅くなる</td></tr>
+      <tr><td>数字</td><td class="w">動き出す力が2割〜2倍超</td><td class="w">出力が約10%落ちる</td></tr>
+      <tr><td>人間の対応</td><td class="w">ほぼ数えていない</td><td class="w">年に1回ほど、人の手で掻き落とす</td></tr>
+      <tr><td>人間の呼び名</td><td class="w">（とくになし）</td><td class="w">発電害虫</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">ダムの下流では、ダム湖から流れ出るプランクトンが餌になり、造網性のトビケラが増えるという報告がある。人間が作った施設が虫を増やし、増えた虫が別の施設の水を止めている、という輪になっている場所もあるかもしれない。</p>
+</section>
+
+<section class="fig">
+  <span class="no">割り引いて見る点</span>
+  <h2>この数字の弱いところ</h2>
+  <ul class="read">
+    <li><b>幼虫の密度は、仮に置いた値</b>1m²あたり1,000匹は資料の値ではない。約0.5円という数字は、この1つでいくらでも動く。</li>
+    <li><b>出力1割減は、被害が出ている発電所の話</b>聞き取りの相手が、被害のある発電所だった。すべての導水路で1割落ちるわけではない。</li>
+    <li><b>川の2割と2倍は、北アメリカの2種の実験</b>日本の川の種で同じだけ効くかは分からない。網は大きな出水で壊れるので、効くのは小さめの出水にかぎられる。</li>
+    <li><b>川の計算は、同じ大きさの石がそろった川底を仮定している</b>本物の川底は大小の石がまざり、大きい石が小さい石をかばう。</li>
+    <li><b>月数・稼働の割合・電気の値段も仮の値</b>出力が落ちるのは春から秋の初めにかけて、という報告に合わせて6か月と置いた。</li>
+  </ul>
+</section>
+
+<section class="fig">
+  <span class="no">答え合わせ</span>
+  <h2>現地で数え直せること</h2>
+  <ul class="read">
+    <li><b>壁の巣を、25cm角の枠で数える</b>断水して水路に入れる日に、底・左の壁・右の壁で1枠ずつ。16倍すれば1m²あたりになる。図2の点線の枠に入れる数字が、これで決まる。</li>
+    <li><b>掃除の前と後で、同じ水位のときの出力を比べる</b>出力の落ち方が、その水路の値になる。</li>
+    <li><b>川では、瀬の石を持ち上げて、糸で隣の石がついてくるかを見る</b>数字にはならないが、網が石をつないでいることは手で分かる。</li>
+  </ul>
+</section>
+
+<nav class="pair three foot2" aria-label="このシリーズのページ"><a href="../"><small>入口</small><b>虫から見た土木</b><span>3話の目次と、素材の棚</span></a><a class="on" aria-current="page"><small>壱　このページ</small><b>虫の手</b><span>川では石を縛り、水路では発電を止める</span></a><a><small>弐</small><b>虫の目</b><span>複眼には、ダムはどう映るか（準備中）</span></a><a><small>参</small><b>虫の弔い</b><span>虫の地名と、虫塚（準備中）</span></a></nav>
+
+<footer class="foot">
+  <h2>出典</h2>
+  <ul>
+    <li>電力中央研究所報告 V04031「水力発電所におけるトビケラ類付着被害の実状と対策事例」（2005年。出力の低下10%前後、年1回程度の掻き落とし）</li>
+    <li>電力中央研究所報告 V08006「水力発電所におけるシマトビケラ類付着対策の好適な実施時期」（2009年）</li>
+    <li>水生昆虫談話会 2005年5月例会要旨（出力が落ちる時期）</li>
+    <li>Albertson ほか (2014) JGR Earth Surface（実験水路で2倍を超える例、網の強さを入れた式）</li>
+    <li>Albertson ほか (2019) PLoS ONE 14(1): e0209087（野外に近い水路で平均20%）</li>
+    <li>京都大学防災研究所年報 第57号B「宇治川における過去半世紀の水文水質特性とトビケラ現存量の変遷」（導水路で巣が層になること）</li>
+    <li>応用生態工学 11巻2号（2008年。ダム下流での造網性トビケラの密度）</li>
+  </ul>
+  <p>無次元限界掃流力0.05と粗度係数は、よく使われる目安の値で、原本との突き合わせはしていない。導水路は作りもので、実在の発電所ではない。</p>
+  <p>Unnameable Lab　2026年12月　<a href="../../">トップへ</a></p>
+</footer>
+
+<div id="tip"></div>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg";
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)?x:NaN;}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function fmt(x,d){return x.toLocaleString("ja-JP",{maximumFractionDigits:d,minimumFractionDigits:d});}
+function yen(x){if(x>=1e8)return fmt(x/1e8,1)+"億円";if(x>=1e4)return fmt(x/1e4,0)+"万円";return fmt(x,0)+"円";}
+function man(x,u){if(x>=1e8)return fmt(x/1e8,1)+"億"+u;if(x>=1e4)return fmt(x/1e4,x<1e5?1:0)+"万"+u;return fmt(x,0)+u;}
+function sen(x){if(x>=100)return fmt(x,0)+"円";if(x>=10)return fmt(x,1)+"円";if(x>=0.1)return fmt(x,2)+"円";return fmt(x,3)+"円";}
+
+/* 図1：川 */
+function river(){
+  var D=v("rD")/100,S=1/v("rS"),T=v("rT"),n=v("rN"),box=document.getElementById("f1");
+  box.innerHTML="";
+  if(!(D>0&&S>0&&T>0&&n>0)){document.getElementById("c1").textContent="数字を入れると計算します。";return;}
+  var K=[["網なし",1,css("--mute")],["網あり（野外に近い水路の平均、1.2倍）",1.2,css("--s1")],["網あり（実験室の水路の例、2倍）",2,css("--s2")]];
+  var R=K.map(function(k){var h=k[1]*T*1.65*D/S;return {t:k[0],h:h,q:Math.pow(h,5/3)*Math.sqrt(S)/n,c:k[2]};});
+  var W=box.clientWidth||700,rowH=46,H=R.length*rowH+8,mx=R[2].q*1.02,bw=W-150;
+  var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"石が動き出す流量の比較"});
+  R.forEach(function(r,i){
+    var y=i*rowH+4,w=Math.max(2,r.q/mx*bw);
+    s.appendChild(el("text",{x:0,y:y+13},r.t));
+    s.appendChild(el("rect",{x:0,y:y+19,width:w,height:16,rx:2,fill:r.c,"data-tip":r.t+"：水深 "+fmt(r.h,2)+"m で動き出す"}));
+    s.appendChild(el("text",{x:w+6,y:y+32,"class":"num"},fmt(r.q,2)+" m³/s"));
+    s.appendChild(el("text",{x:w+6+ (fmt(r.q,2).length+5)*7.4,y:y+32,"class":"sub"},"水深 "+fmt(r.h,2)+"m"));
+  });
+  box.appendChild(s);
+  document.getElementById("c1").textContent="いまの条件では、網のない川底は水深 "+fmt(R[0].h,2)+"m（幅1mあたり "+fmt(R[0].q,2)+" m³/s）で動き出す。網が2割効くと "+fmt(R[1].h,2)+"m・"+fmt(R[1].q,2)+" m³/s、2倍効くと "+fmt(R[2].h,2)+"m・"+fmt(R[2].q,2)+" m³/s まで持つ。";
+}
+
+/* 図2：導水路 */
+function canal(){
+  var B=v("cB"),h=v("cH"),L=v("cL")*1000,S=1/v("cS"),n=v("cN"),Hd=v("cHd"),E=v("cE"),r=v("cR")/100,M=v("cM"),U=v("cU")/100,P=v("cP"),Dn=v("cDn");
+  var o=document.getElementById("o2"),box=document.getElementById("f2");o.innerHTML="";box.innerHTML="";
+  if(!(B>0&&h>0&&L>0&&S>0&&n>0&&Hd>0&&E>0&&r>=0&&M>0&&U>0&&P>0&&Dn>0)){o.innerHTML="<li><span>数字を入れると計算します。</span></li>";return;}
+  var A=B*h,Pw=B+2*h,Rh=A/Pw,Q=A*Math.pow(Rh,2/3)*Math.sqrt(S)/n,kW=9.8*Q*Hd*E;
+  var loss=kW*U*r*M*730,money=loss*P,area=Pw*L,bugs=area*Dn,per=money/bugs,n2=r<1?n/(1-r):NaN;
+  var items=[["流量",fmt(Q,1)+" m³/s"],["出力",fmt(kW,0)+" kW"],["落ち方を粗度に直すと",fmt(n,3)+" → "+fmt(n2,4)],
+    ["1年に失う電気",man(loss,"kWh")],["値段にすると",yen(money)],["水にふれる面",man(area,"m²")],
+    ["幼虫の数",man(bugs,"匹")],["1匹あたり",sen(per),1]];
+  items.forEach(function(it){var li=document.createElement("li");if(it[2])li.className="key";li.innerHTML="<b>"+it[1]+"</b><span>"+it[0]+"</span>";o.appendChild(li);});
+  /* 密度ごとの1匹あたり（対数の点図） */
+  var W=box.clientWidth||700,Hh=120,x0=20,x1=W-20,lo=1,hi=5;
+  function X(d){return x0+(Math.log10(d)-lo)/(hi-lo)*(x1-x0);}
+  var s=el("svg",{viewBox:"0 0 "+W+" "+Hh,role:"img","aria-label":"幼虫の密度と1匹あたりの値段"});
+  s.appendChild(el("line",{x1:x0,x2:x1,y1:70,y2:70,"class":"grid"}));
+  [10,100,1000,10000,100000].forEach(function(d){
+    var x=X(d),p=money/(area*d);
+    s.appendChild(el("line",{x1:x,x2:x,y1:64,y2:76,"class":"grid"}));
+    s.appendChild(el("text",{x:x,y:94,"text-anchor":d===10?"start":d===100000?"end":"middle","class":"sub"},d.toLocaleString("ja-JP")+"匹/m²"));
+    s.appendChild(el("circle",{cx:x,cy:70,r:6,fill:css("--card"),stroke:css("--s2"),"stroke-width":2.5,"data-tip":"1m²に"+d.toLocaleString("ja-JP")+"匹なら、1匹あたり"+sen(p)}));
+    s.appendChild(el("text",{x:x,y:52,"text-anchor":d===10?"start":d===100000?"end":"middle","class":"num"},sen(p)));
+  });
+  if(Dn>=10&&Dn<=100000){var xd=X(Dn);
+    s.appendChild(el("circle",{cx:xd,cy:70,r:7,fill:css("--s2"),"data-tip":"いまの入力："+Dn.toLocaleString("ja-JP")+"匹/m²で、1匹あたり"+sen(per)}));
+    s.appendChild(el("text",{x:xd,y:24,"text-anchor":xd<60?"start":xd>W-60?"end":"middle"},"いまの入力"));
+    s.appendChild(el("line",{x1:xd,x2:xd,y1:28,y2:36,"class":"guide"}));}
+  s.appendChild(el("text",{x:x0,y:114,"class":"sub"},"白抜きは、密度をその値に置いたときの目安"));
+  box.appendChild(s);
+}
+function all(){river();canal();}
+all();
+Array.prototype.forEach.call(document.querySelectorAll(".calc input"),function(i){i.addEventListener("input",all);});
+var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(all,120);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+var tip=document.getElementById("tip");
+function show(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.display="none";return;}
+  tip.textContent=t.getAttribute("data-tip");tip.style.display="block";
+  var x=Math.min(window.innerWidth-tip.offsetWidth-8,e.clientX+12),y=e.clientY-tip.offsetHeight-10;if(y<4)y=e.clientY+16;
+  tip.style.left=Math.max(4,x)+"px";tip.style.top=y+"px";}
+document.addEventListener("pointermove",show);document.addEventListener("pointerdown",show);
+document.addEventListener("scroll",function(){tip.style.display="none";},{passive:true});
+})();
+</script>
+
+</main>
+</body>
+</html>
