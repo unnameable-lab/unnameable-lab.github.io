@@ -37,7 +37,7 @@ window.ITEMS = [
       { no: "肆", date: "2026-12-24", title: "にせの水面", thumb: "img/mushi-nise-art.jpg",
         text: "大規模太陽光は、水辺に寄ってはいない。それでも半分以上が、水面から300m以内にある",
         url: "https://unnameable-lab.github.io/mushi/nise/" },
-      { no: "伍", date: "2026-12-24", title: "虫の背丈", thumb: "",
+      { no: "伍", date: "2026-12-24", title: "虫の背丈", thumb: "img/mushi-nagare-art.jpg",
         text: "導水路の壁に、虫が隠れられる遅い流れはない。それでも巣は、流れを1割変えた",
         url: "https://unnameable-lab.github.io/mushi/nagare/" },
       { no: "陸", date: "2026-12-24", title: "虫の時間", thumb: "img/mushi-jikan-art.jpg",
