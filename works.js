@@ -34,7 +34,7 @@ window.ITEMS = [
       { no: "参", date: "2026-12-24", title: "虫の弔い", thumb: "img/mushi-tomurai-art.jpg",
         text: "水の字を持つ町は2万4千。虫の字を持つ町は112しかない",
         url: "https://unnameable-lab.github.io/mushi/tomurai/" },
-      { no: "肆", date: "2026-12-24", title: "にせの水面", thumb: "",
+      { no: "肆", date: "2026-12-24", title: "にせの水面", thumb: "img/mushi-nise-art.jpg",
         text: "大規模太陽光は、水辺に寄ってはいない。それでも半分以上が、水面から300m以内にある",
         url: "https://unnameable-lab.github.io/mushi/nise/" }
     ]
