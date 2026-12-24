@@ -20,7 +20,7 @@
 window.ITEMS = [
   {
     date: "2026-12-24", kind: "study",
-    title: "虫から見た土木", sub: "手・目・弔いの3話と、答え合わせ",
+    title: "虫から見た土木", sub: "手・目・弔いの3話と、その続き",
     text: "川とダムと導水路を、そこに住む虫の側から見直す。壱は、川底に網を張るトビケラの手。弐は、ダムを粒に落とす複眼の目。参は、虫の字の町と虫塚の地図。",
     url: "https://unnameable-lab.github.io/mushi/", repo: "", thumb: "img/mushi-art.jpg",
     tags: ["虫", "川", "水力", "地図"], note: "導水路の試算は、虫の密度に川底の値を借りた目安",
@@ -36,7 +36,13 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/mushi/tomurai/" },
       { no: "肆", date: "2026-12-24", title: "にせの水面", thumb: "img/mushi-nise-art.jpg",
         text: "大規模太陽光は、水辺に寄ってはいない。それでも半分以上が、水面から300m以内にある",
-        url: "https://unnameable-lab.github.io/mushi/nise/" }
+        url: "https://unnameable-lab.github.io/mushi/nise/" },
+      { no: "伍", date: "2026-12-24", title: "虫の背丈", thumb: "",
+        text: "導水路の壁に、虫が隠れられる遅い流れはない。それでも巣は、流れを1割変えた",
+        url: "https://unnameable-lab.github.io/mushi/nagare/" },
+      { no: "陸", date: "2026-12-24", title: "虫の時間", thumb: "",
+        text: "ヒトが1秒60コマで見ている放流を、ハエは240コマで見ている",
+        url: "https://unnameable-lab.github.io/mushi/jikan/" }
     ]
   },
   {
