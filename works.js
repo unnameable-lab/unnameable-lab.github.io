@@ -40,7 +40,7 @@ window.ITEMS = [
       { no: "伍", date: "2026-12-24", title: "虫の背丈", thumb: "",
         text: "導水路の壁に、虫が隠れられる遅い流れはない。それでも巣は、流れを1割変えた",
         url: "https://unnameable-lab.github.io/mushi/nagare/" },
-      { no: "陸", date: "2026-12-24", title: "虫の時間", thumb: "",
+      { no: "陸", date: "2026-12-24", title: "虫の時間", thumb: "img/mushi-jikan-art.jpg",
         text: "ヒトが1秒60コマで見ている放流を、ハエは240コマで見ている",
         url: "https://unnameable-lab.github.io/mushi/jikan/" }
     ]
