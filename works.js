@@ -22,7 +22,7 @@ window.ITEMS = [
     date: "2026-12-25", kind: "study",
     title: "Sensilla", sub: "借りた感覚器",
     text: "昆虫の感覚器を借りて、土木の対象を目ではなく手で受ける五つの実験。壁の打音、骨組みの応力、見えない橋脚まわりの流れ、堤体の漏水、水の違いを、スマホの振動で探します。",
-    url: "https://unnameable-lab.github.io/sensilla/", repo: "", thumb: "",
+    url: "https://unnameable-lab.github.io/sensilla/", repo: "", thumb: "img/sensilla-art.jpg",
     tags: ["虫", "振動", "感覚"], note: "振動はAndroidのブラウザ向け。ほかの端末では画面の点で代用します。"
   },
   {
