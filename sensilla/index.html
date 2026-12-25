@@ -80,7 +80,7 @@ nav button[aria-pressed="true"]{background:var(--vein-dim);border-color:var(--ve
 #ctrl button{background:transparent;border:1px solid var(--vein);border-radius:4px;padding:7px 12px;font-size:13px;cursor:pointer;color:var(--dot)}
 #ctrl button[aria-pressed="true"]{background:var(--spot);border-color:var(--spot);color:#1a1606}
 #ctrl button.answer{border-color:var(--snout);color:var(--snout)}
-#foot{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:11px;color:var(--ink-dim)}
+#foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:10px;font-size:11px;color:var(--ink-dim)}
 #foot button{background:transparent;border:none;padding:0;text-decoration:underline;font-size:11px;color:var(--ink-dim);cursor:pointer}
 </style>
 <section id="panel">
@@ -88,7 +88,7 @@ nav button[aria-pressed="true"]{background:var(--vein-dim);border-color:var(--ve
   <p id="desc">壁を指で叩くと、手に返ってきます。</p>
   <p id="result" role="status"></p>
   <div id="ctrl"></div>
-  <div id="foot"><span id="hstat">振動を確かめています</span><button id="echoBtn" type="button">合図を画面にも出す</button></div>
+  <div id="foot"><span id="hstat">振動を確かめています</span><button id="testBtn" type="button">震えを試す</button><button id="echoBtn" type="button">合図を画面にも出す</button></div>
 </section>
 
 </div>
@@ -121,6 +121,8 @@ const H={
 setInterval(()=>H.tick(),12);
 function setEcho(on){ H.echo=on; $('echoBtn').textContent=on?'合図を画面から消す':'合図を画面にも出す'; }
 $('echoBtn').addEventListener('click',()=>setEcho(!H.echo));
+$('testBtn').addEventListener('click',()=>{ let r=false; try{ r=H.ok&&navigator.vibrate([500,200,500]); }catch(e){} H.next=performance.now()+1400;
+  $('result').textContent=!H.ok?'この端末のブラウザは震えを出せません':r?'いま長く2回震わせました。何も来なければ、端末かアプリの側で止められています':'震えを出そうとしましたが、ブラウザに断られました'; });
 if(H.ok){ $('hstat').textContent='振動で返します（Android向け）'; }
 else { $('hstat').textContent='この端末は振動を出せないので、右上の点で代用します'; setEcho(true); }
 
