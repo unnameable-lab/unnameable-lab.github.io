@@ -68,7 +68,7 @@ const W={
 let me=null,qs=[],i=0,pt=0,hint=0,log=[],best={}; try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){best={}}
 const flowers=n=>`<span class="fl" aria-label="花 ${n}">${'✿'.repeat(n)}<i>${'✿'.repeat(3-n)}</i></span>`;
 /* 表情：kao/<相手>-<ki喜|do怒|ai哀|raku楽|haji恥>.webp。KAO にいない相手は元の1枚のまま */
-const KAO=new Set(['yoru','hiru','tsuki','lab','machi','majo','kagi','umi','uso']), kao=(k,f)=>`kao/${k}-${f}.webp`;
+const KAO=new Set(['yoru','hiru','tsuki','lab','machi','majo','kagi','umi','uso','ban']), kao=(k,f)=>`kao/${k}-${f}.webp`;
 let run=0;
 const NINE=Object.keys(W).filter(k=>k!=='ban'), won=()=>NINE.filter(k=>(best[k]||0)>=9).length, open10=()=>won()===NINE.length||location.hash==='#juunin';
 function door(){const b=root.querySelector('[data-k=ban]'),n=won(),o=open10(); b.disabled=!o; b.classList.toggle('lock',!o);
@@ -106,7 +106,7 @@ function build(w){
     out.push({a,l:`<em>${esc(a.n)}</em>は、何県？`,o:shuf(v).map(x=>({t:x,g:x===a.p})),f:`${esc(a.n)}は<em>${a.p}</em>。`,h:`泉温は<em>${deg(a)}</em>、${a.k==='―'?'成因は'+gname(a):'泉質は'+esc(a.k)}。`});}
   else if(w.mode==='fake'){
     const FK=['含電子-ナトリウム-塩化物泉','酸性・含窒素-カルシウム-硫酸塩泉','単純演算温泉','含銀-ナトリウム・カルシウム-炭酸水素塩泉','並列-ナトリウム-塩化物・硫酸塩泉','アルカリ性単純電解泉'];
-    const R=shuf(D.filter(d=>d.g!=='x'&&d.k!=='―'&&!/ほか|と|、|泉・/.test(d.k)&&d.k.length>=7)).filter((d,n,a)=>a.findIndex(e=>e.k===d.k)===n), F=shuf(FK);
+    const R=shuf(D.filter(d=>d.g!=='x'&&d.k!=='―'&&!/ほか|と|、|泉・|該当/.test(d.k)&&d.k.length>=7)).filter((d,n,a)=>a.findIndex(e=>e.k===d.k)===n), F=shuf(FK);
     for(let n=0;n<N-1;n++){const [b,c]=R.splice(0,2); out.push({a:{n:'泉質'+(n+1)},l:'この中に、ない泉質がひとつ。',o:shuf([{t:F[n],g:true},{t:b.k,g:false},{t:c.k,g:false}]),f:`<em>${esc(F[n])}</em>は、ありません。`,s:`${esc(b.k)}は${esc(b.n)}（${b.p}）、${esc(c.k)}は${esc(c.n)}（${c.p}）の、本物の泉質。`});}
     const x=D.find(d=>d.g==='x'), T=d=>`${d.n}（${d.p}）${deg(d)}・毎分${d.q.toLocaleString()}L`, [b,c]=shuf(D.filter(d=>d.g!=='x'&&d.q&&d.t!=null&&!EASY.includes(d.id)&&d.nw));
     out.push({a:x,l:'実在しない湯は、どれでしょう。',o:shuf([x,b,c]).map(d=>({t:T(d),g:d===x})),f:`<em>${esc(x.n)}</em>は、ありません。`,s:'作りものです。くわしい種明かしは、このページのいちばん下に。'});}
