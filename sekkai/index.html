@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山から窯までは線で追える。窯を出た石灰の7割は船に乗り、そこで行き先が消える ── 石灰の経路</title>
+<meta name="description" content="地盤改良を「石灰石の移動」として見て、その経路を地図に置いた。石灰石の山16か所とセメント工場28か所。山と窯はベルトコンベアでつながるが、窯を出た先は港の貯蔵所326か所までしか追えない。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="山から窯までは線で追える。窯を出た石灰の7割は船に乗り、そこで行き先が消える">
+<meta property="og:description" content="地盤改良を石灰石の移動として見た地図。石灰石の山とセメント工場、そのあいだの線。">
+<meta property="og:url" content="https://unnameable-lab.github.io/sekkai/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/sekkai-art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{color-scheme:dark}
+.hero{margin:14px 0 0;border:1px solid var(--line);background:#0c1012;max-width:1100px}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:12px;color:#9aa5ab;padding:6px 12px}
+.three{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.7}
+.three li{margin-bottom:8px}
+.flow{display:flex;flex-direction:column;gap:12px}
+.flow .r b{font-size:14px}
+.flow .r span.v{float:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
+.seg{display:flex;height:16px;border-radius:4px;overflow:hidden;margin-top:5px;background:var(--line)}
+.seg i{display:block;height:100%}
+.lg{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.6}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+.lg i:first-child{margin-left:0}
+.ml{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ml li{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.55;cursor:pointer}
+.ml b{font-size:14.5px}
+.ml small{display:block;color:var(--mute)}
+.ml em{font-style:normal;font-size:11.5px;border-radius:3px;padding:1px 6px;margin-left:6px;background:#e9c46a;color:#1b2126;white-space:nowrap}
+.q3{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.7}
+.q3 li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="../">← Unnameable Lab</a>
+<h1 style="word-break:keep-all">山から窯までは<wbr>線で追える。<wbr>窯を出た石灰の7割は<wbr>船に乗り、<wbr>そこで行き先が消える</h1>
+<p class="sub">地盤改良の多くは、セメントや石灰を土に混ぜる仕事です。材料のもとは石灰石。そこで地盤改良を「石灰石の移動」として見て、山から地面の下までの経路を地図に置いてみました。山と窯（セメント工場）は、ベルトコンベアや専用の道でつながっていて、1本ずつ線が引けます。窯を出たあとは船で全国の港の貯蔵所へ運ばれ、そこから先は、どの山の石がどの土地の下に入ったのかを追える資料が見つかっていません。ここまでが、いま引けた線です。</p>
+<figure class="hero"><img src="../img/sekkai-art.jpg" alt="夜の海辺。左奥に階段状に削られた白い石灰岩の山があり、山肌にはサンゴや貝の化石が透けて見える。山から金色の細い線が流れ出て、ふもとの窯と港を通り、小さな船に乗って海を渡り、右手前の埋立地の断面に並ぶ白い柱へ吸いこまれていく手描きの絵" width="1200" height="630"><figcaption>海で生まれた石が山になり、窯と船を通って、また海辺の地面の下へ戻る。</figcaption></figure>
+</header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="kyushu">九州</button><button data-j="tohoku">東北</button></div>
+<div class="tip"></div>
+<div class="key"><i style="background:#e9c46a;border-radius:50%"></i>石灰石の山<br><i style="background:#4fc3e8;border-radius:50%"></i>窯（セメント工場）。大きさは焼く能力<br><i style="background:#6b757c;border-radius:50%"></i>やめた窯・焼いていない工場<br><i style="background:#e9c46a;height:2px;border-radius:0;vertical-align:4px"></i>山と窯のつながり</div>
+</div>
+<aside>
+<div><h2>わかったこと</h2>
+<ol class="three">
+<li><b>山と窯は、短い線で結ばれている。</b>石灰石は重くて安いので、窯は山のふもとか、山から線を引ける港に建ちました。全国の地図では線が見えないほど近く、寄るとベルトコンベアや専用の道が出てきます。</li>
+<li><b>窯の能力の少なくとも7割は海ぎわにある。</b>焼く能力（年4,707万t）のうち、海に面した工場が3,381万t。工場を出るセメントの73%は船に乗ります。</li>
+<li><b>行き先は、港の貯蔵所326か所で途切れる。</b>そこからはトラックで現場へ。土に混ぜる固化材は年707万tありますが、どの港からどの土地へ入ったかは、公開の数字では追えませんでした。</li>
+</ol></div>
+<div><h2>量で見る（年あたり）</h2>
+<div class="flow" id="flow"></div>
+<p class="note" style="margin-top:10px">固化材は、土に混ぜて固めるためのセメント系の材料です。集計が始まった1991年度から増え、2018年度に845万tで最大になりました。同じあいだにセメントの国内需要は、1990年度の8,629万tから4割ほどに減っています。建物や橋になる分が減るなかで、地面の下に入る分は残った、という形です。</p>
+<p class="note" style="margin-top:8px">固化材707万tを石灰石に直すと、およそ800万t。採った石灰石の6%ほどにあたります（セメント1tに石灰石1.1tとして置いた目安。固化材にはスラグや石こうも入るので、実際はこれより少ない）。</p></div>
+<div><h2>表示するもの</h2>
+<label class="chk"><input type="checkbox" id="sM" checked> 石灰石の山（<span id="nM"></span>）</label>
+<label class="chk"><input type="checkbox" id="sP" checked> 窯（セメント工場、<span id="nP"></span>）</label>
+<label class="chk"><input type="checkbox" id="sC"> 海ぎわの窯だけにする</label>
+<p class="shown note" id="shown"></p></div>
+<div><h2>山から窯へ（押すと地図が寄ります）</h2>
+<ul class="ml" id="ml"></ul>
+<p class="note" style="margin-top:8px">山の位置は、山頂や採掘場のおおよその場所です。山と窯のつながり、運び方、距離は、広く知られている話を置いたもので、各社の資料とは1つずつ突き合わせていません。山はここにある16か所だけではなく、全国に約210あります。</p></div>
+<div><h2>まだ追えていない区間</h2>
+<ol class="q3">
+<li><b>船の道。</b>どの窯からどの港へ運ばれているか。港ごとの移出・移入の統計（港湾統計）を拾えば、線にできる見込みがあります。</li>
+<li><b>港から現場まで。</b>貯蔵所326か所の位置の一覧と、固化材の県別の量。</li>
+<li><b>地面の下の台帳。</b>深層混合などで、どの土地に、累計でどれだけ入ったか。工法ごとの研究会の実績がたよりです。</li>
+<li><b>製鉄所まわりの迂回路。</b>石灰石の17%は製鉄に使われ、その副産物のスラグが高炉セメントや固化材に入ります。この回り道はまだ描いていません。</li>
+<li><b>生石灰・消石灰。</b>セメントを通らずに土へ入る石灰の量。</li>
+</ol></div>
+<div><h2>割り引いて見る点</h2>
+<p class="note">窯の点は、工場の所在地の町の代表点で、工場そのものの位置ではありません。同じ町にある2つの工場は点が重なります（苅田）。焼く能力はクリンカ（焼いた中間製品）の年間能力で、2025年のセメントハンドブックをもとにした国の資料の図から読んだ値です。山口工場（宇部・伊佐）と九州工場（苅田の2地区）は合計しか出ていないので、同じ数字を両方に付けています。青海工場は、2023年の資料に「2025年3月廃止予定」とあったもので、その後を確かめていません。石灰石の使い道の割合は2022年度、セメントと固化材は2024年度、船の割合と貯蔵所の数は2025年度で、年がそろっていません。</p></div>
+<p class="src">出典：セメント工場の所在地：国土交通省「第2回 道路における建設資材調達に関するあり方委員会」資料4（セメント協会、2019年11月）。焼く能力と工場の現況：国土交通省の公開資料（セメント協会、セメントハンドブック2025をもとに作図）、環境省 中央環境審議会 大気排出基準等専門委員会の資料（セメント協会、2023年11月）。船の割合・貯蔵所・船の数：国土交通省「第4回 内航海運と荷主との連携強化に関する懇談会」資料6（セメント協会、2026年11月）。セメントの生産・需要・輸出と固化材：建設物価調査会「セメント業界の現況と今後の展望」（セメント協会）、セメント新聞（2025年7月7日）。石灰石の生産量と使い道：経団連カーボンニュートラル行動計画の石灰石鉱業協会の報告（2023年9月）。鳥形山の生産量：産業技術総合研究所 地質ニュース615号（2005年）。工場の点の位置：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）を加工して作成。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。</p>
+</aside>
+</div>
+<script src="assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc;
+const PL=[["室蘭工場","日鉄セメント","北海道室蘭市仲町",69,"臨海","",42.3409,141.0007],["上磯工場","太平洋セメント","北海道北斗市谷好",353,"臨海","",41.8185,140.6315],["八戸工場","八戸セメント","青森県八戸市新井田",111,"内陸","",40.5003,141.5369],["大船渡工場","太平洋セメント","岩手県大船渡市赤崎町",200,"臨海","",39.0577,141.7526],["岩手工場","UBE三菱セメント","岩手県一関市東山町長坂",35,"内陸","",38.9906,141.2611],["日立工場","日立セメント","茨城県日立市平和町",0,"内陸","生産受託",36.5934,140.6592],["栃木工場","住友大阪セメント","栃木県佐野市築地町",65,"内陸","",36.406,139.6185],["熊谷工場","太平洋セメント","埼玉県熊谷市三ケ尻",157,"内陸","",36.1585,139.3231],["埼玉工場","太平洋セメント","埼玉県日高市原宿",136,"内陸","",35.9041,139.3442],["横瀬工場","UBE三菱セメント","埼玉県秩父郡横瀬町横瀬",64,"内陸","",35.9687,139.1076],["川崎工場","デイ・シイ","神奈川県川崎市川崎区浅野町",66,"臨海","",35.5128,139.7261],["糸魚川工場","明星セメント","新潟県糸魚川市上刈",152,"臨海","",37.0268,137.8566],["敦賀工場","敦賀セメント","福井県敦賀市泉",54,"臨海","",35.6649,136.0844],["岐阜工場","住友大阪セメント","岐阜県本巣市山口",97,"内陸","",35.5106,136.6659],["藤原工場","太平洋セメント","三重県いなべ市藤原町東禅寺",168,"内陸","",35.1484,136.4922],["赤穂工場","住友大阪セメント","兵庫県赤穂市折方",250,"臨海","",34.7593,134.3474],["高知工場","住友大阪セメント","高知県須崎市押岡",323,"臨海","",33.4049,133.3233],["南陽工場","トクヤマ","山口県周南市御影町",445,"臨海","",34.0583,131.7916],["南陽工場","東ソー","山口県周南市開成町",114,"臨海","",34.0572,131.7559],["山口工場 宇部地区","UBE三菱セメント","山口県宇部市小串",369,"臨海","伊佐地区と合わせた能力",33.9491,131.2325],["山口工場 伊佐地区","UBE三菱セメント","山口県美祢市伊佐町伊佐",369,"内陸","宇部地区と合わせた能力",34.1631,131.2408],["小倉工場","日鉄高炉セメント","福岡県北九州市小倉北区西港町",65,"臨海","",33.9048,130.8688],["九州工場 苅田第一地区","UBE三菱セメント","福岡県京都郡苅田町松原町",762,"臨海","2地区を合わせた能力",33.799,130.9848],["九州工場 苅田第二地区","UBE三菱セメント","福岡県京都郡苅田町長浜町",762,"臨海","2地区を合わせた能力",33.7821,130.9953],["苅田工場","苅田セメント","福岡県京都郡苅田町長浜町",80,"臨海","",33.7821,130.9953],["田川工場","麻生セメント","福岡県田川市弓削田",124,"内陸","",33.6288,130.7723],["大分工場","太平洋セメント","大分県津久見市合ノ元町",394,"臨海","",33.0865,131.8545],["屋部工場","琉球セメント","沖縄県名護市安和",54,"臨海","",26.6149,127.9169],["青森工場（廃止）","旧 三菱マテリアル","青森県下北郡東通村尻屋",0,"臨海","2023年3月に廃止",41.4063,141.4472],["青海工場（セメントは廃止予定とされた）","デンカ","新潟県糸魚川市青海",0,"内陸","2023年の資料に「2025年3月廃止予定」",37.0064,137.7831]];
+// 山：名前, 所在地, 緯度, 経度, ひとこと, [行き先の工場名（PLの名前の頭）, 運び方]…
+const MT=[
+ ['峩朗（がろう）鉱山','北海道北斗市',41.8573,140.5713,'ふもとの上磯工場へ、ベルトコンベアで石を下ろす。工場は海に桟橋を出して船に積む。',[['上磯工場','ベルトコンベア']]],
+ ['尻屋鉱山','青森県東通村',41.412,141.44,'下北半島の先。となりにあった青森工場は2023年3月に廃止された。',[]],
+ ['八戸石灰鉱山','青森県八戸市',40.4657,141.5372,'海面より低いところまで掘り下げた露天掘り。「八戸キャニオン」の名で知られる。',[['八戸工場','ベルトコンベア']]],
+ ['大船渡の鉱山','岩手県大船渡市',39.095,141.705,'湾の奥の工場のうしろに山がある。',[['大船渡工場','山から工場へ']]],
+ ['葛生（くずう）の石灰山','栃木県佐野市',36.4266,139.6244,'石灰とドロマイトの町。セメントのほか、生石灰・消石灰の工場が集まる。',[['栃木工場','山から工場へ']]],
+ ['武甲山','埼玉県秩父市・横瀬町',35.951,139.098,'秩父の町から見える山の北面が、階段状に削られている。石は3つの工場へ。日高の工場までは約23kmの地下ベルトコンベア。',[['横瀬工場','ふもとへ'],['埼玉工場','地下ベルトコンベア 約23km'],['熊谷工場','貨物列車']]],
+ ['叶山（かのうやま）鉱山','群馬県神流町',36.075,138.8,'山の上を平らに削る採掘。石は約23kmの地下ベルトコンベアで秩父へ運ばれてきた。',[]],
+ ['黒姫山（青海・田海）','新潟県糸魚川市',36.995,137.775,'海のすぐうしろに立つ石灰岩の山。',[['糸魚川工場','山から工場へ']]],
+ ['藤原岳','三重県いなべ市',35.175,136.42,'鈴鹿山脈の北。東の斜面が採掘場。',[['藤原工場','山から工場へ']]],
+ ['伊佐の鉱山','山口県美祢市',34.19,131.2,'秋吉台と同じ石灰岩のかたまりの西側。焼いた中間製品は、約32kmの専用道路で宇部の海ぎわへ運ばれる。',[['山口工場 伊佐','ふもとへ']]],
+ ['関の山','福岡県飯塚市・田川市',33.62,130.74,'筑豊の石灰の山。',[['田川工場','山から工場へ']]],
+ ['東谷鉱山','福岡県北九州市',33.76,130.89,'平尾台の北。苅田の海ぎわの工場までベルトコンベアで運ぶ。',[['九州工場 苅田第一','ベルトコンベア']]],
+ ['津久見の鉱山群','大分県津久見市',33.06,131.84,'湾を囲む山がまるごと石灰岩。工場も積み出しの桟橋も、同じ湾の中にある。',[['大分工場','山から工場へ']]],
+ ['鳥形山','高知県仁淀川町・津野町',33.495,133.07,'標高1,400mの山の上を削る。石は約23kmのベルトコンベアで須崎の港へ下り、船で製鉄所やセメント工場へ。2005年の記事で年に約1,200万t。',[['@須崎の港','ベルトコンベア 約23km',33.3958,133.2925]]],
+ ['安和の鉱山','沖縄県名護市',26.63,127.93,'本部半島の石灰岩。',[['屋部工場','ふもとへ']]],
+ ['奥多摩（日原）','東京都奥多摩町',35.85,139.05,'東京都の中にある石灰の山。おもに生石灰・消石灰になる。',[]]
+];
+const PP=PL.map(a=>({k:'p',n:a[0],co:a[1],ad:a[2],cap:a[3],loc:a[4],st:a[5],lat:a[6],lon:a[7],off:a[3]===0}));
+const MM=MT.map(a=>({k:'m',n:a[0],city:a[1],lat:a[2],lon:a[3],t:a[4],to:a[5]}));
+// 山と窯の線
+const LN=[];
+for(const m of MM)for(const t of m.to){
+  if(t[0][0]==='@'){LN.push({a:m,b:{lat:t[2],lon:t[3]},how:t[1]});continue}
+  const p=PP.find(x=>x.n.startsWith(t[0]));if(p)LN.push({a:m,b:p,how:t[1]});
+}
+const isa=PP.find(x=>x.n.startsWith('山口工場 伊佐')),ube=PP.find(x=>x.n.startsWith('山口工場 宇部'));
+LN.push({a:isa,b:ube,how:'専用道路 約32km',pp:1});
+let sM=true,sP=true,sC=false;
+const live=PP.filter(p=>!p.off).length;
+document.getElementById('nM').textContent=MM.length;document.getElementById('nP').textContent=live+'。ほかに、やめた窯など'+(PP.length-live);
+const capTxt=p=>p.off?(p.st||'焼いていない'):('焼く能力 年'+p.cap.toLocaleString()+'万t'+(p.st?'（'+p.st+'）':''));
+const m=IRO.create({el:document.getElementById('fig'),points:[],landUrl:'assets/land.json',landFill:'#33434d',
+  radius:p=>p.k==='m'?5.2:(p.off?3:2.6+Math.sqrt(p.cap)/4.6),
+  color:p=>p.k==='m'?'#e9c46a':(p.off?'#6b757c':'#4fc3e8'),
+  overlay:(ctx,P,s)=>{
+    if(!sM||!sP)return;
+    ctx.save();ctx.lineCap='round';
+    for(const l of LN){
+      if(sC&&l.b.loc&&l.b.loc!=='臨海')continue;
+      const [x0,y0]=P(l.a.lon,l.a.lat),[x1,y1]=P(l.b.lon,l.b.lat);
+      ctx.strokeStyle=s>=150?'rgba(233,196,106,.55)':'rgba(233,196,106,.28)';ctx.lineWidth=s>=150?8:5;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+      ctx.strokeStyle=s>=150?'#a06a00':'#e9c46a';ctx.lineWidth=s>=150?2.4:1.6;ctx.setLineDash(l.pp?[5,4]:[]);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.setLineDash([]);
+      if(s>900){ctx.font='12px sans-serif';ctx.fillStyle='#1b2126';ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;const tx=(x0+x1)/2+6,ty=(y0+y1)/2-6;ctx.strokeText(l.how,tx,ty);ctx.fillText(l.how,tx,ty)}
+    }
+    ctx.restore();
+  },
+  tip:p=>p.k==='m'?`<b>${esc(p.n)}</b><br>${esc(p.city)}<br>${esc(p.t)}`:`<b>${esc(p.n)}</b><br>${esc(p.co)}　${esc(p.loc)}<br>${esc(p.ad)}<br>${esc(capTxt(p))}`});
+const ok=p=>p.k==='m'?sM:(sP&&(!sC||p.loc==='臨海'));
+function apply(){m.setFilter(ok);const a=MM.filter(ok).length,b=PP.filter(ok).length;document.getElementById('shown').textContent='山 '+a+'、窯 '+b+' を表示中'}
+m.setPoints(PP.concat(MM));apply();
+document.getElementById('ml').innerHTML=MM.map((x,i)=>`<li data-i="${i}"><b>${esc(x.n)}</b>${x.to.length?x.to.map(t=>`<em>→ ${esc(t[0].replace('@',''))}</em>`).join(''):''}<small>${esc(x.city)}</small>${esc(x.t)}</li>`).join('');
+document.getElementById('ml').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const x=MM[+li.dataset.i];let b=[x.lon,x.lat,x.lon,x.lat];for(const l of LN)if(l.a===x){b=[Math.min(b[0],l.b.lon),Math.min(b[1],l.b.lat),Math.max(b[2],l.b.lon),Math.max(b[3],l.b.lat)]}const w=Math.max(b[2]-b[0],b[3]-b[1],.08)*.35+.05;m.select(x);m.fit([b[0]-w,b[1]-w,b[2]+w,b[3]+w]);document.getElementById('fig').scrollIntoView({behavior:'smooth',block:'nearest'})});
+for(const [id,f] of [['sM',v=>sM=v],['sP',v=>sP=v],['sC',v=>sC=v]])document.getElementById(id).addEventListener('change',e=>{f(e.target.checked);apply()});
+// 量の帯（万t）
+const FL=[
+ ['石灰石を掘る','1億2,700万t（2022年度）',12700,[['セメント',43,'#f4f1ea'],['コンクリートの骨材',23,'#8fa3ad'],['製鉄',17,'#c8442c'],['石灰・その他',17,'#55626a']],1],
+ ['セメントを焼く','4,587万t（2024年度）',4587,[['国内へ',3266,'#f4f1ea'],['輸出',821,'#8fa3ad'],['その他・在庫など',500,'#55626a']],0],
+ ['土に混ぜる固化材','707万t（2024年度）',707,[['固化材',707,'#e9c46a']],0]
+];
+const MAXV=12700;
+document.getElementById('flow').innerHTML=FL.map(r=>{const tot=r[4]?100:r[2];return `<div class="r"><b>${r[0]}</b><span class="v">${r[1]}</span><div class="seg" style="width:${Math.max(r[2]/MAXV*100,3).toFixed(1)}%">${r[3].map(s=>`<i style="width:${(s[1]/tot*100).toFixed(1)}%;background:${s[2]}" title="${s[0]}"></i>`).join('')}</div><div class="lg">${r[3].map(s=>`<i style="background:${s[2]}"></i>${s[0]}${r[4]?' '+s[1]+'%':' '+s[1].toLocaleString()+'万t'}`).join('')}</div></div>`}).join('');
+}
+</script>
+</body>
+</html>
