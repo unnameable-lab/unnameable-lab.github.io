@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深い井戸がぬるいわけの4分の3は、管の中にはない ── 温泉を解く 壱 数学と物理</title>
+<meta name="description" content="温泉を数学と物理で解く6問。井戸の中の冷め込み、湯船の冷め方、深さと沸点、91湯の最短経路、pHの足し算、頭の数字。手もとの数字で答え合わせまで。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="深い井戸がぬるいわけの4分の3は、管の中にはない">
+<meta property="og:description" content="温泉を解く 壱：数学と物理の6問">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/onsen-art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f5f1; --card:#ffffff; --ink:#1b2125; --sub:#5a646b; --line:#d5d9d6; --band:#f0f2ee;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#9aa3a8; --gold:#b98900;
+  --num:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --gold:#e0b030;}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:26px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3} p{margin:0}
+a{color:var(--s1)} button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.head{border-top:6px solid var(--s2);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.kicker{font-size:13px;color:var(--sub);letter-spacing:.06em}.kicker a{color:inherit}
+h1{font-size:28px}.head p{color:var(--sub);max-width:42em}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.sum li{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.sum b{display:block;font-family:var(--num);font-size:28px;line-height:1.15}.sum span{font-size:13px;color:var(--sub)}
+.part{font-size:15px;font-weight:700;letter-spacing:.2em;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-top:8px}
+.q{background:var(--card);border:1px solid var(--line);padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.q .no{font-size:13px;color:var(--sub);letter-spacing:.08em}.q h2{font-size:20px}
+.q .lead{font-size:14.5px;color:var(--sub)}.q .cap{font-size:12.5px;color:var(--sub);line-height:1.7}
+.ans{font-size:16px;line-height:1.75}.ans b{font-family:var(--num);font-size:25px;line-height:1.2;margin:0 2px;color:var(--s2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.go{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.go{align-self:flex-start;background:var(--ink);color:var(--paper);border-color:var(--ink);padding:5px 18px}
+.sl{display:grid;gap:8px}.sl label{display:grid;grid-template-columns:8.5em 1fr 5.6em;gap:10px;align-items:center;font-size:14px;min-height:34px}
+.sl output{text-align:right;font-weight:700}.sl input{width:100%;accent-color:var(--s2)}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sel label{font-size:13px;color:var(--sub);display:grid;gap:3px}
+select{font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 8px;width:100%}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:12.5px;font-family:var(--body)}svg .s{fill:var(--sub);font-size:11.5px}
+.g{stroke:var(--line)}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub)}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.lg i.l{border-radius:0;height:3px;width:18px;vertical-align:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--sub)}
+.note h2{font-size:17px;margin-bottom:6px}.note ul,.next ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}.note li,.next li{margin-bottom:5px}
+.src{font-size:12.5px;color:var(--sub);line-height:1.7}
+@media (max-width:620px){.sum{grid-template-columns:1fr}h1{font-size:23px}.sl label{grid-template-columns:6.8em 1fr 4.8em}}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+<div class="kicker"><a href="../../">Unnameable Lab</a> ／ <a href="../">温泉の偏見</a> ／ 温泉を解く 壱</div>
+<h1>深い井戸がぬるいわけの4分の3は、管の中にはない</h1>
+<p>温泉をあらゆる方向から解いていく、その1回目です。数学と物理から3問ずつ。使う数字は「温泉の偏見」に載せた91の湯と、深さ・泉温・湧出量のそろった井戸201本です。式を当てたら、できるだけ実物と答え合わせをします。</p>
+</header>
+<ul class="sum">
+<li><b>約4分の1</b><span>深い井戸の「足りない温度」のうち、上がる途中の冷め込みで説明できる分</span></li>
+<li><b>97.4℃</b><span>玉川温泉のあたり（標高約770m）で水が沸く温度。湧く湯は98℃</span></li>
+<li><b>6,640 km</b><span>91湯を全部まわって戻る、直線距離で最短の道のり</span></li>
+</ul>
+
+<div class="part">物理</div>
+<section class="q">
+<div class="no">問一　井戸の熱</div>
+<h2>湯は上がる途中で冷める。ただし、それだけでは足りない</h2>
+<p class="lead">地下は100mごとに約3℃熱くなる、が目安です。ところが1,000mより深い井戸の湯は、中央値で目安より17.6℃ぬるい。長い管を上がるあいだに、まわりの岩へ熱を取られたのでしょうか。</p>
+<div class="sl"><label>湯の量<input type="range" id="a1" min="1" max="3.2" step="0.01" value="1.7"><output id="a1o"></output></label></div>
+<p class="ans" id="a1a"></p>
+<div id="f1"></div>
+<div class="lg"><span><i style="background:var(--s1)"></i>毎分100L未満の井戸</span><span><i style="background:var(--s2)"></i>毎分100L以上</span><span><i class="l" style="background:var(--mute)"></i>目安（冷めない場合）</span><span><i class="l" style="background:var(--ink)"></i>その湯量で冷めた場合</span></div>
+<table id="t1"></table>
+<p class="ans">量の少ない井戸では、冷め込みがよく効きます。けれど毎分200L以上出る深い井戸71本は、計算では3℃ほどしか冷めないはずなのに、実際は16℃足りません。湯は井戸の底からではなく、もっと浅いところから入っている。そう考えるほうが数字に合います（地下がもともと目安よりぬるい、という見方も残ります）。</p>
+<p class="cap">式：T＝15＋0.03A(1−e<sup>−z/A</sup>)、A＝ṁc·f(t)/2πk、f(t)＝ln(2√(αt)/r)−0.29（Ramey 1962 の近似）。岩の熱伝導率2.5W/mK、汲みはじめて10年、半径10cm、湯は底から入るものとしました。熱伝導率を1.5〜3.5、年数を0.1〜50年に振ると、冷め込みで説明できる分は14〜55%の幅で動きます。</p>
+</section>
+
+<section class="q">
+<div class="no">問二　湯船の熱</div>
+<h2>露天の湯から逃げる熱の6割は、湯気になっている</h2>
+<p class="lead">湯船から逃げる熱は、蒸発・空気への伝わり・放射の3つです。どれだけ源泉を足せば42℃を保てるか、源泉の熱さで比べます。</p>
+<div class="sl"><label>湯船の広さ<input type="range" id="b1" min="1" max="60" value="6"><output></output></label><label>深さ<input type="range" id="b2" min="30" max="100" step="5" value="60"><output></output></label><label>気温<input type="range" id="b3" min="0" max="35" value="5"><output></output></label><label>風<input type="range" id="b4" min="0" max="5" step="0.5" value="0"><output></output></label></div>
+<div class="chips" id="b5"></div>
+<p class="ans" id="ba"></p>
+<div id="f2"></div>
+<p class="cap">蒸発＝(p<sub>w</sub>−p<sub>a</sub>)(0.089＋0.0782v) kW/m²（プールの蒸発の式。静かな水面では実測がこの74%だったという報告があり、冷めるのは計算より遅いかもしれません）。空気への伝わりはボーエン比、放射は放射率0.95。湿度60%、湯を循環させて温度は一様、底と壁からの熱は数えていません。</p>
+</section>
+
+<section class="q">
+<div class="no">問三　沸点</div>
+<h2>玉川の98℃は、その標高の沸点とほぼ同じ</h2>
+<p class="lead">水の沸点は圧力で決まります。山の上では下がり、地下では上がる。地表の湯が100℃で頭打ちになるのも、地下に200℃の湯があるのも、同じ1本の曲線の話です。</p>
+<div class="sl"><label>高さ・深さ<input type="range" id="c1" min="-1000" max="2000" step="10" value="770"><output></output></label></div>
+<p class="ans" id="ca"></p>
+<div id="f3"></div>
+<div class="lg"><span><i style="background:var(--s2)"></i>熱い土地の井戸</span><span><i style="background:var(--s1)"></i>富山・沖縄・埼玉の井戸</span><span><i class="l" style="background:var(--ink)"></i>その深さの沸点</span></div>
+<p class="cap">飽和蒸気圧は Wagner &amp; Pruß の補助式。地下は、上まで沸騰した水で満ちた柱の重さで計算しました（沸点と深さの曲線）。地上の気圧は標準大気。玉川の標高は、地図に置いた点の値（773m）で、湯口そのものを測ったものではありません。湯には成分が溶けているので、実際の沸点はほんの少し上がります。</p>
+</section>
+
+<div class="part">数学</div>
+<section class="q">
+<div class="no">問四　最短の湯めぐり</div>
+<h2>91湯を全部まわる最短は6,640km。北から順にまわると、その1.7倍</h2>
+<p class="lead">すべての湯を1回ずつ通って出発点へ戻る、いちばん短い順番。「巡回セールスマン問題」です。順番は91湯で10の138乗通りほどあり、しらみつぶしでは終わりません。</p>
+<div class="chips" id="d1"><button data-k="0" aria-pressed="true">最短</button><button data-k="1" aria-pressed="false">いつも近い湯へ</button><button data-k="2" aria-pressed="false">北から順に</button></div>
+<p class="ans" id="da"></p>
+<div id="f4"></div>
+<button class="go" id="dg" type="button">まわる</button>
+<p class="cap">距離は地球を球とみなした直線（大円）距離で、道路でも航路でもありません。最短は整数計画法で解き、これより短い順番がないことまで確かめました。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。</p>
+</section>
+
+<section class="q">
+<div class="no">問五　pHの足し算</div>
+<h2>pH1.2とpH11.4を半々で混ぜても、真ん中の6.3にはならない。1.5になる</h2>
+<p class="lead">pHは対数です。1ちがえば水素イオンは10倍ちがう。だから平均が平均になりません。</p>
+<div class="sel"><label>湯A<select id="e1"></select></label><label>湯B<select id="e2"></select></label></div>
+<div class="sl"><label>Bの割合<input type="range" id="e3" min="0" max="100" value="50"><output></output></label></div>
+<p class="ans" id="ea"></p>
+<div id="f5"></div>
+<p class="cap">水素イオンと水酸化物イオンの差し引きだけを数えた計算です。実際の湯は炭酸や硫酸が緩衝し、沈殿もするので、この曲線からずれます。源泉どうしや薬品を実際に混ぜるための数字ではありません（硫黄を含む湯に酸を足すと、有毒な硫化水素が出ることがあります）。</p>
+</section>
+
+<section class="q">
+<div class="no">問六　頭の数字</div>
+<h2>温泉の統計は、3回に1回「1」ではじまる</h2>
+<p class="lead">桁のばらけた数字を集めると、頭の数字は1がいちばん多く、9がいちばん少なくなります。ベンフォードの法則です。</p>
+<div class="chips" id="g1"><button data-k="0" aria-pressed="true">47都道府県の統計</button><button data-k="1" aria-pressed="false">井戸の湯の量</button><button data-k="2" aria-pressed="false">井戸の深さ</button></div>
+<p class="ans" id="ga"></p>
+<div id="f6"></div>
+<p class="cap">県の統計は、源泉数・湧出量・自噴・動力・延べ宿泊者数の5列×47。5列は互いに関係するので、検定のp値（カイ二乗、自由度8）は目安です。p値が小さいほど、法則からのずれは偶然では説明しにくくなります。</p>
+</section>
+
+<section class="q note">
+<h2>割り引いて見る点</h2>
+<ul>
+<li>井戸は富山・沖縄・埼玉の201本だけです。火山の県は入っていません。</li>
+<li>「足りない温度」は、地温が100mで3℃上がるという目安からの差です。実際の上がり方は土地ごとに違い、100mで2℃なら、冷め込みと合わせてほぼ説明がつきます。「浅いところから湯が入っている」のか「地下がもともとぬるい」のかは、この数字だけでは分けられません。</li>
+<li>湯船の計算は、だれも入っていない静かな湯船です。</li>
+</ul>
+</section>
+<section class="q next">
+<div class="no">つぎの方向</div>
+<h2>残っている解きかた</h2>
+<ul>
+<li><b>化学</b>：成分表から、湯の生まれを逆算する</li>
+<li><b>地質</b>：火山からの距離と泉温は、どこまで関係するか</li>
+<li><b>生物</b>：熱い湯と酸っぱい湯に、だれが住んでいるか</li>
+<li><b>経済</b>：湯1Lは、宿でいくらを生んでいるか</li>
+<li><b>ことば</b>：「湯」の字の地名は、湯の出る場所にあるか</li>
+</ul>
+</section>
+<p class="src">出典：井戸の深さ・泉温・湧出量：富山県源泉一覧表（令和7年3月末）、沖縄県の温泉一覧（令和4年3月末）、「埼玉県の源泉総覧」。熱い土地の井戸：長崎県地学会誌 第75号、神奈川県温泉地学研究所報告、嬉野温泉配湯株式会社、環境省の国民保養温泉地計画書。県の統計：環境省「令和6年度温泉利用状況」。湯ごとの数字の出典は<a href="../">温泉の偏見</a>の下。井戸の冷め込み：H. J. Ramey, Wellbore Heat Transmission, J. Pet. Technol., 1962。蒸発の式と74%の実測：Rates of evaporation from swimming pools in active use（1998、OSTI 653225）。標高：国土地理院の標高API。</p>
+</main>
+<script src="data.js"></script>
+<script src="toku.js"></script>
+</body>
+</html>

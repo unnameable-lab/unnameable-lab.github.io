@@ -23,7 +23,15 @@ window.ITEMS = [
     title: "温泉の偏見", sub: "玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている",
     text: "温泉を湧出量・泉温・pHの3つの数字で並べ、湧く湯を水から沸かすとしたら要る熱に直した。好きな湯に印をつけると、好みの範囲と次の候補が出る。92の湯のうち1つは実在しない。47都道府県の集計と、井戸213本の深さと泉温の図つき。",
     url: "https://unnameable-lab.github.io/onsen/", repo: "", thumb: "img/onsen-art.jpg",
-    tags: ["温泉", "水", "熱", "地図"], note: "最初の版。数字を拾えた湯だけを置いた。湯ごとに皮肉な魅力つき"
+    tags: ["温泉", "水", "熱", "地図"], note: "最初の版。数字を拾えた湯だけを置いた。湯ごとに皮肉な魅力つき",
+    children: [
+      { no: "本編", date: "2026-12-26", title: "温泉の偏見", thumb: "img/onsen-art.jpg",
+        text: "玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている",
+        url: "https://unnameable-lab.github.io/onsen/" },
+      { no: "壱", date: "2026-12-26", title: "温泉を解く 数学と物理", thumb: "img/onsen-art.jpg",
+        text: "深い井戸がぬるいわけの4分の3は、管の中にはない",
+        url: "https://unnameable-lab.github.io/onsen/toku/" }
+    ]
   },
   {
     date: "2026-12-24", kind: "study",
