@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東京湾に船で着くセメントは、平均で約810km先から来る ── 石灰の経路（弐　船の道）</title>
+<meta name="description" content="港湾統計の2025年の記録から、セメント490本と石灰石213本の船の道を地図に引いた。東京湾へは平均約810km。横浜港には29の港からセメントが着く。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="東京湾に船で着くセメントは、平均で約810km先から来る">
+<meta property="og:description" content="港から港へ、セメントと石灰石の船の道703本を引いた地図。">
+<meta property="og:url" content="https://unnameable-lab.github.io/sekkai/fune/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/sekkai-art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+:root{color-scheme:dark}
+.hero{margin:14px 0 0;border:1px solid var(--line);background:#0c1012;max-width:1100px}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:12px;color:#9aa5ab;padding:6px 12px}
+.three{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.7}
+.three li{margin-bottom:8px}
+.flow{display:flex;flex-direction:column;gap:12px}
+.flow .r b{font-size:14px}
+.flow .r span.v{float:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
+.seg{display:flex;height:16px;border-radius:4px;overflow:hidden;margin-top:5px;background:var(--line)}
+.seg i{display:block;height:100%}
+.lg{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.6}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+.lg i:first-child{margin-left:0}
+.ml{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ml li{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.55;cursor:pointer}
+.ml b{font-size:14.5px}
+.ml small{display:block;color:var(--mute)}
+.ml em{font-style:normal;font-size:11.5px;border-radius:3px;padding:1px 6px;margin-left:6px;background:#e9c46a;color:#1b2126;white-space:nowrap}
+.q3{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.7}
+.q3 li{margin-bottom:6px}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.nav b{color:var(--ink)}
+.fig canvas.dots{pointer-events:none}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pt{margin:0 0 4px;font-size:17px;font-weight:700}
+.pl{list-style:none;margin:8px 0 0;padding:0}
+.pl button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0;cursor:pointer;font-size:13.5px}
+.pl span{float:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.pl i{display:block;height:5px;border-radius:3px;margin-top:3px}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav"><a href="../../">← Unnameable Lab</a><a href="../">壱　山から窯まで</a><b>弐　船の道</b></nav>
+<h1 style="word-break:keep-all">東京湾に<wbr>船で着くセメントは、<wbr>平均で約810km先から来る</h1>
+<p class="sub">「壱」では、窯（セメント工場）を出た石灰が船に乗るところで線が切れました。その先を、国の港湾統計で引きます。どの港からどの港へ、何トン運ばれたか。2025年の記録から、セメント490本、石灰石213本の船の道を地図に置きました。港を押すと、その港につながる線だけが残ります。</p>
+</header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button id="jSeto">瀬戸内</button><button id="jBay">東京湾</button></div>
+<div class="tip"></div>
+<div class="key"><i style="background:#ff8a5c;border-radius:50%"></i>出すほうが多い港<br><i style="background:#f4f1ea;border-radius:50%"></i>受けるほうが多い港<br>線の太さ＝年間のトン数。動く粒は船の向き</div>
+</div>
+<aside>
+<div><h2>運ぶもの</h2><div class="sw" id="it"><button data-k="c" aria-pressed="true">セメント（焼いたあと）</button><button data-k="l" aria-pressed="false">石灰石（焼くまえ）</button></div></div>
+<div><h2>港で絞る</h2><div class="sw" id="qk"></div>
+<div id="pn" style="margin-top:14px" aria-live="polite"></div></div>
+<div><h2>わかったこと</h2>
+<ol class="three">
+<li><b>東京湾へは、西と北から長い道を来る。</b>湾の5つの港に着くセメントは年663万tで、船で運ばれる分の4分の1。多い順に、山口の宇部109万t、岩手の大船渡95万t、福岡の苅田80万t、北海道の函館59万t。湾の外から来る分の平均は約810kmでした。</li>
+<li><b>「この土地の下はあの山」とは言えない。</b>横浜港には、29の港からセメントが着きます（年3,000t以上のものだけで）。どの山がどの埋立地になったか、という問いの答えは、船で来る分については「いくつもの山が混ざっている」です。それでも片寄りは残っていて、東京港に着く分の3割（71万t）は大船渡から来ています。</li>
+<li><b>石は、焼くまえから船に乗っている。</b>石灰石のまま船で動く量は年3,215万tで、セメントの2,623万tより多い。いちばん太い線は大分の津久見から山口の徳山下松へ、年522万t。</li>
+<li><b>山を持たない窯がある。</b>兵庫の赤穂の窯には、山口の仙崎から281万tの石灰石が、約440kmを船で届きます。仙崎へ石を下ろしているのは、美祢市の秋芳（しゅうほう）鉱山です。徳山下松の港へは津久見から、室蘭の港へは青森の尻屋岬から119万t（室蘭には製鉄所もあり、窯の分だけは分けられません）。</li>
+<li><b>製鉄所へ向かう石の道がある。</b>高知の須崎から、東京湾の木更津へ183万t、千葉へ123万t。どちらも大きな製鉄所のある港で、「壱」の鳥形山の石が主な中身と見ています。鉄をつくったあとに残るスラグは、セメントや固化材の材料になります。</li>
+</ol></div>
+<div><h2>まだ追えていない区間</h2>
+<ol class="q3">
+<li><b>港から現場まで。</b>船の道は、港で終わります。そこから先のトラックの行き先は、この統計には出てきません。</li>
+<li><b>固化材だけの量。</b>統計の「セメント」には、建物や橋になる分も、土に混ぜる分も入っていて、分けられません。</li>
+<li><b>陸だけを行く石灰。</b>秩父の窯のように、船に乗らず貨車やトラックで運ばれる分は、ここには1本も出ていません。東京の地面の下には、この地図にない近くの山の石も入っています。</li>
+</ol></div>
+<div><h2>割り引いて見る点</h2>
+<p class="note">線は、岬と岬を見通しで結んだ最短の海路を計算したもので、実際の航路ではありません。距離もその長さなので、目安です。着いた港の側の記録を基本にし、着いた港がこの表にないときだけ、出た側の記録で補いました。同じ荷でも、出た側と着いた側の数字は合いません。出た側には「県内諸港」としか書かれていない荷があるためで、東京湾の合計は、出た側の表で数えると577万tに減ります。港の名前が出ていないものや、年3,000t未満のものは線にしていません（線にした分は、セメントの97%、石灰石の99%）。記録があるのは国が詳しく調べている161の港が中心で、輸出と輸入は入っていません。港で積みかえて2度運ばれた荷は、2回数えています。</p></div>
+<div><h2>データ</h2><p class="note"><a href="fune.xlsx">港から港への一覧（Excel、45KB）</a></p></div>
+<p class="src">出典：船の量：国土交通省「港湾統計（年報）令和7年」データベース形式資料、甲種港湾 第3表（6）移出・（7）移入を加工して作成。港の位置：「国土数値情報（港湾データ、平成26年）」（国土交通省）を加工して作成（一部は手で置いた）。秋芳鉱山の船積み：MONOist（2023年1月27日）。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。</p>
+</aside>
+</div>
+<script src="../assets/engine.js"></script>
+<script>
+fetch('data.json').then(r=>r.json()).then(D=>{
+const esc=IRO.esc,$=i=>document.getElementById(i),COL={c:'#4fc3e8',l:'#e9c46a'},DK={c:'#0b6f96',l:'#a06a00'},NM={c:'セメント',l:'石灰石'};
+const man=t=>t>=10000?(t/10000).toFixed(t>=1e5?0:1).replace('.0','')+'万t':t.toLocaleString()+'t';
+const PT=D.p.map((a,i)=>({i,n:a[0],pr:a[1],lat:a[2],lon:a[3]}));
+let it='c',sel=null,proj=null,scale=40,rows=[],edges=[];
+const BAY=['東京','川崎','横浜','千葉','木更津'];
+const inSel=r=>!sel||(sel.bay?BAY.includes(PT[r[1]].n)&&!BAY.includes(PT[r[0]].n):r[0]===sel.i||r[1]===sel.i);
+function build(){
+  rows=D[it].filter(inSel);const E=new Map();
+  for(const r of rows)for(let k=1;k<r[4].length;k++){const a=r[4][k-1],b=r[4][k],q=a<b?a+'_'+b:b+'_'+a;E.set(q,(E.get(q)||0)+r[2])}
+  edges=[...E].map(([q,t])=>[...q.split('_').map(Number),t]).sort((a,b)=>a[2]-b[2]);
+  for(const p of PT){p.o=p.a=0}
+  for(const r of rows){PT[r[0]].o+=r[2];PT[r[1]].a+=r[2]}
+}
+const fig=$('fig');
+const m=IRO.create({el:fig,points:PT,landUrl:'../assets/land.json',landFill:'#33434d',
+  radius:p=>2+Math.sqrt((p.o+p.a)/10000)/2.6,
+  color:p=>p.o>p.a?'#ff8a5c':'#f4f1ea',
+  onPick:p=>pick(p),
+  overlay:(ctx,P,s)=>{proj=P;scale=s;ctx.save();ctx.lineCap='round';ctx.strokeStyle=s>=150?DK[it]:COL[it];
+    const f=Math.min(1.8,Math.pow(s/40,.35));
+    for(const [a,b,t] of edges){const [x0,y0]=P(...D.n[a]),[x1,y1]=P(...D.n[b]);ctx.lineWidth=(.5+Math.sqrt(t/10000)*.36)*f;ctx.globalAlpha=sel?.75:.5;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}
+    ctx.restore()},
+  tip:p=>`<b>${esc(p.n)}</b>　${esc(p.pr)}<br>${p.o?'出る '+man(p.o)+'<br>':''}${p.a?'着く '+man(p.a):''}`});
+m.setFilter(p=>p.o+p.a>0);
+// 船の向きを示す粒
+const dc=document.createElement('canvas');dc.className='dots';fig.insertBefore(dc,fig.children[1]);const dx=dc.getContext('2d');
+let dots=[];
+function mkDots(){dots=[];const top=rows.slice().sort((a,b)=>b[2]-a[2]).slice(0,sel?30:70);
+  for(const r of top){const n=Math.min(5,1+Math.floor(r[2]/250000));const L=[0];for(let k=1;k<r[4].length;k++){const a=D.n[r[4][k-1]],b=D.n[r[4][k]];L.push(L[k-1]+Math.hypot((a[0]-b[0])*.81,a[1]-b[1]))}
+    for(let i=0;i<n;i++)dots.push({r,L,u:(i+Math.random())/n})}}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0;
+function tick(t){requestAnimationFrame(tick);if(document.hidden||!proj||t-last<33)return;const dt=Math.min(.1,(t-last)/1000);last=t;
+  const d=devicePixelRatio||1,w=fig.clientWidth,h=fig.clientHeight;if(dc.width!==Math.round(w*d)||dc.height!==Math.round(h*d)){dc.width=Math.round(w*d);dc.height=Math.round(h*d)}
+  dx.setTransform(d,0,0,d,0,0);dx.clearRect(0,0,w,h);dx.fillStyle=scale>=150?'#12181d':'#fff';
+  for(const q of dots){const L=q.L,T=L[L.length-1]||1;q.u=(q.u+dt*.45/T*Math.min(1,60/scale))%1;const s=q.u*T;let k=1;while(k<L.length-1&&L[k]<s)k++;const f=(s-L[k-1])/((L[k]-L[k-1])||1),a=D.n[q.r[4][k-1]],b=D.n[q.r[4][k]];const [x,y]=proj(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);dx.beginPath();dx.arc(x,y,1.7,0,6.2832);dx.fill()}}
+if(!still)requestAnimationFrame(tick);
+const QK=['東京','横浜','大阪','苅田','大船渡','赤穂','津久見','須崎'];
+function panel(){
+  $('qk').innerHTML=`<button data-q="" aria-pressed="${!sel}">全部</button><button data-q="bay" aria-pressed="${!!(sel&&sel.bay)}">東京湾へ</button>`+QK.map(n=>`<button data-q="${n}" aria-pressed="${!!(sel&&sel.n===n)}">${n}</button>`).join('');
+  const sum=a=>a.reduce((s,r)=>s+r[2],0);
+  const list=(rs,side)=>{const g=new Map();for(const r of rs){const p=PT[r[side]];const v=g.get(p.i)||{p,t:0,km:r[3]};v.t+=r[2];g.set(p.i,v)}const a=[...g.values()].sort((x,y)=>y.t-x.t),mx=a.length?a[0].t:1;
+    return '<ul class="pl">'+a.slice(0,10).map(v=>`<li><button data-i="${v.p.i}">${esc(v.p.n)}<small style="color:var(--mute)">　${esc(v.p.pr)}</small><span>${man(v.t)}${sel&&!sel.bay?'　約'+v.km.toLocaleString()+'km':''}</span><i style="width:${v.t/mx*100}%;background:${COL[it]}"></i></button></li>`).join('')+'</ul>'+(a.length>10?`<p class="note">ほか ${a.length-10} の港</p>`:'')};
+  let h='';
+  if(!sel){h=`<p class="pt">${NM[it]}の船　全国</p><p class="note">${rows.length}本の線、${man(sum(rows))}。着く量の多い港：</p>`+list(rows,1)}
+  else if(sel.bay){h=`<p class="pt">東京湾に着く${NM[it]}</p><p class="note">湾の外から ${man(sum(rows))}。出た港：</p>`+list(rows,0)}
+  else{const a=rows.filter(r=>r[1]===sel.i),b=rows.filter(r=>r[0]===sel.i);h=`<p class="pt">${esc(sel.n)}港　${esc(sel.pr)}</p>`;
+    if(!rows.length)h+=`<p class="note">この港につながる${NM[it]}の線はありません。</p>`;
+    const A=a.length?`<p class="note" style="margin-top:10px">着く ${man(sum(a))}（${a.length}の港から）</p>`+list(a,0):'',B=b.length?`<p class="note" style="margin-top:10px">出る ${man(sum(b))}（${b.length}の港へ）</p>`+list(b,1):'';h+=sum(a)>=sum(b)?A+B:B+A}
+  $('pn').innerHTML=h;
+}
+function apply(){build();mkDots();panel();m.select(sel&&!sel.bay?sel:null)}
+function pick(p){sel=p;apply()}
+$('it').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;it=b.dataset.k;for(const x of $('it').children)x.setAttribute('aria-pressed',x===b);apply()});
+$('qk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.q;pick(q===''?null:q==='bay'?{bay:1}:PT.find(p=>p.n===q))});
+$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(PT[+b.dataset.i])});
+$('jSeto').onclick=()=>m.fit([130.5,32.7,135.6,34.9]);$('jBay').onclick=()=>m.fit([139.4,35,140.3,35.75]);
+apply();
+});
+</script>
+</body>
+</html>

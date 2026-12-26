@@ -20,10 +20,18 @@
 window.ITEMS = [
   {
     date: "2026-12-27", kind: "study",
-    title: "山から窯までは線で追える。窯を出た石灰の7割は船に乗り、そこで行き先が消える", sub: "石灰の経路",
-    text: "地盤改良を「石灰石の移動」として見て、山から地面の下までの経路を地図に置いた。石灰石の山16か所とセメント工場28か所、そのあいだのベルトコンベア。窯を出たあとは港の貯蔵所326か所までしか追えていない。",
+    title: "石灰の経路", sub: "地盤改良を、石灰石の移動として見る",
+    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。港から現場までは、まだ描けていない。",
     url: "https://unnameable-lab.github.io/sekkai/", repo: "", thumb: "img/sekkai-art.jpg",
-    tags: ["地盤改良", "石灰石", "セメント", "地図"], note: "山と窯のつながりは各社の資料と未照合。船の道と、港から現場までは、まだ描けていない"
+    tags: ["地盤改良", "石灰石", "セメント", "港", "地図"], note: "船の量は港湾統計の2025年の値。山と窯のつながりは一部未照合",
+    children: [
+      { no: "壱", date: "2026-12-27", title: "山から窯まで", thumb: "img/sekkai-art.jpg",
+        text: "石灰石の山と窯は、多くが短い線で結ばれている。山を持たない窯もある",
+        url: "https://unnameable-lab.github.io/sekkai/" },
+      { no: "弐", date: "2026-12-27", title: "船の道", thumb: "img/sekkai-art.jpg",
+        text: "東京湾に船で着くセメントは、平均で約810km先から来る",
+        url: "https://unnameable-lab.github.io/sekkai/fune/" }
+    ]
   },
   {
     date: "2026-12-26", kind: "survey",
