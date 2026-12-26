@@ -21,16 +21,19 @@ window.ITEMS = [
   {
     date: "2026-12-27", kind: "study",
     title: "石灰の経路", sub: "地盤改良を、石灰石の移動として見る",
-    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。港から現場までは、まだ描けていない。",
+    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。最後は地面の下に入った量を、大きな工事と家から数える。",
     url: "https://unnameable-lab.github.io/sekkai/", repo: "", thumb: "img/sekkai-art.jpg",
-    tags: ["地盤改良", "石灰石", "セメント", "港", "地図"], note: "船の量は港湾統計の2025年の値。山と窯のつながりは一部未照合",
+    tags: ["地盤改良", "石灰石", "セメント", "港", "地図"], note: "船の量は港湾統計の2025年の値。山と窯のつながりは一部未照合。地面の下の量は見積もり",
     children: [
       { no: "壱", date: "2026-12-27", title: "山から窯まで", thumb: "img/sekkai-art.jpg",
         text: "石灰石の山と窯は、多くが短い線で結ばれている。山を持たない窯もある",
         url: "https://unnameable-lab.github.io/sekkai/" },
-      { no: "弐", date: "2026-12-27", title: "船の道", thumb: "img/sekkai-art.jpg",
+      { no: "弐", date: "2026-12-27", title: "船の道", thumb: "img/sekkai-fune-art.jpg",
         text: "東京湾に船で着くセメントは、平均で約810km先から来る",
-        url: "https://unnameable-lab.github.io/sekkai/fune/" }
+        url: "https://unnameable-lab.github.io/sekkai/fune/" },
+      { no: "参", date: "2026-12-27", title: "地面の下", thumb: "img/sekkai-art.jpg",
+        text: "新しい家の足もとに1年で入る固化材は、羽田のD滑走路1本分ほど（見積もり）",
+        url: "https://unnameable-lab.github.io/sekkai/chika/" }
     ]
   },
   {
