@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>明石海峡大橋の2本の塔は、上のほうが9cm離れている ── なんでも解く 肆 橋</title>
-<meta name="description" content="地球の丸みで開く塔、鋼のケーブルが吊れる限界の7.9km、人の足音で揺れる歩道橋。橋を3つの式で解く。">
+<title>橋に渡した100mの湯の管は、熱い湯を通すと9.6cm伸びる ── なんでも解く 肆 橋</title>
+<meta name="description" content="橋に渡した湯の管は、熱い湯を通すと何cm伸びるか。明石海峡大橋の塔の開きと、歩道橋のゆれも計算する。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="明石海峡大橋の2本の塔は、上のほうが9cm離れている">
-<meta property="og:description" content="地球の丸みで開く塔、鋼のケーブルが吊れる限界の7.9km、人の足音で揺れる歩道橋。橋を3つの式で解く。">
+<meta property="og:title" content="橋に渡した100mの湯の管は、熱い湯を通すと9.6cm伸びる">
+<meta property="og:description" content="橋に渡した湯の管は、熱い湯を通すと何cm伸びるか。明石海峡大橋の塔の開きと、歩道橋のゆれも計算する。">
 <meta property="og:url" content="https://unnameable-lab.github.io/toku/hashi/">
 <meta property="og:image" content="https://unnameable-lab.github.io/img/toku-hashi.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,10 +18,11 @@
 <body>
 <main>
 <header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 肆 橋</div>
-<h1>明石海峡大橋の2本の塔は、上のほうが9cm離れている</h1></header>
+<h1>橋に渡した100mの湯の管は、熱い湯を通すと9.6cm伸びる</h1></header>
 
-<div class="guide big"><img src="../../onsen/kao2/hashi-ki.webp" alt="橋の設計士・架乃" width="482" height="723"><div class="b"><b>橋の設計士・<ruby>架乃<rt>かの</rt></ruby></b><span>塔は2本とも、まっすぐ立てました。なのに、上のほうが離れてしまう。……私のせいではなく、地球のせいです。</span></div></div>
-<ul class="sum"><li><b>93 mm</b><span>明石海峡大橋の塔のてっぺんどうしが、根元より離れている長さ（計算）</span></li><li><b>約7.9 km</b><span>鋼のケーブルが、自分の重さだけで精一杯になる塔の間隔</span></li><li><b>約32〜75 m</b><span>人の足音と揺れが合いやすい歩道橋の長さ</span></li></ul>
+<div class="guide big"><img src="../../onsen/kao2/hashi-ki.webp" alt="橋の設計士・架乃" width="482" height="723"><div class="b"><b>橋の設計士・<ruby>架乃<rt>かの</rt></ruby></b><span>湯を渡す橋なら、管の伸びる分を空けておきます。橋は、動くものですから。</span></div></div>
+<ul class="sum"><li><b>9.6cm</b><span>長さ100mの鉄の管が、10℃から90℃になったときの伸び</span></li><li><b>93 mm</b><span>明石海峡大橋の塔のてっぺんどうしが、根元より離れている長さ（計算）</span></li><li><b>約7.9 km</b><span>鋼のケーブルが、自分の重さだけで精一杯になる塔の間隔</span></li></ul>
+<section class="q"><div class="no">湯の問い</div><h2>湯を通したとたん、管は橋の上で9.6cm伸びる</h2><p class="lead">源泉から宿まで、湯の管が川を渡ることがあります。鉄は熱くなると伸びるので、両端を固めると、曲がるか、支えを押し壊します。</p><div class="sl"><label>管の長さ<input type="range" id="y1" min="10" max="500" step="10" value="100"><output></output></label><label>湯の温度<input type="range" id="y2" min="40" max="100" step="1" value="90"><output></output></label><label>湯を通す前の温度<input type="range" id="y3" min="-10" max="35" step="1" value="10"><output></output></label></div><p class="ans" id="ya"></p><figure class="zu"><div id="yz"></div><figcaption>青が通す前、橙が通したあと。伸びは大きく誇張</figcaption></figure><div id="yf"></div><p class="cap">鉄は1℃につき、長さの0.0012%だけ伸びます。樹脂の管は、その10倍ほど伸びるものもあります。実際の管には、伸びを受ける曲がりや、すべる支えを付けます。</p></section>
 <section class="q"><div class="no">問一　平行でない塔</div><h2>「まっすぐ上」は、場所ごとに向きがちがう</h2><p class="lead">塔はそれぞれ、地球の中心と反対の向きに立っています。だから2本の塔は、わずかに外へ開きます。開く量は、塔の間隔×塔の高さ÷地球の半径です。</p>
 <figure class="zu"><svg viewBox="0 0 340 216" role="img" aria-label="地球の丸みで2本の塔が外へ開く図"><path d="M6 168Q170 66 334 168V216H6Z" fill="var(--s1)" opacity=".2"/><path d="M6 168Q170 66 334 168" fill="none" stroke="var(--s1)" stroke-width="2"/><g stroke="var(--ink)" stroke-width="6" stroke-linecap="round"><path d="M92 128L62 44"/><path d="M248 128L278 44"/></g><path d="M62 44Q170 158 278 44" fill="none" stroke="var(--s2)" stroke-width="2.5"/><g stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="4 4"><path d="M92 128V44M248 128V44"/></g><path d="M62 30H278" stroke="var(--ink)" stroke-width="1.4"/><path d="M62 25V35M278 25V35" stroke="var(--ink)" stroke-width="1.4"/><text x="170" y="22" text-anchor="middle" font-weight="700">てっぺんの間隔</text><text x="170" y="150" text-anchor="middle">根元の間隔</text><text x="170" y="196" text-anchor="middle" class="s">地球の中心へ ↓</text></svg><figcaption>丸みを大きく誇張した図。実際の開きは目に見えない</figcaption></figure>
 <div class="sl"><label>塔の間隔<input type="range" id="a1" min="100" max="5000" step="1" value="1991"><output></output></label><label>塔の高さ<input type="range" id="a2" min="20" max="600" step="1" value="298"><output></output></label></div><p class="ans" id="aa"></p>
@@ -35,7 +36,7 @@
 <div class="sl"><label>橋の長さ<input type="range" id="c1" min="10" max="100" step="1" value="40"><output></output></label><label>桁の薄さ<input type="range" id="c2" min="15" max="45" step="1" value="30"><output></output></label></div><p class="ans" id="ca"></p><div id="f3"></div>
 <p class="cap">両端で支えた一様な桁の式。揺れる回数＝17.75÷√(たわみmm)。たわみは、桁の高さ＝長さ÷薄さ、自分の重さで鋼にかかる力60MPa（置いた値）から出しました。橋梁メーカーの技術資料には、40mを超えると共振する場合がある、と書かれています。上の計算でも、40mは避けたい範囲の中です。</p></section>
 <section class="q note"><h2>割り引いて見る点</h2><ul><li>「93mm」は計算した値です。測った記録とは突き合わせていません。</li><li>吊り橋の限界7.9kmは、ケーブルの強さだけで決めた上限です。実際には、道路の重さ、風での揺れ、塔の高さと費用が、もっと手前で橋を止めます。</li><li>メッシーナ海峡の橋は計画です。中央支間は約3,300mとして置きました。</li><li>歩道橋の式で、実在の橋が安全かどうかは判断できません。長い歩道橋には、揺れを吸うおもりを付けたものもあります。</li></ul></section>
-<nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/basuke/">拾伍 バスケ</a><a href="../../toku/uchu/">拾陸 宇宙</a><a href="../../toku/circus/">拾漆 サーカス</a><a href="../../toku/souzai/">拾捌 惣菜屋</a><a href="../../toku/iseki/">拾玖 遺跡</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ninja/">弐拾壱 忍者</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 くじ</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a><a href="../../toku/piano/">弐拾漆 ピアノ</a><a href="../../toku/obake/">弐拾捌 お化け屋敷</a><a href="../../toku/tanbo/">弐拾玖 田んぼ</a><a href="../../toku/ringo/">参拾 りんご飴</a><a href="../../toku/take/">参拾壱 竹</a><a href="../../toku/kaitai/">参拾弐 解体</a><a href="../../toku/yakei/">参拾参 夜景</a><a href="../../toku/hotcake/">参拾肆 ホットケーキ</a><a href="../../toku/yuki/">参拾伍 雪</a></nav>
+<nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/takkyu/">玖 温泉卓球</a><a href="../../toku/kanketsu/">拾 間欠泉</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/shateki/">拾伍 射的</a><a href="../../toku/hoshizora/">拾陸 星空の露天風呂</a><a href="../../toku/tsuribashi/">拾漆 吊り橋</a><a href="../../toku/souzai/">拾捌 土産物屋</a><a href="../../toku/iwaburo/">拾玖 岩風呂</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ukimi/">弐拾壱 湯に浮く体</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 外湯めぐり</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a><a href="../../toku/furouta/">弐拾漆 風呂の歌</a><a href="../../toku/obake/">弐拾捌 お化け屋敷</a><a href="../../toku/tanbo/">弐拾玖 田んぼ</a><a href="../../toku/ringo/">参拾 りんご風呂</a><a href="../../toku/take/">参拾壱 竹</a><a href="../../toku/kaitai/">参拾弐 解体</a><a href="../../toku/yakei/">参拾参 夜景</a><a href="../../toku/hotcake/">参拾肆 温泉まんじゅう</a><a href="../../toku/yuki/">参拾伍 雪</a></nav>
 <p class="src">出典：明石海峡大橋の寸法：ウィキペディア日本語版の転載記事、日本製鉄『季刊 新日鉄住金』Vol.5。メッシーナ海峡の計画：Wikimedia Commons の解説文。歩道橋の1.5〜2.3Hz：「立体横断施設技術基準・同解説」を引く愛知県の資料と駒井技報 Vol.24（40mの記述も同じ）。</p>
 </main>
 <script src="../../toku/assets/lib.js?v=2"></script>
@@ -56,6 +57,7 @@ function q3(){const L=+$('c1').value,k=+$('c2').value,f=fr(L,k),lo=(17.75/2.3)**
  const p=plot('f3',240,10,100,0,5,{label:'橋の長さと揺れる回数',yt:[0,1,2,3,4,5],xt:[20,40,60,80,100],yl:'1秒に揺れる回数',xl:'橋の長さ（m）'});p.add('rect',{x:p.X(10),y:p.Y(2.3),width:p.X(100)-p.X(10),height:p.Y(1.5)-p.Y(2.3),fill:'var(--s2)',opacity:.18});p.add('text',{x:p.X(99),y:p.Y(2.42),'text-anchor':'end'},'避ける範囲 1.5〜2.3回');const P=[];for(let x=10;x<=100;x++)if(fr(x,k)<=5)P.push([x,fr(x,k)]);p.line(P,{stroke:'var(--s1)','stroke-width':3});if(f<=5)p.add('circle',{cx:p.X(L),cy:p.Y(f),r:7,fill:'var(--s2)'});}
 for(const i of ['a1','a2'])$(i).oninput=q1;for(const i of ['b1','b2'])$(i).oninput=q2;for(const i of ['c1','c2'])$(i).oninput=q3;redraw(()=>{q1();q2();q3()});
 
-</script>
+
+(()=>{const F=()=>{const L=V('y1',v=>v+'m'),a=V('y2',v=>v+'℃'),b=V('y3',v=>v+'℃'),e=x=>1.2e-3*x*(a-b),d=e(L);$('ya').innerHTML=`管は<b>${d<10?d.toFixed(1):N0(d)}cm</b>伸びます。`;svg('yz',110,w=>{const W=w-90,g=Math.min(44,d*2.2);return `<path d="M0 74h30v36H0zM${30+W} 74h60v36h-60z" fill="var(--mute)" opacity=".6"/><path d="M14 40H${14+W}" stroke="var(--s1)" stroke-width="10"/><path d="M14 60H${14+W+g}" stroke="var(--s2)" stroke-width="10"/><path d="M${14+W} 26V72" stroke="var(--ink)" stroke-dasharray="3 3"/><path d="M30 74H${30+W}" stroke="var(--ink)" stroke-width="3"/><text x="${20+W}" y="22">${d.toFixed(1)}cm</text>`},'伸びる管');curve('yf',{x:[10,500],y:[0,70],yt:[0,20,40,60],xt:[10,100,200,300,400,500],yl:'伸び（cm）',xl:'管の長さ（m）',f:[[e]],pt:[L,d]})};on('y1 y2 y3',F);redraw(F)})();</script>
 </body>
 </html>

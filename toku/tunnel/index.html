@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日本中のトンネルの土を積むと、約700mの山になる ── なんでも解く 壱 トンネル</title>
-<meta name="description" content="道路と鉄道のトンネルは合わせて約9,080km。掘った土の山、地球の丸み、重力だけで走る列車を計算する。">
+<title>温泉地にトンネルを掘ると、1,000m下の岩は100℃を超える ── なんでも解く 壱 トンネル</title>
+<meta name="description" content="温泉地にトンネルを掘ると、岩は何度になるか。掘った土の山と、重力だけで走る列車も計算する。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="日本中のトンネルの土を積むと、約700mの山になる">
-<meta property="og:description" content="道路と鉄道のトンネルは合わせて約9,080km。掘った土の山、地球の丸み、重力だけで走る列車を計算する。">
+<meta property="og:title" content="温泉地にトンネルを掘ると、1,000m下の岩は100℃を超える">
+<meta property="og:description" content="温泉地にトンネルを掘ると、岩は何度になるか。掘った土の山と、重力だけで走る列車も計算する。">
 <meta property="og:url" content="https://unnameable-lab.github.io/toku/tunnel/">
 <meta property="og:image" content="https://unnameable-lab.github.io/img/toku-tunnel.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,10 +18,11 @@
 <body>
 <main>
 <header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 壱 トンネル</div>
-<h1>日本中のトンネルの土を積むと、約700mの山になる</h1></header>
+<h1>温泉地にトンネルを掘ると、1,000m下の岩は100℃を超える</h1></header>
 
-<div class="guide big"><img src="../../onsen/kao2/machi-ki.webp" alt="都心の掘削人・岩音" width="482" height="723"><div class="b"><b>都心の掘削人・<ruby>岩音<rt>いわね</rt></ruby></b><span>掘るほうは、みんな見る。掘った土がどこへ行ったかは、だれも聞かない。積んでみようか。</span></div></div>
-<ul class="sum"><li><b>約9,080 km</b><span>道路（5,111km）と鉄道（3,968km）のトンネルを全部つないだ長さ</span></li><li><b>約700 m</b><span>その土をひとつに積んだ山の高さ。富士山の体積の約1,800分の1</span></li><li><b>42分</b><span>まっすぐなトンネルを、重力だけで走り抜ける時間。東京〜大阪でも、東京〜那覇でも</span></li></ul>
+<div class="guide big"><img src="../../onsen/kao2/machi-ki.webp" alt="都心の掘削人・岩音" width="482" height="723"><div class="b"><b>都心の掘削人・<ruby>岩音<rt>いわね</rt></ruby></b><span>温泉地の下を掘るときは、岩の温度から聞くこと。湯が出る所は、岩も熱い。</span></div></div>
+<ul class="sum"><li><b>115℃</b><span>温泉地の下1,000mの岩の温度（100mで10℃上がる場合）</span></li><li><b>約9,080 km</b><span>道路（5,111km）と鉄道（3,968km）のトンネルを全部つないだ長さ</span></li><li><b>約700 m</b><span>その土をひとつに積んだ山の高さ。富士山の体積の約1,800分の1</span></li></ul>
+<section class="q"><div class="no">湯の問い</div><h2>湯の湧く土地では、岩がすぐ100℃を超える</h2><p class="lead">地面は、深いほど熱くなります。ふつうの土地では100mで約3℃。湯の湧く土地では、その何倍も急に上がります。</p><div class="sl"><label>地面からの深さ<input type="range" id="y1" min="100" max="3000" step="50" value="1000"><output></output></label><label>100mで上がる温度<input type="range" id="y2" min="2" max="20" step="0.5" value="10"><output></output></label></div><p class="ans" id="ya"></p><div id="yf"></div><p class="cap">地面の近くを15℃とし、深さにまっすぐ比例して上がるとしました。10℃は、熱い土地の例として置いた値です。実際に掘るときの岩の温度は、調査の穴で測って確かめます。温度の線だけでは、湯やガスの出る場所は分かりません。</p></section>
 <section class="q"><div class="no">問一　土の山</div><h2>これだけ掘っても、富士山の1,800分の1</h2><p class="lead">トンネルの長さに断面積を掛ければ、掘った土の量になります。土は掘るとほぐれて増え、積むと自然に決まった傾きで落ち着きます。</p>
 <div class="sl"><label>道路の断面<input type="range" id="a1" min="30" max="120" step="5" value="70"><output></output></label><label>鉄道の断面<input type="range" id="a2" min="20" max="100" step="5" value="60"><output></output></label><label>ほぐれ<input type="range" id="a3" min="1" max="1.8" step="0.05" value="1.3"><output></output></label><label>山の傾き<input type="range" id="a4" min="25" max="42" step="1" value="34"><output></output></label></div>
 <p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>高さと幅は同じ縮尺。富士山の形は、すそ野をなだらかにした略図</figcaption></figure>
@@ -35,7 +36,7 @@
 <div class="guide"><img src="../../onsen/kao2/machi-raku.webp" alt="都心の掘削人・岩音" width="482" height="723" loading=lazy><div class="b"><b>都心の掘削人・岩音</b><span>東京〜大阪のいちばん深いところ、岩が110℃くらい。駅を作れば温泉つきだね。</span></div></div>
 <p class="cap">所要時間 T＝π√(R/g)。地球の中を密度一様としたので、実際の地球では少し短くなります。岩の温度は「地表15℃、100mで3℃」の目安で、深さ数kmより先にそのまま当てはめるのは乱暴です。10kmより深いところは、温度を出していません。距離は駅や空港ではなく、街の中心どうしの大円距離です。</p></section>
 <section class="q note"><h2>割り引いて見る点</h2><ul><li>道路は2024年3月末、鉄道は2018年3月末の数字で、時点がそろっていません。</li><li>土の山の高さは、体積が2倍になっても1.26倍にしかなりません。断面積の置き方が多少ちがっても、600〜800mあたりに収まります。</li><li>富士山の体積は、約1,400km³のほかに約550km³とする推定もあります。後者なら、約700分の1です。</li></ul></section>
-<nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/basuke/">拾伍 バスケ</a><a href="../../toku/uchu/">拾陸 宇宙</a><a href="../../toku/circus/">拾漆 サーカス</a><a href="../../toku/souzai/">拾捌 惣菜屋</a><a href="../../toku/iseki/">拾玖 遺跡</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ninja/">弐拾壱 忍者</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 くじ</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a><a href="../../toku/piano/">弐拾漆 ピアノ</a><a href="../../toku/obake/">弐拾捌 お化け屋敷</a><a href="../../toku/tanbo/">弐拾玖 田んぼ</a><a href="../../toku/ringo/">参拾 りんご飴</a><a href="../../toku/take/">参拾壱 竹</a><a href="../../toku/kaitai/">参拾弐 解体</a><a href="../../toku/yakei/">参拾参 夜景</a><a href="../../toku/hotcake/">参拾肆 ホットケーキ</a><a href="../../toku/yuki/">参拾伍 雪</a></nav>
+<nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/takkyu/">玖 温泉卓球</a><a href="../../toku/kanketsu/">拾 間欠泉</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/shateki/">拾伍 射的</a><a href="../../toku/hoshizora/">拾陸 星空の露天風呂</a><a href="../../toku/tsuribashi/">拾漆 吊り橋</a><a href="../../toku/souzai/">拾捌 土産物屋</a><a href="../../toku/iwaburo/">拾玖 岩風呂</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ukimi/">弐拾壱 湯に浮く体</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 外湯めぐり</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a><a href="../../toku/furouta/">弐拾漆 風呂の歌</a><a href="../../toku/obake/">弐拾捌 お化け屋敷</a><a href="../../toku/tanbo/">弐拾玖 田んぼ</a><a href="../../toku/ringo/">参拾 りんご風呂</a><a href="../../toku/take/">参拾壱 竹</a><a href="../../toku/kaitai/">参拾弐 解体</a><a href="../../toku/yakei/">参拾参 夜景</a><a href="../../toku/hotcake/">参拾肆 温泉まんじゅう</a><a href="../../toku/yuki/">参拾伍 雪</a></nav>
 <p class="src">出典：道路トンネル10,597か所・約5,111km：国土交通省「道路統計年報2025」表74（MCM の記事からの孫引き）。鉄道トンネル4,924か所・3,968km：日本民営鉄道協会「トンネル」。富士山の体積：国土交通省 富士砂防事務所「ふじあざみ」36号（約1,400km³）、巽好幸の記事（550km³）。青函トンネル：JR北海道。</p>
 </main>
 <script src="../../toku/assets/lib.js?v=2"></script>
@@ -56,6 +57,7 @@ function q3(){[...$('c1').children].forEach((b,i)=>b.setAttribute('aria-pressed'
  const w=$('f3').clientWidth||320,H=230,R=100,cx=w/2,cy=115,t=L/2/RE,x=R*Math.sin(t),y=cy-R*Math.cos(t);$('f3').innerHTML=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="地球の断面とトンネル"><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--s1)" opacity=".25" stroke="var(--s1)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${R*3480/6371}" fill="var(--s2)" opacity=".35"/><text x="${cx}" y="${cy+R*.3}" text-anchor="middle" class="s">核</text><path d="M${cx-x} ${y}L${cx+x} ${y}" stroke="var(--ink)" stroke-width="3"/><circle cx="${cx-x}" cy="${y}" r="4" fill="var(--s2)"/><circle cx="${cx+x}" cy="${y}" r="4" fill="var(--s2)"/><text x="${cx-x-8}" y="${y-6}" text-anchor="end">${n.length>4&&w<420?n.slice(0,4)+'…':n}</text><text x="${cx+x+8}" y="${y-6}">東京</text></svg>`;}
 for(const i of ['a1','a2','a3','a4'])$(i).oninput=q1;$('b1').oninput=q2;chip('c1',k=>{ci=k;q3()});redraw(()=>{q1();q2();q3()});
 
-</script>
+
+(()=>{const F=()=>{const z=V('y1',v=>N0(v)+'m'),g=V('y2',v=>v.toFixed(1)+'℃'),T=15+z*g/100;$('ya').innerHTML=`岩は<b>${N0(T)}℃</b>。ふつうの土地なら${N0(15+z*.03)}℃です。${T>100?'水をかければ湯気になる熱さです。':''}`;curve('yf',{x:[100,3000],y:[0,300],yt:[0,100,200,300],xt:[100,1000,2000,3000],yl:'岩の温度（℃）',xl:'深さ（m）',f:[[x=>15+x*.03,'var(--s1)','ふつうの土地',2300,-9],[x=>15+x*g/100,'var(--s2)']],pt:[z,T]})};on('y1 y2',F);redraw(F)})();</script>
 </body>
 </html>

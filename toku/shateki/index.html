@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>射的の景品は、上のふちを狙うと、まん中の半分の力で倒れる ── なんでも解く 拾伍 射的</title>
+<meta name="description" content="射的の景品を倒すにはどこを狙うか、コルク玉がどれだけ落ちるかを計算する。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="射的の景品は、上のふちを狙うと、まん中の半分の力で倒れる">
+<meta property="og:description" content="射的の景品を倒すにはどこを狙うか、コルク玉がどれだけ落ちるかを計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/shateki/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-shateki.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 拾伍 射的</div>
+<h1>射的の景品は、上のふちを狙うと、まん中の半分の力で倒れる</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/kono-ki.webp" alt="射的場の解析員・弧乃" width="482" height="723"><div class="b"><b>射的場の解析員・<ruby>弧乃<rt>この</rt></ruby></b><span>まん中を狙ってた？ もったいない。上のふちなら、力は半分で済むよ。</span></div></div>
+<ul class="sum"><li><b>半分</b><span>上のふちに当てたとき、倒すのに要る勢い。まん中とくらべて</span></li><li><b>4.9cm</b><span>2m先の棚に着くまでに、コルク玉が落ちる高さ</span></li><li><b>8倍</b><span>縦も横も奥行きも2倍の景品を倒しにくい、重さの倍率</span></li></ul><section class="q"><div class="no">問一　どこを狙うか</div><h2>上に当てるほど、同じ玉でもよく倒れる</h2><p class="lead">箱は、うしろの下の角を軸に倒れます。軸から遠い所を押すほど、小さな勢いで回せます。</p><div class="sl"><label>当てる高さ<input type="range" id="a1" min="10" max="100" step="5" value="95"><output></output></label><label>景品の重さ<input type="range" id="a2" min="20" max="400" step="10" value="100"><output></output></label><label>景品の背の高さ<input type="range" id="a3" min="6" max="30" step="1" value="15"><output></output></label><label>奥行き<input type="range" id="a4" min="2" max="15" step="0.5" value="5"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>矢印が玉。箱が越えるべき傾きを点線で描いた</figcaption></figure><div id="f2"></div><p class="cap">玉は1g、秒速20mで、当たったら箱に勢いを全部渡すとしました。棚の上で箱がすべらない場合です。</p></section><section class="q"><div class="no">問二　玉の落ち方</div><h2>狙いより、少し下に当たる</h2><p class="lead">玉は飛びながら落ちます。遠いほど、遅いほど、大きく落ちます。</p><div class="sl"><label>棚までの距離<input type="range" id="b1" min="0.5" max="5" step="0.1" value="2"><output></output></label><label>玉の速さ<input type="range" id="b2" min="5" max="40" step="1" value="20"><output></output></label></div><p class="ans" id="ba"></p><div id="f3"></div><p class="cap">落ちる高さ＝½×重力×（距離÷速さ）²。空気の抵抗は入れていません。軽いコルクは、本当はもっと遅れて落ちます。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>玉の重さと速さは置いた値です。店の銃は1丁ずつ癖があり、同じ銃で撃ち比べるのがいちばんの答え合わせです。</li><li>箱がすべって後ろへ下がるだけのときは、いくら上を狙っても倒れません。重い景品がそうです。</li><li>人や動物に銃口を向けないこと。おもちゃでも、目に当たると大けがをします。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/takkyu/">玖 温泉卓球</a><a href="../../toku/kanketsu/">拾 間欠泉</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/hoshizora/">拾陸 星空の露天風呂</a><a href="../../toku/tsuribashi/">拾漆 吊り橋</a><a href="../../toku/souzai/">拾捌 土産物屋</a><a href="../../toku/iwaburo/">拾玖 岩風呂</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ukimi/">弐拾壱 湯に浮く体</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 外湯めぐり</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a><a href="../../toku/furouta/">弐拾漆 風呂の歌</a><a href="../../toku/obake/">弐拾捌 お化け屋敷</a><a href="../../toku/tanbo/">弐拾玖 田んぼ</a><a href="../../toku/ringo/">参拾 りんご風呂</a><a href="../../toku/take/">参拾壱 竹</a><a href="../../toku/kaitai/">参拾弐 解体</a><a href="../../toku/yakei/">参拾参 夜景</a><a href="../../toku/hotcake/">参拾肆 温泉まんじゅう</a><a href="../../toku/yuki/">参拾伍 雪</a></nav><p class="src">出典：計算式だけで作ったページです。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const need=(y,m,h,b)=>{const M=m/1000,H=h/100,B=b/100,I=M*(B*B+H*H)/3,E=M*9.81*(Math.hypot(B,H)-H)/2;return Math.sqrt(2*E*I)/(y/100*H)};
+function q1(){const y=V('a1',v=>v===100?'てっぺん':'下から'+v+'%'),m=V('a2',v=>v+'g'),h=V('a3',v=>v+'cm'),b=V('a4',v=>v.toFixed(1)+'cm'),p=need(y,m,h,b),r=.02/p;$('aa').innerHTML=`倒すのに要る勢いの<b>${N0(r*100)}%</b>を、玉が持っています。${r>=1?'<b>倒れます。</b>':r>.85?'<b>あと少しで倒れます。</b>':'<b>ゆれて戻ります。</b>'}`;
+ svg('f1',200,w=>{const k=165/30,H=h*k,B=b*k,x=w*.55,g=180,a=Math.atan(b/h)*180/Math.PI;return `<path d="M0 ${g}H${w}" stroke="var(--ink)" stroke-width="3"/><rect x="${x-B}" y="${g-H}" width="${B}" height="${H}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4" transform="rotate(${a} ${x} ${g})"/><rect x="${x-B}" y="${g-H}" width="${B}" height="${H}" fill="var(--s2)" opacity=".85"/><path d="M20 ${g-H*y/100}H${x-B-8}m-9 -6l9 6l-9 6" stroke="var(--s1)" stroke-width="4" fill="none"/><circle cx="${x}" cy="${g}" r="5" fill="var(--ink)"/>`},'景品と玉');
+ const M=need(20,m,h,b)*1000;curve('f2',{x:[20,100],y:[0,M],yt:[0,M/2,M],yf:v=>v.toFixed(0),xt:[20,40,60,80,100],yl:'要る勢い（g・m/s）',xl:'当てる高さ（下から%）',f:[[x=>need(x,m,h,b)*1000],[x=>20,'var(--s2)','玉の勢い',34,-6]],pt:[y,p*1000]})}
+function q2(){const d=V('b1',v=>v.toFixed(1)+'m'),v=V('b2',v=>'秒速'+v+'m'),y=x=>x*x*490.5/v/v;$('ba').innerHTML=`<b>${y(d).toFixed(1)}cm</b>下に当たります。その分だけ上を狙えば、ちょうどです。`;const M=Math.max(10,Math.ceil(y(5)/10)*10);curve('f3',{x:[.5,5],y:[0,M],yt:[0,M/2,M],xt:[1,2,3,4,5],yl:'落ちる高さ（cm）',xl:'棚までの距離（m）',f:[[y]],pt:[d,y(d)]})}
+on('a1 a2 a3 a4',q1);on('b1 b2',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>
