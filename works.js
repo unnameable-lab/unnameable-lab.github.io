@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "なんでも解く", sub: "トンネルも、妖怪も、駅そばも、式に入れる",
     text: "身のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
     url: "https://unnameable-lab.github.io/toku/", repo: "", thumb: "img/toku-yokai.jpg",
-    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "月", "忍者", "花火", "ピアノ", "お化け屋敷", "計算"], note: "31の題材。温泉の11と合わせて42",
+    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "月", "忍者", "花火", "ピアノ", "お化け屋敷", "計算"], note: "35の題材。温泉の11と合わせて46",
     children: [
       { no: "壱", date: "2026-12-26", title: "トンネル", thumb: "img/toku-tunnel.jpg",
         text: "日本中のトンネルの土を積むと、約700mの山になる",
@@ -117,7 +117,19 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/toku/ringo/" },
       { no: "参拾壱", date: "2026-12-26", title: "竹", thumb: "img/toku-take.jpg",
         text: "いちばん速い竹は、時計の短針の先と同じ速さで伸びる",
-        url: "https://unnameable-lab.github.io/toku/take/" }
+        url: "https://unnameable-lab.github.io/toku/take/" },
+      { no: "参拾弐", date: "2026-12-26", title: "解体", thumb: "img/toku-kaitai.jpg",
+        text: "10階建てのビルを壊すと、ダンプ650台ぶんのがらが出る",
+        url: "https://unnameable-lab.github.io/toku/kaitai/" },
+      { no: "参拾参", date: "2026-12-26", title: "夜景", thumb: "img/toku-yakei.jpg",
+        text: "電球1個の光は、澄んだ夜なら38km先まで見える",
+        url: "https://unnameable-lab.github.io/toku/yakei/" },
+      { no: "参拾肆", date: "2026-12-26", title: "ホットケーキ", thumb: "img/toku-hotcake.jpg",
+        text: "ホットケーキを2倍の厚さにすると、焼く時間は4倍になる",
+        url: "https://unnameable-lab.github.io/toku/hotcake/" },
+      { no: "参拾伍", date: "2026-12-26", title: "雪", thumb: "img/toku-yuki.jpg",
+        text: "背丈1mの雪だるまは59kg。畳4枚ぶんの新雪が消える",
+        url: "https://unnameable-lab.github.io/toku/yuki/" }
     ]
   },
   {
