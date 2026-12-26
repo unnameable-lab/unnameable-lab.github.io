@@ -20,6 +20,13 @@
 window.ITEMS = [
   {
     date: "2026-12-26", kind: "survey",
+    title: "なんでも解く 壱 トンネル", sub: "日本中のトンネルの土を積むと、約700mの山になる",
+    text: "道路と鉄道のトンネルは合わせて約9,080km。掘った土の山の高さ、青函トンネルと地球の丸み、どこへ行くのも42分の重力列車を計算した。案内役つき。",
+    url: "https://unnameable-lab.github.io/toku/tunnel/", repo: "", thumb: "img/toku-tunnel.jpg",
+    tags: ["トンネル", "土木", "物理"], note: "「なんでも解く」の1回目"
+  },
+  {
+    date: "2026-12-26", kind: "survey",
     title: "温泉の偏見", sub: "玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている",
     text: "温泉を湧出量・泉温・pHの3つの数字で並べ、湧く湯を水から沸かすとしたら要る熱に直した。好きな湯に印をつけると、好みの範囲と次の候補が出る。92の湯のうち1つは実在しない。47都道府県の集計と、井戸213本の深さと泉温の図つき。",
     url: "https://unnameable-lab.github.io/onsen/", repo: "", thumb: "img/onsen-art.jpg",
@@ -28,9 +35,15 @@ window.ITEMS = [
       { no: "本編", date: "2026-12-26", title: "温泉の偏見", thumb: "img/onsen-art.jpg",
         text: "玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている",
         url: "https://unnameable-lab.github.io/onsen/" },
-      { no: "壱", date: "2026-12-26", title: "温泉を解く 数学と物理", thumb: "img/onsen-art.jpg",
+      { no: "壱", date: "2026-12-26", title: "温泉を解く 数学と物理", thumb: "img/toku-1.jpg",
         text: "深い井戸がぬるいわけの4分の3は、管の中にはない",
-        url: "https://unnameable-lab.github.io/onsen/toku/" }
+        url: "https://unnameable-lab.github.io/onsen/toku/" },
+      { no: "弐", date: "2026-12-26", title: "温泉を解く 法律", thumb: "img/toku-2.jpg",
+        text: "1,000m掘れば、95%は法律上の「温泉」になる",
+        url: "https://unnameable-lab.github.io/onsen/toku/houritsu/" },
+      { no: "参", date: "2026-12-26", title: "温泉を解く 地質", thumb: "img/toku-3.jpg",
+        text: "火山に近くても、湯は熱くならない。変わるのは酸っぱさだけ",
+        url: "https://unnameable-lab.github.io/onsen/toku/chishitsu/" }
     ]
   },
   {

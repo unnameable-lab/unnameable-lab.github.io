@@ -9,53 +9,11 @@
 <meta property="og:title" content="深い井戸がぬるいわけの4分の3は、管の中にはない">
 <meta property="og:description" content="温泉を解く 壱：数学と物理の6問">
 <meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/">
-<meta property="og:image" content="https://unnameable-lab.github.io/img/onsen-art.jpg">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#f4f5f1; --card:#ffffff; --ink:#1b2125; --sub:#5a646b; --line:#d5d9d6; --band:#f0f2ee;
-  --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#9aa3a8; --gold:#b98900;
-  --num:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;
-  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;
-  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --gold:#e0b030;}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75;overflow-x:clip}
-main{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:26px}
-h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3} p{margin:0}
-a{color:var(--s1)} button,input,textarea{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.head{border-top:6px solid var(--s2);padding-top:18px;display:flex;flex-direction:column;gap:12px}
-.kicker{font-size:13px;color:var(--sub);letter-spacing:.06em}.kicker a{color:inherit}
-h1{font-size:28px}.head p{color:var(--sub);max-width:42em}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
-.sum li{background:var(--card);border:1px solid var(--line);padding:12px 14px}
-.sum b{display:block;font-family:var(--num);font-size:28px;line-height:1.15}.sum span{font-size:13px;color:var(--sub)}
-.part{font-size:15px;font-weight:700;letter-spacing:.2em;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-top:8px}
-.q{background:var(--card);border:1px solid var(--line);padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px}
-.q .no{font-size:13px;color:var(--sub);letter-spacing:.08em}.q h2{font-size:20px}
-.q .lead{font-size:14.5px;color:var(--sub)}.q .cap{font-size:12.5px;color:var(--sub);line-height:1.7}
-.ans{font-size:16px;line-height:1.75}.ans b{font-family:var(--num);font-size:25px;line-height:1.2;margin:0 2px;color:var(--s2)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.go{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;min-height:40px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.go{align-self:flex-start;background:var(--ink);color:var(--paper);border-color:var(--ink);padding:5px 18px}
-.sl{display:grid;gap:8px}.sl label{display:grid;grid-template-columns:8.5em 1fr 5.6em;gap:10px;align-items:center;font-size:14px;min-height:34px}
-.sl output{text-align:right;font-weight:700}.sl input{width:100%;accent-color:var(--s2)}
-.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sel label{font-size:13px;color:var(--sub);display:grid;gap:3px}
-select{font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 8px;width:100%}
-svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-size:12.5px;font-family:var(--body)}svg .s{fill:var(--sub);font-size:11.5px}
-.g{stroke:var(--line)}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub)}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.lg i.l{border-radius:0;height:3px;width:18px;vertical-align:4px}
-table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--sub)}
-.note h2{font-size:17px;margin-bottom:6px}.note ul,.next ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}.note li,.next li{margin-bottom:5px}
-.src{font-size:12.5px;color:var(--sub);line-height:1.7}
-@media (max-width:620px){.sum{grid-template-columns:1fr}h1{font-size:23px}.sl label{grid-template-columns:6.8em 1fr 4.8em}}
-</style>
+<link rel="stylesheet" href="../../toku/assets/toku.css">
 </head>
 <body>
 <main>
@@ -64,6 +22,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 <h1>深い井戸がぬるいわけの4分の3は、管の中にはない</h1>
 <p>温泉をあらゆる方向から解いていく、その1回目です。数学と物理から3問ずつ。使う数字は「温泉の偏見」に載せた91の湯と、深さ・泉温・湧出量のそろった井戸201本です。式を当てたら、できるだけ実物と答え合わせをします。</p>
 </header>
+<div class="guide big"><img src="../kao/lab-ki.webp" alt="湯の分析官" width="482" height="540"><div class="b"><b>湯の分析官</b><span>式を当てて、実物で答え合わせをします。合わなかったら？ それがいちばん面白いデータです。</span></div></div>
 <ul class="sum">
 <li><b>約4分の1</b><span>深い井戸の「足りない温度」のうち、上がる途中の冷め込みで説明できる分</span></li>
 <li><b>97.4℃</b><span>玉川温泉のあたり（標高約770m）で水が沸く温度。湧く湯は98℃</span></li>
@@ -75,6 +34,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 <div class="no">問一　井戸の熱</div>
 <h2>湯は上がる途中で冷める。ただし、それだけでは足りない</h2>
 <p class="lead">地下は100mごとに約3℃熱くなる、が目安です。ところが1,000mより深い井戸の湯は、中央値で目安より17.6℃ぬるい。長い管を上がるあいだに、まわりの岩へ熱を取られたのでしょうか。</p>
+<figure class="zu"><svg viewBox="0 0 340 236" role="img" aria-label="井戸の断面。底で60℃の湯が、上がるあいだに岩へ熱を取られる"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#257de0" stop-opacity=".22"/><stop offset="1" stop-color="#f47230" stop-opacity=".6"/></linearGradient><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b27a"/><stop offset="1" stop-color="#e2431e"/></linearGradient></defs><rect y="34" width="340" height="202" fill="url(#gr)"/><path d="M0 34H340" stroke="var(--ink)" stroke-width="2"/><rect x="162" y="20" width="16" height="196" fill="url(#gw)" stroke="var(--ink)" stroke-width="1.5"/><g stroke="var(--ink)" stroke-width="1.8" fill="none"><path d="M182 70h26m-6 -5l6 5l-6 5M182 110h22m-6 -5l6 5l-6 5M182 150h16m-6 -5l6 5l-6 5M158 70h-26m6 -5l-6 5l6 5M158 110h-22m6 -5l-6 5l6 5M158 150h-16m6 -5l-6 5l6 5"/></g><text x="216" y="75">岩へ逃げる熱</text><text x="8" y="28" class="s">地表 15℃</text><text x="8" y="226">1,500m　60℃</text><text x="186" y="18" font-weight="700">出てくる湯は何℃？</text><text x="186" y="212" class="s">湯の入口（底と仮定）</text></svg><figcaption>まわりの岩が冷たい浅い所ほど、熱を取られやすい</figcaption></figure>
 <div class="sl"><label>湯の量<input type="range" id="a1" min="1" max="3.2" step="0.01" value="1.7"><output id="a1o"></output></label></div>
 <p class="ans" id="a1a"></p>
 <div id="f1"></div>
@@ -88,6 +48,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 <div class="no">問二　湯船の熱</div>
 <h2>露天の湯から逃げる熱の6割は、湯気になっている</h2>
 <p class="lead">湯船から逃げる熱は、蒸発・空気への伝わり・放射の3つです。どれだけ源泉を足せば42℃を保てるか、源泉の熱さで比べます。</p>
+<figure class="zu"><svg viewBox="0 0 340 172" role="img" aria-label="露天の湯船から逃げる熱の内訳"><path d="M40 92H300L286 160H54Z" fill="var(--s2)" opacity=".75"/><path d="M34 90L52 164H288L306 90" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="170" y="132" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">42℃</text><g fill="none" stroke-linecap="round"><path d="M92 84C82 66 102 56 92 34" stroke="var(--s1)" stroke-width="13"/><path d="M180 84V48" stroke="var(--mute)" stroke-width="5"/><path d="M256 84V48" stroke="var(--gold)" stroke-width="5"/></g><g text-anchor="middle"><text x="92" y="18" font-weight="700">蒸発 62%</text><text x="180" y="24">空気へ</text><text x="180" y="40">20%</text><text x="256" y="24">放射</text><text x="256" y="40">19%</text></g></svg><figcaption>気温5℃・風なしのとき（四捨五入のため合計は101%）</figcaption></figure>
 <div class="sl"><label>湯船の広さ<input type="range" id="b1" min="1" max="60" value="6"><output></output></label><label>深さ<input type="range" id="b2" min="30" max="100" step="5" value="60"><output></output></label><label>気温<input type="range" id="b3" min="0" max="35" value="5"><output></output></label><label>風<input type="range" id="b4" min="0" max="5" step="0.5" value="0"><output></output></label></div>
 <div class="chips" id="b5"></div>
 <p class="ans" id="ba"></p>
@@ -111,6 +72,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 <div class="no">問四　最短の湯めぐり</div>
 <h2>91湯を全部まわる最短は6,640km。北から順にまわると、その1.7倍</h2>
 <p class="lead">すべての湯を1回ずつ通って出発点へ戻る、いちばん短い順番。「巡回セールスマン問題」です。順番は91湯で10の138乗通りほどあり、しらみつぶしでは終わりません。</p>
+<div class="guide"><img src="../kao/lab-haji.webp" alt="湯の分析官" width="482" height="540"><div class="b"><b>湯の分析官</b><span>最短は証明できました。でも、わたしが寄りたい湯の順番とは、だいぶちがいます。</span></div></div>
 <div class="chips" id="d1"><button data-k="0" aria-pressed="true">最短</button><button data-k="1" aria-pressed="false">いつも近い湯へ</button><button data-k="2" aria-pressed="false">北から順に</button></div>
 <p class="ans" id="da"></p>
 <div id="f4"></div>
@@ -126,6 +88,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 <div class="sl"><label>Bの割合<input type="range" id="e3" min="0" max="100" value="50"><output></output></label></div>
 <p class="ans" id="ea"></p>
 <div id="f5"></div>
+<div class="guide"><img src="../kao/lab-do.webp" alt="湯の分析官" width="482" height="540"><div class="b"><b>湯の分析官</b><span>pHを足して2で割った人、手を挙げてください。……測り直しです。</span></div></div>
 <p class="cap">水素イオンと水酸化物イオンの差し引きだけを数えた計算です。実際の湯は炭酸や硫酸が緩衝し、沈殿もするので、この曲線からずれます。源泉どうしや薬品を実際に混ぜるための数字ではありません（硫黄を含む湯に酸を足すと、有毒な硫化水素が出ることがあります）。</p>
 </section>
 
@@ -147,17 +110,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 <li>湯船の計算は、だれも入っていない静かな湯船です。</li>
 </ul>
 </section>
-<section class="q next">
-<div class="no">つぎの方向</div>
-<h2>残っている解きかた</h2>
-<ul>
-<li><b>化学</b>：成分表から、湯の生まれを逆算する</li>
-<li><b>地質</b>：火山からの距離と泉温は、どこまで関係するか</li>
-<li><b>生物</b>：熱い湯と酸っぱい湯に、だれが住んでいるか</li>
-<li><b>経済</b>：湯1Lは、宿でいくらを生んでいるか</li>
-<li><b>ことば</b>：「湯」の字の地名は、湯の出る場所にあるか</li>
-</ul>
-</section>
+<nav class="nav"><a href="../">温泉の偏見</a><a href="houritsu/">弐 法律</a><a href="chishitsu/">参 地質</a><a href="../../toku/tunnel/">番外 トンネル</a></nav>
 <p class="src">出典：井戸の深さ・泉温・湧出量：富山県源泉一覧表（令和7年3月末）、沖縄県の温泉一覧（令和4年3月末）、「埼玉県の源泉総覧」。熱い土地の井戸：長崎県地学会誌 第75号、神奈川県温泉地学研究所報告、嬉野温泉配湯株式会社、環境省の国民保養温泉地計画書。県の統計：環境省「令和6年度温泉利用状況」。湯ごとの数字の出典は<a href="../">温泉の偏見</a>の下。井戸の冷め込み：H. J. Ramey, Wellbore Heat Transmission, J. Pet. Technol., 1962。蒸発の式と74%の実測：Rates of evaporation from swimming pools in active use（1998、OSTI 653225）。標高：国土地理院の標高API。</p>
 </main>
 <script src="data.js"></script>

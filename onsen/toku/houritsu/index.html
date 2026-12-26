@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1,000m掘れば、95%は法律上の「温泉」になる ── 温泉を解く 弐 法律</title>
+<meta name="description" content="温泉法の25℃の線を動かすと、何が温泉でなくなるか。井戸213本と47都道府県の統計で確かめる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1,000m掘れば、95%は法律上の「温泉」になる">
+<meta property="og:description" content="温泉法の25℃の線を動かすと、何が温泉でなくなるか。井戸213本と47都道府県の統計で確かめる。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/houritsu/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 弐 法律</div>
+<h1>1,000m掘れば、95%は法律上の「温泉」になる</h1></header>
+
+<div class="guide big"><img src="../../../onsen/kao/kagi-do.webp" alt="源泉の鍵番" width="482" height="540"><div class="b"><b>源泉の鍵番</b><span>……24.9℃。だめ。……25.0℃。入って。線を引いたのは、私じゃない。</span></div></div>
+<ul class="sum"><li><b>95%</b><span>1,000m以上掘った井戸136本のうち、25℃以上だった割合</span></li><li><b>6本に1本</b><span>全国の温泉のうち、25℃に届かない「冷たい温泉」</span></li><li><b>2本</b><span>線を24℃に下げたとき、213本の中で新しく温度の条件に入る井戸</span></li></ul>
+<section class="q"><div class="no">問一　温泉とは何か</div><h2>熱いか、濃いか。どちらか片方で、法律上は温泉になる</h2>
+<p class="lead">1948年の温泉法は、地中から出たときに25℃以上あるか、決められた19種類の成分のどれか1つが基準量を超えるか、そのどちらかを満たせば温泉としています。何も溶けていない地下水も、25℃あれば温泉です。</p>
+<figure class="zu"><svg viewBox="0 0 340 232" role="img" aria-label="温泉法の判定の流れ図"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--sub)"/></marker></defs><g fill="none" stroke="var(--sub)" stroke-width="1.6" marker-end="url(#ar)"><path d="M100 36V56"/><path d="M168 82H226"/><path d="M100 108V134"/><path d="M168 160H226"/><path d="M100 186V202"/></g><g stroke="var(--line)" fill="var(--card)"><rect x="32" y="6" width="136" height="30" rx="6"/><rect x="32" y="58" width="136" height="50" rx="6"/><rect x="32" y="136" width="136" height="50" rx="6"/></g><rect x="228" y="62" width="106" height="40" rx="6" fill="var(--s2)"/><rect x="228" y="140" width="106" height="40" rx="6" fill="var(--s1)"/><g text-anchor="middle"><text x="100" y="26">地中から出た湯水</text><text x="100" y="80" font-weight="700">25℃以上？</text><text x="100" y="98" class="s">出たときの温度</text><text x="100" y="158" font-weight="700">19成分のどれか？</text><text x="100" y="176" class="s">1つでも基準量以上</text><text x="281" y="87" style="fill:#fff;font-weight:700">温泉</text><text x="281" y="165" style="fill:#fff;font-weight:700">冷たい温泉</text><text x="196" y="76" class="s">はい</text><text x="196" y="154" class="s">はい</text><text x="100" y="220">ただの地下水</text></g><text x="106" y="126" class="s">いいえ</text></svg><figcaption>温泉法 第2条のしくみ（ガスの扱いは省いた）</figcaption></figure>
+<div class="sl"><label>出たときの温度<input type="range" id="a1" min="5" max="60" step="0.1" value="24.9"><output></output></label></div><div class="chips" id="a2"><button data-k="0" aria-pressed="true">成分は足りない</button><button data-k="1" aria-pressed="false">成分が1つ足りている</button></div><p class="ans" id="aa"></p></section>
+<section class="q"><div class="no">問二　線を動かす</div><h2>24℃に下げても、温泉はほとんど増えない。30℃に上げると、2割近くが落ちる</h2>
+<div class="guide"><img src="../../../onsen/kao/kagi-ki.webp" alt="源泉の鍵番" width="482" height="540" loading=lazy><div class="b"><b>源泉の鍵番</b><span>……25という数字は、昔の統治下でいちばん暑かった、台湾の気温から来たらしい。</span></div></div>
+<div class="sl"><label>温泉の線<input type="range" id="b1" min="18" max="60" step="1" value="25"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div>
+<p class="cap">深さと泉温の分かる井戸213本。すでに温泉として登録・公表されたものなので、線を下げたときに新しく見つかるはずの「いまは温泉でない井戸」は、この中にいません。24℃と26℃のあいだの段差（25℃の手前2℃ぶんは4本、すぐ上の2℃ぶんは13本）も、地下のせいではなく、届かなかった井戸が一覧に残りにくいためかもしれません。</p></section>
+<section class="q"><div class="no">問三　何m掘れば温泉か</div><h2>深さが、温泉を約束する</h2><p class="lead">地下は100mで約3℃熱くなるので、地表が15℃なら、25℃の地層は計算では330mほどの深さにあります。法律の線は、技術があれば日本のほとんどの場所で越えられる高さです。</p>
+<figure class="zu"><svg viewBox="0 0 340 210" role="img" aria-label="地面の断面。330m付近に25℃の線"><rect x="0" y="34" width="340" height="176" fill="var(--s1)" opacity=".13"/><rect x="0" y="82" width="340" height="128" fill="var(--s2)" opacity=".2"/><rect x="0" y="180" width="340" height="30" fill="var(--s2)" opacity=".3"/><path d="M0 34H340" stroke="var(--ink)" stroke-width="2"/><path d="M0 82H340" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4"/><g stroke="var(--ink)" stroke-width="5"><path d="M90 34V66"/><path d="M180 34V180"/></g><path d="M180 34V10" stroke="var(--s2)" stroke-width="6"/><path d="M80 34L90 14L100 34M168 34L180 8L192 34" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="332" y="77" text-anchor="end">約330m　25℃</text><text x="332" y="52" text-anchor="end" class="s">地表 15℃</text><text x="332" y="199" text-anchor="end">1,000m　45℃</text><text x="98" y="68" class="s">足りない</text><text x="190" y="130" class="s">合格</text></svg><figcaption>「100mで3℃」の目安で描いた断面</figcaption></figure>
+<div id="f3"></div><p class="cap">富山134本・埼玉63本・沖縄16本。火山の県は入っていません。浅い井戸で25℃に届かないものは、成分で温泉になっているものを含みます。</p></section>
+<section class="q"><div class="no">問四　冷たい温泉</div><h2 id="dh"></h2><div class="guide"><img src="../../../onsen/kao/kagi-haji.webp" alt="源泉の鍵番" width="482" height="540" loading=lazy><div class="b"><b>源泉の鍵番</b><span>……冷たくても、温泉。……沸かせば、だれも気づかない。</span></div></div><div id="f4"></div><p class="cap">環境省「令和6年度温泉利用状況」の温度区分のある源泉24,668本で計算。区分のない源泉（約3,200本）は除きました。水蒸気・ガスは分母に入れています。</p></section>
+<section class="q note"><h2>割り引いて見る点</h2><ul><li>法律の説明は、定義の骨組みだけです。実際の掘削には都道府県知事の許可が、利用にも別の許可が要ります。個別の判断は、保健所や都道府県の窓口の領分です。</li><li>25℃の由来は、別府温泉地球博物館などの解説によります。「台湾の平均気温だったようだ」という伝え方で、立法のときの資料は見ていません。</li></ul></section>
+<nav class="nav"><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../toku/tunnel/">番外 トンネル</a></nav>
+<p class="src">出典：温泉法（昭和23年）。定義の説明：神奈川県温泉地学研究所。25℃の由来：別府温泉地球博物館「温泉の温度」、ミツカン水の文化センター『水の文化』72号。井戸：富山県源泉一覧表、沖縄県の温泉一覧、「埼玉県の源泉総覧」。県の統計：環境省「令和6年度温泉利用状況」。</p>
+</main>
+<script src="../../../toku/assets/lib.js"></script>
+<script src="data.js"></script>
+<script>
+
+let ing=0;function q1(){const t=+$('a1').value;$('a1').nextElementSibling.textContent=t.toFixed(1)+'℃';[...$('a2').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ing));
+ $('aa').innerHTML=t>=25?`<b>温泉</b>です。${ing?'熱くて、濃い。文句なし。':'成分がなくても、温度だけで合格します。'}`:ing?`<b>温泉</b>です。${t.toFixed(1)}℃でも、成分で合格。「冷鉱泉」とも呼ばれます。`:`<b>ただの地下水</b>です。${t>=24?`あと${(25-t).toFixed(1)}℃。`:''}`;}
+function q2(){const L=+$('b1').value;$('b1').nextElementSibling.textContent=L+'℃';const n=W.filter(w=>w[1]>=L).length,b=W.filter(w=>w[1]>=25).length,d=n-b;
+ $('ba').innerHTML=`213本のうち、温度で合格するのは<b>${n}本</b>。${d===0?'いまの法律の線です。':d>0?`いまより${d}本増えます。`:`いまより${-d}本（${Math.round(-d/b*100)}%）減ります。`}`;
+ const p=plot('f2',230,15,75,0,26,{label:'泉温の分布',yt:[0,5,10,15,20,25],xt:[20,30,40,50,60,70],yl:'本',xl:'泉温（℃）'});
+ for(let t=15;t<75;t+=2){const c=W.filter(w=>w[1]>=t&&w[1]<t+2).length;if(c)p.add('rect',{x:p.X(t)+.8,y:p.Y(c),width:p.X(t+2)-p.X(t)-1.6,height:p.Y(0)-p.Y(c),fill:t>=L?'var(--s2)':'var(--s1)',opacity:t<L&&t+2>L?.6:1})}
+ p.add('line',{x1:p.X(L),x2:p.X(L),y1:p.Y(26),y2:p.Y(0),stroke:'var(--ink)','stroke-width':2});p.add('text',{x:p.X(L)+5,y:p.Y(25)+4},L+'℃の線');}
+function bars(id,rows,max,f,lab){const w=$(id).clientWidth||340,h=rows.length*34+6,l=104,box=$(id);box.innerHTML='';const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('role','img');s.setAttribute('aria-label',lab);box.append(s);const add=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;s.append(e)};
+ rows.forEach(([n,v],i)=>{const y=i*34+4,W=(w-l-52)*v/max;add('text',{x:l-8,y:y+18,'text-anchor':'end'},n);add('rect',{x:l,y,width:Math.max(1,W),height:24,rx:3,fill:'var(--s2)'});add('text',{x:l+W+6,y:y+18},f(v))})}
+function q3(){bars('f3',[[0,300],[300,600],[600,1000],[1000,1500],[1500,9999]].map(([a,b])=>{const w=W.filter(w=>w[0]>=a&&w[0]<b);return [b>9000?'1,500m以上':a.toLocaleString()+'〜'+b.toLocaleString()+'m',w.filter(w=>w[1]>=25).length/w.length*100]}),100,v=>Math.round(v)+'%','深さごとの25℃以上の割合')}
+function q4(){const r=K.map(k=>[k[0],k[1]/(k[1]+k[2]+k[3]+k[4])*100]).sort((a,b)=>b[1]-a[1]);$('dh').textContent=`${r[0][0]}の温泉は、${Math.round(r[0][1])}%が冷たい`;bars('f4',[...r.slice(0,7),['全国',K.reduce((s,k)=>s+k[1],0)/K.reduce((s,k)=>s+k[1]+k[2]+k[3]+k[4],0)*100],...r.slice(-2)],100,v=>Math.round(v)+'%','25℃未満の源泉の割合')}
+$('a1').oninput=q1;$('b1').oninput=q2;chip('a2',k=>{ing=k;q1()});redraw(()=>{q1();q2();q3();q4()});
+
+</script>
+</body>
+</html>
