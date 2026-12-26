@@ -63,7 +63,7 @@ const W={
 let me=null,qs=[],i=0,pt=0,hint=0,log=[],best={}; try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){best={}}
 const flowers=n=>`<span class="fl" aria-label="花 ${n}">${'✿'.repeat(n)}<i>${'✿'.repeat(3-n)}</i></span>`;
 /* 表情：kao/<相手>-<ki喜|do怒|ai哀|raku楽|haji恥>.webp。KAO にいない相手は元の1枚のまま */
-const KAO=new Set(['yoru','hiru','lab','machi','majo','kagi','umi','uso']), kao=(k,f)=>`kao/${k}-${f}.webp`;
+const KAO=new Set(['yoru','hiru','tsuki','lab','machi','majo','kagi','umi','uso']), kao=(k,f)=>`kao/${k}-${f}.webp`;
 let run=0;
 function face(k){me=W[k]; $('.st').hidden=false; root.dataset.who=k; $('.st .bg').src=me.img; look(''); act('');
   if(KAO.has(k)) for(const f of ['ki','do','ai','raku','haji']) new Image().src=kao(k,f);}
