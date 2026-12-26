@@ -16,7 +16,7 @@ const W={
   good:['正解です。悔しいので、次は難しくします。','お見事。……どなたに教わりました？','正解です。その顔、覚えておきますね。'], late:['正解です。県まで聞けば、そうでしょうね。','ええ、正解です。少し時間がかかりましたけれど。'],
   bad:['残念。','ちがいます。','惜しくもありません。'],
   end:[[13,'参りました。次は、湯のほうを変えておきます。'],[9,'いい舌をお持ちですね。数字に舌があれば、ですけれど。'],[5,'ほどほどのお手前。湯加減なら、ちょうどいいのですが。'],[0,'まずは、お湯につかってからにしましょうか。']]},
- hiru:{name:'昼の案内役',img:'okami-hiru-l.jpg',mode:'name',hints:2,pool:D.filter(d=>ok(d)&&EASY.includes(d.id)),near:false,
+ hiru:{name:'昼の案内役',img:'kao/hiru-raku.webp',calm:'kao/hiru-ki.webp',mode:'name',hints:2,pool:D.filter(d=>ok(d)&&EASY.includes(d.id)),near:false,
   hi:['有名な湯だけにしておくね。食べながらでもいい？'],
   q:['まずは、この湯。','次はこれ。','どこだと思う？','これ、けっこう好きな数字。','最後の一問！'],
   h1:x=>`じゃあヒント。${x}`, h2:x=>`もう言っちゃうけど、${x}だよ。`,
@@ -62,7 +62,12 @@ const W={
 };
 let me=null,qs=[],i=0,pt=0,hint=0,log=[],best={}; try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){best={}}
 const flowers=n=>`<span class="fl" aria-label="花 ${n}">${'✿'.repeat(n)}<i>${'✿'.repeat(3-n)}</i></span>`;
-function face(k,mood){me=W[k]; $('.st').hidden=false; root.dataset.who=k; for(const m of root.querySelectorAll('.st img')) if(!m.src.endsWith('/'+me.img)) m.src=me.img; act(mood);}
+/* 表情：kao/<相手>-<ki喜|do怒|ai哀|raku楽|haji恥>.webp。KAO にいない相手は元の1枚のまま */
+const KAO=new Set(['yoru','hiru','lab','machi','majo','kagi','umi','uso']), kao=(k,f)=>`kao/${k}-${f}.webp`;
+let run=0;
+function face(k){me=W[k]; $('.st').hidden=false; root.dataset.who=k; $('.st .bg').src=me.img; look(''); act('');
+  if(KAO.has(k)) for(const f of ['ki','do','ai','raku','haji']) new Image().src=kao(k,f);}
+function look(f){const k=root.dataset.who,m=$('.st .fg'),u=f&&KAO.has(k)?kao(k,f):(me.calm||me.img); m.classList.toggle('k',u.startsWith('kao/')); if(m.getAttribute('src')===u) return; m.src=u; m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');}
 function act(m){const s=$('.st'); s.classList.remove('good','bad'); void s.offsetWidth; if(m) s.classList.add(m);}
 function say(t,sub){$('.say').innerHTML=`<b>${me.name}</b><p>${t}</p>${sub?`<small>${sub}</small>`:''}`; const e=$('.say'); e.classList.remove('in'); void e.offsetWidth; e.classList.add('in');}
 function btns(a){const b=$('.bt'); b.innerHTML=a.map(([t,c],n)=>`<button type="button" class="${c||''}" data-n="${n}">${t}</button>`).join(''); b.querySelectorAll('button').forEach((x,n)=>x.onclick=()=>a[n][2]());}
@@ -93,19 +98,20 @@ function build(w){
     out.push({a,l:'この中に、嘘がひとつ。どれでしょう。',o:shuf([{t:`${a.n}は ${f.t}℃`,g:true},{t:`${b.n}は ${deg(b)}`,g:false},{t:`${c.n}は ${deg(c)}`,g:false}]),f:`嘘は<em>${esc(a.n)}</em>。本当は<em>${deg(a)}</em>。`});}}
   else for(const a of shuf(w.pool).slice(0,N)){const v=[a.ph]; for(const d of shuf(w.pool)) if(v.length<3&&v.every(x=>Math.abs(x-d.ph)>=1.2)) v.push(d.ph); out.push({a,o:v.sort((x,y)=>x-y).map(x=>({t:'pH '+x.toFixed(1),g:x===a.ph}))});}
   return out;}
-function start(k){qs=build(W[k]); i=0;pt=0;log=[]; root.dataset.st='play'; face(k); ask();}
-function ask(){hint=0; hud(); act(''); show(me.q[i]);}
+function start(k){qs=build(W[k]); i=0;pt=0;run=0;log=[]; root.dataset.st='play'; face(k); ask();}
+function ask(){hint=0; hud(); act(''); look(''); show(me.q[i]);}
 function body(){const {a,b,l}=qs[i],m=me.mode; if(l) return l; return m==='hot'?`<em>${esc(a.p<b.p?a.n:b.n)}</em>と<em>${esc(a.p<b.p?b.n:a.n)}</em>。どちらが熱い。`:m==='ph'?`<em>${esc(a.n)}</em>（${a.p}）。pHは、いくつでしょう。`:first(a);}
 function show(line){const {a,o}=qs[i], left=3-hint, m=me.mode;
   say(line+'<br>'+body()+(hint>0&&m==='name'?'<br>'+second(a):''), `いま当てれば ✿${left}つ`);
-  btns([...o.map(d=>[esc(d.t),'op',()=>ans(d.g)]),...(hint<me.hints?[[hint?'県を聞く':'ヒントを聞く','hint',()=>{hint++; show(hint===2?me.h2(`<em>${a.p}</em>`):me.h1(qs[i].h||(m==='ph'?`泉質は<em>${a.k==='―'?'資料が空欄':esc(a.k)}</em>。`:'')));}]]:[])]);
+  btns([...o.map(d=>[esc(d.t),'op',()=>ans(d.g)]),...(hint<me.hints?[[hint?'県を聞く':'ヒントを聞く','hint',()=>{hint++; look(hint===2?'haji':'ki'); show(hint===2?me.h2(`<em>${a.p}</em>`):me.h1(qs[i].h||(m==='ph'?`泉質は<em>${a.k==='―'?'資料が空欄':esc(a.k)}</em>。`:'')));}]]:[])]);
   $('.bt').dataset.c=o.length;}
 function ans(g){const {a,b}=qs[i], p=g?3-hint:0, m=me.mode; pt+=p; log.push({a,p}); act(g?'good':'bad'); hud();
+  run=g?(run>0?run+1:1):(run<0?run-1:-1); look(g?(run>=3||me.calm?'raku':'ki'):(run<=-2?'ai':'do'));
   const fact=qs[i].f?qs[i].f:m==='hot'?`<em>${esc(a.n)}</em>は${deg(a)}、${esc(b.n)}は${deg(b)}。`:m==='ph'?`${esc(a.n)}は<em>pH ${a.ph}</em>。`:`<em>${esc(a.n)}</em>（${a.p}）${g?'です':'でした'}。`;
   say(pick(g?(hint===me.hints&&hint?me.late:me.good):me.bad)+' '+fact, qs[i].s||esc(HN[a.id]||''));
   btns([[i<N-1?'次の湯へ':'結果を見る','go',()=>{i++; i<N?ask():end();}]]); $('.bt button').focus({preventScroll:true});}
 function end(){const k=root.dataset.who, nb=!(best[k]>=pt); if(nb){best[k]=pt; try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}}
-  root.dataset.st='end'; act(pt>=9?'good':''); $('.hud').innerHTML=`<span>おしまい</span><span>✿ ${pt}／${N*3}</span>`;
+  root.dataset.st='end'; act(pt>=9?'good':''); look(pt>=13?'haji':pt>=9?'raku':pt>=5?'ki':'ai'); $('.hud').innerHTML=`<span>おしまい</span><span>✿ ${pt}／${N*3}</span>`;
   say(me.end.find(e=>pt>=e[0])[1], `<span class="lg">${log.map(l=>`<span>${esc(l.a.n)}${flowers(l.p)}</span>`).join('')}</span>${nb?'この端末での最高記録です。':`この端末の最高は ✿${best[k]}。`}`);
   btns([['もう一度','go',()=>start(k)],['相手を選びなおす','hint',()=>{delete root.dataset.st; $('.st').hidden=true; root.querySelector('.who button').focus({preventScroll:true});}]]);}
 root.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{face(b.dataset.k); root.dataset.st='hi'; qs=[]; hud(); say(me.hi[0],me.hints?'正解は ✿3つ。ヒントを聞くたびに1つ減ります。全部で5問。':'正解は ✿3つ。ヒントはありません。全部で5問。'); btns([['はじめる','go',()=>start(b.dataset.k)]]);}));
