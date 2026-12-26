@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <div class="kicker"><a href="../">Unnameable Lab</a> ／ 考証 ／ 温泉の偏見</div>
 <h1>玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている</h1>
 <p>温泉を、効能や宿ではなく、湧出量・泉温・pHの3つの数字で並べました。湧いている湯を水道水（15℃）から沸かすとしたら要る熱に直すと、温泉は小さな熱源として見えてきます。一つひとつの湯には、数字から見える皮肉な魅力を添えました。</p>
-<p class="fake">73の湯のうち1つだけ、実在しない湯を混ぜてあります。答えはいちばん下です。</p>
+<p class="fake">90の湯のうち1つだけ、実在しない湯を混ぜてあります。答えはいちばん下です。</p>
 </header>
 
 <style>
@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <div class="no">図1</div>
 <h2>熱い湯は火山の列に並ぶ。ただし、列から外れた熱い湯がある</h2>
 <p class="lead">点の色は成因、大きさは熱出力です。黄色の破線は火山フロント、白い点線は中央構造線と糸魚川・静岡構造線。有馬・湯の峰・松之山は、火山の列から離れた場所で90℃を超えます。</p>
-<div class="chips" id="mapc"><button data-v="yu" aria-pressed="true">湯ごと（73）</button><button data-v="ken" aria-pressed="false">県ごと（47）</button></div>
+<div class="chips" id="mapc"><button data-v="yu" aria-pressed="true">湯ごと（90）</button><button data-v="ken" aria-pressed="false">県ごと（47）</button></div>
 <div class="map" id="map">
 <div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button></div>
 <div class="tip"></div>
@@ -177,13 +177,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 
 <section class="fig">
 <div class="no">図6　地下の深さ</div>
-<h2>500mを過ぎると、いくら深く掘っても湯はほとんど熱くならない</h2>
+<h2>ふつうの井戸は、500mを過ぎると掘っても熱くならない。小浜は、80mで94℃になる</h2>
 <p class="lead">深さが公表されている井戸213本（富山134・埼玉63・沖縄16）を、縦を深さ、横を泉温にして並べました。破線は、100m深くなるごとに3℃上がるという地下の温度の目安です。1,000m以上の井戸136本のうち、この線より熱いのは5本だけでした。</p>
-<div class="chips" id="f6c"><button data-k="-1" aria-pressed="true">3県</button><button data-k="0" aria-pressed="false">富山</button><button data-k="2" aria-pressed="false">埼玉</button><button data-k="1" aria-pressed="false">沖縄</button></div>
+<p class="lead">では、もともと熱い湯の出る土地ではどうか。小浜・箱根・嬉野などの「熱い場所」で深さの分かる例を、橙の◆で重ねました。深く掘ったから熱いのではなく、熱い湯が浅いところまで来ている場所がある、という図になります。</p>
+<div class="chips" id="f6c"><button data-k="-1" aria-pressed="true">3県</button><button data-k="0" aria-pressed="false">富山</button><button data-k="2" aria-pressed="false">埼玉</button><button data-k="1" aria-pressed="false">沖縄</button><button data-k="3" aria-pressed="false">熱い場所の例</button></div>
 <div class="plot" id="f6"></div>
-<div class="legend"><span>●富山</span><span>▲沖縄</span><span>■埼玉</span><span>破線＝15℃＋100mごとに3℃</span><span>点をタップすると名前が出ます</span></div>
+<div class="legend"><span>●富山</span><span>▲沖縄</span><span>■埼玉</span><span style="color:var(--s2)">◆熱い場所の例</span><span style="color:var(--s2)">◇大分・宇佐</span><span>破線＝15℃＋100mごとに3℃</span><span>点をタップすると名前が出ます</span></div>
 <div class="tbl"><table id="f6t" style="min-width:0"></table></div>
-<p class="cap">表の泉温と湧出量は、順に並べたときのまんなかの値（中央値）です。深く掘っても熱くならないのは、地下が冷たいからとは限りません。井戸には途中の浅い層の水も入り、上がってくるあいだにも冷めます。浅いのに熱い井戸（人見平235m・71.6℃、大牧80m・57.6℃）は、もともと熱い湯が上がっている場所を選んで掘ったものです。深さは井戸の底の深さで、湯が入ってくる深さではありません。</p>
+<p class="cap">表の泉温と湧出量は、順に並べたときのまんなかの値（中央値）です。深く掘っても熱くならないのは、地下が冷たいからとは限りません。井戸には途中の浅い層の水も入り、上がってくるあいだにも冷めます。浅いのに熱い井戸（人見平235m・71.6℃、大牧80m・57.6℃）は、もともと熱い湯が上がっている場所を選んで掘ったものです。深さは井戸の底の深さで、湯が入ってくる深さではありません。橙の◆は資料で見つかった例を並べただけで、代表値ではありません。箱根の強羅の井戸（308m・47℃）のように、火山のそばでも熱くない井戸はあります。大分の宇佐は、深さの載っている9本のうち8本が線より熱く、温度の上がり方が100mで約5℃と急な土地とされています。</p>
 </section>
 
 <style>
@@ -202,7 +203,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <section class="fig">
 <div class="no">あなたに合う湯</div>
 <h2>4つ答えると、数字がいちばん近い湯が出る</h2>
-<p class="lead">好みを4つ選ぶと、pH・泉温・湧出量・成因の数字がいちばん近い湯を73の中から1つ出します。宿も景色も料理も見ていません。合うのは湯の数字だけです。</p>
+<p class="lead">好みを4つ選ぶと、pH・泉温・湧出量・成因の数字がいちばん近い湯を90の中から1つ出します。宿も景色も料理も見ていません。合うのは湯の数字だけです。</p>
 <div class="qa" id="qa"></div>
 <div class="res" id="res"></div>
 <p class="cap">選んだ答えを目標の数字に置きかえ（酸＝pH1.5、中性＝7、アルカリ＝11。熱い＝90℃、ふつう＝55℃、ぬるい＝25℃）、湯ごとに差を足して、いちばん小さい湯を出しています。数字を拾えていない項目は、少し不利に数えます。実在しない1湯も候補に入っています。</p>
@@ -286,9 +287,11 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <li>熱出力は「水から沸かすなら要る熱」で、取り出して使える熱ではありません。世帯数への換算は大きさをつかむための物差しです。</li>
 <li>成因の色分けは大づかみです。下呂・箱根湯本・野沢など、資料で確かめていない湯は未分類にしました。</li>
 <li>県ごとの集計（図5）は、環境省の表の数字そのままです。温度の区分は源泉の本数で、湧出量ではありません。区分のついていない源泉が全国で約3,200本あり、静岡・北海道・福島で多くなっています。県ごとの泉温が分からないので、県まるごとの熱出力は出していません。</li>
-<li>深さの図（図6）は、深さと泉温の両方が公表されている井戸だけです。火山の県が入っていないので、全国の姿ではありません。富山は未利用の井戸も含み、埼玉は個人がまとめた2012年ごろまでの一覧です。沖縄のギンバル温泉は、資料から読み取った泉温が34.0℃と36.0℃に割れたので外しました。</li>
+<li>深さの図（図6）は、深さと泉温の両方が公表されている井戸だけです。橙の◆を除くと火山の県は入っていないので、全国の姿ではありません。火山側で源泉ごとの深さと泉温がそろった一覧は、まだ見つけていません（箱根の古い報告の表は、文字が崩れて読めませんでした）。富山は未利用の井戸も含み、埼玉は個人がまとめた2012年ごろまでの一覧です。沖縄のギンバル温泉は、資料から読み取った泉温が34.0℃と36.0℃に割れたので外しました。</li>
 <li>湯ごとの合計と県の合計は、別府市と由布市を除いて、年度も数え方も別々です。</li>
-<li>72の湯は、公開資料で数字を拾えた順に置いています。城崎・白浜・銀山・和倉・鳴子・那須がいないのは、源泉の数字がまだ拾えていないだけです。</li>
+<li>89の湯は、公開資料で数字を拾えた順に置いています。伊香保・鬼怒川・秋保などがいないのは、源泉の数字がまだ拾えていないだけです。</li>
+<li>嬉野・玉造・三朝・白浜・那須湯本・鳴子・雲仙は、宿や共同浴場の源泉1つか2つの数字で、温泉地全体ではありません。個人の訪問記に写された分析書の値を含みます。</li>
+<li>湯の峰の885L・92.5℃は旧来の値です。環境省の計画書では、いちばん熱い源泉が84.3℃、総湧出量は「測定不能」でした。</li>
 <li>奥飛騨の5つの湯と、黒川・霧島などの湧出量は、環境省の計画書に数字の載っている源泉だけの合計です。温泉地全体の量は、これより多いはずです。</li>
 </ul>
 </section>
@@ -298,7 +301,7 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <p><b>印西排熱の湯</b>（千葉）です。頭の絵の左端にある四角い建物が、この湯の湯元です。泉質の「単純計算泉」は存在しません。データセンターが集まる土地で、計算機を冷やした水がそのまま湧いたら、という作りものです。毎分12,000L・34℃・pH7.0は置いた数字で、熱出力にすると約16MWになります。42℃に届かないので「冷まして捨てる熱」は0です。ぬるくて量だけある湯は、数字のうえでは蔵王とほぼ同じ大きさの熱源になる、ということだけは本当です。</p>
 </details>
 
-<p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。県ごとの集計：環境省「令和6年度温泉利用状況」（令和7年3月末現在。ページ内の配列と <a href="ken.csv">ken.csv</a>）。追加した湯：環境省「国民保養温泉地計画書」（田沢湖高原・土湯高湯・みなかみ町・奥飛騨・南小国・竹田・霧島）。深さ：<a href="https://www.pref.toyama.jp/documents/2904/r7gensenichiran.pdf">富山県源泉一覧表</a>（令和7年3月末）、沖縄県の温泉一覧（令和4年3月末）、「埼玉県の源泉総覧」（gauss.ninja-web.net）。図6の数字は <a href="shindo.csv">shindo.csv</a>。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
+<p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。県ごとの集計：環境省「令和6年度温泉利用状況」（令和7年3月末現在。ページ内の配列と <a href="ken.csv">ken.csv</a>）。追加した湯：環境省「国民保養温泉地計画書」（田沢湖高原・土湯高湯・みなかみ町・奥飛騨・南小国・竹田・霧島・銀山・四万・奥日光湯元・白骨・湯原・熊野本宮）、各温泉の公式ページと温泉分析書の写し（和倉・鳴子・那須湯本・白浜・雲仙・嬉野・玉造・三朝）、ウィキペディア日本語版（城崎・和倉・小浜）。深さ：<a href="https://www.pref.toyama.jp/documents/2904/r7gensenichiran.pdf">富山県源泉一覧表</a>（令和7年3月末）、沖縄県の温泉一覧（令和4年3月末）、「埼玉県の源泉総覧」（gauss.ninja-web.net）。熱い場所の深さ：長崎県地学会誌 第75号（小浜）、神奈川県温泉地学研究所報告（箱根）、大分県温泉調査研究会報告 第69号（宇佐）、嬉野温泉配湯株式会社。図6の数字は <a href="shindo.csv">shindo.csv</a>。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
 
 </main>
 <script src="assets/engine.js"></script>
@@ -379,7 +382,24 @@ const D=[
  {"id":"hyakkannon","n":"東鷲宮（百観音）","p":"埼玉","lat":36.103,"lon":139.665,"q":2250,"t":57.3,"ph":7.55,"g":"n","k":"―","m":"深度1,500m","sc":"湯口1つ","nw":1},
  {"id":"miyako","n":"宮古R-1号井","p":"沖縄","lat":24.745,"lon":125.42,"q":464,"t":68.7,"ph":null,"g":"n","k":"―","m":"深度2,431m","sc":"湯口1つ","nw":1},
  {"id":"nanjo","n":"南城","p":"沖縄","lat":26.16,"lon":127.77,"q":187,"t":57.5,"ph":null,"g":"n","k":"―","m":"深度2,100m","sc":"湯口1つ","nw":1},
- {"id":"iriomote","n":"西表島","p":"沖縄","lat":24.41,"lon":123.88,"q":2.7,"t":29,"ph":null,"g":"n","k":"―","m":"深度16m","sc":"湯口1つ","nw":1}
+ {"id":"iriomote","n":"西表島","p":"沖縄","lat":24.41,"lon":123.88,"q":2.7,"t":29,"ph":null,"g":"n","k":"―","m":"深度16m","sc":"湯口1つ","nw":1},
+ {"id":"ginzan","n":"銀山","p":"山形","lat":38.57,"lon":140.53,"q":460,"t":66.5,"ph":6.9,"g":"u","k":"含硫黄-ナトリウム-塩化物・硫酸塩泉","m":"源泉3本の合計。3本とも66.5℃・pH6.9と書かれている","sc":"合計","nw":1},
+ {"id":"kinosaki","n":"城崎","p":"兵庫","lat":35.626,"lon":134.813,"q":null,"tl":37.0,"th":83.0,"ph":6.98,"e":"p","g":"u","k":"塩化物泉","m":"4本の源泉を1か所に集め、平均57℃にそろえて配る。pHは目安","sc":"―","nw":1},
+ {"id":"wakura","n":"和倉","p":"石川","lat":37.088,"lon":136.918,"q":1600,"t":89.1,"ph":7.6,"g":"u","k":"ナトリウム・カルシウム-塩化物泉","m":"4本の源泉の合計。総湯の表では990L・82.7℃","sc":"合計","nw":1},
+ {"id":"shirahama","n":"白浜（礦湯）","p":"和歌山","lat":33.678,"lon":135.336,"q":190,"t":74.0,"ph":7.3,"g":"n","k":"含硫黄-ナトリウム-塩化物強塩泉","m":"礦湯2号という源泉1本の数字。別の表では254L・72.5℃","sc":"湯口1つ","nw":1},
+ {"id":"obama","n":"小浜","p":"長崎","lat":32.725,"lon":130.205,"q":10417,"t":93.9,"ph":7.9,"g":"v","k":"ナトリウム-塩化物泉","m":"1日15,000トンを毎分に直した値。泉温は1984年の平均、pHは湯本源泉","sc":"合計","nw":1},
+ {"id":"unzen","n":"雲仙（新湯）","p":"長崎","lat":32.741,"lon":130.264,"q":null,"t":51.2,"ph":2.4,"g":"v","k":"含硫黄-単純酸性泉","m":"共同浴場の源泉1つの数字。2005年の分析","sc":"―","nw":1},
+ {"id":"nasu","n":"那須湯本（鹿の湯）","p":"栃木","lat":37.101,"lon":140.0,"q":null,"t":53.7,"ph":2.4,"g":"v","k":"単純酸性硫黄泉","m":"古い分析では68.4℃・pH2.5。新しいものほど温度が低い","sc":"―","nw":1},
+ {"id":"naruko","n":"鳴子（滝の湯）","p":"宮城","lat":38.746,"lon":140.716,"q":null,"t":46.2,"ph":2.8,"g":"v","k":"酸性・含硫黄-硫酸塩泉","m":"共同浴場の源泉の数字。1997年の分析","sc":"―","nw":1},
+ {"id":"ureshino","n":"嬉野","p":"佐賀","lat":33.103,"lon":130.059,"q":710,"t":78.8,"ph":8.01,"g":"u","k":"ナトリウム-炭酸水素塩・塩化物泉","m":"宿1軒が持つ源泉2本の数字。町に配る湯は地下30mから85〜95℃","sc":"掲載分","nw":1},
+ {"id":"tamatsukuri","n":"玉造","p":"島根","lat":35.417,"lon":133.012,"q":380,"t":65.8,"ph":8.5,"g":"u","k":"ナトリウム・カルシウム-硫酸塩・塩化物泉","m":"宿1軒が使う源泉の数字","sc":"掲載分","nw":1},
+ {"id":"misasa","n":"三朝","p":"鳥取","lat":35.409,"lon":133.893,"q":null,"t":59.0,"ph":null,"g":"u","k":"含弱放射能-ナトリウム・カルシウム-塩化物泉","m":"宿1軒の源泉の数字。湧出量は書かれていない","sc":"―","nw":1},
+ {"id":"shima","n":"四万","p":"群馬","lat":36.69,"lon":138.79,"q":3500,"tl":27.0,"th":83.4,"ph":null,"g":"u","k":"塩化物・硫酸塩泉ほか","m":"計画書の「3,000〜4,000L」の中央。源泉42本で、ほとんどが自噴","sc":"合計","nw":1},
+ {"id":"yumoto","n":"奥日光湯元","p":"栃木","lat":36.808,"lon":139.425,"q":1456.4,"tl":35.2,"th":79.5,"ph":null,"g":"u","k":"硫黄泉","m":"計画書の表の合計","sc":"合計","nw":1},
+ {"id":"shirahone","n":"白骨","p":"長野","lat":36.152,"lon":137.628,"q":2575.5,"tl":31.0,"th":49.7,"ph":null,"g":"u","k":"含硫黄-カルシウム・マグネシウム-炭酸水素塩泉ほか","m":"源泉15本の合計","sc":"合計","nw":1},
+ {"id":"yubara","n":"湯原","p":"岡山","lat":35.19,"lon":133.735,"q":2521.5,"tl":34.0,"th":44.8,"ph":9.4,"e":"p","g":"u","k":"アルカリ性単純温泉","m":"郷内の7本の合計。pHは9.2〜9.6の中央","sc":"合計","nw":1},
+ {"id":"kawayu","n":"川湯（熊野）","p":"和歌山","lat":33.825,"lon":135.77,"q":1220,"tl":45.1,"th":70.5,"ph":null,"g":"n","k":"ナトリウム-炭酸水素塩・塩化物泉、単純温泉","m":"数字のある5本の合計","sc":"合計","nw":1},
+ {"id":"watarase","n":"渡瀬","p":"和歌山","lat":33.817,"lon":135.753,"q":865,"tl":59.0,"th":74.0,"ph":null,"g":"n","k":"ナトリウム-炭酸水素塩・塩化物泉","m":"3本の合計","sc":"合計","nw":1}
 ];
 /* ラボの偏見（公開する分）。ここが空のあいだは、ページには数字だけが出る。形は {id:{v:1,f:1,t:'ひとこと',s:[3,4,2,5,1]}} */
 const LAB={};
@@ -457,7 +477,24 @@ toyamaeki:"駅前のホテルの井戸1本で毎分2,100L。黒川の15本を足
 hyakkannon:"火山のない平野の1,500mから毎分2,250L、57.3℃。埼玉に負けている名湯は多い。",
 miyako:"2,431m掘って68.7℃。湯の名前はまだなく、井戸の番号で呼ばれている。",
 nanjo:"2,100m下から57.5℃。外気が熱い島で、わざわざ熱い湯を掘り当てた。",
-iriomote:"深さ16m、毎分2.7L、29℃。夏の気温のほうが高い日がある。"
+iriomote:"深さ16m、毎分2.7L、29℃。夏の気温のほうが高い日がある。",
+ginzan:"3本の井戸の湯を、旅館11軒と共同浴場2軒で分けている。1軒あたり毎分35L。大正ロマンは、配管の上に建っている。",
+kinosaki:"外湯をいくつめぐっても、湯は同じ。4本を1つのタンクで混ぜて配っている。違うのは建物だけ。",
+wakura:"同じ4本の井戸なのに、湧出量は資料によって990Lと1,600L。湯は熱いが、数字はぬるい。",
+shirahama:"千年を超える古い湯の、いまの数字は「掘削・動力揚湯」。古いのは名前で、井戸は新しい。",
+obama:"放熱量日本一といわれる。この表で計算すると57MWで、別府は320MW。ただし別府は2,831本、小浜は約25本。",
+unzen:"湧出量の欄は「―」。地面のあちこちから噴いている土地で、量だけが書けない。",
+nasu:"湯船は41℃から48℃まで刻んである。湯治というより、段階式の耐久試験。",
+naruko:"同じ温泉街に、pH2.8の共同浴場とpH9.0の宿がある。隣どうしで、話が合わない。",
+ureshino:"町の湯は、地下30mから90℃前後で上がってくる。1,500m掘って40℃だった人には、見せないほうがいい。",
+tamatsukuri:"pHは7.4から8.5まで幅がある。「美肌の湯」の看板のほうが、数字より安定している。",
+misasa:"売りはラドン。熱さでも量でもなく、見えないもので客を呼んでいる。",
+shima:"名前は四万、源泉は42本。それでも、ほとんどが自分で湧いている。",
+yumoto:"合計は1,456.4L。小数点まで足しているのに、どの列が泉温かの見出しは読み取れなくなっていた。",
+shirahone:"15本あるが、量の3分の2は1本が出している。その1本は36℃。主役がいちばん控えめな温度をしている。",
+yubara:"下湯原は、27m掘っただけで毎分564L、39.8℃。深く掘る会社の営業が、いちばん困る土地。",
+kawayu:"名物の仙人風呂は、湧出量の欄に「川底から湧出」とある。数字の代わりに、場所が書いてある。",
+watarase:"3本のうち1本が、7割近くを出している。湯の峰と川湯にはさまれて、量では負けていない。"
 };
 const AX0=['湯上がりの無','ぬる湯で粘れる','脱衣所の導線','湯の押しの強さ','また来る'];
 const HOUSE=7e9/31536000/1000; // 1世帯の給湯 年7GJ → 平均kW
@@ -493,7 +530,7 @@ function tipOn(S,node,html){const show=e=>{S.tip.innerHTML=html; S.tip.style.dis
 const dot=(S,x,y,d,hollow,r=6)=>{const c=el('circle',{cx:x,cy:y,r,fill:hollow?css('--card'):col(d),stroke:hollow?col(d):css('--card'),'stroke-width':2}); S.svg.appendChild(c); return c;};
 
 /* ---- 図2 湯量×泉温 */
-const OFF={beppu:[2,-12,'middle'],ibusuki:[2,22,'middle'],ito:[-9,4,'end'],kusatsu:[0,-8,'middle',94.5],atami:[-9,4,'end'],inzai:[9,4,'start'],tamagawa:[-9,4,'end'],noboribetsu:[-10,4,'end'],manza:[-9,4,'end'],yunomine:[9,4,'start'],shinyamane:[9,4,'start'],buko:[9,4,'start'],tokigawa:[9,4,'start'],iriomote:[9,4,'start']};
+const OFF={beppu:[2,-12,'middle'],ibusuki:[2,22,'middle'],ito:[-9,4,'end'],kusatsu:[0,-8,'middle',94.5],atami:[-9,4,'end'],inzai:[9,4,'start'],tamagawa:[-9,4,'end'],noboribetsu:[-10,4,'end'],manza:[-9,4,'end'],yunomine:[9,4,'start'],shinyamane:[9,4,'start'],buko:[9,4,'start'],tokigawa:[9,4,'start'],obama:[9,14,'start'],iriomote:[9,4,'start']};
 function fig2(){
   const S=stage('f2',380), m={l:40,r:14,t:14,b:40}, W=S.w-m.l-m.r, Hh=S.h-m.t-m.b;
   const X=q=>m.l+(Math.log10(q)-0)/(5.2)*W, Y=t=>m.t+(1-t/105)*Hh;
@@ -900,21 +937,40 @@ const SHIN=[["黒部温泉",0,1092,26.4,115],
 ["大門の湯（未利用）",2,1500,40.5,430],
 ["羽生温泉（未利用）",2,1500,41.7,230],
 ["栗橋ケナフの郷（未利用）",2,1500,48.6,470]];
+/* 熱い場所の例。列：名, 1なら宇佐の井戸, 深度m, 泉温℃, 泉温の下, 上, 名前の位置[dx,dy,揃え,全体図でも出すか], 出どころ */
+const EX=[
+ ['下湯原',0,27,39.8,0,0,[-10,4,'end',0],'岡山。環境省の計画書'],
+ ['嬉野',0,30,90,85,95,[-22,4,'end',1],'佐賀。町に配る湯の源泉'],
+ ['小浜（平均）',0,80,93.9,0,0,[2,22,'middle',1],'長崎。深さは「80m前後が多い」、泉温は1984年の平均（90℃以下の2本を除く）'],
+ ['小浜・湯本',0,90,100.1,0,0,null,'長崎。2010年の測定'],
+ ['箱根・強羅',0,308,47,0,0,[10,4,'start',0],'神奈川。1949年に掘った井戸'],
+ ['箱根・食塩泉',0,400,92,0,0,[-10,4,'end',1],'神奈川。観測していた井戸。92℃前後'],
+ ['箱根・小涌谷の上',0,500,89,80,98,[0,20,'middle',1],'神奈川。深さ約500mの井戸の群れ'],
+ ['宇佐1',1,500,39.3],['宇佐2',1,700,36.2],['宇佐4',1,600,44.3],['宇佐5',1,700,47.4],['宇佐6',1,600,23.1],['宇佐7',1,750,41.0],['宇佐9',1,600,51.0],['宇佐10',1,200,47.1],['宇佐11',1,600,60.9]
+];
 const KN=['富山','沖縄','埼玉']; let k6=-1;
 const med=a=>{const b=a.filter(v=>v!=null).sort((x,y)=>x-y),n=b.length; return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null;};
 function fig6(){
-  const L=SHIN.filter(r=>k6<0||r[1]===k6), S=stage('f6',430), m={l:46,r:12,t:34,b:10}, W=S.w-m.l-m.r, Hh=S.h-m.t-m.b, X=t=>m.l+t/80*W, Y=d=>m.t+d/2500*Hh;
+  const L=SHIN.filter(r=>k6<0||r[1]===k6), S=stage('f6',430), m={l:46,r:12,t:34,b:10}, W=S.w-m.l-m.r, Hh=S.h-m.t-m.b, X=t=>m.l+t/108*W, Y=d=>m.t+d/2500*Hh, ex=k6<0||k6===3?EX:[];
   for(const d of [0,500,1000,1500,2000,2500]){S.svg.appendChild(el('line',{class:'grid',x1:m.l,x2:S.w-m.r,y1:Y(d),y2:Y(d)})); S.svg.appendChild(el('text',{class:'sub',x:m.l-6,y:Y(d)+4,'text-anchor':'end'},d.toLocaleString()));}
-  for(const t of [0,20,40,60,80]){S.svg.appendChild(el('line',{class:'grid',x1:X(t),x2:X(t),y1:m.t,y2:S.h-m.b})); S.svg.appendChild(el('text',{class:'sub',x:X(t),y:m.t-6,'text-anchor':'middle'},t));}
+  for(const t of [0,20,40,60,80,100]){S.svg.appendChild(el('line',{class:'grid',x1:X(t),x2:X(t),y1:m.t,y2:S.h-m.b})); S.svg.appendChild(el('text',{class:'sub',x:X(t),y:m.t-6,'text-anchor':'middle'},t));}
   S.svg.appendChild(el('text',{class:'sub',x:S.w-m.r,y:10,'text-anchor':'end'},'泉温（℃）')); S.svg.appendChild(el('text',{class:'sub',x:4,y:10},'深さ（m）'));
-  S.svg.appendChild(el('path',{class:'guide',d:`M${X(15)} ${Y(0)}L${X(80)} ${Y(65/.03)}`,style:'stroke-width:2'}));
+  S.svg.appendChild(el('path',{class:'guide',d:`M${X(15)} ${Y(0)}L${X(90)} ${Y(75/.03)}`,style:'stroke-width:2'}));
   const c=css('--s3'), bg=css('--card');
   for(const r of L){
     const x=X(r[3]),y=Y(r[2]),a={fill:c,'fill-opacity':.75,stroke:bg,'stroke-width':1};
     S.svg.appendChild(r[1]===0?el('circle',{cx:x,cy:y,r:4.5,...a}):r[1]===1?el('path',{d:`M${x} ${y-6}l5.5 10h-11z`,...a}):el('rect',{x:x-4,y:y-4,width:8,height:8,...a}));
   }
-  for(const [n,dx,dy,an] of [['人見平温泉',-9,4,'end'],['大牧温泉',9,4,'start'],['牛岳温泉',9,4,'start'],['宮古R-1号井',-9,4,'end'],['東鷲宮百観音温泉',4,18,'start'],['春日温泉（4号井）',-2,18,'middle']]){const r=L.find(q=>q[0]===n); if(r) S.svg.appendChild(el('text',{x:X(r[3])+dx,y:Y(r[2])+dy,'text-anchor':an},n.replace('温泉','').replace('東鷲宮','')));}
+  for(const [n,dx,dy,an] of [['人見平温泉',-9,4,'end'],['大牧温泉',9,4,'start'],['牛岳温泉',9,4,'start'],['宮古R-1号井',-9,4,'end'],['春日温泉（4号井）',9,4,'start']]){const r=L.find(q=>q[0]===n); if(r) S.svg.appendChild(el('text',{x:X(r[3])+dx,y:Y(r[2])+dy,'text-anchor':an},n.replace('温泉','').replace('東鷲宮','')));}
+  for(const r of ex){
+    const x=X(r[3]),y=Y(r[2]),o=css('--s2');
+    if(r[4]) S.svg.appendChild(el('line',{x1:X(r[4]),x2:X(r[5]),y1:y,y2:y,stroke:o,'stroke-width':2}));
+    S.svg.appendChild(el('path',{d:`M${x} ${y-6.5}l6.5 6.5l-6.5 6.5l-6.5 -6.5z`,fill:r[1]?bg:o,stroke:r[1]?o:bg,'stroke-width':r[1]?2:1}));
+    if(r[6]&&(k6===3||r[6][3])) S.svg.appendChild(el('text',{x:x+r[6][0],y:y+r[6][1],'text-anchor':r[6][2]},r[0]));
+  }
+  for(const r of ex){const h=el('circle',{class:'hit',cx:X(r[3]),cy:Y(r[2]),r:11}); S.svg.appendChild(h); tipOn(S,h,`<b>${esc(r[0])}</b><br>深さ ${r[2].toLocaleString()} m　${r[4]?r[4]+'〜'+r[5]:r[3]}℃<br>${esc(r[7]||'')}`);}
   for(const r of L){const h=el('circle',{class:'hit',cx:X(r[3]),cy:Y(r[2]),r:9}); S.svg.appendChild(h); tipOn(S,h,`<b>${esc(r[0])}</b>（${KN[r[1]]}）<br>深さ ${r[2].toLocaleString()} m　${r[3]}℃${r[4]!=null?'<br>'+fmtQ(r[4]):''}`);}
+  if(k6===3){document.getElementById('f6t').innerHTML='<tr><th>場所</th><th>深さ</th><th>泉温</th></tr>'+EX.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[2]}m</td><td style="color:inherit">${r[4]?r[4]+'〜'+r[5]:r[3]}℃</td></tr>`).join(''); return;}
   const B=[[0,100],[100,500],[500,1000],[1000,1500],[1500,9999]];
   document.getElementById('f6t').innerHTML='<tr><th>深さ</th><th style="text-align:right">井戸</th><th>泉温</th><th>42℃以上</th><th style="text-align:right">湧出量</th></tr>'+B.map(([a,b])=>{const R=L.filter(r=>r[2]>=a&&r[2]<b),t=med(R.map(r=>r[3])),q=med(R.map(r=>r[4])); return `<tr><td>${b>9000?a.toLocaleString()+'m以上':a.toLocaleString()+'〜'+b.toLocaleString()+'m'}</td><td style="text-align:right">${R.length}本</td><td>${t==null?'―':t.toFixed(1)+'℃'}</td><td>${R.filter(r=>r[3]>=42).length}本</td><td style="text-align:right;min-width:0;color:inherit">${q==null?'―':Math.round(q)+' L/分'}</td></tr>`}).join('');
 }
