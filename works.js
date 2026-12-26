@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "なんでも解く", sub: "トンネルも、妖怪も、駅そばも、式に入れる",
     text: "身のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
     url: "https://unnameable-lab.github.io/toku/tunnel/", repo: "", thumb: "img/toku-yokai.jpg",
-    tags: ["トンネル", "妖怪", "駅そば", "計算"], note: "順に増やしていく",
+    tags: ["トンネル", "妖怪", "駅そば", "橋", "計算"], note: "順に増やしていく",
     children: [
       { no: "壱", date: "2026-12-26", title: "トンネル", thumb: "img/toku-tunnel.jpg",
         text: "日本中のトンネルの土を積むと、約700mの山になる",
@@ -33,7 +33,10 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/toku/yokai/" },
       { no: "参", date: "2026-12-26", title: "駅そば", thumb: "img/toku-soba.jpg",
         text: "駅そばの行列は、席が8割うまったあたりから急に伸びる",
-        url: "https://unnameable-lab.github.io/toku/ekisoba/" }
+        url: "https://unnameable-lab.github.io/toku/ekisoba/" },
+      { no: "肆", date: "2026-12-26", title: "橋", thumb: "img/toku-hashi.jpg",
+        text: "明石海峡大橋の2本の塔は、上のほうが9cm離れている",
+        url: "https://unnameable-lab.github.io/toku/hashi/" }
     ]
   },
   {

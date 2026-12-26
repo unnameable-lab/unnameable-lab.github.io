@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>明石海峡大橋の2本の塔は、上のほうが9cm離れている ── なんでも解く 肆 橋</title>
+<meta name="description" content="地球の丸みで開く塔、鋼のケーブルが吊れる限界の7.9km、人の足音で揺れる歩道橋。橋を3つの式で解く。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="明石海峡大橋の2本の塔は、上のほうが9cm離れている">
+<meta property="og:description" content="地球の丸みで開く塔、鋼のケーブルが吊れる限界の7.9km、人の足音で揺れる歩道橋。橋を3つの式で解く。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/hashi/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-hashi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 肆 橋</div>
+<h1>明石海峡大橋の2本の塔は、上のほうが9cm離れている</h1></header>
+
+<div class="guide big"><img src="../../onsen/kao/hashi-ki.webp" alt="橋の設計士" width="482" height="540"><div class="b"><b>橋の設計士</b><span>塔は2本とも、まっすぐ立てました。なのに、上のほうが離れてしまう。……私のせいではなく、地球のせいです。</span></div></div>
+<ul class="sum"><li><b>93 mm</b><span>明石海峡大橋の塔のてっぺんどうしが、根元より離れている長さ（計算）</span></li><li><b>約7.9 km</b><span>鋼のケーブルが、自分の重さだけで精一杯になる塔の間隔</span></li><li><b>約32〜75 m</b><span>人の足音と揺れが合いやすい歩道橋の長さ</span></li></ul>
+<section class="q"><div class="no">問一　平行でない塔</div><h2>「まっすぐ上」は、場所ごとに向きがちがう</h2><p class="lead">塔はそれぞれ、地球の中心と反対の向きに立っています。だから2本の塔は、わずかに外へ開きます。開く量は、塔の間隔×塔の高さ÷地球の半径です。</p>
+<figure class="zu"><svg viewBox="0 0 340 216" role="img" aria-label="地球の丸みで2本の塔が外へ開く図"><path d="M6 168Q170 66 334 168V216H6Z" fill="var(--s1)" opacity=".2"/><path d="M6 168Q170 66 334 168" fill="none" stroke="var(--s1)" stroke-width="2"/><g stroke="var(--ink)" stroke-width="6" stroke-linecap="round"><path d="M92 128L62 44"/><path d="M248 128L278 44"/></g><path d="M62 44Q170 158 278 44" fill="none" stroke="var(--s2)" stroke-width="2.5"/><g stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="4 4"><path d="M92 128V44M248 128V44"/></g><path d="M62 30H278" stroke="var(--ink)" stroke-width="1.4"/><path d="M62 25V35M278 25V35" stroke="var(--ink)" stroke-width="1.4"/><text x="170" y="22" text-anchor="middle" font-weight="700">てっぺんの間隔</text><text x="170" y="150" text-anchor="middle">根元の間隔</text><text x="170" y="196" text-anchor="middle" class="s">地球の中心へ ↓</text></svg><figcaption>丸みを大きく誇張した図。実際の開きは目に見えない</figcaption></figure>
+<div class="sl"><label>塔の間隔<input type="range" id="a1" min="100" max="5000" step="1" value="1991"><output></output></label><label>塔の高さ<input type="range" id="a2" min="20" max="600" step="1" value="298"><output></output></label></div><p class="ans" id="aa"></p>
+<p class="cap">明石海峡大橋は中央支間1,991m、主塔は海面上298.3m。地球の半径は6,371km。塔が鉛直に立ち、ケーブルに引かれて傾く分はないものとしました。</p></section>
+<section class="q"><div class="no">問二　吊り橋の限界</div><h2>約7.9kmで、ケーブルは自分を吊るだけで力を使い切る</h2><p class="lead">塔の間隔が2倍になると、ケーブルにかかる自分の重さの力も2倍になります。太くしても、重さと強さが同じだけ増えるので、限界は変わりません。</p>
+<div class="sl"><label>塔の間隔<input type="range" id="b1" min="500" max="8000" step="1" value="1991"><output></output></label><label>鋼の強さ<input type="range" id="b2" min="1200" max="2400" step="50" value="1800"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div>
+<div class="guide"><img src="../../onsen/kao/hashi-ki.webp" alt="橋の設計士" width="482" height="540" loading=lazy><div class="b"><b>橋の設計士</b><span>太くすれば届く、と思うでしょう？ 太さは、式の途中で消えるんです。</span></div></div>
+<p class="cap">限界の間隔＝8nσ÷(γ√(1＋16n²))。たるみの比 n＝1/10、鋼の重さ γ＝77kN/m³、使ってよい強さ σ＝鋼の強さ÷2.2。強さ1,800MPaと安全率2.2は置いた値で、図の3つの橋すべてに同じ値を当てています。</p></section>
+<section class="q"><div class="no">問三　足音で揺れる橋</div><h2 id="ch"></h2><p class="lead">人はおよそ1秒に2歩で歩きます。橋が揺れやすい速さもそれと同じだと、一歩ごとに揺れが育ちます。だから歩道橋の設計では、1秒に1.5〜2.3回の揺れを避けます。</p>
+<figure class="zu"><svg viewBox="0 0 340 128" role="img" aria-label="たわんだ歩道橋と歩く人"><path d="M30 54Q170 104 310 54" fill="none" stroke="var(--s2)" stroke-width="7"/><path d="M30 54H310" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M30 60L18 84H42ZM310 60L298 84H322Z" fill="var(--ink)"/><path d="M170 56V76" stroke="var(--ink)" stroke-width="1.6"/><text x="178" y="71" font-weight="700">たわみ</text><g stroke="var(--s1)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M104 36V54L96 74M104 54L112 75M104 42L94 50M104 42L114 48"/></g><circle cx="104" cy="28" r="7" fill="var(--s1)"/><text x="170" y="114" text-anchor="middle" class="s">自分の重さでたわむ橋ほど、ゆっくり揺れる</text></svg><figcaption>たわみは誇張してある</figcaption></figure>
+<div class="sl"><label>橋の長さ<input type="range" id="c1" min="10" max="100" step="1" value="40"><output></output></label><label>桁の薄さ<input type="range" id="c2" min="15" max="45" step="1" value="30"><output></output></label></div><p class="ans" id="ca"></p><div id="f3"></div>
+<p class="cap">両端で支えた一様な桁の式。揺れる回数＝17.75÷√(たわみmm)。たわみは、桁の高さ＝長さ÷薄さ、自分の重さで鋼にかかる力60MPa（置いた値）から出しました。橋梁メーカーの技術資料には、40mを超えると共振する場合がある、と書かれています。上の計算でも、40mは避けたい範囲の中です。</p></section>
+<section class="q note"><h2>割り引いて見る点</h2><ul><li>「93mm」は計算した値です。測った記録とは突き合わせていません。</li><li>吊り橋の限界7.9kmは、ケーブルの強さだけで決めた上限です。実際には、道路の重さ、風での揺れ、塔の高さと費用が、もっと手前で橋を止めます。</li><li>メッシーナ海峡の橋は計画です。中央支間は約3,300mとして置きました。</li><li>歩道橋の式で、実在の橋が安全かどうかは判断できません。長い歩道橋には、揺れを吸うおもりを付けたものもあります。</li></ul></section>
+<nav class="nav"><a href="../../onsen/">温泉の偏見</a><a href="../../onsen/toku/">壱 数学と物理</a><a href="../../onsen/toku/houritsu/">弐 法律</a><a href="../../onsen/toku/chishitsu/">参 地質</a><a href="../../onsen/toku/kagaku/">肆 化学</a><a href="../../toku/tunnel/">トンネル</a><a href="../../toku/yokai/">妖怪</a><a href="../../toku/ekisoba/">駅そば</a><a href="../../toku/hashi/">橋</a></nav>
+<p class="src">出典：明石海峡大橋の寸法：ウィキペディア日本語版の転載記事、日本製鉄『季刊 新日鉄住金』Vol.5。メッシーナ海峡の計画：Wikimedia Commons の解説文。歩道橋の1.5〜2.3Hz：「立体横断施設技術基準・同解説」を引く愛知県の資料と駒井技報 Vol.24（40mの記述も同じ）。</p>
+</main>
+<script src="../../toku/assets/lib.js"></script>
+
+<script>
+
+function q1(){const L=+$('a1').value,h0=+$('a2').value,h=h0===298?298.3:h0,d=L*h/6371;$('a1').nextElementSibling.textContent=L.toLocaleString()+'m';$('a2').nextElementSibling.textContent=h+'m';
+ $('aa').innerHTML=`てっぺんは根元より<b>${d<10?d.toFixed(1):Math.round(d)}mm</b>離れます。${L===1991&&h0===298?'明石海峡大橋の寸法です。にぎりこぶしの幅くらい。':d<1?'これなら、だれも気にしません。':d<20?'指1本ぶんほどです。':''}`}
+const lim=s=>.8*s/2.2*1000/(77*Math.sqrt(1.16));
+function q2(){const L=+$('b1').value,s=+$('b2').value,M=lim(s),r=L/M*100;$('b1').nextElementSibling.textContent=L.toLocaleString()+'m';$('b2').nextElementSibling.textContent=s.toLocaleString()+'MPa';
+ $('ba').innerHTML=r<100?`ケーブルの力の<b>${Math.round(r)}%</b>を、自分を吊るのに使います。残りの${100-Math.round(r)}%で、道路と車を吊ります。限界は${(M/1000).toFixed(1)}km。`:`<b>架かりません。</b>この鋼の限界は${(M/1000).toFixed(1)}kmです。`;
+ const p=plot('f2',250,0,8500,0,100,{label:'塔の間隔と自重に使う割合',yt:[0,25,50,75,100],yf:v=>v+'%',xt:[0,2000,4000,6000,8000],xf:v=>v/1000,yl:'自分を吊るのに使う力',xl:'塔の間隔（km）'});p.line([[0,0],[Math.min(8500,M),Math.min(100,8500/M*100)]],{stroke:'var(--s1)','stroke-width':3});
+ for(const [n,x,dx,dy,a] of [['関門橋',712,10,5,'start'],['明石海峡',1991,-9,-8,'end'],['メッシーナ（計画）',3300,10,14,'start']]){p.add('circle',{cx:p.X(x),cy:p.Y(x/M*100),r:5.5,fill:'var(--s1)'});p.add('text',{x:p.X(x)+dx,y:p.Y(x/M*100)+dy,'text-anchor':a},n)}
+ if(r<=100)p.add('circle',{cx:p.X(L),cy:p.Y(r),r:7,fill:'var(--s2)'});}
+const dl=(L,k)=>5*60*L*k/(24*2e5)*1000,fr=(L,k)=>17.75/Math.sqrt(dl(L,k));
+function q3(){const L=+$('c1').value,k=+$('c2').value,f=fr(L,k),lo=(17.75/2.3)**2/dl(1,k),hi=(17.75/1.5)**2/dl(1,k),bad=f>=1.5&&f<=2.3;$('c1').nextElementSibling.textContent=L+'m';$('c2').nextElementSibling.textContent='1/'+k;$('ch').textContent=`長さ${Math.round(lo)}〜${Math.round(hi)}mの歩道橋は、人の足音と揺れが合いやすい`;
+ $('ca').innerHTML=`桁の高さ${(L/k).toFixed(1)}m、自分の重さで${(dl(L,k)/10).toFixed(1)}cmたわみ、1秒に<b>${f.toFixed(1)}回</b>揺れます。${bad?'<b>足音と合います。</b>':f>2.3?'足音より速いので、揺れは育ちません。':'足音より遅いので、合いにくくなります。'}`;
+ const p=plot('f3',240,10,100,0,5,{label:'橋の長さと揺れる回数',yt:[0,1,2,3,4,5],xt:[20,40,60,80,100],yl:'1秒に揺れる回数',xl:'橋の長さ（m）'});p.add('rect',{x:p.X(10),y:p.Y(2.3),width:p.X(100)-p.X(10),height:p.Y(1.5)-p.Y(2.3),fill:'var(--s2)',opacity:.18});p.add('text',{x:p.X(99),y:p.Y(2.42),'text-anchor':'end'},'避ける範囲 1.5〜2.3回');const P=[];for(let x=10;x<=100;x++)if(fr(x,k)<=5)P.push([x,fr(x,k)]);p.line(P,{stroke:'var(--s1)','stroke-width':3});if(f<=5)p.add('circle',{cx:p.X(L),cy:p.Y(f),r:7,fill:'var(--s2)'});}
+for(const i of ['a1','a2'])$(i).oninput=q1;for(const i of ['b1','b2'])$(i).oninput=q2;for(const i of ['c1','c2'])$(i).oninput=q3;redraw(()=>{q1();q2();q3()});
+
+</script>
+</body>
+</html>
