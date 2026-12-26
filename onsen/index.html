@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている ── 温泉の偏見</title>
-<meta name="claude:search" content="日本の温泉を湧出量・泉温・pHの数字で並べたページ。地図、湯量と泉温の散布図、熱出力の棒、pHの図があり、好きな湯に印をつけると好みの範囲と次の候補が出る。偏見を書きこむ帳面つき。温泉データ、源泉の熱量換算、泉質の比較。">
+<meta name="claude:search" content="日本の温泉を湧出量・泉温・pHの数字で並べたページ。地図、湯量と泉温の散布図、熱出力の棒、pHの図があり、好きな湯に印をつけると好みの範囲と次の候補が出る。4つの問いに答えると数字の近い湯が1つ出る。偏見を書きこむ帳面つき。温泉データ、源泉の熱量換算、泉質の比較。">
 <meta name="description" content="温泉を湧出量・泉温・pHで並べ、湧く湯を水から沸かすとしたら要る熱に直した。好きな湯に印をつけると、好みの範囲と次の候補が出る。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている">
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <header class="head">
 <div class="kicker"><a href="../">Unnameable Lab</a> ／ 考証 ／ 温泉の偏見</div>
 <h1>玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている</h1>
-<p>温泉を、効能や宿ではなく、湧出量・泉温・pHの3つの数字で並べました。湧いている湯を水道水（15℃）から沸かすとしたら要る熱に直すと、温泉は小さな熱源として見えてきます。そこへ、ラボの偏見を重ねていきます。</p>
+<p>温泉を、効能や宿ではなく、湧出量・泉温・pHの3つの数字で並べました。湧いている湯を水道水（15℃）から沸かすとしたら要る熱に直すと、温泉は小さな熱源として見えてきます。一つひとつの湯には、数字から見える皮肉な魅力を添えました。</p>
 <p class="fake">26の湯のうち1つだけ、実在しない湯を混ぜてあります。答えはいちばん下です。</p>
 </header>
 
@@ -139,6 +139,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 </section>
 
 <style>
+.qa{display:flex;flex-direction:column;gap:12px}
+.qa .q{display:flex;flex-direction:column;gap:6px}
+.qa .q b{font-size:14.5px}
+.res{border:1px solid var(--line);background:var(--band);padding:14px;display:flex;flex-direction:column;gap:8px}
+.res .top{font-size:13px;color:var(--sub)}
+.res h3{font-size:24px}
+.res h3 small{font-size:13px;font-weight:400;color:var(--sub);margin-left:8px}
+.res .why{font-size:14px}
+.res .hn{border-left:3px solid var(--gold);padding-left:10px;font-size:14.5px;line-height:1.7}
+.res .alt{font-size:13px;color:var(--sub)}
+.res button{align-self:flex-start;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:13.5px}
+</style>
+<section class="fig">
+<div class="no">あなたに合う湯</div>
+<h2>4つ答えると、数字がいちばん近い湯が出る</h2>
+<p class="lead">好みを4つ選ぶと、pH・泉温・湧出量・成因の数字がいちばん近い湯を26の中から1つ出します。宿も景色も料理も見ていません。合うのは湯の数字だけです。</p>
+<div class="qa" id="qa"></div>
+<div class="res" id="res"></div>
+<p class="cap">選んだ答えを目標の数字に置きかえ（酸＝pH1.5、中性＝7、アルカリ＝11。熱い＝90℃、ふつう＝55℃、ぬるい＝25℃）、湯ごとに差を足して、いちばん小さい湯を出しています。数字を拾えていない項目は、少し不利に数えます。実在しない1湯も候補に入っています。</p>
+</section>
+
+<style>
 .book{display:flex;flex-direction:column;gap:12px}
 .pick{display:flex;flex-wrap:wrap;gap:6px}
 .pick button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-size:13.5px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
@@ -153,6 +175,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 .det dt{color:var(--sub)} .det dd{margin:0}
 .det dd b{font-family:var(--num);font-size:18px;font-weight:500}
 .det .memo{font-size:13px;color:var(--sub);margin-top:6px}
+.det .hiniku{margin-top:10px;border-left:3px solid var(--gold);padding-left:10px;font-size:14.5px;line-height:1.7}
+.det .hiniku span{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--sub)}
 .tog{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .tog button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:13.5px}
 .tog button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b2125}
@@ -170,7 +194,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <section class="fig">
 <div class="no">偏見の帳面</div>
 <h2>数字の横に、偏見を書きこむ</h2>
-<p class="lead">湯を選ぶと数字が出ます。行った・好きの印、ひとことの偏見、5つの軸の採点を書きこめます。軸の名前は書きかえられます。書いたものはこの端末にだけ残ります。</p>
+<p class="lead">湯を選ぶと、数字と「皮肉な魅力」が出ます。皮肉は、数字と資料の書きぶりから言えることだけを書いたもので、行った感想ではありません。そこへ、行った・好きの印、ひとことの偏見、5つの軸の採点を書きこめます。軸の名前は書きかえられます。書いたものはこの端末にだけ残ります。</p>
 <div class="book">
 <div class="pick" id="pick"></div>
 <div class="det" id="det"></div>
@@ -257,6 +281,35 @@ const D=[
 ];
 /* ラボの偏見（公開する分）。ここが空のあいだは、ページには数字だけが出る。形は {id:{v:1,f:1,t:'ひとこと',s:[3,4,2,5,1]}} */
 const LAB={};
+/* 皮肉な魅力。数字と資料の書きぶりから言えることだけを書く。行った感想ではない */
+const HN={
+beppu:'合計では日本一の熱源。ただし源泉が約2,300あるので、「別府の湯」という一つの湯はどこにもない。',
+ibusuki:'毎分8万Lの湯が湧いて、名物は湯ではなく砂。',
+yufu:'湯量は指折り。なのに泉温の代表値が拾えず、熱の図に入れなかった。量だけでは土俵に上がれない。',
+okuhida:'毎分44,000L「超」。その「超」の先を、誰も数えていない。',
+ito:'毎分34,000L湧くが、いちばんぬるい源泉は26.3℃。温泉法の線（25℃）を1℃あまり越えただけの湯も、合計には入っている。',
+kusatsu:'自然湧出量は日本一。そして熱すぎるので、板でもんで冷ましている。熱は売りであり、邪魔でもある。',
+atami:'毎分18,000L、最高94.7℃。それでもpHは「弱アルカリ性」としか書かれず、数字が出てこない。',
+inzai:'湯は24時間、休まず湧く。止まるのは停電の日だけ。',
+tamagawa:'日本一の湯量が、日本一の酸で出てくる。そのままでは強すぎて、半分に薄めた浴槽がある。いちばん豊かな湯が、いちばん使いにくい。',
+noboribetsu:'1日1万トン。ただし毎分3,000Lという別の数字もあり、合わない。どちらが本当かは、ここでは決められなかった。',
+zao:'pH1.45。金属は変色すると注意される湯に、人は肌を整えに来る。',
+manza:'硫黄の濃さは日本一とされる。ただしその数値は、探しても出てこなかった。',
+yunomine:'火山がないのに92.5℃。熱源は「岩体の残り熱」と説明され、のちに「岩体はもう冷えている」と言い直された。湯だけが変わらず熱い。',
+sukayu:'毎分110L。玉川の約80分の1の湯量で、同じ強酸の看板を背負っている。',
+shinyamane:'pH10.8の強アルカリが、17℃で湧く。成分は一流、温度は水道水。沸かして初めて温泉になる。',
+buko:'地下1,200mまで掘って、35℃。風呂の温度に7℃届かなかった。',
+tokigawa:'毎分2.4L。200Lの浴槽を満たすのに1時間半かかる。1日4組限定なのは、たぶん偶然ではない。',
+happo:'日本一級のアルカリ。なのに湧出量は「混合泉のため測定なし」。いちばん尖った湯が、いちばん測られていない。',
+tsukahara:'鉄の濃さは全国一とされる。湧出量は、分析書にも書かれていない。',
+arima:'火山のない土地で100℃。高温で出てくる理由は「よく分かっていない」とされる。三古湯に数えられる古い湯が、いちばん説明できていない。',
+matsunoyama:'約1,000万年前の海水が、98℃で出てくる。温泉というより、時間の漏れ。',
+dogo:'42〜51℃の源泉を混ぜ、46℃にそろえて配っている。名湯の正体は、よくできた配水管理。',
+tokachigawa:'湯の色は、石炭になりきれなかった太古の植物。入っているのは、泥炭の出汁。',
+gero:'84℃のアルカリ泉。pH9.18という数字が出回っているが、出どころを確かめられていない。',
+hakone:'これだけ有名で、湧出量の合計が出てこない。出てくるのは、供給会社が配っている量だけ。',
+nozawa:'100℃近い麻釜は、入る湯ではなく、野菜をゆでる台所。'
+};
 const AX0=['湯上がりの無','ぬる湯で粘れる','脱衣所の導線','湯の押しの強さ','また来る'];
 const HOUSE=7e9/31536000/1000; // 1世帯の給湯 年7GJ → 平均kW
 const C=4.186, BASE=15;
@@ -383,6 +436,7 @@ function book(){
   document.getElementById('det').innerHTML=`<div><h3>${esc(d.n)}</h3><div class="pref">${d.p}　${gname(d)}　${esc(d.k)}</div>
 <dl><dt>湧出量</dt><dd><b>${fmtQ(d.q)}</b>${d.sc!=='―'?'（'+d.sc+'）':''}</dd><dt>泉温</dt><dd><b>${fmtT(d)}</b></dd><dt>pH</dt><dd><b>${fmtPH(d)}</b></dd><dt>熱出力</dt><dd><b>${fmtP(k)}</b>${k?'　'+fmtH(k):''}</dd></dl>
 <p class="memo">${esc(d.m)}</p>
+${HN[d.id]?`<p class="hiniku"><span>皮肉な魅力</span>${esc(HN[d.id])}</p>`:''}
 <div class="tog"><button type="button" id="bv" aria-pressed="${!!r.v}">行った</button><button type="button" id="bf" aria-pressed="${!!r.f}">好き</button></div>
 <textarea id="tx" placeholder="ひとことの偏見（例：湯より廊下がいい）" aria-label="ひとことの偏見">${esc(r.t)}</textarea>
 <div class="ax">${ST.ax.map((a,i)=>`<label><input type="text" id="an${i}" value="${esc(a)}" aria-label="軸${i+1}の名前" maxlength="12"><input type="range" id="as${i}" min="0" max="5" step="1" value="${r.s[i]}" aria-label="${esc(a)}の採点"><output id="ao${i}">${r.s[i]}</output></label>`).join('')}</div></div>
@@ -405,9 +459,41 @@ function dumpText(){
 function count(){const n=D.filter(d=>{const r=rec(d.id);return r.v||r.f||r.t||r.s.some(v=>v)}).length; document.getElementById('copied').textContent=n?n+'の湯に書きこみがあります':'まだ何も書かれていません';}
 document.getElementById('copy').addEventListener('click',async()=>{const t=dumpText(), box=document.getElementById('dump'); box.value=t; box.style.display='block'; try{await navigator.clipboard.writeText(t); document.getElementById('copied').textContent='写しました。そのまま貼りつけられます';}catch(e){box.select(); document.getElementById('copied').textContent='下の枠から写してください';}});
 
+/* ---- あなたに合う湯 */
+const QS=[
+ ['肌に、どうしてほしいか',['溶かしてほしい','何もしないでほしい','ぬるぬるにしてほしい']],
+ ['熱さは',['熱いのを我慢したい','ふつうでいい','ぬるくていい']],
+ ['湯の量は',['捨てるほど湧いていてほしい','小さな湯口ひとつがいい','気にしない']],
+ ['湯の素性は',['火山の真上がいい','火山がないのに熱い、がいい','問わない']]
+];
+const PHT=[1.5,7,11], TT=[90,55,25];
+function fit(d,a){
+  let sc=0; const lq=d.q?Math.log10(d.q):null;
+  sc+=d.ph==null?.6:Math.abs(d.ph-PHT[a[0]])/5;
+  sc+=d.t==null?.6:Math.abs(d.t-TT[a[1]])/40;
+  if(a[2]===0) sc+=lq==null?.6:(5-lq)/5; else if(a[2]===1) sc+=lq==null?.6:lq/5+(d.sc==='湯口1つ'?0:.3);
+  if(a[3]===0) sc+=d.g==='v'?0:1; else if(a[3]===1) sc+=d.g==='n'?(d.t>=80?0:.4):d.g==='x'?.5:1;
+  return sc;
+}
+function why(d,a){
+  const w=[];
+  w.push(d.ph==null?'pHは拾えていない':'pH '+fmtPH(d)); w.push(d.t==null?'泉温は拾えていない':fmtT(d)); if(d.q) w.push(fmtQ(d.q)+'（'+d.sc+'）'); w.push(gname(d));
+  return w.join('、');
+}
+function quiz(){
+  const a=ST.q||(ST.q=[null,null,null,null]);
+  document.getElementById('qa').innerHTML=QS.map((q,i)=>`<div class="q"><b>${i+1}．${q[0]}</b><div class="chips">${q[1].map((c,k)=>`<button type="button" data-q="${i}" data-k="${k}" aria-pressed="${a[i]===k}">${c}</button>`).join('')}</div></div>`).join('');
+  const r=document.getElementById('res'), left=a.filter(v=>v==null).length;
+  if(left){r.innerHTML=`<span class="top">あと${left}つ選ぶと出ます。</span>`;return;}
+  const L=D.map(d=>({d,s:fit(d,a)})).sort((x,y)=>x.s-y.s), d=L[0].d;
+  r.innerHTML=`<span class="top">あなたに合う湯</span><h3>${esc(d.n)}<small>${d.p}</small></h3><p class="why">${why(d,a)}</p>${HN[d.id]?`<p class="hn">${esc(HN[d.id])}</p>`:''}<p class="alt">次に近い湯：${L.slice(1,3).map(x=>esc(x.d.n)+'（'+x.d.p+'）').join('、')}</p><button type="button" id="resgo">帳面でこの湯を開く</button>`;
+  document.getElementById('resgo').onclick=()=>pick(d.id,true);
+}
+document.getElementById('qa').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; ST.q=ST.q||[null,null,null,null]; ST.q[+b.dataset.q]=+b.dataset.k; save(); quiz();});
+
 /* ---- 表 */
 function table(){
-  document.getElementById('tbl').innerHTML='<tr><th>湯</th><th>県</th><th>湧出量 L/分</th><th>泉温 ℃</th><th>pH</th><th>熱出力</th><th>成因</th><th>覚え書き</th></tr>'+D.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.p}</td><td>${d.q==null?'―':d.q.toLocaleString()}</td><td>${fmtT(d).replace('℃','')}</td><td>${fmtPH(d)}</td><td>${fmtP(H(d))}</td><td>${gname(d)}</td><td>${esc(d.m)}</td></tr>`).join('');
+  document.getElementById('tbl').innerHTML='<tr><th>湯</th><th>県</th><th>湧出量 L/分</th><th>泉温 ℃</th><th>pH</th><th>熱出力</th><th>成因</th><th>皮肉な魅力</th></tr>'+D.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.p}</td><td>${d.q==null?'―':d.q.toLocaleString()}</td><td>${fmtT(d).replace('℃','')}</td><td>${fmtPH(d)}</td><td>${fmtP(H(d))}</td><td>${gname(d)}</td><td>${esc(HN[d.id]||d.m)}</td></tr>`).join('');
 }
 
 /* ---- 図1 地図 */
@@ -420,7 +506,7 @@ if(window.IRO){
     radius:p=>{const k=H(p); return k?3.5+Math.sqrt(k/1000)*.85:3.2;},
     color:p=>p.g==='v'?'#f47230':p.g==='u'?'#9aa3a8':'#4a9df0',
     ring:p=>!!rec(p.id).f,
-    tip:p=>`<b>${esc(p.n)}</b>（${p.p}）<br>${gname(p)}　${fmtT(p)}${p.ph!=null?'　pH '+fmtPH(p):''}<br>${p.q?fmtQ(p.q)+'　'+fmtP(H(p)):'湧出量は拾えていない'}`,
+    tip:p=>`<b>${esc(p.n)}</b>（${p.p}）<br>${gname(p)}　${fmtT(p)}${p.ph!=null?'　pH '+fmtPH(p):''}<br>${p.q?fmtQ(p.q)+'　'+fmtP(H(p)):'湧出量は拾えていない'}${HN[p.id]?'<br><i>'+esc(HN[p.id])+'</i>':''}`,
     onPick:p=>{cur=p.id; book();},
     overlay:(ctx,P)=>{
       const ln=(L,c,dash,w)=>{ctx.save(); ctx.strokeStyle=c; ctx.lineWidth=w; ctx.setLineDash(dash); for(const l of L){ctx.beginPath(); l.forEach((q,i)=>{const [x,y]=P(q[0],q[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();} ctx.restore();};
@@ -428,7 +514,7 @@ if(window.IRO){
     }});
 }
 
-function all(){fig2();fig3();fig4();book();table();map&&map.draw();}
+function all(){fig2();fig3();fig4();quiz();book();table();map&&map.draw();}
 const start=d=>{if(d&&d.o) ST=d; all();};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();},150)});
