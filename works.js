@@ -31,7 +31,7 @@ window.ITEMS = [
       { no: "弐", date: "2026-12-27", title: "船の道", thumb: "img/sekkai-fune-art.jpg",
         text: "東京湾に船で着くセメントは、平均で約810km先から来る",
         url: "https://unnameable-lab.github.io/sekkai/fune/" },
-      { no: "参", date: "2026-12-27", title: "地面の下", thumb: "img/sekkai-art.jpg",
+      { no: "参", date: "2026-12-27", title: "地面の下", thumb: "img/sekkai-chika-art.jpg",
         text: "新しい家の足もとに1年で入る固化材は、羽田のD滑走路1本分ほど（見積もり）",
         url: "https://unnameable-lab.github.io/sekkai/chika/" }
     ]
