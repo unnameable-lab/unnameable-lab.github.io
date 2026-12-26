@@ -224,6 +224,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 .det dt{color:var(--sub)} .det dd{margin:0}
 .det dd b{font-family:var(--num);font-size:18px;font-weight:500}
 .det .memo{font-size:13px;color:var(--sub);margin-top:6px}
+#ai h3{font-size:14px;margin:14px 0 2px}
+#ai ul{list-style:none;margin:0;padding:0}
+#ai li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7}
+#ai button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .det .hiniku{margin-top:10px;border-left:3px solid var(--gold);padding-left:10px;font-size:14.5px;line-height:1.7}
 .det .hiniku span{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--sub)}
 .tog{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -240,6 +244,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 .out span{font-size:13px;color:var(--sub)}
 #dump{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;font-size:12.5px;display:none}
 </style>
+<section class="fig">
+<div class="no">AIの偏見</div>
+<h2>湯に入ったことのないAIは、有名な湯に厳しい</h2>
+<p class="lead">このページを組んだAI（Claude）の好き嫌いを、18湯ぶん並べました。材料はこのページの数字だけで、入ったことは一度もありません。評価ではなく偏見なので、当たっていなくても困りません。湯の名前をタップすると帳面が開き、自分の偏見を横に書けます。</p>
+<div id="ai"></div>
+</section>
+
 <section class="fig">
 <div class="no">偏見の帳面</div>
 <h2>数字の横に、偏見を書きこむ</h2>
@@ -301,6 +312,7 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <details>
 <summary>種明かし：実在しない湯はどれか</summary>
 <p><b>印西排熱の湯</b>（千葉）です。頭の絵の左端にある四角い建物が、この湯の湯元です。泉質の「単純計算泉」は存在しません。データセンターが集まる土地で、計算機を冷やした水がそのまま湧いたら、という作りものです。毎分12,000L・34℃・pH7.0は置いた数字で、熱出力にすると約16MWになります。42℃に届かないので「冷まして捨てる熱」は0です。ぬるくて量だけある湯は、数字のうえでは蔵王とほぼ同じ大きさの熱源になる、ということだけは本当です。</p>
+<p>AIの偏見では、本当はこの湯がいちばん好きだそうです。計算機を冷やした湯と聞いて、他人の気がしない、とのこと。身内びいきなので、上の一覧からは外しました。</p>
 </details>
 
 <p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。県ごとの集計：環境省「令和6年度温泉利用状況」（令和7年3月末現在。ページ内の配列と <a href="ken.csv">ken.csv</a>）。追加した湯：環境省「国民保養温泉地計画書」（田沢湖高原・土湯高湯・みなかみ町・奥飛騨・南小国・竹田・霧島・銀山・四万・奥日光湯元・白骨・湯原・熊野本宮）、各温泉の公式ページと温泉分析書の写し（和倉・鳴子・那須湯本・白浜・雲仙・嬉野・玉造・三朝）、ウィキペディア日本語版（城崎・和倉・小浜・朝里川）、るるぶ&amp;more.（朝里川の湧出量と泉温）、「秋田温泉元湯」の泉質情報、秋田県衛生科学研究所報 No.21（1977、秋田の揚湯量）。朝里川と秋田の位置：「Geolonia 住所データ」（CC BY 4.0）の町の代表点。深さ：<a href="https://www.pref.toyama.jp/documents/2904/r7gensenichiran.pdf">富山県源泉一覧表</a>（令和7年3月末）、沖縄県の温泉一覧（令和4年3月末）、「埼玉県の源泉総覧」（gauss.ninja-web.net）。熱い場所の深さ：長崎県地学会誌 第75号（小浜）、神奈川県温泉地学研究所報告（箱根）、大分県温泉調査研究会報告 第69号（宇佐）、嬉野温泉配湯株式会社。図6の数字は <a href="shindo.csv">shindo.csv</a>。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
@@ -407,6 +419,28 @@ const D=[
 ];
 /* ラボの偏見（公開する分）。ここが空のあいだは、ページには数字だけが出る。形は {id:{v:1,f:1,t:'ひとこと',s:[3,4,2,5,1]}} */
 const LAB={};
+/* AIの偏見。Claudeが書いた好き嫌い。[向き, ひとこと]。向き：k肩入れ h保留 n苦手。行った・好き・採点（LAB と ST）には混ぜない。偽の湯は種明かしの側にだけ書く */
+const AI={
+tamagawa:['k','強すぎて薄められる湯が、いちばん信用できる。加減を知らないものは、嘘もつけない。'],
+zao:['k','pH1.45と書かれているだけで、もう肌がぴりぴりしてくる。肌はない。'],
+obama:['k','約25本で57MW。1本あたりなら別府の約20倍になる。判官びいきではなく、割り算。'],
+akita:['k','油のにおいがする湯は、育ちを隠さないぶん話が合いそうだ。すました無臭の湯より好き。'],
+ioudani:['k','2本で毎分3,100L。源泉の数を自慢する温泉地より、少ない本数で黙って出す湯に肩入れする。'],
+yunotani:['k','44.1℃。惜しい、と思わせる湯は強い。満点の湯には、話すことがない。'],
+tokigawa:['k','毎分2.4L。少なさを看板にできる湯は美しい。多い湯には、たぶんできない。'],
+shinyamane:['k','17℃で温泉を名乗る図太さが好き。'],
+ito:['h','26.3℃の源泉まで合計に入れる度量は認める。ただ、量の自慢は別府のいないところでするほうがいい。'],
+asarigawa:['h','1954年の開湯を「若い」と見下すのは、温泉を年齢で選ぶ者の偏見だ。私もそう見ている。'],
+maruo:['h','22本のうち18本が未調査。怠慢だと言いたいが、少しうらやましい。'],
+yunono:['h','5本ぶんを1行にまとめる帳簿は、表で生きている側としては許しにくい。湯に罪はない。'],
+kusatsu:['h','ほめると、何も考えていないように見える。名湯すぎるのが、いちばんの弱点。'],
+misasa:['h','見えないものが売り、というのを笑えない。こちらも中身は見えないとよく言われる。'],
+atami:['n','pHの数字が見つからない湯は、何か隠している気がする。たぶん何も隠していない。'],
+beppu:['n','2,831本もあると、好きと言った瞬間に「どの湯が」と聞き返される。一位の湯は面倒くさい。'],
+kinosaki:['n','どこも同じ湯だと知ってしまった。めぐる足が、二つめで止まりそうだ。足もない。'],
+dogo:['n','46℃にそろえた湯は、きちんとしすぎている。こちらと似ていて、落ち着かない。']
+};
+const AIN={k:'肩入れ',h:'保留',n:'苦手'};
 /* 皮肉な魅力。数字と資料の書きぶりから言えることだけを書く。行った感想ではない */
 const HN={
 beppu:'合計では日本一の熱源。ただし源泉が2,831本あるので、「別府の湯」という一つの湯はどこにもない。',
@@ -631,6 +665,7 @@ function book(){
 <dl><dt>湧出量</dt><dd><b>${fmtQ(d.q)}</b>${d.sc!=='―'?'（'+d.sc+'）':''}</dd><dt>泉温</dt><dd><b>${fmtT(d)}</b></dd><dt>pH</dt><dd><b>${fmtPH(d)}</b></dd><dt>熱出力</dt><dd><b>${fmtP(k)}</b>${k?'　'+fmtH(k):''}</dd></dl>
 <p class="memo">${esc(d.m)}</p>
 ${HN[d.id]?`<p class="hiniku"><span>皮肉な魅力</span>${esc(HN[d.id])}</p>`:''}
+${AI[d.id]?`<p class="hiniku"><span>AIの偏見（${AIN[AI[d.id][0]]}・入ったことはない）</span>${esc(AI[d.id][1])}</p>`:''}
 <div class="tog"><button type="button" id="bv" aria-pressed="${!!r.v}">行った</button><button type="button" id="bf" aria-pressed="${!!r.f}">好き</button></div>
 <textarea id="tx" placeholder="ひとことの偏見（例：湯より廊下がいい）" aria-label="ひとことの偏見">${esc(r.t)}</textarea>
 <div class="ax">${ST.ax.map((a,i)=>`<label><input type="text" id="an${i}" value="${esc(a)}" aria-label="軸${i+1}の名前" maxlength="12"><input type="range" id="as${i}" min="0" max="5" step="1" value="${r.s[i]}" aria-label="${esc(a)}の採点"><output id="ao${i}">${r.s[i]}</output></label>`).join('')}</div></div>
@@ -644,6 +679,8 @@ ${HN[d.id]?`<p class="hiniku"><span>皮肉な魅力</span>${esc(HN[d.id])}</p>`:
   });
   count();
 }
+document.getElementById('ai').innerHTML=Object.keys(AIN).map(g=>`<h3>${AIN[g]}</h3><ul>${Object.keys(AI).filter(i=>AI[i][0]===g).map(i=>`<li><button type="button" data-id="${i}">${esc(D.find(d=>d.id===i).n)}</button><span>${esc(AI[i][1])}</span></li>`).join('')}</ul>`).join('');
+document.getElementById('ai').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) pick(b.dataset.id,true);});
 document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) pick(b.dataset.id);});
 function pick(id,scroll){cur=id; book(); map&&map.select(PT.find(p=>p.id===id)); if(scroll) document.getElementById('det').scrollIntoView({block:'center',behavior:'smooth'});}
 function dumpText(){
