@@ -14,7 +14,7 @@ function plot(id,h,x0,x1,y0,y1,o){ // y0=下 y1=上
 }
 const chip=(i,f)=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(+b.dataset.k)});
 const redraw=f=>{f();let ww=innerWidth,t;addEventListener('resize',()=>{if(innerWidth===ww)return;ww=innerWidth;clearTimeout(t);t=setTimeout(f,150)})};
-/* ここから下は「なんでも解く 陸」以降の共通部品。つまみの値 V、曲線 curve、横棒 hbar、自由な絵 svg */
+/* ここから下は「湯のまわりを解く 陸」以降の共通部品。つまみの値 V、曲線 curve、横棒 hbar、自由な絵 svg */
 const V=(i,f)=>{const e=$(i),v=+e.value;e.nextElementSibling.textContent=f(v);return v};
 const on=(ids,f)=>ids.split(' ').forEach(i=>$(i).oninput=f);
 const N0=n=>Math.round(n).toLocaleString();
