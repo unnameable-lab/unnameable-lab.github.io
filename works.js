@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "なんでも解く", sub: "トンネルも、妖怪も、駅そばも、式に入れる",
     text: "身のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
     url: "https://unnameable-lab.github.io/toku/", repo: "", thumb: "img/toku-yokai.jpg",
-    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "月", "忍者", "花火", "計算"], note: "26の題材。温泉の11と合わせて37",
+    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "月", "忍者", "花火", "ピアノ", "お化け屋敷", "計算"], note: "31の題材。温泉の11と合わせて42",
     children: [
       { no: "壱", date: "2026-12-26", title: "トンネル", thumb: "img/toku-tunnel.jpg",
         text: "日本中のトンネルの土を積むと、約700mの山になる",
@@ -102,7 +102,22 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/toku/hanabi/" },
       { no: "弐拾陸", date: "2026-12-26", title: "鍵", thumb: "img/toku-kagi.jpg",
         text: "4けたの鍵は、1つ3秒で試すと8時間20分で必ず開く",
-        url: "https://unnameable-lab.github.io/toku/kagi/" }
+        url: "https://unnameable-lab.github.io/toku/kagi/" },
+      { no: "弐拾漆", date: "2026-12-26", title: "ピアノ", thumb: "img/toku-piano.jpg",
+        text: "全部の弦を同じ太さで作ると、ピアノは長さ7.6mになる",
+        url: "https://unnameable-lab.github.io/toku/piano/" },
+      { no: "弐拾捌", date: "2026-12-26", title: "お化け屋敷", thumb: "img/toku-obake.jpg",
+        text: "ガラスに映したお化けは、9倍の明かりで背景と同じ明るさになる",
+        url: "https://unnameable-lab.github.io/toku/obake/" },
+      { no: "弐拾玖", date: "2026-12-26", title: "田んぼ", thumb: "img/toku-tanbo.jpg",
+        text: "ご飯1杯には、稲2株あまりと風呂1杯ぶんの水が要る",
+        url: "https://unnameable-lab.github.io/toku/tanbo/" },
+      { no: "参拾", date: "2026-12-26", title: "りんご飴", thumb: "img/toku-ringo.jpg",
+        text: "りんごを幅1cmで1本にむくと、皮は2.5mになる",
+        url: "https://unnameable-lab.github.io/toku/ringo/" },
+      { no: "参拾壱", date: "2026-12-26", title: "竹", thumb: "img/toku-take.jpg",
+        text: "いちばん速い竹は、時計の短針の先と同じ速さで伸びる",
+        url: "https://unnameable-lab.github.io/toku/take/" }
     ]
   },
   {

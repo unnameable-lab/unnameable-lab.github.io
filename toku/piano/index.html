@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部の弦を同じ太さで作ると、ピアノは長さ7.6mになる ── なんでも解く 弐拾漆 ピアノ</title>
+<meta name="description" content="ピアノの弦の長さと太さのわけ、5度を12回重ねると出るずれを計算する。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全部の弦を同じ太さで作ると、ピアノは長さ7.6mになる">
+<meta property="og:description" content="ピアノの弦の長さと太さのわけ、5度を12回重ねると出るずれを計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/piano/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-piano.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 弐拾漆 ピアノ</div>
+<h1>全部の弦を同じ太さで作ると、ピアノは長さ7.6mになる</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/kanade-ki.webp" alt="鍵盤の弾き手・奏" width="482" height="723"><div class="b"><b>鍵盤の弾き手・<ruby>奏<rt>かなで</rt></ruby></b><span>低い音ほど長い弦。素直に作ると、この部屋には入りません。だから太くしたの。</span></div></div>
+<ul class="sum"><li><b>7.6m</b><span>いちばん低い音の弦の長さ。高い音と同じ太さ・同じ張りで作った場合</span></li><li><b>152倍</b><span>88鍵の、いちばん低い音と高い音の振動数の比</span></li><li><b>23.5セント</b><span>5度を12回重ねて戻ったときのずれ。半音の約4分の1</span></li></ul><section class="q"><div class="no">問一　弦の長さ</div><h2>1オクターブ下がるたびに、弦は2倍になる</h2><p class="lead">同じ太さ、同じ張りの弦なら、長さが半分で1オクターブ上の音になります。88鍵を、その決まりだけで並べてみます。</p><div class="sl"><label>鍵盤の番号（左から）<input type="range" id="a1" min="1" max="88" step="1" value="1"><output></output></label><label>いちばん高い音の弦<input type="range" id="a2" min="4" max="7" step="0.1" value="5"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>点線は、大きなグランドピアノの奥行き（約2.7m）</figcaption></figure><p class="cap">振動数＝440×2^((番号−49)/12)。本物は、低い弦に銅線を巻いて重くし、短くしています。弦の長さ5cmは置いた値です。</p></section><section class="q"><div class="no">問二　戻らない音</div><h2>きれいな5度を12回重ねても、もとの音に戻らない</h2><p class="lead">ドからソ、ソからレと、きれいに響く5度（振動数3対2）で上がっていくと、12回で全部の音を通ります。最後のドは、少しだけ高くなります。</p><div class="sl"><label>重ねる回数<input type="range" id="b1" min="1" max="12" step="1" value="12"><output></output></label></div><p class="ans" id="ba"></p><figure class="zu"><div id="f2"></div><figcaption>1周が1オクターブ。灰色の線がピアノの音、橙がきれいな5度</figcaption></figure><p class="cap">1回ごとに約1.96セントのずれ（半音＝100セント）。ピアノは、このずれを12の5度に薄く分けて隠しています。そのため、ラとミを一緒に鳴らすと1秒に約1.5回のうなりが出ます。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>本物の弦は硬さがあるので、倍音が少し高めにずれます。調律では、低い音をより低く、高い音をより高く合わせます。</li><li>張りも本当は弦ごとに違います。ここでは同じとしました。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/basuke/">拾伍 バスケ</a><a href="../../toku/uchu/">拾陸 宇宙</a><a href="../../toku/circus/">拾漆 サーカス</a><a href="../../toku/souzai/">拾捌 惣菜屋</a><a href="../../toku/iseki/">拾玖 遺跡</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ninja/">弐拾壱 忍者</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 くじ</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a><a href="../../toku/obake/">弐拾捌 お化け屋敷</a><a href="../../toku/tanbo/">弐拾玖 田んぼ</a><a href="../../toku/ringo/">参拾 りんご飴</a><a href="../../toku/take/">参拾壱 竹</a></nav><p class="src">出典：計算式だけで作ったページです。グランドピアノの奥行きは、よく知られた大きさの目安です。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const NM_=['ラ','ラ♯','シ','ド','ド♯','レ','レ♯','ミ','ファ','ファ♯','ソ','ソ♯'];
+function q1(){const n=V('a1',v=>v+'番'),t=V('a2',v=>v.toFixed(1)+'cm'),f=440*2**((n-49)/12),L=t*2**((88-n)/12);$('aa').innerHTML=`${NM_[(n-1)%12]}の音、1秒に${f<100?f.toFixed(1):N0(f)}回。弦は<b>${L>=100?(L/100).toFixed(1)+'m':L.toFixed(1)+'cm'}</b>です。`;
+ svg('f1',230,w=>{const M=t*2**(87/12),k=195/M;let o='';for(let i=1;i<=88;i++){const l=t*2**((88-i)/12)*k,x=8+(i-.5)*(w-16)/88;o+=`<path d="M${x} 210V${210-l}" stroke="var(--${i===n?'s2':'s1'})" stroke-width="${i===n?4:1.5}"/>`}const y=210-270*k;return o+`<path d="M0 ${y}H${w}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${w-6}" y="${y-6}" text-anchor="end">2.7m</text><text x="8" y="226">低い音</text><text x="${w-8}" y="226" text-anchor="end">高い音</text>`},'88本の弦の長さ')}
+function q2(){const n=V('b1',v=>v+'回'),c=n*(1200*Math.log2(1.5)-700);$('ba').innerHTML=`ピアノの音より<b>${c.toFixed(1)}セント</b>高くなります。${n===12?'同じドのはずが、半音の約4分の1ずれて戻ります。':''}`;
+ svg('f2',270,w=>{const cx=w/2,cy=135,S=['ド','ソ','レ','ラ','ミ','シ','ファ♯','ド♯','ソ♯','レ♯','ラ♯','ファ','ド'];let o='';const P=(a,r)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];for(let i=0;i<12;i++){const a=i*Math.PI/6;o+=`<path d="M${P(a,24)}L${P(a,108)}" stroke="var(--mute)" opacity=".5"/>`}let p='';for(let i=0;i<=n;i++){const a=i*Math.log2(1.5)*2*Math.PI,r=34+i*5.6,q=P(a,r);p+=(i?'L':'M')+q;o+=`<circle cx="${q[0]}" cy="${q[1]}" r="${i===n?7:4}" fill="var(--s2)"/>`}for(let i=0;i<12;i++){const a=(i*7%12)*Math.PI/6,q=P(a,122);o+=`<text x="${q[0]}" y="${q[1]+5}" text-anchor="middle">${S[i]}</text>`}return `<path d="${p}" fill="none" stroke="var(--s2)" stroke-width="1.5" opacity=".55"/>`+o},'5度のらせん')}
+on('a1 a2',q1);$('b1').oninput=q2;redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>
