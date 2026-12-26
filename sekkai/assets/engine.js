@@ -51,7 +51,7 @@ window.IRO = (function () {
       if (useTiles) drawTiles(r);
       else {
       ctx.fillStyle = o.landFill || '#c2c5bb'; ctx.strokeStyle = '#8f938a'; ctx.lineWidth = .6;
-      for (const poly of LAND) { ctx.beginPath(); poly.forEach((p,i) => { const [x,y] = P(p[0],p[1],r); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      for (const wx of (o.wrap || [0])) for (const poly of LAND) { ctx.beginPath(); poly.forEach((p,i) => { const [x,y] = P(p[0]+wx,p[1],r); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }); ctx.closePath(); ctx.fill(); ctx.stroke(); }
       }
       if (bg && bg.img.complete && bg.on !== false) {
         const [x0,y0] = P(bg.b[0], bg.b[3], r), [x1,y1] = P(bg.b[2], bg.b[1], r);
@@ -77,7 +77,7 @@ window.IRO = (function () {
       o.onDraw && o.onDraw(pts.filter(filt));
     }
     function fit(b) { const r = fig.getBoundingClientRect(); view.cx = (b[0]+b[2])/2; view.cy = (b[1]+b[3])/2; view.s = Math.min(r.width/((b[2]-b[0])*K), r.height/(b[3]-b[1])) * .95; draw(); }
-    function zoomAt(px,py,f) { const r = fig.getBoundingClientRect(); const x = px-r.left-r.width/2, y = py-r.top-r.height/2; const lo = view.cx + x/(K*view.s), la = view.cy - y/view.s; view.s = Math.min(Math.max(view.s*f,15),40000); view.cx = lo - x/(K*view.s); view.cy = la + y/view.s; draw(); }
+    function zoomAt(px,py,f) { const r = fig.getBoundingClientRect(); const x = px-r.left-r.width/2, y = py-r.top-r.height/2; const lo = view.cx + x/(K*view.s), la = view.cy - y/view.s; view.s = Math.min(Math.max(view.s*f,o.minS||15),o.maxS||40000); view.cx = lo - x/(K*view.s); view.cy = la + y/view.s; draw(); }
     function hit(e) { const r = fig.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top; let best = null, bd = 1e9; for (const s of shown) { const d = Math.hypot(s.x-x, s.y-y); if (d <= Math.max(s.rr,7) && d < bd) { bd = d; best = s; } } return best; }
     function showTip(h,e) { if (!tip) return; if (!h) { tip.style.display = 'none'; return; } const r = fig.getBoundingClientRect(); tip.innerHTML = o.tip(h.p); tip.style.display = 'block'; let x = e.clientX-r.left+14, y = e.clientY-r.top+14; if (x+270 > r.width) x -= 290; if (y+160 > r.height) y -= 180; tip.style.left = x+'px'; tip.style.top = y+'px'; }
     const ptrs = new Map(); let last = null, pinch = null;
@@ -96,7 +96,7 @@ window.IRO = (function () {
     fig.querySelectorAll('[data-j]').forEach(b => b.onclick = () => fit(JUMP[b.dataset.j]));
     const ro = new ResizeObserver(() => draw()); ro.observe(fig);
     if (o.bg) { bg = {img:new Image(), b:o.bg.bounds, alpha:o.bg.alpha}; bg.img.onload = () => draw(); bg.img.src = o.bg.src; }
-    fetch(o.landUrl || '../../assets/land.json').then(r => r.json()).then(l => { LAND = l; fit(JUMP.all); });
+    fetch(o.landUrl || '../../assets/land.json').then(r => r.json()).then(l => { LAND = l; fit(o.home || JUMP.all); });
     return {
       draw, fit, select(p) { sel = p; draw(); },
       setPoints(p) { pts = p; draw(); },

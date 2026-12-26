@@ -21,9 +21,9 @@ window.ITEMS = [
   {
     date: "2026-12-27", kind: "study",
     title: "石灰の経路", sub: "地盤改良を、石灰石の移動として見る",
-    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。最後は地面の下に入った量を、大きな工事と家から数える。",
+    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。地面の下に入った量を大きな工事と家から数え、海の外へ出た分は世界地図で追う。",
     url: "https://unnameable-lab.github.io/sekkai/", repo: "", thumb: "img/sekkai-art.jpg",
-    tags: ["地盤改良", "石灰石", "セメント", "港", "地図"], note: "船の量は港湾統計の2025年の値。山と窯のつながりは一部未照合。地面の下の量は見積もり",
+    tags: ["地盤改良", "石灰石", "セメント", "港", "地図"], note: "船の量は港湾統計、海外との行き来は国連の貿易統計の、どちらも2025年の値。山と窯のつながりは一部未照合。地面の下の量は見積もり",
     children: [
       { no: "壱", date: "2026-12-27", title: "山から窯まで", thumb: "img/sekkai-art.jpg",
         text: "石灰石の山と窯は、多くが短い線で結ばれている。山を持たない窯もある",
@@ -33,7 +33,10 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/sekkai/fune/" },
       { no: "参", date: "2026-12-27", title: "地面の下", thumb: "img/sekkai-chika-art.jpg",
         text: "新しい家の足もとに1年で入る固化材は、羽田のD滑走路1本分ほど（見積もり）",
-        url: "https://unnameable-lab.github.io/sekkai/chika/" }
+        url: "https://unnameable-lab.github.io/sekkai/chika/" },
+      { no: "肆", date: "2026-12-27", title: "海の向こう", thumb: "img/sekkai-sekai.jpg",
+        text: "日本の石灰は、年1,433万tが海を渡る。入ってくるのは44万t",
+        url: "https://unnameable-lab.github.io/sekkai/sekai/" }
     ]
   },
   {
