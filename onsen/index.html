@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている ── 温泉の偏見</title>
-<meta name="claude:search" content="日本の温泉を湧出量・泉温・pHの数字で並べたページ。地図、湯量と泉温の散布図、熱出力の棒、pHの図があり、好きな湯に印をつけると好みの範囲と次の候補が出る。4つの問いに答えると数字の近い湯が1つ出る。偏見を書きこむ帳面つき。温泉データ、源泉の熱量換算、泉質の比較。">
+<meta name="claude:search" content="日本の温泉を湧出量・泉温・pHの数字で並べたページ。地図、湯量と泉温の散布図、熱出力の棒、pHの図があり、好きな湯に印をつけると好みの範囲と次の候補が出る。4つの問いに答えると数字の近い湯が1つ出る。47都道府県の湧出量や自噴の割合の棒もある。偏見を書きこむ帳面つき。温泉データ、源泉の熱量換算、泉質の比較。">
 <meta name="description" content="温泉を湧出量・泉温・pHで並べ、湧く湯を水から沸かすとしたら要る熱に直した。好きな湯に印をつけると、好みの範囲と次の候補が出る。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている">
@@ -87,11 +87,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <div class="no">図1</div>
 <h2>熱い湯は火山の列に並ぶ。ただし、列から外れた熱い湯がある</h2>
 <p class="lead">点の色は成因、大きさは熱出力です。黄色の破線は火山フロント、白い点線は中央構造線と糸魚川・静岡構造線。有馬・湯の峰・松之山は、火山の列から離れた場所で90℃を超えます。</p>
+<div class="chips" id="mapc"><button data-v="yu" aria-pressed="true">湯ごと（26）</button><button data-v="ken" aria-pressed="false">県ごと（47）</button></div>
 <div class="map" id="map">
 <div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button></div>
 <div class="tip"></div>
 </div>
-<div class="legend"><span><i style="background:var(--s2)"></i>火山性</span><span><i style="background:var(--s1)"></i>非火山性</span><span><i style="background:var(--mute)"></i>未分類</span><span><i class="ln"></i>火山フロント（概略）</span><span>点をタップすると帳面が開きます</span></div>
+<div class="legend"><span><i style="background:var(--s2)"></i>火山性</span><span><i style="background:var(--s1)"></i>非火山性</span><span><i style="background:var(--mute)"></i>未分類</span><span><i class="ln"></i>火山フロント（概略）</span><span><i style="background:#00b894"></i>県ごと（大きさは湧出量）</span><span>点をタップすると帳面が開きます</span></div>
 <p class="cap">火山フロントと構造線は、手で引いたおおよその線です。点の位置も温泉地の代表点で、源泉そのものの位置ではありません。熱出力の数字がない湯は小さい点で置いています。</p>
 </section>
 
@@ -136,6 +137,33 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <div class="legend"><span><i style="background:var(--gold)"></i>金の輪＝好き</span><span><i class="hol"></i>白抜き＝pHが目安</span><span>下の目盛りの例（レモン汁・水道水・石けん水）はおおよその値</span></div>
 <div class="cand" id="cand"></div>
 <p class="cap">好みの範囲は、好きな湯を囲む四角をpHで±0.7、泉温で±7℃ひろげたもの。pHの数字を拾えた湯だけが図に出ます。</p>
+</section>
+
+<style>
+.zen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.zen li{border:1px solid var(--line);background:var(--band);padding:8px 10px;display:flex;flex-direction:column}
+.zen b{font-family:var(--num);font-size:24px;line-height:1.15}
+.zen span{font-size:12px;color:var(--sub)}
+@media (max-width:620px){.zen{grid-template-columns:1fr 1fr}}
+.more{align-self:flex-start;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:13.5px}
+</style>
+<section class="fig">
+<div class="no">図5　47都道府県</div>
+<h2 id="f5h">全国の湯の4分の3は、湧いているのではなく、汲み上げている</h2>
+<p class="lead">ここからは湯ごとではなく、県ごとの集計です。環境省が毎年まとめている表を、47都道府県ぶんそのまま入れました。全国の湧出量は毎分約248万L。うち自分で湧いているのは27%で、残りはポンプで上げています。</p>
+<ul class="zen">
+<li><b>2,839</b><span>温泉地（宿泊施設のあるもの）</span></li>
+<li><b>27,899本</b><span>源泉</span></li>
+<li><b>248万 L/分</b><span>湧出量の合計</span></li>
+<li><b>73%</b><span>動力で汲み上げている湯の割合</span></li>
+<li><b>40%</b><span>使われていない源泉の割合</span></li>
+<li><b>0.36%</b><span>玉川の湯口ひとつが全国に占める割合</span></li>
+</ul>
+<div class="chips" id="f5c"><button data-m="q" aria-pressed="true">湧出量</button><button data-m="ji" aria-pressed="false">自噴の割合</button><button data-m="hot" aria-pressed="false">42℃以上の源泉の割合</button><button data-m="mi" aria-pressed="false">使われていない源泉の割合</button><button data-m="kyaku" aria-pressed="false">客1人1泊あたりの湯</button></div>
+<div class="plot" id="f5"></div>
+<button type="button" class="more" id="f5m">47都道府県を全部出す</button>
+<div class="legend" id="f5l"></div>
+<p class="cap" id="f5cap"></p>
 </section>
 
 <style>
@@ -235,6 +263,8 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <li>pHは源泉ごとに違います。草津は湯畑の2.0、蔵王は川原湯の1.45、万座は苦湯の2.2を代表に置きました。道後と下呂のpHは資料と突き合わせていません。</li>
 <li>熱出力は「水から沸かすなら要る熱」で、取り出して使える熱ではありません。世帯数への換算は大きさをつかむための物差しです。</li>
 <li>成因の色分けは大づかみです。下呂・箱根湯本・野沢など、資料で確かめていない湯は未分類にしました。</li>
+<li>県ごとの集計（図5）は、環境省の表の数字そのままです。温度の区分は源泉の本数で、湧出量ではありません。区分のついていない源泉が全国で約3,200本あり、静岡・北海道・福島で多くなっています。県ごとの泉温が分からないので、県まるごとの熱出力は出していません。</li>
+<li>湯ごとの合計と県の合計は、年度も数え方も別々です。大分県の湧出量（毎分293,610L）は令和6年度、別府市の87,360Lはそれより前の県の資料の値です。</li>
 <li>25の湯は、数字を拾えたものから置いた最初の版です。有名な湯がいないのは、数字がまだ拾えていないだけです。</li>
 </ul>
 </section>
@@ -244,7 +274,7 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <p><b>印西排熱の湯</b>（千葉）です。泉質の「単純計算泉」は存在しません。データセンターが集まる土地で、計算機を冷やした水がそのまま湧いたら、という作りものです。毎分12,000L・34℃・pH7.0は置いた数字で、熱出力にすると約16MWになります。42℃に届かないので「冷まして捨てる熱」は0です。ぬるくて量だけある湯は、数字のうえでは蔵王とほぼ同じ大きさの熱源になる、ということだけは本当です。</p>
 </details>
 
-<p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
+<p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。県ごとの集計：環境省「令和6年度温泉利用状況」（令和7年3月末現在。ページ内の配列と <a href="ken.csv">ken.csv</a>）。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
 
 </main>
 <script src="assets/engine.js"></script>
@@ -459,6 +489,82 @@ function dumpText(){
 function count(){const n=D.filter(d=>{const r=rec(d.id);return r.v||r.f||r.t||r.s.some(v=>v)}).length; document.getElementById('copied').textContent=n?n+'の湯に書きこみがあります':'まだ何も書かれていません';}
 document.getElementById('copy').addEventListener('click',async()=>{const t=dumpText(), box=document.getElementById('dump'); box.value=t; box.style.display='block'; try{await navigator.clipboard.writeText(t); document.getElementById('copied').textContent='写しました。そのまま貼りつけられます';}catch(e){box.select(); document.getElementById('copied').textContent='下の枠から写してください';}});
 
+/* ---- 図5 47都道府県（環境省 令和6年度温泉利用状況）。列：名, 温泉地, 源泉, 利用自噴, 利用動力, 未利用自噴, 未利用動力, 25℃未満, 25〜42℃, 42℃以上, 水蒸気ガス, 湧出量, 自噴, 動力, 延宿泊, 緯度, 経度 */
+const KEN=[["北海道",226,2249,405,879,482,483,207,487,1086,2,189888,37315,152573,13579988,43.06,141.35],
+["青森",120,1089,101,449,207,332,35,242,670,0,139808,11701,128107,1453144,40.82,140.74],
+["岩手",81,393,81,145,60,107,28,106,219,40,111915,62380,49535,1839235,39.7,141.15],
+["宮城",39,740,195,214,203,128,47,271,282,53,28178,4437,23741,2165708,38.27,140.87],
+["秋田",104,616,184,192,140,100,53,135,286,84,79766,29706,50060,1441551,39.72,140.1],
+["山形",67,412,104,159,69,80,70,134,208,0,44887,15555,29332,1950757,38.24,140.36],
+["福島",122,799,136,282,133,248,92,149,235,33,76291,27451,48840,3622686,37.75,140.47],
+["茨城",39,157,9,79,15,54,83,62,12,0,22704,4927,17777,807618,36.34,140.45],
+["栃木",66,633,166,279,101,87,48,144,276,1,61243,18403,42840,4296081,36.57,139.88],
+["群馬",98,459,161,202,61,35,85,121,186,0,53904,26063,27841,5925649,36.39,139.06],
+["埼玉",31,117,12,83,1,21,30,74,11,0,15530,514,15016,832181,35.86,139.65],
+["千葉",95,144,24,117,0,3,104,37,3,0,10606,811,9795,3718331,35.6,140.12],
+["東京",22,168,5,133,3,27,72,57,36,3,30966,275,30691,614330,35.69,139.69],
+["神奈川",36,602,73,368,59,102,77,107,260,35,33306,6994,26312,5372379,35.45,139.64],
+["新潟",135,536,139,226,87,84,160,188,188,0,64634,15073,49561,3539773,37.9,139.02],
+["富山",61,169,52,74,13,31,36,64,66,0,29181,17800,11381,1065840,36.7,137.21],
+["石川",48,330,16,169,19,126,35,79,71,0,30972,1000,29972,2520828,36.59,136.63],
+["福井",38,158,6,90,6,56,22,47,28,0,7347,820,6527,1208819,36.07,136.22],
+["山梨",29,304,82,144,37,41,83,146,57,0,35946,15828,20118,3098074,35.66,138.57],
+["長野",193,955,250,386,132,187,318,257,383,7,106110,39553,66557,7081036,36.65,138.18],
+["岐阜",55,506,45,214,116,131,153,163,163,6,68270,12749,55521,3509965,35.39,136.72],
+["静岡",118,2185,98,1065,51,971,79,271,676,4,109955,12284,97671,10576818,34.98,138.38],
+["愛知",35,133,8,80,14,31,48,69,16,0,15539,136,15403,1450965,35.18,136.91],
+["三重",74,214,16,146,9,43,88,74,52,0,47520,2440,45080,2788134,34.73,136.51],
+["滋賀",27,86,8,46,11,21,40,44,2,0,11126,2122,9004,1188173,35.0,135.87],
+["京都",37,146,8,85,18,35,57,75,13,0,16713,443,16270,1757764,35.02,135.76],
+["大阪",17,173,5,109,7,52,40,100,33,0,35121,551,34570,2366149,34.69,135.52],
+["兵庫",78,443,37,225,56,125,160,206,77,0,46371,4899,41472,4742639,34.69,135.18],
+["奈良",34,77,8,55,3,11,23,44,10,0,6864,807,6057,758293,34.69,135.83],
+["和歌山",50,506,50,198,103,155,69,307,130,0,58206,16520,41686,3146594,34.23,135.17],
+["鳥取",15,363,19,153,45,146,22,38,114,0,17664,208,17456,1113316,35.5,134.24],
+["島根",41,267,72,80,66,49,109,95,62,0,33320,14436,18884,1219750,35.47,133.05],
+["岡山",32,221,36,73,49,63,131,84,6,0,21830,4409,17421,683138,34.66,133.93],
+["広島",56,374,17,179,11,167,334,36,1,0,33282,3308,29974,791445,34.4,132.46],
+["山口",40,404,24,182,51,147,276,100,20,0,21739,3023,18716,1497757,34.19,131.47],
+["徳島",25,82,12,34,17,19,59,23,0,0,7313,827,6486,453168,34.07,134.56],
+["香川",28,200,1,82,2,115,185,15,0,0,9962,305,9657,1253690,34.34,134.04],
+["愛媛",37,192,22,96,32,42,106,65,18,0,18019,5217,12802,1553354,33.84,132.77],
+["高知",37,96,3,42,17,34,38,12,1,0,2595,131,2464,528915,33.56,133.53],
+["福岡",46,422,6,210,4,202,84,220,118,0,53956,412,53544,1571522,33.61,130.42],
+["佐賀",21,187,4,111,7,65,50,79,58,0,21529,1171,20358,986909,33.25,130.3],
+["長崎",37,203,70,92,15,26,21,63,119,0,26481,7232,19249,1625109,32.74,129.87],
+["熊本",55,1339,142,586,172,439,41,437,774,25,129598,23500,106098,2653596,32.79,130.74],
+["大分",63,5094,851,2924,432,887,84,671,3878,459,293610,136409,157201,5495869,33.24,131.61],
+["宮崎",29,199,19,125,13,42,38,62,89,0,25387,3120,22267,1038810,31.91,131.42],
+["鹿児島",87,2735,322,880,548,985,53,590,1695,284,167150,68648,98502,2136463,31.56,130.56],
+["沖縄",15,22,2,20,0,0,1,13,7,0,5411,1580,3831,2391987,26.21,127.68]];
+const KM={
+ q:{h:'全国の湯の4分の3は、湧いているのではなく、汲み上げている',v:k=>k[11],f:v=>(v>=10000?(v/10000).toFixed(1)+'万':v.toLocaleString())+' L/分',cap:'棒の濃い部分が自噴、薄い部分が動力（ポンプ）。大分は1県で全国の11.9%を占めます。'},
+ ji:{h:'自分で湧く湯が半分を超えるのは、富山と岩手だけ',v:k=>k[12]/k[11]*100,f:v=>v.toFixed(1)+'%',cap:'湧出量のうち自噴の割合。全国では26.8%。福岡・愛知・東京は1%に届きません。都会の温泉は、ほぼ全部が井戸です。'},
+ hot:{h:'大分の源泉は4本に3本が42℃を超える。香川と徳島には1本もない',v:k=>k[9]/(k[7]+k[8]+k[9]+k[10])*100,f:v=>v.toFixed(1)+'%',cap:'温度の区分がついている源泉のうち、42℃以上の割合。区分のない源泉がある県（静岡・北海道など）は、その分だけ粗い数字です。'},
+ mi:{h:'源泉の4割は、掘ったまま使われていない',v:k=>(k[5]+k[6])/k[2]*100,f:v=>v.toFixed(1)+'%',cap:'源泉の総数のうち、未利用の割合。全国では39.5%。香川・鹿児島・高知・鳥取・和歌山・岡山の6県は半分を超えます。'},
+ kyaku:{h:'青森の客は、1泊で5万Lの湯を独り占めできる計算になる',v:k=>k[11]*525600/k[14],f:v=>Math.round(v/100)*100>=10000?(v/10000).toFixed(1)+'万 L':(Math.round(v/100)*100).toLocaleString()+' L',cap:'1年に湧く湯の量を、温泉地の延べ宿泊者数で割ったもの。全国平均は約1万L（家庭の風呂およそ50杯）。日帰りの客と捨てている湯は数えていないので、湯の余り具合の目安です。'}
+};
+let m5='q', all5=false;
+function fig5(){
+  const M=KM[m5], L=KEN.map(k=>({k,v:M.v(k)})).sort((a,b)=>b.v-a.v), show=all5?L:L.slice(0,15);
+  const row=24, S=stage('f5',show.length*row+8), nw=58, vw=S.w<480?96:120, x0=nw, x1=S.w-vw, mx=L[0].v||1, X=v=>x0+v/mx*(x1-x0), c=css('--s3');
+  S.svg.appendChild(el('line',{class:'grid',x1:x0,x2:x0,y1:0,y2:show.length*row}));
+  show.forEach((r,i)=>{
+    const y=i*row+4,k=r.k,w=Math.max(r.v>0?2:0,X(r.v)-x0);
+    S.svg.appendChild(el('text',{x:x0-8,y:y+13,'text-anchor':'end'},k[0]));
+    if(m5==='q'){const wj=(X(k[12])-x0); if(wj>1) S.svg.appendChild(el('rect',{x:x0,y,width:wj,height:16,fill:c})); S.svg.appendChild(el('path',{d:`M${x0+wj+(wj>1?2:0)} ${y}h${Math.max(0,w-wj-(wj>1?2:0)-4)}a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h${-Math.max(0,w-wj-(wj>1?2:0)-4)}z`,fill:c,'fill-opacity':.4}));}
+    else if(w>0) S.svg.appendChild(el('path',{d:`M${x0} ${y}h${Math.max(0,w-4)}a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h${-Math.max(0,w-4)}z`,fill:c}));
+    S.svg.appendChild(el('text',{class:'num',x:X(r.v)+8,y:y+13},M.f(r.v)));
+    const h=el('rect',{class:'hit',x:0,y:y-4,width:S.w,height:row}); S.svg.appendChild(h);
+    tipOn(S,h,`<b>${k[0]}</b>　温泉地 ${k[1]}・源泉 ${k[2].toLocaleString()}本<br>湧出量 ${k[11].toLocaleString()} L/分（自噴 ${(k[12]/k[11]*100).toFixed(1)}%）<br>未利用の源泉 ${((k[5]+k[6])/k[2]*100).toFixed(1)}%`);
+  });
+  document.getElementById('f5h').textContent=M.h; document.getElementById('f5cap').textContent=M.cap;
+  document.getElementById('f5m').textContent=all5?'上位15だけにする':'47都道府県を全部出す';
+  document.getElementById('f5l').innerHTML=m5==='q'?`<span><i style="background:${c};border-radius:2px"></i>自噴</span><span><i style="background:${c};opacity:.4;border-radius:2px"></i>動力（ポンプ）</span>`:'';
+}
+document.getElementById('f5c').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; m5=b.dataset.m; document.querySelectorAll('#f5c button').forEach(x=>x.setAttribute('aria-pressed',x===b)); fig5();});
+document.getElementById('f5m').addEventListener('click',()=>{all5=!all5; fig5();});
+
 /* ---- あなたに合う湯 */
 const QS=[
  ['肌に、どうしてほしいか',['溶かしてほしい','何もしないでほしい','ぬるぬるにしてほしい']],
@@ -500,24 +606,26 @@ function table(){
 const VF=[[[145.2,44.1],[144.2,43.45],[142.9,43.55],[141.2,42.7],[140.8,42.5],[141.0,41.4],[140.9,40.65],[141.0,39.85],[140.8,38.95],[140.45,38.15],[140.25,37.65],[140.0,37.1],[139.5,36.8],[138.9,36.5],[138.52,36.4],[138.37,35.97],[138.73,35.36],[139.02,35.23],[139.4,34.72],[139.53,34.08],[139.77,33.13]],[[133.55,35.37],[132.62,35.14],[131.6,34.45],[131.25,33.1],[131.1,32.88],[130.86,31.93],[130.66,31.59],[130.53,31.18],[130.3,30.79]]];
 const TL=[[[138.1,35.9],[137.9,35.2],[137.5,34.75],[136.7,34.45],[135.8,34.3],[135.2,34.25],[134.6,34.15],[133.5,33.95],[132.7,33.75],[132.0,33.4],[131.6,33.2]],[[137.87,37.03],[137.9,36.6],[137.95,36.2],[138.1,36.0],[138.35,35.6],[138.45,35.0]]];
 const PT=D.map(d=>Object.assign({},d));
+const KP=KEN.map(k=>({ken:1,n:k[0],lat:k[15],lon:k[16],k}));
 let map=null;
 if(window.IRO){
   map=IRO.create({el:document.getElementById('map'),points:PT,landUrl:'assets/land.json',landFill:'#3b4a55',tileFrom:260,
-    radius:p=>{const k=H(p); return k?3.5+Math.sqrt(k/1000)*.85:3.2;},
-    color:p=>p.g==='v'?'#f47230':p.g==='u'?'#9aa3a8':'#4a9df0',
-    ring:p=>!!rec(p.id).f,
-    tip:p=>`<b>${esc(p.n)}</b>（${p.p}）<br>${gname(p)}　${fmtT(p)}${p.ph!=null?'　pH '+fmtPH(p):''}<br>${p.q?fmtQ(p.q)+'　'+fmtP(H(p)):'湧出量は拾えていない'}${HN[p.id]?'<br><i>'+esc(HN[p.id])+'</i>':''}`,
-    onPick:p=>{cur=p.id; book();},
+    radius:p=>{if(p.ken) return 2.5+Math.sqrt(p.k[11]/1000)*.95; const k=H(p); return k?3.5+Math.sqrt(k/1000)*.85:3.2;},
+    color:p=>p.ken?'#00b894':p.g==='v'?'#f47230':p.g==='u'?'#9aa3a8':'#4a9df0',
+    ring:p=>!p.ken&&!!rec(p.id).f,
+    tip:p=>p.ken?`<b>${p.n}</b><br>温泉地 ${p.k[1]}・源泉 ${p.k[2].toLocaleString()}本<br>湧出量 ${p.k[11].toLocaleString()} L/分<br>自噴 ${(p.k[12]/p.k[11]*100).toFixed(1)}%　未利用の源泉 ${((p.k[5]+p.k[6])/p.k[2]*100).toFixed(1)}%`:`<b>${esc(p.n)}</b>（${p.p}）<br>${gname(p)}　${fmtT(p)}${p.ph!=null?'　pH '+fmtPH(p):''}<br>${p.q?fmtQ(p.q)+'　'+fmtP(H(p)):'湧出量は拾えていない'}${HN[p.id]?'<br><i>'+esc(HN[p.id])+'</i>':''}`,
+    onPick:p=>{if(p.ken) return; cur=p.id; book();},
     overlay:(ctx,P)=>{
       const ln=(L,c,dash,w)=>{ctx.save(); ctx.strokeStyle=c; ctx.lineWidth=w; ctx.setLineDash(dash); for(const l of L){ctx.beginPath(); l.forEach((q,i)=>{const [x,y]=P(q[0],q[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();} ctx.restore();};
       ln(VF,'#ffd23c',[7,5],2); ln(TL,'rgba(255,255,255,.75)',[2,4],1.5);
     }});
 }
 
-function all(){fig2();fig3();fig4();quiz();book();table();map&&map.draw();}
+document.getElementById('mapc').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b||!map) return; document.querySelectorAll('#mapc button').forEach(x=>x.setAttribute('aria-pressed',x===b)); map.setPoints(b.dataset.v==='ken'?KP:PT);});
+function all(){fig2();fig3();fig4();fig5();quiz();book();table();map&&map.draw();}
 const start=d=>{if(d&&d.o) ST=d; all();};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
-let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();},150)});
+let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();fig5();},150)});
 }
 </script>
 </body>
