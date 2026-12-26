@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <style>
 :root{color-scheme:dark}
 .hero{margin:14px 0 0;border:1px solid var(--line);background:#0c1012;max-width:1100px}
@@ -52,6 +52,7 @@
 <div class="key"><i style="background:#e9c46a;border-radius:50%"></i>石灰石の山<br><i style="background:#4fc3e8;border-radius:50%"></i>窯（セメント工場）。大きさは焼く能力<br><i style="background:#6b757c;border-radius:50%"></i>やめた窯・焼いていない工場<br><i style="background:#e9c46a;height:2px;border-radius:0;vertical-align:4px"></i>山と窯のつながり</div>
 </div>
 <aside>
+<div id="annai" data-kao="../onsen/kao2/"></div>
 <div><h2>わかったこと</h2>
 <ol class="three">
 <li><b>山と窯は、多くが短い線で結ばれている。</b>石灰石は重くて安いので、窯の多くは山のふもとか、山から線を引ける港に建ちました。全国の地図では線が見えないほど近く、寄るとベルトコンベアや専用の道が出てきます。</li>
@@ -84,6 +85,7 @@
 </aside>
 </div>
 <script src="assets/engine.js"></script>
+<script src="assets/annai.js"></script>
 <script>
 {
 const esc=IRO.esc;
@@ -144,6 +146,17 @@ m.setPoints(PP.concat(MM));apply();
 document.getElementById('ml').innerHTML=MM.map((x,i)=>`<li data-i="${i}"><b>${esc(x.n)}</b>${x.to.length?x.to.map(t=>`<em>→ ${esc(t[0].replace('@',''))}</em>`).join(''):''}<small>${esc(x.city)}</small>${esc(x.t)}</li>`).join('');
 document.getElementById('ml').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const x=MM[+li.dataset.i];let b=[x.lon,x.lat,x.lon,x.lat];for(const l of LN)if(l.a===x){b=[Math.min(b[0],l.b.lon),Math.min(b[1],l.b.lat),Math.max(b[2],l.b.lon),Math.max(b[3],l.b.lat)]}const w=Math.max(b[2]-b[0],b[3]-b[1],.08)*.35+.05;m.select(x);m.fit([b[0]-w,b[1]-w,b[2]+w,b[3]+w]);document.getElementById('fig').scrollIntoView({behavior:'smooth',block:'nearest'})});
 for(const [id,f] of [['sM',v=>sM=v],['sP',v=>sP=v],['sC',v=>sC=v]])document.getElementById(id).addEventListener('change',e=>{f(e.target.checked);apply()});
+// 案内役
+const yama=n=>()=>{const x=MM.find(a=>a.n.startsWith(n));let b=[x.lon,x.lat,x.lon,x.lat];for(const l of LN)if(l.a===x)b=[Math.min(b[0],l.b.lon),Math.min(b[1],l.b.lat),Math.max(b[2],l.b.lon),Math.max(b[3],l.b.lat)];const w=Math.max(b[2]-b[0],b[3]-b[1],.08)*.35+.05;m.select(x);m.fit([b[0]-w,b[1]-w,b[2]+w,b[3]+w])};
+const zen=()=>{m.select(null);m.fit([127.5,26,146,45.6])};
+ANNAI(document.getElementById('annai'),[
+ {f:'ki',t:'石灰の水先案内をします、真帆です。地面の下で固まっている石は、どこの山から来たのか。いっしょにたどってみましょう。',go:zen},
+ {f:'ki',t:'まずは秩父の武甲山。石は3つの窯へ行きます。日高の窯までは、地下のベルトコンベアで約23kmです。',go:yama('武甲山')},
+ {f:'raku',t:'こちらは北海道の峩朗。山を下りた石が、ふもとの窯で焼かれて、そのまま海へ出ます。線が短いと、気持ちがいいですね。',go:yama('峩朗')},
+ {f:'do',t:'ところが、ここは違うんです。秋芳の石は仙崎の港で船に乗って、兵庫の赤穂の窯まで約440km。……遠くないですか？',go:yama('秋芳')},
+ {f:'haji',t:'じつはこのページ、はじめは動いている窯を28と数えていました。正しくは27です。……直しておきました。',go:zen},
+ {f:'raku',t:'窯を出たセメントの7割は船に乗ります。わたしの出番ですね。海へ出ましょう。',go:zen}
+],['弐　船の道へ','fune/']);
 // 量の帯（万t）
 const FL=[
  ['石灰石を掘る','1億2,700万t（2022年度）',12700,[['セメント',43,'#f4f1ea'],['コンクリートの骨材',23,'#8fa3ad'],['製鉄',17,'#c8442c'],['石灰・その他',17,'#55626a']],1],

@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 <style>
 :root{color-scheme:dark}
 .hero{margin:14px 0 0;border:1px solid var(--line);background:#0c1012;max-width:1100px}
@@ -64,6 +64,7 @@
 <div class="key"><i style="background:#ff8a5c;border-radius:50%"></i>出すほうが多い港<br><i style="background:#f4f1ea;border-radius:50%"></i>受けるほうが多い港<br>線の太さ＝年間のトン数。動く粒は船の向き</div>
 </div>
 <aside>
+<div id="annai" data-kao="../../onsen/kao2/"></div>
 <div><h2>運ぶもの</h2><div class="sw" id="it"><button data-k="c" aria-pressed="true">セメント（焼いたあと）</button><button data-k="l" aria-pressed="false">石灰石（焼くまえ）</button></div></div>
 <div><h2>港で絞る</h2><div class="sw" id="qk"></div>
 <div id="pn" style="margin-top:14px" aria-live="polite"></div></div>
@@ -88,6 +89,7 @@
 </aside>
 </div>
 <script src="../assets/engine.js"></script>
+<script src="../assets/annai.js"></script>
 <script>
 fetch('data.json').then(r=>r.json()).then(D=>{
 const esc=IRO.esc,$=i=>document.getElementById(i),COL={c:'#4fc3e8',l:'#e9c46a'},DK={c:'#0b6f96',l:'#a06a00'},NM={c:'セメント',l:'石灰石'};
@@ -146,6 +148,18 @@ $('it').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('qk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.q;pick(q===''?null:q==='bay'?{bay:1}:PT.find(p=>p.n===q))});
 $('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(PT[+b.dataset.i])});
 $('jSeto').onclick=()=>m.fit([130.5,32.7,135.6,34.9]);$('jBay').onclick=()=>m.fit([139.4,35,140.3,35.75]);
+// 案内役
+const to=(k,q,b)=>()=>{it=k;for(const x of $('it').children)x.setAttribute('aria-pressed',x.dataset.k===k);pick(q==='bay'?{bay:1}:q?PT.find(p=>p.n===q):null);m.fit(b||[127.5,26,146,45.6])};
+const HON=[129.5,31.5,143,43];
+ANNAI($('annai'),[
+ {f:'ki',t:'ここからは船です。白い粒が船の進む向き。線が太いほど、たくさん運んでいます。',go:to('c')},
+ {f:'ki',t:'東京湾へ着くセメントだけを残しました。湾の外から来る分は、平均で約810km。みんな長旅をしてきます。',go:to('c','bay',HON)},
+ {f:'raku',t:'東京港に着く分の3割は、岩手の大船渡からです。年に71万t。東京の足もとには、三陸の山が入っているんですね。',go:to('c','東京',HON)},
+ {f:'ai',t:'横浜港へは29の港から着きます。「この石はどこの山ですか」と聞かれても、混ざっていて答えられません……。',go:to('c','横浜',HON)},
+ {f:'ki',t:'焼くまえの石も船に乗ります。黄色の線です。いちばん太いのは、大分の津久見から山口の徳山下松へ、年522万t。',go:to('l','津久見',[130.3,32.4,134.5,34.8])},
+ {f:'do',t:'そして、赤穂の窯のある港。仙崎から281万tの石が届きます。山がないなら、船で呼べばいい。強気です。',go:to('l','赤穂',[130.3,32.6,135.4,34.9])},
+ {f:'raku',t:'船の道は、港で終わりです。荷は岸へ上がって、見えなくなります。では、地面の下へ。',go:to('c')}
+],['参　地面の下へ','../chika/']);
 apply();
 });
 </script>

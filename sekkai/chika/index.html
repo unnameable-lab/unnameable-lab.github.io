@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 <style>
 :root{color-scheme:dark}
 .hero{margin:14px 0 0;border:1px solid var(--line);background:#0c1012;max-width:1100px}
@@ -72,6 +72,7 @@
 <div class="key"><i style="background:#ff8a5c;border-radius:50%"></i>大きな工事（1回きりの合計）<br><i style="background:#e9c46a;border-radius:50%"></i>新しい家（県ごと、1年分）<br>円の面積＝入った量。目盛りは同じ</div>
 </div>
 <aside>
+<div id="annai" data-kao="../../onsen/kao2/"></div>
 <div><h2>家の見積もり（動かせます）</h2>
 <label class="sl">地盤改良をする家の割合<output id="o1"></output><input type="range" id="r1" min="20" max="50" step="1" value="35"></label>
 <label class="sl">そのうち、固化材を使う割合<output id="o2"></output><input type="range" id="r2" min="40" max="90" step="5" value="70"></label>
@@ -98,6 +99,7 @@
 </aside>
 </div>
 <script src="../assets/engine.js"></script>
+<script src="../assets/annai.js"></script>
 <script>
 {
 const esc=IRO.esc,$=i=>document.getElementById(i);
@@ -133,6 +135,16 @@ $('ml').innerHTML=B.map((x,i)=>`<li data-i="${i}"><b>${esc(x.n)}</b><em style="b
 $('ml').addEventListener('click',e=>{const l=e.target.closest('li');if(!l)return;const x=B[+l.dataset.i];m.select(x);m.fit([x.lon-.25,x.lat-.18,x.lon+.25,x.lat+.18]);$('fig').scrollIntoView({behavior:'smooth',block:'nearest'})});
 for(const r of['r1','r2','r3'])$(r).addEventListener('input',calc);
 $('jB').onclick=()=>m.fit([138.6,34.9,141,36.7]);$('jN').onclick=()=>m.fit([134.6,34,137.9,35.8]);
+// 案内役
+const at=(p,b)=>()=>{m.select(p||null);m.fit(b||[127.5,26,146,45.6])};
+ANNAI($('annai'),[
+ {f:'ki',t:'港から先は、行き先の統計が見つかりませんでした。なので、地面の下のほうから数えます。ここの数字は、どれも見積もりです。',go:at()},
+ {f:'ki',t:'羽田空港のD滑走路。海の泥をセメントで固めながら埋めました。使ったセメントは、およそ81万tです。',go:at(B[0],[139.3,35.25,140.3,35.95])},
+ {f:'ki',t:'中部国際空港は、およそ38万t。鉄をつくったあとのスラグを混ぜたセメントが使われています。石灰は、製鉄所も通ってくるんです。',go:at(B[1],[136.3,34.5,137.4,35.3])},
+ {f:'raku',t:'こんどは家です。1棟に12tほど。小さいけれど、年に7万6千棟ほどあると見ています。あわせて、およそ91万t。滑走路に並びました。',go:at()},
+ {f:'haji',t:'……と言いましたが、前提しだいで42万tから179万tまで動きます。下のつまみで、確かめてみてください。',go:at()},
+ {f:'ai',t:'固化材の8割は、どこへ行ったのか名前がありません。わたしが案内できるのは、いまはここまでです。',go:at()}
+]);
 calc();
 }
 </script>
