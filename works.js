@@ -34,7 +34,7 @@ window.ITEMS = [
       { no: "参", date: "2026-12-27", title: "地面の下", thumb: "img/sekkai-chika-art.jpg",
         text: "新しい家の足もとに1年で入る固化材は、羽田のD滑走路1本分ほど（見積もり）",
         url: "https://unnameable-lab.github.io/sekkai/chika/" },
-      { no: "肆", date: "2026-12-27", title: "海の向こう", thumb: "img/sekkai-sekai.jpg",
+      { no: "肆", date: "2026-12-27", title: "海の向こう", thumb: "img/sekkai-sekai-art.jpg",
         text: "日本の石灰は、年1,433万tが海を渡る。入ってくるのは44万t",
         url: "https://unnameable-lab.github.io/sekkai/sekai/" }
     ]
