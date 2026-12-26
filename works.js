@@ -20,10 +20,21 @@
 window.ITEMS = [
   {
     date: "2026-12-26", kind: "survey",
-    title: "なんでも解く 壱 トンネル", sub: "日本中のトンネルの土を積むと、約700mの山になる",
-    text: "道路と鉄道のトンネルは合わせて約9,080km。掘った土の山の高さ、青函トンネルと地球の丸み、どこへ行くのも42分の重力列車を計算した。案内役つき。",
-    url: "https://unnameable-lab.github.io/toku/tunnel/", repo: "", thumb: "img/toku-tunnel.jpg",
-    tags: ["トンネル", "土木", "物理"], note: "「なんでも解く」の1回目"
+    title: "なんでも解く", sub: "トンネルも、妖怪も、駅そばも、式に入れる",
+    text: "身のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
+    url: "https://unnameable-lab.github.io/toku/tunnel/", repo: "", thumb: "img/toku-yokai.jpg",
+    tags: ["トンネル", "妖怪", "駅そば", "計算"], note: "順に増やしていく",
+    children: [
+      { no: "壱", date: "2026-12-26", title: "トンネル", thumb: "img/toku-tunnel.jpg",
+        text: "日本中のトンネルの土を積むと、約700mの山になる",
+        url: "https://unnameable-lab.github.io/toku/tunnel/" },
+      { no: "弐", date: "2026-12-26", title: "妖怪", thumb: "img/toku-yokai.jpg",
+        text: "ろくろ首が首を3m伸ばすと、血圧はキリンを超える",
+        url: "https://unnameable-lab.github.io/toku/yokai/" },
+      { no: "参", date: "2026-12-26", title: "駅そば", thumb: "img/toku-soba.jpg",
+        text: "駅そばの行列は、席が8割うまったあたりから急に伸びる",
+        url: "https://unnameable-lab.github.io/toku/ekisoba/" }
+    ]
   },
   {
     date: "2026-12-26", kind: "survey",
@@ -43,7 +54,10 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/onsen/toku/houritsu/" },
       { no: "参", date: "2026-12-26", title: "温泉を解く 地質", thumb: "img/toku-3.jpg",
         text: "火山に近くても、湯は熱くならない。変わるのは酸っぱさだけ",
-        url: "https://unnameable-lab.github.io/onsen/toku/chishitsu/" }
+        url: "https://unnameable-lab.github.io/onsen/toku/chishitsu/" },
+      { no: "肆", date: "2026-12-26", title: "温泉を解く 化学", thumb: "img/toku-4.jpg",
+        text: "草津の川に毎日入れる石灰は、pHから計算した量の2倍を超える",
+        url: "https://unnameable-lab.github.io/onsen/toku/kagaku/" }
     ]
   },
   {

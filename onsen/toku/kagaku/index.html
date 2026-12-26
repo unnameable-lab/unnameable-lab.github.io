@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>草津の川に毎日入れる石灰は、pHから計算した量の2倍を超える ── 温泉を解く 肆 化学</title>
+<meta name="description" content="pHで見えるのは、いま酸として働いている分だけ。隠れた酸、硫黄の匂い、湯船1杯を中和する重曹を計算する。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="草津の川に毎日入れる石灰は、pHから計算した量の2倍を超える">
+<meta property="og:description" content="pHで見えるのは、いま酸として働いている分だけ。隠れた酸、硫黄の匂い、湯船1杯を中和する重曹を計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/kagaku/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 肆 化学</div>
+<h1>草津の川に毎日入れる石灰は、pHから計算した量の2倍を超える</h1></header>
+
+<div class="guide big"><img src="../../../onsen/kao/kagaku-ki.webp" alt="湯の化学者" width="482" height="540"><div class="b"><b>湯の化学者</b><span>pHは、酸の「いま見えている分」。隠れている分は、石灰を入れてみるまで分からないの。</span></div></div>
+<ul class="sum"><li><b>23 t と 50〜60 t</b><span>草津の酸を消す石灰の量。前がpH2からの計算、後ろが湯川に実際に入れている1日の量</span></li><li><b>pH 7</b><span>硫黄の匂いのもとが、ちょうど半分に減るところ</span></li><li><b>約1 kg</b><span>玉川の湯、湯船1杯（200L）の酸を消すのに要る重曹</span></li></ul>
+<section class="q"><div class="no">問一　隠れた酸</div><h2>計算では23トン。実際は50〜60トン</h2><p class="lead">pHから酸の量を出し、それを消すのに要る石灰石を計算します。草津では1964年から、川に石灰を入れつづけているので、答え合わせができます。</p>
+<div class="chips" id="a0"><button data-k="0" aria-pressed="true">草津</button><button data-k="1" aria-pressed="false">玉川</button></div>
+<div class="sl"><label>湯のpH<input type="range" id="a1" min="1" max="3" step="0.05" value="2"><output></output></label></div><p class="ans" id="aa"></p><div id="f1"></div>
+<figure class="zu"><svg viewBox="0 0 340 196" role="img" aria-label="氷山の図。水の上がpHで見える酸、水の下が隠れた酸"><rect y="70" width="340" height="126" fill="var(--s1)" opacity=".18"/><path d="M118 70L150 26L176 40L204 70Z" fill="var(--s2)"/><path d="M100 70H222L248 118L206 178L132 184L78 124Z" fill="var(--s2)" opacity=".45"/><path d="M0 70H340" stroke="var(--s1)" stroke-width="2"/><text x="214" y="36" font-weight="700">pHで見える酸</text><text x="214" y="54" class="s">水素イオン</text><text x="163" y="106" text-anchor="middle" font-weight="700">隠れた酸</text><text x="163" y="128" text-anchor="middle" class="s">硫酸水素イオン</text><text x="163" y="146" text-anchor="middle" class="s">アルミニウム・鉄</text></svg><figcaption>隠れた酸は、見える酸が消されるたびに少しずつ出てくる</figcaption></figure>
+<p class="cap">石灰石は CaCO₃＋2H⁺→Ca²⁺＋H₂O＋CO₂。湧出量は草津 毎分32,300L、玉川 毎分9,000L。草津の差のぜんぶが隠れた酸とは限りません。湯畑より酸の強い万代鉱（pH1.6）が混じり、石灰の溶け残りもあり、湯川には湯のほかの水も入ります。</p></section>
+<section class="q"><div class="no">問二　硫黄の匂い</div><h2>硫黄泉でも、pH9を越えると匂いはほとんど立たない</h2><p class="lead">「硫黄の匂い」の正体は、硫化水素というガスです。水がアルカリ性になると、硫化水素はイオンに変わり、湯の中にとどまります。</p>
+<div class="sl"><label>湯のpH<input type="range" id="b1" min="1" max="12" step="0.1" value="7"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div>
+<div class="guide"><img src="../../../onsen/kao/kagaku-ki.webp" alt="湯の化学者" width="482" height="540" loading=lazy><div class="b"><b>湯の化学者</b><span>万座と武甲、どちらも硫黄泉。でも鼻で分かるのは、たぶん万座だけ。</span></div></div>
+<p class="cap">ガスの割合＝1/(1＋10^(pH−7.0))。25℃の目安で、熱い湯では少しずれます。匂いの強さは硫黄の濃さにもよるので、これは「同じ濃さなら」の比較です。点は「温泉の偏見」に載せた硫黄を含む湯。</p></section>
+<section class="q"><div class="no">問三　湯船1杯の台所化学</div><h2>玉川の湯船1杯は、重曹およそ1kgぶん酸っぱい</h2><div class="chips" id="c1"></div><p class="ans" id="ca"></p>
+<figure class="zu"><div id="f3"></div><figcaption>200Lの湯を中性にするのに要る量。重曹は大さじ1杯を約12g、食酢は大さじ1杯を15mLで換算</figcaption></figure>
+<p class="cap">pHで見える酸・アルカリだけの計算です。問一のとおり、強い酸の湯では実際にはもっと要ります。食酢は酢酸 約0.7mol/Lとしました。</p></section>
+<section class="q note"><h2>割り引いて見る点</h2><ul><li>草津の実績「1日50〜60トン」は、湯川1本ぶんの石灰石粉の量です。3つの川を合わせた量ではありません。</li><li>湯川は完全な中性まで戻してはいません。中和のあとは、およそpH4の設定で運転した記録があります。中性まで戻すなら、差はもっと開きます。</li><li>pHは本来「濃度」ではなく「はたらき（活量）」です。濃い湯ほど、この計算は少なめに出ます。</li><li>硫化水素は、濃いと命にかかわるガスです。匂いを感じなくなっても安全とは限りません。立入の規制と換気の指示が、このページの計算より先です。</li></ul></section>
+<nav class="nav"><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../toku/tunnel/">トンネル</a><a href="../../../toku/yokai/">妖怪</a><a href="../../../toku/ekisoba/">駅そば</a></nav>
+<p class="src">出典：湯川の石灰投入量とpH設定：国土交通省 品木ダム水質管理所「石灰投入量試験と水位予測システムについて」。隠れた酸（鉄・アルミニウム）の説明：秋田県健康環境センター年報 第5号（2009）の玉川源泉の報告。湯の数字：<a href="../../">温泉の偏見</a>と同じ。</p>
+</main>
+<script src="../../../toku/assets/lib.js"></script>
+
+<script>
+
+const Q=[['草津',32300,2],['玉川',9000,1.2]];let k=0;
+const ca=(q,p)=>q*10**-p/2*100.09*1440/1e6;
+function hb(id,rows,max,lab){const w=$(id).clientWidth||320,l=100,h=rows.length*36+6,W=w-l-64;$(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">`+rows.map(([n,a,b,t,c],i)=>{const y=i*36+5,x=l+W*Math.min(1,a/max),x2=l+W*Math.min(1,b/max);return `<text x="${l-8}" y="${y+18}" text-anchor="end">${n}</text><rect x="${l}" y="${y}" width="${Math.max(1,x-l)}" height="25" rx="3" fill="${c}"/>${b>a?`<rect x="${x}" y="${y}" width="${x2-x}" height="25" fill="${c}" opacity=".4"/>`:''}<text x="${x2+6}" y="${y+18}">${t}</text>`}).join('')+'</svg>'}
+function q1(){[...$('a0').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const p=+$('a1').value,[n,q]=Q[k],t=ca(q,p);$('a1').nextElementSibling.textContent='pH '+p.toFixed(2).replace(/0$/,'');
+ $('aa').innerHTML=`${n}の湯がぜんぶpH${p.toFixed(2).replace(/0$/,'')}なら、1日の酸を消す石灰石は<b>${t<10?t.toFixed(1):Math.round(t)}トン</b>。鉄なら1日${(t/100.09*55.845).toFixed(1)}トン溶かせる量です。`+(k?'':` 実際の50〜60トンの${(55/t).toFixed(1)}分の1${t>55?'以上':''}です。`.replace(/の([\d.]+)分の1(以上)?です。/,(m,v)=>t<50?`は、その<b>${(50/t).toFixed(1)}〜${(60/t).toFixed(1)}倍</b>です。`:t<=60?'と、ほぼ同じになります。':'を超えてしまいます。'));
+ hb('f1',k?[['計算',t,t,(t<10?t.toFixed(1):Math.round(t))+' t','var(--s1)']]:[['計算',t,t,(t<10?t.toFixed(1):Math.round(t))+' t','var(--s1)'],['実際',50,60,'50〜60 t','var(--s2)']],Math.max(60,Math.min(t,240)),'石灰石の1日の量');}
+const S=[['草津',2],['万座',2.2],['蔵王',1.45],['酸ヶ湯',1.76],['雲仙',2.4],['鳴子',2.8],['銀山',6.9],['白浜',7.3],['武甲',10.59]],gas=p=>100/(1+10**(p-7));
+function q2(){const p=+$('b1').value,g=gas(p);$('b1').nextElementSibling.textContent='pH '+p.toFixed(1);$('ba').innerHTML=`匂うガスのままでいるのは、溶けた硫化水素の<b>${g>99.5?'ほぼ全部':g<.1?'0.1%未満':(g<10?g.toFixed(1):Math.round(g))+'%'}</b>。`;
+ const c=plot('f2',260,1,12,0,108,{label:'pHと匂うガスの割合',yt:[0,25,50,75,100],yf:v=>v+'%',xt:[2,4,6,7,8,10,12],yl:'ガスでいる割合',xl:'湯のpH'}),L=[];for(let x=1;x<=12;x+=.1)L.push([x,gas(x)]);c.line(L,{stroke:'var(--gold)','stroke-width':3});
+ for(const [n,x] of S)c.add('circle',{cx:c.X(x),cy:c.Y(gas(x)),r:5.5,fill:'var(--s2)',opacity:.8});for(const [n,dx,dy,a] of [['万座',0,22,'middle'],['銀山',-10,4,'end'],['白浜',10,4,'start'],['武甲',0,-10,'middle']]){const s=S.find(s=>s[0]===n);c.add('text',{x:c.X(s[1])+dx,y:c.Y(gas(s[1]))+dy,'text-anchor':a},n)}
+ c.add('line',{x1:c.X(p),x2:c.X(p),y1:c.Y(108),y2:c.Y(0),stroke:'var(--ink)','stroke-dasharray':'4 3'});}
+const B=[['玉川',1.2],['草津',2],['鳴子',2.8],['仙人湯',3.25],['伊東',8.4],['粟巣野',9.99],['都幾川',11.3],['白馬八方',11.4]];let bi=0;$('c1').innerHTML=B.map((b,i)=>`<button type="button" data-k="${i}">${b[0]} pH${b[1]}</button>`).join('');
+function q3(){[...$('c1').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===bi));const [n,p]=B[bi],ac=p<7,m=200*(ac?10**-p:10**(p-14)),g=ac?m*84.01:m/.7*1000,sp=g/(ac?12:15);
+ const am=g>=1000?(g/1000).toFixed(1)+(ac?'kg':'L'):(g<10?g.toFixed(1):Math.round(g/10)*10)+(ac?'g':'mL');$('ca').innerHTML=`${n}の湯船1杯には、${ac?'重曹':'食酢'}が<b>${am}</b>。大さじ${sp<1?'1杯にも足りない量':'で約'+Math.round(sp)+'杯'}です。${!ac&&p>11?'これだけアルカリでも、酸の湯の量には遠く届きません。':''}`;
+ const w=$('f3').clientWidth||320,N=Math.min(120,Math.max(1,Math.round(sp))),per=Math.max(10,Math.floor(w/22)),r=Math.ceil(N/per);let o='';for(let i=0;i<N;i++){const x=(i%per)*(w/per)+w/per/2,y=Math.floor(i/per)*22+13;o+=sp<1?`<circle cx="${x}" cy="${y}" r="${8*Math.sqrt(sp)}" fill="var(--s2)"/>`:`<circle cx="${x}" cy="${y}" r="8" fill="var(--${ac?'s2':'s1'})"/>`}$('f3').innerHTML=`<svg viewBox="0 0 ${w} ${r*22+6}" role="img" aria-label="大さじの数">${o}</svg>`;}
+$('a1').oninput=q1;$('b1').oninput=q2;chip('a0',i=>{k=i;$('a1').value=Q[i][2];q1()});chip('c1',i=>{bi=i;q3()});redraw(()=>{q1();q2();q3()});
+
+</script>
+</body>
+</html>
