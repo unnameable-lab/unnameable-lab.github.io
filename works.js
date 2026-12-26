@@ -21,7 +21,7 @@ window.ITEMS = [
   {
     date: "2026-12-27", kind: "study",
     title: "石灰の経路", sub: "地盤改良を、石灰石の移動として見る",
-    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。地面の下に入った量を大きな工事と家から数え、海の外へ出た分は世界地図で追う。",
+    text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。地面の下に入った量を大きな工事と家から数え、海の外へ出た分と、石灰石の代わりになるスラグは世界地図で追う。",
     url: "https://unnameable-lab.github.io/sekkai/", repo: "", thumb: "img/sekkai-art.jpg",
     tags: ["地盤改良", "石灰石", "セメント", "港", "地図"], note: "船の量は港湾統計、海外との行き来は国連の貿易統計の、どちらも2025年の値。山と窯のつながりは一部未照合。地面の下の量は見積もり",
     children: [
@@ -36,7 +36,10 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/sekkai/chika/" },
       { no: "肆", date: "2026-12-27", title: "海の向こう", thumb: "img/sekkai-sekai-art.jpg",
         text: "日本の石灰は、年1,433万tが海を渡る。入ってくるのは44万t",
-        url: "https://unnameable-lab.github.io/sekkai/sekai/" }
+        url: "https://unnameable-lab.github.io/sekkai/sekai/" },
+      { no: "伍", date: "2026-12-27", title: "スラグの道", thumb: "img/sekkai-slag.jpg",
+        text: "日本の水砕スラグは、およそ6割が海の外へ出ていく",
+        url: "https://unnameable-lab.github.io/sekkai/slag/" }
     ]
   },
   {
