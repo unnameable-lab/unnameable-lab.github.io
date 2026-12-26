@@ -9,57 +9,57 @@ const EASY=['beppu','ibusuki','kusatsu','atami','ito','tamagawa','zao','noboribe
 const ok=d=>d.g!=='x'&&d.t!=null&&(d.q||d.ph!=null)&&((d.q&&d.ph!=null)||d.k!=='―');
 const lo=d=>d.tl!=null?d.tl:d.t, hi=d=>d.th!=null?d.th:d.t, sure=(d,k)=>!(d.e&&d.e.includes(k));
 const W={
- yoru:{name:'夜の女将',img:'okami-yoru.jpg',mode:'name',hints:2,pool:D.filter(ok),near:true,
+ yoru:{name:'夜の女将',img:'okami2-yoru.jpg',mode:'name',hints:2,pool:D.filter(ok),near:true,
   hi:['数字だけで当てていただきます。目で見た湯は、ご自慢になりませんから。'],
   q:['こちらの湯、いかがでしょう。','では、次の一杯を。','これは、少し意地が悪いかもしれません。','お顔に「知らない」と書いてありますよ。','最後の一杯です。'],
   h1:x=>`では、もう一つだけ。${x}`, h2:x=>`県まで言わせるのですね。${x}です。`,
   good:['正解です。悔しいので、次は難しくします。','お見事。……どなたに教わりました？','正解です。その顔、覚えておきますね。'], late:['正解です。県まで聞けば、そうでしょうね。','ええ、正解です。少し時間がかかりましたけれど。'],
   bad:['残念。','ちがいます。','惜しくもありません。'],
   end:[[13,'参りました。次は、湯のほうを変えておきます。'],[9,'いい舌をお持ちですね。数字に舌があれば、ですけれど。'],[5,'ほどほどのお手前。湯加減なら、ちょうどいいのですが。'],[0,'まずは、お湯につかってからにしましょうか。']]},
- hiru:{name:'昼の案内役',img:'kao/hiru-raku.webp',calm:'kao/hiru-ki.webp',mode:'name',hints:2,pool:D.filter(d=>ok(d)&&EASY.includes(d.id)),near:false,
+ hiru:{name:'昼の案内役',img:'kao2/hiru-raku.webp',calm:'kao2/hiru-ki.webp',mode:'name',hints:2,pool:D.filter(d=>ok(d)&&EASY.includes(d.id)),near:false,
   hi:['有名な湯だけにしておくね。食べながらでもいい？'],
   q:['まずは、この湯。','次はこれ。','どこだと思う？','これ、けっこう好きな数字。','最後の一問！'],
   h1:x=>`じゃあヒント。${x}`, h2:x=>`もう言っちゃうけど、${x}だよ。`,
   good:['正解！ ひとくちあげる。あ、もうなかった。','当たり！ すごい、数字だけなのに。','正解！'], late:['正解！ ヒント、出しすぎたかな。','当たり。最後は県で決めたでしょ。'],
   bad:['ざんねん。','ちがったー。','そっちじゃないよ。'],
   end:[[13,'ほとんど全部わかっちゃった。夜の人のところ、行ってみる？'],[9,'いい感じ！ 半分は勘でしょ。'],[5,'まあまあ！ 次はもっと当たるよ。'],[0,'だいじょうぶ、湯は逃げないから。冷めるけど。']]},
- tsuki:{name:'月夜の用心棒',img:'okami-tsuki.jpg',mode:'hot',hints:0,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&sure(d,'t')),
+ tsuki:{name:'月夜の用心棒',img:'okami2-tsuki.jpg',mode:'hot',hints:0,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&sure(d,'t')),
   hi:['二つ並べる。熱いほうを選べ。迷う湯は出さない。……迷う顔は、見たい。'],
   q:['一本目。','二本目。','三本目。','四本目。息が上がっているな。','最後だ。'],
   good:['よし。','……見事。','その目は、確かだ。'],late:['よし。'],bad:['浅い。','斬られていたぞ。','逆だ。'],
   end:[[13,'負けを認める。背中は、あなたに預ける。'],[9,'悪くない。次は、もう少し近い湯を並べる。'],[5,'半分は当たる。二つに一つだからな。'],[0,'……下がっていろ。湯冷めする。']]},
- lab:{name:'湯の分析官',img:'okami-lab.jpg',mode:'ph',hints:1,pool:D.filter(d=>d.g!=='x'&&d.ph!=null&&sure(d,'p')),
+ lab:{name:'湯の分析官',img:'okami2-lab.jpg',mode:'ph',hints:1,pool:D.filter(d=>d.g!=='x'&&d.ph!=null&&sure(d,'p')),
   hi:['湯の名前だけ言います。pHを当ててください。分析書を見るのは反則です。私は見ますけど。'],
   q:['検体その一。','検体その二。','検体その三。これは、いい数字ですよ。','検体その四。','最後の検体です。'],
   h1:x=>`しかたないですね。${x}`,
   good:['正解です。再現性、ありますか？','正解！ 記録しておきます。','合ってます。舌にpH計、入ってます？'],late:['正解。泉質から読みましたね。それは正攻法です。'],bad:['外れ値です。','ちがいます。誤差では済みません。','はい、測り直し。'],
   end:[[13,'共同研究、しませんか。'],[9,'有意差あり。まぐれではないと認めます。'],[5,'もう少しサンプルがほしいですね。もう一回。'],[0,'これは……貴重なデータです。悪い意味で。']]},
- machi:{name:'都心の掘削人',img:'okami-machi.jpg',mode:'dig',hints:0,
+ machi:{name:'都心の掘削人',img:'okami2-machi.jpg',mode:'dig',hints:0,
   hi:['深さだけ言うから、出てくる湯の温度を当てて。全部、本当に掘られた井戸だよ。'],
   q:['一本目、掘るよ。','次の現場。','三本目。これは揉めたと思う。','四本目。','最後の一本。予算が尽きた。'],
   good:['当たり。現場、来る？','そう。掘る前に言ってほしかった。','いい勘。地質屋さん？'],late:['当たり。'],bad:['はずれ。もう掘っちゃったけど。','ちがう。追加費用だね。','掘ってみないと分からないって、言ったでしょ。'],
   end:[[13,'次の井戸、位置はあなたが決めて。'],[9,'半分以上当たるなら、占い師より上。'],[5,'地面の下は、だいたいこんなもの。'],[0,'……埋め戻そっか。']]},
- majo:{name:'熱の魔女',img:'okami-majo.jpg',mode:'heat',hints:0,pool:D.filter(d=>d.g!=='x'&&d.q&&d.t!=null&&sure(d,'t')),
+ majo:{name:'熱の魔女',img:'okami2-majo.jpg',mode:'heat',hints:0,pool:D.filter(d=>d.g!=='x'&&d.q&&d.t!=null&&sure(d,'t')),
   hi:['湯の力は、熱さだけでは決まらないの。量と掛け合わせた「熱出力」が大きいほうを選んで。'],
   q:['ひとつめの問い。','ふたつめ。','みっつめ。名前にだまされないで。','よっつめ。','最後の問いよ。'],
   good:['正解。見えているのね。','そう、そちらが強い。','いい目。弟子にならない？'],late:['正解。'],bad:['名前に負けたわね。','ちがう。量を忘れている。','残念。熱さだけ見たでしょう。'],
   end:[[13,'もう教えることはないわ。呪文は、4.186よ。'],[9,'筋がいい。あとは掛け算だけ。'],[5,'魔法ではないの。掛け算なの。'],[0,'今日は、ぬるいお茶でも飲んで帰って。']]},
- kagi:{name:'源泉の鍵番',img:'okami-kagi.jpg',mode:'ken',hints:0,
+ kagi:{name:'源泉の鍵番',img:'okami2-kagi.jpg',mode:'ken',hints:0,
   hi:['……三つの県。いちばん湯が湧いている県の鍵を、選んで。'],
   q:['……一つめの鍵。','……二つめ。','……三つめ。','……四つめ。','……最後の鍵。'],
   good:['……開いた。','……正解。','……音がした。'],late:['……正解。'],bad:['……合わない。','……ちがう鍵。','……折れた。'],
   end:[[13,'……全部開いた。この鍵、あげる。'],[9,'……だいたい開いた。'],[5,'……半分は、窓から入った。'],[0,'……鍵穴が、ちがう。']]},
- umi:{name:'海の案内人',img:'okami-umi.jpg',mode:'where',hints:1,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&!d.n.includes(d.p)),
+ umi:{name:'海の案内人',img:'okami2-umi.jpg',mode:'where',hints:1,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&!d.n.includes(d.p)),
   hi:['湯の名前を言うね。何県にあるか当てて！ 海がない県にも行くよ。'],
   q:['まずは、ここ！','次の港！','三つめ。港じゃないかも。','四つめ！','さいごの寄港地！'],h1:x=>`ヒントね。${x}`,
   good:['大当たり！','正解！ 船、いらなかったね。','そのとおり！'],late:['正解！ 数字で分かるの、すごい。'],bad:['ざんねん、流された！','ちがう海に出ちゃった。','方角が逆！'],
   end:[[13,'地図、もういらないね。'],[9,'いい航海だったね！'],[5,'何回か、漂流した。'],[0,'……ここ、どこ？']]},
- uso:{name:'街角の嘘つき',img:'okami-uso.jpg',mode:'lie',hints:0,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&sure(d,'t')),
+ uso:{name:'街角の嘘つき',img:'okami2-uso.jpg',mode:'lie',hints:0,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&sure(d,'t')),
   hi:['三つ言うけど、一つは嘘。見抜けたら、次は本当のことを言ってあげる。'],
   q:['じゃあ、いくよ。','二つめ。今度は顔に出さない。','三つめ。実は全部本当。……っていうのが嘘。','四つめ。','最後。信じていいよ？'],
   good:['ばれた。','えー、なんで分かったの。','正解。ちょっと悔しい。'],late:['ばれた。'],bad:['それは本当。','だまされた。','ひどい、信じてくれないんだ。それは本当なのに。'],
   end:[[13,'あなたには嘘をつかない。……これも嘘かも。'],[9,'けっこう疑い深いね。'],[5,'半分だまされるくらいが、付き合いやすい。'],[0,'いい人なんだね、ほんとに。']]},
- ban:{name:'湯けむりの番人',img:'okami-ban.jpg',mode:'fake',hints:0,
+ ban:{name:'湯けむりの番人',img:'okami2-ban.jpg',mode:'fake',hints:0,
   hi:['九人を抜けてきたのですね。ここから先は、ない湯の話です。本物の中に、ひとつだけ作りものを混ぜました。'],
   q:['まずは、泉質から。','もうひとつ。本物のほうが、嘘くさいでしょう？','三つめ。声に出して読むと、分かるかもしれません。','四つめ。顔を見ても、分かりませんよ。','最後です。このページの湯から、三つ。ひとつは、わたしの湯。'],
   good:['見つかってしまいました。','お上手。','ばれましたか。……舌、出てました？'],late:['見つかってしまいました。'],bad:['それは、本物です。','ふふ。本物のほうを疑いましたね。','本物に、失礼ですよ。'],
@@ -67,8 +67,8 @@ const W={
 };
 let me=null,qs=[],i=0,pt=0,hint=0,log=[],best={}; try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){best={}}
 const flowers=n=>`<span class="fl" aria-label="花 ${n}">${'✿'.repeat(n)}<i>${'✿'.repeat(3-n)}</i></span>`;
-/* 表情：kao/<相手>-<ki喜|do怒|ai哀|raku楽|haji恥>.webp。KAO にいない相手は元の1枚のまま */
-const KAO=new Set(['yoru','hiru','tsuki','lab','machi','majo','kagi','umi','uso','ban']), kao=(k,f)=>`kao/${k}-${f}.webp`;
+/* 表情：kao2/<相手>-<ki喜|do怒|ai哀|raku楽|haji恥>.webp。KAO にいない相手は元の1枚のまま */
+const KAO=new Set(['yoru','hiru','tsuki','lab','machi','majo','kagi','umi','uso','ban']), kao=(k,f)=>`kao2/${k}-${f}.webp`;
 let run=0;
 const NINE=Object.keys(W).filter(k=>k!=='ban'), won=()=>NINE.filter(k=>(best[k]||0)>=9).length, open10=()=>won()===NINE.length||location.hash==='#juunin';
 function door(){const b=root.querySelector('[data-k=ban]'),n=won(),o=open10(); b.disabled=!o; b.classList.toggle('lock',!o);
@@ -77,7 +77,7 @@ function door(){const b=root.querySelector('[data-k=ban]'),n=won(),o=open10(); b
 door(); addEventListener('hashchange',door);
 function face(k){me=W[k]; $('.st').hidden=false; root.dataset.who=k; $('.st .bg').src=me.img; look(''); act('');
   if(KAO.has(k)) for(const f of ['ki','do','ai','raku','haji']) new Image().src=kao(k,f);}
-function look(f){const k=root.dataset.who,m=$('.st .fg'),u=f&&KAO.has(k)?kao(k,f):(me.calm||me.img); m.classList.toggle('k',u.startsWith('kao/')); if(m.getAttribute('src')===u) return; m.src=u; m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');}
+function look(f){const k=root.dataset.who,m=$('.st .fg'),u=f&&KAO.has(k)?kao(k,f):(me.calm||me.img); m.classList.toggle('k',u.startsWith('kao2/')); if(m.getAttribute('src')===u) return; m.src=u; m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');}
 function act(m){const s=$('.st'); s.classList.remove('good','bad'); void s.offsetWidth; if(m) s.classList.add(m);}
 function say(t,sub){$('.say').innerHTML=`<b>${me.name}</b><p>${t}</p>${sub?`<small>${sub}</small>`:''}`; const e=$('.say'); e.classList.remove('in'); void e.offsetWidth; e.classList.add('in');}
 function btns(a){const b=$('.bt'); b.innerHTML=a.map(([t,c],n)=>`<button type="button" class="${c||''}" data-n="${n}">${t}</button>`).join(''); b.querySelectorAll('button').forEach((x,n)=>x.onclick=()=>a[n][2]());}

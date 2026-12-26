@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../toku/assets/toku.css">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=2">
 </head>
 <body>
 <main>
 <header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 肆 化学</div>
 <h1>草津の川に毎日入れる石灰は、pHから計算した量の2倍を超える</h1></header>
 
-<div class="guide big"><img src="../../../onsen/kao/kagaku-ki.webp" alt="湯の化学者" width="482" height="540"><div class="b"><b>湯の化学者</b><span>pHは、酸の「いま見えている分」。隠れている分は、石灰を入れてみるまで分からないの。</span></div></div>
+<div class="guide big"><img src="../../../onsen/kao2/kagaku-ki.webp" alt="湯の化学者" width="482" height="723"><div class="b"><b>湯の化学者</b><span>pHは、酸の「いま見えている分」。隠れている分は、石灰を入れてみるまで分からないの。</span></div></div>
 <ul class="sum"><li><b>23 t と 50〜60 t</b><span>草津の酸を消す石灰の量。前がpH2からの計算、後ろが湯川に実際に入れている1日の量</span></li><li><b>pH 7</b><span>硫黄の匂いのもとが、ちょうど半分に減るところ</span></li><li><b>約1 kg</b><span>玉川の湯、湯船1杯（200L）の酸を消すのに要る重曹</span></li></ul>
 <section class="q"><div class="no">問一　隠れた酸</div><h2>計算では23トン。実際は50〜60トン</h2><p class="lead">pHから酸の量を出し、それを消すのに要る石灰石を計算します。草津では1964年から、川に石灰を入れつづけているので、答え合わせができます。</p>
 <div class="chips" id="a0"><button data-k="0" aria-pressed="true">草津</button><button data-k="1" aria-pressed="false">玉川</button></div>
@@ -29,7 +29,7 @@
 <p class="cap">石灰石は CaCO₃＋2H⁺→Ca²⁺＋H₂O＋CO₂。湧出量は草津 毎分32,300L、玉川 毎分9,000L。草津の差のぜんぶが隠れた酸とは限りません。湯畑より酸の強い万代鉱（pH1.6）が混じり、石灰の溶け残りもあり、湯川には湯のほかの水も入ります。</p></section>
 <section class="q"><div class="no">問二　硫黄の匂い</div><h2>硫黄泉でも、pH9を越えると匂いはほとんど立たない</h2><p class="lead">「硫黄の匂い」の正体は、硫化水素というガスです。水がアルカリ性になると、硫化水素はイオンに変わり、湯の中にとどまります。</p>
 <div class="sl"><label>湯のpH<input type="range" id="b1" min="1" max="12" step="0.1" value="7"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div>
-<div class="guide"><img src="../../../onsen/kao/kagaku-ki.webp" alt="湯の化学者" width="482" height="540" loading=lazy><div class="b"><b>湯の化学者</b><span>万座と武甲、どちらも硫黄泉。でも鼻で分かるのは、たぶん万座だけ。</span></div></div>
+<div class="guide"><img src="../../../onsen/kao2/kagaku-ki.webp" alt="湯の化学者" width="482" height="723" loading=lazy><div class="b"><b>湯の化学者</b><span>万座と武甲、どちらも硫黄泉。でも鼻で分かるのは、たぶん万座だけ。</span></div></div>
 <p class="cap">ガスの割合＝1/(1＋10^(pH−7.0))。25℃の目安で、熱い湯では少しずれます。匂いの強さは硫黄の濃さにもよるので、これは「同じ濃さなら」の比較です。点は「温泉の偏見」に載せた硫黄を含む湯。</p></section>
 <section class="q"><div class="no">問三　湯船1杯の台所化学</div><h2>玉川の湯船1杯は、重曹およそ1kgぶん酸っぱい</h2><div class="chips" id="c1"></div><p class="ans" id="ca"></p>
 <figure class="zu"><div id="f3"></div><figcaption>200Lの湯を中性にするのに要る量。重曹は大さじ1杯を約12g、食酢は大さじ1杯を15mLで換算</figcaption></figure>

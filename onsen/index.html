@@ -47,42 +47,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 #kikiyu button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #kikiyu .who{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 #kikiyu .who button{position:relative;border:0;padding:0;height:178px;background:#04070f;overflow:hidden;text-align:left}
-#kikiyu .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 30%;transition:transform .5s}
-#kikiyu .who [data-k=hiru] img{object-position:42% 50%}
-#kikiyu .who [data-k=tsuki] img{object-position:58% 50%}
-#kikiyu .who [data-k=lab] img{object-position:46% 50%}
-#kikiyu .who [data-k=machi] img{object-position:42% 45%}
-#kikiyu .who [data-k=majo] img{object-position:39% 50%}
-#kikiyu .who [data-k=kagi] img{object-position:45% 60%}
-#kikiyu .who [data-k=umi] img{object-position:55% 40%}
-#kikiyu .who [data-k=uso] img{object-position:46% 50%}
-#kikiyu[data-who=tsuki] .st .fg{object-position:58% 50%}
-#kikiyu[data-who=kagi] .st .fg{object-position:45% 62%}
-#kikiyu[data-who=machi] .st .fg{object-position:42% 45%}
-#kikiyu[data-who=majo] .st .fg{object-position:36% 50%}
-#kikiyu[data-who=umi] .st .fg{object-position:55% 40%}
-#kikiyu[data-who=lab] .st .fg{object-position:46% 50%}
-#kikiyu[data-who=yoru] .st .fg{object-position:44% 30%}
+#kikiyu .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transition:transform .5s}
 #kikiyu .who button:hover img{transform:scale(1.04)}
 #kikiyu .who span{position:absolute;left:0;right:0;bottom:0;padding:40px 7px 8px;background:linear-gradient(transparent,rgba(4,7,15,.94) 62%);font-weight:700;font-size:13.5px;line-height:1.35}
 #kikiyu .who small{display:block;font-weight:400;font-size:11.5px;color:#dbe2e5;line-height:1.4}
 #kikiyu .who [data-k=ban]{grid-column:1/-1;height:150px}
-#kikiyu .who [data-k=ban] img{object-position:50% 52%}
 #kikiyu .who .lock{cursor:default}
 #kikiyu .who .lock img{filter:brightness(.16) blur(7px);transform:none!important}
 #kikiyu .who [data-k=ban] span{font-size:16px;padding:48px 12px 10px}#kikiyu .who [data-k=ban] small{font-size:12.5px}
 #kikiyu .who i{position:absolute;top:6px;right:6px;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.5;padding:1px 7px;border-radius:999px;background:rgba(4,7,15,.75);color:#dbe2e5}
 #kikiyu .who i.ok{background:#ffca6b;color:#1b2125}
 #kikiyu .dr{position:static!important;background:none!important;padding:0!important;color:#a3283f!important;font-size:14.5px!important}
-#kikiyu[data-who=ban] .st .fg{object-position:50% 45%}
-#kikiyu .st{position:relative;height:400px;overflow:hidden;background:#04070f}
+#kikiyu .st{position:relative;height:500px;overflow:hidden;background:#04070f}
 #kikiyu .st .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.6)}
-#kikiyu .st .fg{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kk-br 7s ease-in-out infinite alternate}
+#kikiyu .st .fg{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:kk-br 7s ease-in-out infinite alternate}
 #kikiyu .st .fg.sw{animation:kk-sw .28s ease-out,kk-br 7s ease-in-out .28s infinite alternate}
 @keyframes kk-sw{from{opacity:.35;transform:scale(.985)}}
-#kikiyu .st .fg.k{object-position:50% 20%!important}
+#kikiyu .who [data-k=ban] img{object-position:50% 42%}
+#kikiyu .st .fg.k{object-position:50% 0!important}
 @keyframes kk-br{from{transform:scale(1)}to{transform:scale(1.035) translateY(-3px)}}
-@media (min-width:560px){#kikiyu .st{height:430px}#kikiyu .st .fg{width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}#kikiyu .who button{height:250px}#kikiyu .who [data-k=ban]{height:230px}#kikiyu .who span{font-size:17px;padding:48px 12px 12px}#kikiyu .who small{font-size:13px}}
+@media (min-width:560px){#kikiyu .st{height:540px}#kikiyu .st .fg{width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}#kikiyu .who button{height:250px}#kikiyu .who [data-k=ban]{height:230px}#kikiyu .who span{font-size:17px;padding:48px 12px 12px}#kikiyu .who small{font-size:13px}}
 #kikiyu .st::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
 #kikiyu .st.good::after{background:radial-gradient(circle at 50% 60%,rgba(255,202,107,.75),transparent 70%);animation:kk-f 1.2s ease-out}
 #kikiyu .st.bad::after{background:rgba(30,80,130,.7);animation:kk-f 1s ease-out}
@@ -111,16 +95,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <section id="kikiyu" aria-label="ゲーム 利き湯">
 <div class="t"><b>利き湯 ── 九人と、数字で勝負する</b><span>湯の数字だけで競います。お相手を選んでください。</span></div>
 <div class="who">
-<button type="button" data-k="yoru"><img src="okami-yoru.jpg" alt=""><span>夜の女将<small>どこの湯か当てる・難</small></span></button>
-<button type="button" data-k="hiru"><img src="kao/hiru-ki.webp" alt=""><span>昼の案内役<small>どこの湯か当てる・易</small></span></button>
-<button type="button" data-k="tsuki"><img src="okami-tsuki.jpg" alt=""><span>月夜の用心棒<small>どちらが熱いか選ぶ</small></span></button>
-<button type="button" data-k="lab"><img src="okami-lab.jpg" alt=""><span>湯の分析官<small>pHを当てる</small></span></button>
-<button type="button" data-k="machi"><img src="okami-machi.jpg" alt="" loading="lazy"><span>都心の掘削人<small>深さから泉温を当てる</small></span></button>
-<button type="button" data-k="majo"><img src="okami-majo.jpg" alt="" loading="lazy"><span>熱の魔女<small>熱出力の大きいほう</small></span></button>
-<button type="button" data-k="kagi"><img src="okami-kagi.jpg" alt="" loading="lazy"><span>源泉の鍵番<small>湯の多い県を選ぶ</small></span></button>
-<button type="button" data-k="umi"><img src="okami-umi.jpg" alt="" loading="lazy"><span>海の案内人<small>何県の湯か当てる</small></span></button>
-<button type="button" data-k="uso"><img src="okami-uso.jpg" alt="" loading="lazy"><span>街角の嘘つき<small>嘘をひとつ見抜く</small></span></button>
-<button type="button" data-k="ban" class="lock" disabled><img src="okami-ban.jpg" alt="" loading="lazy"><span>？？？</span></button>
+<button type="button" data-k="yoru"><img src="okami2-yoru.jpg" alt=""><span>夜の女将<small>どこの湯か当てる・難</small></span></button>
+<button type="button" data-k="hiru"><img src="kao2/hiru-ki.webp" alt=""><span>昼の案内役<small>どこの湯か当てる・易</small></span></button>
+<button type="button" data-k="tsuki"><img src="okami2-tsuki.jpg" alt=""><span>月夜の用心棒<small>どちらが熱いか選ぶ</small></span></button>
+<button type="button" data-k="lab"><img src="okami2-lab.jpg" alt=""><span>湯の分析官<small>pHを当てる</small></span></button>
+<button type="button" data-k="machi"><img src="okami2-machi.jpg" alt="" loading="lazy"><span>都心の掘削人<small>深さから泉温を当てる</small></span></button>
+<button type="button" data-k="majo"><img src="okami2-majo.jpg" alt="" loading="lazy"><span>熱の魔女<small>熱出力の大きいほう</small></span></button>
+<button type="button" data-k="kagi"><img src="okami2-kagi.jpg" alt="" loading="lazy"><span>源泉の鍵番<small>湯の多い県を選ぶ</small></span></button>
+<button type="button" data-k="umi"><img src="okami2-umi.jpg" alt="" loading="lazy"><span>海の案内人<small>何県の湯か当てる</small></span></button>
+<button type="button" data-k="uso"><img src="okami2-uso.jpg" alt="" loading="lazy"><span>街角の嘘つき<small>嘘をひとつ見抜く</small></span></button>
+<button type="button" data-k="ban" class="lock" disabled><img src="okami2-ban.jpg" alt="" loading="lazy"><span>？？？</span></button>
 </div>
 <div class="st" hidden><img class="bg" alt=""><img class="fg" alt="対戦相手の女性。答えに合わせて表情が変わる"><i class="pt" style="left:12%;animation-delay:-0s;animation-duration:9s"></i><i class="pt" style="left:28%;animation-delay:-4s;animation-duration:11s"></i><i class="pt" style="left:45%;animation-delay:-7s;animation-duration:10s"></i><i class="pt" style="left:62%;animation-delay:-2s;animation-duration:12s"></i><i class="pt" style="left:78%;animation-delay:-5s;animation-duration:9s"></i><i class="pt" style="left:92%;animation-delay:-8s;animation-duration:11s"></i><i class="pt" style="left:104%;animation-delay:-3s;animation-duration:10s"></i><div class="hud"></div></div>
 <div class="say" aria-live="polite"></div>
@@ -298,7 +282,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <section class="fig">
 <div class="no">あなたに合う湯</div>
 <h2>4つ答えると、数字がいちばん近い湯が出る</h2>
-<div class="guide-f"><img src="kao/hiru-raku.webp" alt="桜の下で、黄色い着物の女性が白い棒菓子を食べながら笑っている" width="482" height="540" loading="lazy"><p class="lead">好みを4つ選ぶと、pH・泉温・湧出量・成因の数字がいちばん近い湯を92の中から1つ出します。宿も景色も料理も見ていません。合うのは湯の数字だけです。</p></div>
+<div class="guide-f"><img src="kao2/hiru-raku.webp" alt="桜の下で、黄色い着物の女性が白い棒菓子を食べながら笑っている" width="482" height="723" loading="lazy"><p class="lead">好みを4つ選ぶと、pH・泉温・湧出量・成因の数字がいちばん近い湯を92の中から1つ出します。宿も景色も料理も見ていません。合うのは湯の数字だけです。</p></div>
 <div class="qa" id="qa"></div>
 <div class="res" id="res"></div>
 <p class="cap">選んだ答えを目標の数字に置きかえ（酸＝pH1.5、中性＝7、アルカリ＝11。熱い＝90℃、ふつう＝55℃、ぬるい＝25℃）、湯ごとに差を足して、いちばん小さい湯を出しています。数字を拾えていない項目は、少し不利に数えます。実在しない1湯も候補に入っています。</p>
@@ -1185,6 +1169,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();fig5();fig6();},150)});
 }
 </script>
-<script src="kikiyu.js"></script>
+<script src="kikiyu.js?v=2"></script>
 </body>
 </html>

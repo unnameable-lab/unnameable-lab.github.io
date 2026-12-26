@@ -13,24 +13,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../toku/assets/toku.css">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=2">
 </head>
 <body>
 <main>
 <header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 参 地質</div>
 <h1>火山に近くても、湯は熱くならない。変わるのは酸っぱさだけ</h1></header>
 
-<div class="guide big"><img src="../../../onsen/kao/majo-raku.webp" alt="熱の魔女" width="482" height="540"><div class="b"><b>熱の魔女</b><span>火山のそばほど熱い湯が湧く。そう思っていたでしょう？ 測ってみたら、ちがったの。</span></div></div>
+<div class="guide big"><img src="../../../onsen/kao2/majo-raku.webp" alt="熱の魔女" width="482" height="723"><div class="b"><b>熱の魔女</b><span>火山のそばほど熱い湯が湧く。そう思っていたでしょう？ 測ってみたら、ちがったの。</span></div></div>
 <ul class="sum"><li><b>−0.06</b><span>火山までの距離と泉温の順位相関。0に近いほど無関係</span></li><li><b>0.61</b><span>火山までの距離とpHの順位相関。遠いほど酸が消える</span></li><li><b>10湯すべて</b><span>pH3未満の湯で、火山から7km以内にあるもの</span></li></ul>
 <section class="q"><div class="no">問一　距離と熱さ</div><h2>火山から100km離れても、90℃の湯は湧く</h2><p class="lead">横は、いちばん近い火山までの距離（目盛りは対数）。もし火山が湯を温めているだけなら、点は右下がりに並ぶはずです。</p><div id="f1"></div>
 <p class="ans">火山から5km以内の15湯の中央値は<b>55.5℃</b>。80km以上離れた13湯は<b>60.0℃</b>。遠いほうが、むしろ少し熱い。</p>
-<div class="guide"><img src="../../../onsen/kao/majo-ki.webp" alt="熱の魔女" width="482" height="540" loading=lazy><div class="b"><b>熱の魔女</b><span>湯の峰は、近い火山まで約275km。それで92.5℃よ。熱の出どころは、火山ひとつではないの。</span></div></div>
+<div class="guide"><img src="../../../onsen/kao2/majo-ki.webp" alt="熱の魔女" width="482" height="723" loading=lazy><div class="b"><b>熱の魔女</b><span>湯の峰は、近い火山まで約275km。それで92.5℃よ。熱の出どころは、火山ひとつではないの。</span></div></div>
 <p class="cap">泉温の代表値が分かる86湯。順位相関（スピアマン）は−0.06、p値0.56。</p></section>
 <section class="q"><div class="no">問二　距離と酸っぱさ</div><h2>pH3未満の湯は、火山から7km以内にしかない</h2><p class="lead">こんどは縦をpHにします。左下にかたまりができました。</p><div id="f2"></div>
 <figure class="zu"><svg viewBox="0 0 340 226" role="img" aria-label="火山の近くと遠くの湯のでき方の断面図"><path d="M0 78L44 74L92 26L104 26L150 74L340 82V226H0Z" fill="var(--mute)" opacity=".32"/><ellipse cx="98" cy="196" rx="62" ry="24" fill="var(--s2)" opacity=".85"/><text x="98" y="201" text-anchor="middle" style="fill:#fff;font-weight:700">マグマ</text><g fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"><path d="M98 170C96 120 100 80 98 30"/><path d="M116 172C134 130 142 110 146 78"/></g><path d="M282 226C276 180 292 130 284 82" fill="none" stroke="var(--s1)" stroke-width="5" opacity=".75"/><circle cx="146" cy="74" r="7" fill="var(--s2)"/><circle cx="284" cy="80" r="7" fill="var(--s1)"/><text x="156" y="64" font-weight="700">酸っぱい湯</text><text x="284" y="66" text-anchor="middle" font-weight="700">中性の湯</text><text x="152" y="112" class="s">火山ガスが</text><text x="152" y="128" class="s">水に溶ける</text><text x="276" y="150" text-anchor="end" class="s"></text><text x="296" y="166" class="s">深い所</text><text x="296" y="182" class="s">から</text><path d="M156 200H262" stroke="var(--sub)" stroke-width="1.4"/><path d="M262 200l-8 -4v8z" fill="var(--sub)"/><text x="168" y="192" class="s">岩と反応して、</text><text x="168" y="216" class="s">酸が消えていく</text></svg><figcaption>近い湯と遠い湯のちがいの模式図（縮尺は合っていない）</figcaption></figure>
 <p class="ans">熱は遠くまで運べても、酸は運べない。酸のもとは塩化水素や硫黄の火山ガスで、溶けた水は岩を溶かしながら進むうちに中和されていく、と考えると合います。</p>
 <p class="cap">pHの分かる38湯。順位相関は0.61、p値0.0001未満。</p></section>
-<section class="q"><div class="no">問三　輪をひろげる</div><h2>火山から輪をかくと、酸っぱい湯だけが先に集まる</h2><div class="sl"><label>火山からの距離<input type="range" id="c1" min="0" max="2.5" step="0.01" value="0.85"><output></output></label></div><p class="ans" id="ca"></p><div id="f3"></div><div class="guide"><img src="../../../onsen/kao/majo-haji.webp" alt="熱の魔女" width="482" height="540" loading=lazy><div class="b"><b>熱の魔女</b><span>……草津も蔵王も玉川も、みんな輪の中。酸っぱい湯に入りたければ、火山のふもとへ行くしかないわね。</span></div></div></section>
+<section class="q"><div class="no">問三　輪をひろげる</div><h2>火山から輪をかくと、酸っぱい湯だけが先に集まる</h2><div class="sl"><label>火山からの距離<input type="range" id="c1" min="0" max="2.5" step="0.01" value="0.85"><output></output></label></div><p class="ans" id="ca"></p><div id="f3"></div><div class="guide"><img src="../../../onsen/kao2/majo-haji.webp" alt="熱の魔女" width="482" height="723" loading=lazy><div class="b"><b>熱の魔女</b><span>……草津も蔵王も玉川も、みんな輪の中。酸っぱい湯に入りたければ、火山のふもとへ行くしかないわね。</span></div></div></section>
 <section class="q note"><h2>割り引いて見る点</h2><ul><li>91湯は有名な湯が中心で、日本中の源泉から公平に選んだものではありません。ぬるい湯は名前が残りにくいので、「遠くても熱い」は言いすぎかもしれません。</li><li>火山はスミソニアン協会の一覧にある、およそ1万年以内に活動した日本の92座です。それより古い火山の余熱は数えていないので、「遠い」湯にも昔の火山が隠れていることがあります。</li><li>距離は火山の代表点から湯の代表点までの直線です。1〜2kmのずれはあります。</li><li>pHの分かる湯は38だけで、変わった湯ほど数字が公表されやすい偏りもあります。</li><li>火山の近くの湯では、火山ガスに注意が要ります。立入の規制や最新の情報は、気象庁と地元の自治体の案内で確かめてください。このページから安全かどうかは判断できません。</li></ul></section>
 <nav class="nav"><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../toku/tunnel/">トンネル</a><a href="../../../toku/yokai/">妖怪</a><a href="../../../toku/ekisoba/">駅そば</a><a href="../../../toku/hashi/">橋</a></nav>
 <p class="src">出典：火山の位置：Smithsonian Institution, Global Volcanism Program（tidytuesday 2020-05-12 の整理版）。湯の数字：<a href="../../">温泉の偏見</a>と同じ。玉川の塩酸が火山ガスに由来するという説明：観光庁「地域観光資源の多言語解説文データベース」。</p>

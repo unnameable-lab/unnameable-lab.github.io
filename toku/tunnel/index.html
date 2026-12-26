@@ -13,26 +13,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../toku/assets/toku.css">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=2">
 </head>
 <body>
 <main>
 <header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 壱 トンネル</div>
 <h1>日本中のトンネルの土を積むと、約700mの山になる</h1></header>
 
-<div class="guide big"><img src="../../onsen/kao/machi-ki.webp" alt="都心の掘削人" width="482" height="540"><div class="b"><b>都心の掘削人</b><span>掘るほうは、みんな見る。掘った土がどこへ行ったかは、だれも聞かない。積んでみようか。</span></div></div>
+<div class="guide big"><img src="../../onsen/kao2/machi-ki.webp" alt="都心の掘削人" width="482" height="723"><div class="b"><b>都心の掘削人</b><span>掘るほうは、みんな見る。掘った土がどこへ行ったかは、だれも聞かない。積んでみようか。</span></div></div>
 <ul class="sum"><li><b>約9,080 km</b><span>道路（5,111km）と鉄道（3,968km）のトンネルを全部つないだ長さ</span></li><li><b>約700 m</b><span>その土をひとつに積んだ山の高さ。富士山の体積の約1,800分の1</span></li><li><b>42分</b><span>まっすぐなトンネルを、重力だけで走り抜ける時間。東京〜大阪でも、東京〜那覇でも</span></li></ul>
 <section class="q"><div class="no">問一　土の山</div><h2>これだけ掘っても、富士山の1,800分の1</h2><p class="lead">トンネルの長さに断面積を掛ければ、掘った土の量になります。土は掘るとほぐれて増え、積むと自然に決まった傾きで落ち着きます。</p>
 <div class="sl"><label>道路の断面<input type="range" id="a1" min="30" max="120" step="5" value="70"><output></output></label><label>鉄道の断面<input type="range" id="a2" min="20" max="100" step="5" value="60"><output></output></label><label>ほぐれ<input type="range" id="a3" min="1" max="1.8" step="0.05" value="1.3"><output></output></label><label>山の傾き<input type="range" id="a4" min="25" max="42" step="1" value="34"><output></output></label></div>
 <p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>高さと幅は同じ縮尺。富士山の形は、すそ野をなだらかにした略図</figcaption></figure>
-<div class="guide"><img src="../../onsen/kao/machi-ai.webp" alt="都心の掘削人" width="482" height="540" loading=lazy><div class="b"><b>都心の掘削人</b><span>……これだけ掘って、あれだけ。富士山って、ずるいよね。</span></div></div>
+<div class="guide"><img src="../../onsen/kao2/machi-ai.webp" alt="都心の掘削人" width="482" height="723" loading=lazy><div class="b"><b>都心の掘削人</b><span>……これだけ掘って、あれだけ。富士山って、ずるいよね。</span></div></div>
 <p class="cap">断面積・ほぐれ・傾きは、よくある大きさから置いた値です。資料から拾った平均ではありません。覆工や余掘り、水路・下水道・送電用のトンネルは数えていません。円錐の体積 V＝πh³/(3tan²θ)。</p></section>
 <section class="q"><div class="no">問二　地球の丸み</div><h2>青函トンネルの両端を一直線に結ぶと、真ん中は57m低くなる</h2><p class="lead">長いトンネルでは、「まっすぐ」と「水平」が別のものになります。水平に掘れば地球に沿って曲がり、一直線に掘れば真ん中が沈みます。</p>
 <div class="sl"><label>トンネルの長さ<input type="range" id="b1" min="1" max="200" step="1" value="54"><output></output></label></div><p class="ans" id="ba"></p>
 <figure class="zu"><svg viewBox="0 0 340 130" role="img" aria-label="地球の丸みと直線のずれ"><path d="M10 100Q170 10 330 100" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M10 100H330" stroke="var(--s2)" stroke-width="3"/><path d="M170 57V98" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="178" y="82" font-weight="700">この差</text><text x="170" y="44" text-anchor="middle" style="fill:var(--s1)">地球に沿った「水平」</text><text x="170" y="120" text-anchor="middle" style="fill:var(--s2)">一直線</text></svg><figcaption>丸みを大きく誇張した図</figcaption></figure><p class="cap">差＝R(1−cos(L/2R))、R＝6,371km。青函トンネルは全長53.85km。実際の線形は、排水のため真ん中が低い下り勾配で掘られていて、この直線とは別ものです。</p></section>
 <section class="q"><div class="no">問三　重力列車</div><h2>どこへ行くのも42分。ただし、途中で煮える</h2><p class="lead">2つの街を一直線のトンネルで結び、摩擦をなくす。すると列車は、行きの半分は坂を下り、残りの半分は上って、動力なしで着きます。しかも所要時間は、距離に関係なく同じになります。</p>
 <div class="chips" id="c1"></div><p class="ans" id="ca"></p><figure class="zu"><div id="f3"></div><figcaption>地球の断面。トンネルの深さは実際の比率</figcaption></figure>
-<div class="guide"><img src="../../onsen/kao/machi-raku.webp" alt="都心の掘削人" width="482" height="540" loading=lazy><div class="b"><b>都心の掘削人</b><span>東京〜大阪のいちばん深いところ、岩が110℃くらい。駅を作れば温泉つきだね。</span></div></div>
+<div class="guide"><img src="../../onsen/kao2/machi-raku.webp" alt="都心の掘削人" width="482" height="723" loading=lazy><div class="b"><b>都心の掘削人</b><span>東京〜大阪のいちばん深いところ、岩が110℃くらい。駅を作れば温泉つきだね。</span></div></div>
 <p class="cap">所要時間 T＝π√(R/g)。地球の中を密度一様としたので、実際の地球では少し短くなります。岩の温度は「地表15℃、100mで3℃」の目安で、深さ数kmより先にそのまま当てはめるのは乱暴です。10kmより深いところは、温度を出していません。距離は駅や空港ではなく、街の中心どうしの大円距離です。</p></section>
 <section class="q note"><h2>割り引いて見る点</h2><ul><li>道路は2024年3月末、鉄道は2018年3月末の数字で、時点がそろっていません。</li><li>土の山の高さは、体積が2倍になっても1.26倍にしかなりません。断面積の置き方が多少ちがっても、600〜800mあたりに収まります。</li><li>富士山の体積は、約1,400km³のほかに約550km³とする推定もあります。後者なら、約700分の1です。</li></ul></section>
 <nav class="nav"><a href="../../onsen/">温泉の偏見</a><a href="../../onsen/toku/">壱 数学と物理</a><a href="../../onsen/toku/houritsu/">弐 法律</a><a href="../../onsen/toku/chishitsu/">参 地質</a><a href="../../onsen/toku/kagaku/">肆 化学</a><a href="../../toku/tunnel/">トンネル</a><a href="../../toku/yokai/">妖怪</a><a href="../../toku/ekisoba/">駅そば</a><a href="../../toku/hashi/">橋</a></nav>
