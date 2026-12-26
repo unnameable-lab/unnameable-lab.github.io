@@ -47,7 +47,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .annai b{font-size:13px;color:#e9c46a}
 .annai p{margin:4px 0 8px;font-size:14.5px;line-height:1.65;min-height:8.3em}
 .annai .n{display:flex;align-items:center;gap:6px;justify-content:space-between}
-.annai .n span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.annai .n span{white-space:nowrap;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .annai button{min-height:40px;padding:0 10px;white-space:nowrap;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:13.5px;cursor:pointer}
 .annai button[data-d="1"]{background:#e9c46a;color:#1b2126;border-color:#e9c46a;font-weight:700}
 .annai button:disabled{opacity:.35;cursor:default}
