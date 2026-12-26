@@ -1,7 +1,7 @@
-/* 利き湯：四人の相手がそれぞれ別の勝負をしかけてくる。mode：name＝数字から湯を当てる、hot＝どちらが熱いか、ph＝湯の名前からpHを当てる。問題は index.html の配列 D（window.ONSEN）から作る。作りものの湯（g:'x'）は出さない */
+/* 利き湯：九人の相手がそれぞれ別の勝負をしかけてくる。mode：name＝数字から湯を当てる、hot＝どちらが熱いか、ph＝湯の名前からpHを当てる、dig＝井戸の深さから泉温、heat＝熱出力の大きいほう、ken＝湧出量の多い県、where＝湯の名前から県、lie＝泉温の嘘を見つける。問題は index.html の配列 D（window.ONSEN）から作る。作りものの湯（g:'x'）は出さない */
 (()=>{
 const root=document.getElementById('kikiyu'); if(!root||!window.ONSEN) return;
-const {D,HN,fmtQ,fmtPH,gname}=window.ONSEN, KEY='onsen-kikiyu-v1', N=5;
+const {D,HN,fmtQ,fmtPH,gname,KEN,SHIN,H,fmtP}=window.ONSEN, KEY='onsen-kikiyu-v1', N=5;
 const $=s=>root.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)], shuf=a=>{a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;};
 const deg=d=>d.tl!=null?`${d.tl}〜${d.th}℃`:`${d.t}℃`;
@@ -33,7 +33,32 @@ const W={
   q:['検体その一。','検体その二。','検体その三。これは、いい数字ですよ。','検体その四。','最後の検体です。'],
   h1:x=>`しかたないですね。${x}`,
   good:['正解です。再現性、ありますか？','正解！ 記録しておきます。','合ってます。舌にpH計、入ってます？'],late:['正解。泉質から読みましたね。それは正攻法です。'],bad:['外れ値です。','ちがいます。誤差では済みません。','はい、測り直し。'],
-  end:[[13,'共同研究、しませんか。'],[9,'有意差あり。まぐれではないと認めます。'],[5,'もう少しサンプルがほしいですね。もう一回。'],[0,'これは……貴重なデータです。悪い意味で。']]}
+  end:[[13,'共同研究、しませんか。'],[9,'有意差あり。まぐれではないと認めます。'],[5,'もう少しサンプルがほしいですね。もう一回。'],[0,'これは……貴重なデータです。悪い意味で。']]},
+ machi:{name:'都心の掘削人',img:'okami-machi.jpg',mode:'dig',hints:0,
+  hi:['深さだけ言うから、出てくる湯の温度を当てて。全部、本当に掘られた井戸だよ。'],
+  q:['一本目、掘るよ。','次の現場。','三本目。これは揉めたと思う。','四本目。','最後の一本。予算が尽きた。'],
+  good:['当たり。現場、来る？','そう。掘る前に言ってほしかった。','いい勘。地質屋さん？'],late:['当たり。'],bad:['はずれ。もう掘っちゃったけど。','ちがう。追加費用だね。','掘ってみないと分からないって、言ったでしょ。'],
+  end:[[13,'次の井戸、位置はあなたが決めて。'],[9,'半分以上当たるなら、占い師より上。'],[5,'地面の下は、だいたいこんなもの。'],[0,'……埋め戻そっか。']]},
+ majo:{name:'熱の魔女',img:'okami-majo.jpg',mode:'heat',hints:0,pool:D.filter(d=>d.g!=='x'&&d.q&&d.t!=null&&sure(d,'t')),
+  hi:['湯の力は、熱さだけでは決まらないの。量と掛け合わせた「熱出力」が大きいほうを選んで。'],
+  q:['ひとつめの問い。','ふたつめ。','みっつめ。名前にだまされないで。','よっつめ。','最後の問いよ。'],
+  good:['正解。見えているのね。','そう、そちらが強い。','いい目。弟子にならない？'],late:['正解。'],bad:['名前に負けたわね。','ちがう。量を忘れている。','残念。熱さだけ見たでしょう。'],
+  end:[[13,'もう教えることはないわ。呪文は、4.186よ。'],[9,'筋がいい。あとは掛け算だけ。'],[5,'魔法ではないの。掛け算なの。'],[0,'今日は、ぬるいお茶でも飲んで帰って。']]},
+ kagi:{name:'源泉の鍵番',img:'okami-kagi.jpg',mode:'ken',hints:0,
+  hi:['……三つの県。いちばん湯が湧いている県の鍵を、選んで。'],
+  q:['……一つめの鍵。','……二つめ。','……三つめ。','……四つめ。','……最後の鍵。'],
+  good:['……開いた。','……正解。','……音がした。'],late:['……正解。'],bad:['……合わない。','……ちがう鍵。','……折れた。'],
+  end:[[13,'……全部開いた。この鍵、あげる。'],[9,'……だいたい開いた。'],[5,'……半分は、窓から入った。'],[0,'……鍵穴が、ちがう。']]},
+ umi:{name:'海の案内人',img:'okami-umi.jpg',mode:'where',hints:1,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&!d.n.includes(d.p)),
+  hi:['湯の名前を言うね。何県にあるか当てて！ 海がない県にも行くよ。'],
+  q:['まずは、ここ！','次の港！','三つめ。港じゃないかも。','四つめ！','さいごの寄港地！'],h1:x=>`ヒントね。${x}`,
+  good:['大当たり！','正解！ 船、いらなかったね。','そのとおり！'],late:['正解！ 数字で分かるの、すごい。'],bad:['ざんねん、流された！','ちがう海に出ちゃった。','方角が逆！'],
+  end:[[13,'地図、もういらないね。'],[9,'いい航海だったね！'],[5,'何回か、漂流した。'],[0,'……ここ、どこ？']]},
+ uso:{name:'街角の嘘つき',img:'okami-uso.jpg',mode:'lie',hints:0,pool:D.filter(d=>d.g!=='x'&&d.t!=null&&sure(d,'t')),
+  hi:['三つ言うけど、一つは嘘。見抜けたら、次は本当のことを言ってあげる。'],
+  q:['じゃあ、いくよ。','二つめ。今度は顔に出さない。','三つめ。実は全部本当。……っていうのが嘘。','四つめ。','最後。信じていいよ？'],
+  good:['ばれた。','えー、なんで分かったの。','正解。ちょっと悔しい。'],late:['ばれた。'],bad:['それは本当。','だまされた。','ひどい、信じてくれないんだ。それは本当なのに。'],
+  end:[[13,'あなたには嘘をつかない。……これも嘘かも。'],[9,'けっこう疑い深いね。'],[5,'半分だまされるくらいが、付き合いやすい。'],[0,'いい人なんだね、ほんとに。']]}
 };
 let me=null,qs=[],i=0,pt=0,hint=0,log=[],best={}; try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){best={}}
 const flowers=n=>`<span class="fl" aria-label="花 ${n}">${'✿'.repeat(n)}<i>${'✿'.repeat(3-n)}</i></span>`;
@@ -56,18 +81,28 @@ function build(w){
   if(w.mode==='name') return make(w.pool,w.near).map(q=>({a:q.a,o:q.o.map(d=>({t:d.n,g:d===q.a}))}));
   const out=[],used=new Set();
   if(w.mode==='hot'){for(const a of shuf(w.pool)){if(out.length>=N) break; if(used.has(a.id)) continue; const b=shuf(w.pool).find(d=>!used.has(d.id)&&d.p!==a.p&&(lo(a)-hi(d)>=5&&lo(a)-hi(d)<=35)); if(!b) continue; used.add(a.id).add(b.id); out.push({a,b,o:shuf([{t:a.n,g:true},{t:b.n,g:false}])});}}
+  else if(w.mode==='dig'){const pf=['富山','沖縄','埼玉']; for(const a of shuf(SHIN).slice(0,N)){const v=[a[3]]; for(const d of shuf(SHIN)) if(v.length<3&&!SHIN.some(e=>e[1]===a[1]&&e[2]===a[2]&&e[3]===d[3])&&v.every(x=>Math.abs(x-d[3])>=9)) v.push(d[3]);
+    out.push({a:{n:a[0]},l:`<em>${pf[a[1]]}</em>で<em>${a[2].toLocaleString()}m</em>掘った。湯は、何℃？`,o:v.sort((x,y)=>x-y).map(x=>({t:x.toFixed(1)+'℃',g:x===a[3]})),f:`${esc(a[0])}の井戸は<em>${a[3]}℃</em>。`,s:`100mで3℃上がる目安なら、${(15+a[2]*.03).toFixed(1)}℃のはずだった。`});}}
+  else if(w.mode==='heat'){for(const a of shuf(w.pool)){if(out.length>=N) break; if(used.has(a.id)) continue; const b=shuf(w.pool).find(d=>!used.has(d.id)&&d.id!==a.id&&H(a)/H(d)>=2&&H(a)/H(d)<=30); if(!b) continue; used.add(a.id).add(b.id); const o=shuf([{t:a.n,g:true},{t:b.n,g:false}]);
+    out.push({a,l:`<em>${esc(o[0].t)}</em>と<em>${esc(o[1].t)}</em>。大きな熱を出しているのは？`,o,f:`<em>${esc(a.n)}</em>は${fmtP(H(a))}、${esc(b.n)}は${fmtP(H(b))}。`,s:`${esc(a.n)}は${deg(a)}・毎分${a.q.toLocaleString()}L、${esc(b.n)}は${deg(b)}・毎分${b.q.toLocaleString()}L。`});}}
+  else if(w.mode==='ken'){let g=0; while(out.length<N&&g++<400){const v=shuf(KEN).slice(0,3).sort((x,y)=>y[11]-x[11]); if(used.has(v[0][0])||v[0][11]/v[1][11]<1.3) continue; used.add(v[0][0]);
+    out.push({a:{n:v[0][0]},l:'いちばん多く湧いている県は。',o:shuf(v.map((k,n)=>({t:k[0],g:n===0}))),f:`<em>${v[0][0]}</em>。`,s:v.map(k=>`${k[0]} 毎分${k[11].toLocaleString()}L（源泉${k[2].toLocaleString()}本）`).join('、')+'。'});}}
+  else if(w.mode==='where') for(const a of shuf(w.pool).slice(0,N)){const v=[a.p]; for(const d of shuf(w.pool)) if(v.length<3&&!v.includes(d.p)) v.push(d.p);
+    out.push({a,l:`<em>${esc(a.n)}</em>は、何県？`,o:shuf(v).map(x=>({t:x,g:x===a.p})),f:`${esc(a.n)}は<em>${a.p}</em>。`,h:`泉温は<em>${deg(a)}</em>、${a.k==='―'?'成因は'+gname(a):'泉質は'+esc(a.k)}。`});}
+  else if(w.mode==='lie'){let g=0; while(out.length<N&&g++<400){const [a,b,c]=shuf(w.pool); if([a,b,c].some(d=>used.has(d.id))) continue; const f=shuf(w.pool).find(d=>d.tl==null&&(d.t<=lo(a)-22||d.t>=hi(a)+22)); if(!f) continue; [a,b,c].forEach(d=>used.add(d.id));
+    out.push({a,l:'この中に、嘘がひとつ。どれでしょう。',o:shuf([{t:`${a.n}は ${f.t}℃`,g:true},{t:`${b.n}は ${deg(b)}`,g:false},{t:`${c.n}は ${deg(c)}`,g:false}]),f:`嘘は<em>${esc(a.n)}</em>。本当は<em>${deg(a)}</em>。`});}}
   else for(const a of shuf(w.pool).slice(0,N)){const v=[a.ph]; for(const d of shuf(w.pool)) if(v.length<3&&v.every(x=>Math.abs(x-d.ph)>=1.2)) v.push(d.ph); out.push({a,o:v.sort((x,y)=>x-y).map(x=>({t:'pH '+x.toFixed(1),g:x===a.ph}))});}
   return out;}
 function start(k){qs=build(W[k]); i=0;pt=0;log=[]; root.dataset.st='play'; face(k); ask();}
 function ask(){hint=0; hud(); act(''); show(me.q[i]);}
-function body(){const {a,b}=qs[i],m=me.mode; return m==='hot'?`<em>${esc(a.p<b.p?a.n:b.n)}</em>と<em>${esc(a.p<b.p?b.n:a.n)}</em>。どちらが熱い。`:m==='ph'?`<em>${esc(a.n)}</em>（${a.p}）。pHは、いくつでしょう。`:first(a);}
+function body(){const {a,b,l}=qs[i],m=me.mode; if(l) return l; return m==='hot'?`<em>${esc(a.p<b.p?a.n:b.n)}</em>と<em>${esc(a.p<b.p?b.n:a.n)}</em>。どちらが熱い。`:m==='ph'?`<em>${esc(a.n)}</em>（${a.p}）。pHは、いくつでしょう。`:first(a);}
 function show(line){const {a,o}=qs[i], left=3-hint, m=me.mode;
   say(line+'<br>'+body()+(hint>0&&m==='name'?'<br>'+second(a):''), `いま当てれば ✿${left}つ`);
-  btns([...o.map(d=>[esc(d.t),'op',()=>ans(d.g)]),...(hint<me.hints?[[hint?'県を聞く':'ヒントを聞く','hint',()=>{hint++; show(hint===2?me.h2(`<em>${a.p}</em>`):me.h1(m==='ph'?`泉質は<em>${a.k==='―'?'資料が空欄':esc(a.k)}</em>。`:''));}]]:[])]);
+  btns([...o.map(d=>[esc(d.t),'op',()=>ans(d.g)]),...(hint<me.hints?[[hint?'県を聞く':'ヒントを聞く','hint',()=>{hint++; show(hint===2?me.h2(`<em>${a.p}</em>`):me.h1(qs[i].h||(m==='ph'?`泉質は<em>${a.k==='―'?'資料が空欄':esc(a.k)}</em>。`:'')));}]]:[])]);
   $('.bt').dataset.c=o.length;}
 function ans(g){const {a,b}=qs[i], p=g?3-hint:0, m=me.mode; pt+=p; log.push({a,p}); act(g?'good':'bad'); hud();
-  const fact=m==='hot'?`<em>${esc(a.n)}</em>は${deg(a)}、${esc(b.n)}は${deg(b)}。`:m==='ph'?`${esc(a.n)}は<em>pH ${a.ph}</em>。`:`<em>${esc(a.n)}</em>（${a.p}）${g?'です':'でした'}。`;
-  say(pick(g?(hint===me.hints&&hint?me.late:me.good):me.bad)+' '+fact, esc(HN[a.id]||''));
+  const fact=qs[i].f?qs[i].f:m==='hot'?`<em>${esc(a.n)}</em>は${deg(a)}、${esc(b.n)}は${deg(b)}。`:m==='ph'?`${esc(a.n)}は<em>pH ${a.ph}</em>。`:`<em>${esc(a.n)}</em>（${a.p}）${g?'です':'でした'}。`;
+  say(pick(g?(hint===me.hints&&hint?me.late:me.good):me.bad)+' '+fact, qs[i].s||esc(HN[a.id]||''));
   btns([[i<N-1?'次の湯へ':'結果を見る','go',()=>{i++; i<N?ask():end();}]]); $('.bt button').focus({preventScroll:true});}
 function end(){const k=root.dataset.who, nb=!(best[k]>=pt); if(nb){best[k]=pt; try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}}
   root.dataset.st='end'; act(pt>=9?'good':''); $('.hud').innerHTML=`<span>おしまい</span><span>✿ ${pt}／${N*3}</span>`;

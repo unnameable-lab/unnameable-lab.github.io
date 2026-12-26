@@ -45,21 +45,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 #kikiyu .t span{font-size:13.5px;color:#b9c4ca;line-height:1.6}
 #kikiyu[data-st] .t,#kikiyu[data-st] .who{display:none}
 #kikiyu button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-#kikiyu .who{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-#kikiyu .who button{position:relative;border:0;padding:0;height:210px;background:#04070f;overflow:hidden;text-align:left}
+#kikiyu .who{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+#kikiyu .who button{position:relative;border:0;padding:0;height:178px;background:#04070f;overflow:hidden;text-align:left}
 #kikiyu .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 30%;transition:transform .5s}
 #kikiyu .who [data-k=hiru] img{object-position:58% 30%}
 #kikiyu .who [data-k=tsuki] img{object-position:58% 50%}
 #kikiyu .who [data-k=lab] img{object-position:46% 50%}
+#kikiyu .who [data-k=machi] img{object-position:42% 45%}
+#kikiyu .who [data-k=majo] img{object-position:39% 50%}
+#kikiyu .who [data-k=kagi] img{object-position:45% 60%}
+#kikiyu .who [data-k=umi] img{object-position:55% 40%}
+#kikiyu .who [data-k=uso] img{object-position:46% 50%}
 #kikiyu[data-who=tsuki] .st .fg{object-position:58% 50%}
+#kikiyu[data-who=kagi] .st .fg{object-position:50% 62%}
 #kikiyu .who button:hover img{transform:scale(1.04)}
-#kikiyu .who span{position:absolute;left:0;right:0;bottom:0;padding:48px 12px 12px;background:linear-gradient(transparent,rgba(4,7,15,.9));font-weight:700;font-size:17px;line-height:1.4}
-#kikiyu .who small{display:block;font-weight:400;font-size:12.5px;color:#dbe2e5}
+#kikiyu .who span{position:absolute;left:0;right:0;bottom:0;padding:40px 7px 8px;background:linear-gradient(transparent,rgba(4,7,15,.94) 62%);font-weight:700;font-size:13.5px;line-height:1.35}
+#kikiyu .who small{display:block;font-weight:400;font-size:11.5px;color:#dbe2e5;line-height:1.4}
 #kikiyu .st{position:relative;height:300px;overflow:hidden;background:#04070f}
 #kikiyu .st .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.6)}
 #kikiyu .st .fg{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kk-br 7s ease-in-out infinite alternate}
 @keyframes kk-br{from{transform:scale(1)}to{transform:scale(1.035) translateY(-3px)}}
-@media (min-width:560px){#kikiyu .st{height:380px}#kikiyu .st .fg{width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}#kikiyu .who{grid-template-columns:repeat(4,1fr)}#kikiyu .who button{height:330px}}
+@media (min-width:560px){#kikiyu .st{height:380px}#kikiyu .st .fg{width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}#kikiyu .who button{height:250px}#kikiyu .who span{font-size:17px;padding:48px 12px 12px}#kikiyu .who small{font-size:13px}}
 #kikiyu .st::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
 #kikiyu .st.good::after{background:radial-gradient(circle at 50% 60%,rgba(255,202,107,.75),transparent 70%);animation:kk-f 1.2s ease-out}
 #kikiyu .st.bad::after{background:rgba(30,80,130,.7);animation:kk-f 1s ease-out}
@@ -86,12 +92,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 @media (min-width:560px){#kikiyu .bt{grid-template-columns:repeat(3,1fr)}#kikiyu .bt[data-c="2"]{grid-template-columns:1fr 1fr}#kikiyu .bt .hint,#kikiyu .bt .go{grid-column:1/-1}#kikiyu .say{margin:-30px 40px 0;min-height:112px}}
 </style>
 <section id="kikiyu" aria-label="ゲーム 利き湯">
-<div class="t"><b>利き湯 ── 四人と、数字で勝負する</b><span>湯の数字だけで競います。お相手を選んでください。</span></div>
+<div class="t"><b>利き湯 ── 九人と、数字で勝負する</b><span>湯の数字だけで競います。お相手を選んでください。</span></div>
 <div class="who">
 <button type="button" data-k="yoru"><img src="okami-yoru.jpg" alt=""><span>夜の女将<small>どこの湯か当てる・難</small></span></button>
 <button type="button" data-k="hiru"><img src="okami-hiru-l.jpg" alt=""><span>昼の案内役<small>どこの湯か当てる・易</small></span></button>
 <button type="button" data-k="tsuki"><img src="okami-tsuki.jpg" alt=""><span>月夜の用心棒<small>どちらが熱いか選ぶ</small></span></button>
 <button type="button" data-k="lab"><img src="okami-lab.jpg" alt=""><span>湯の分析官<small>pHを当てる</small></span></button>
+<button type="button" data-k="machi"><img src="okami-machi.jpg" alt="" loading="lazy"><span>都心の掘削人<small>深さから泉温を当てる</small></span></button>
+<button type="button" data-k="majo"><img src="okami-majo.jpg" alt="" loading="lazy"><span>熱の魔女<small>熱出力の大きいほう</small></span></button>
+<button type="button" data-k="kagi"><img src="okami-kagi.jpg" alt="" loading="lazy"><span>源泉の鍵番<small>湯の多い県を選ぶ</small></span></button>
+<button type="button" data-k="umi"><img src="okami-umi.jpg" alt="" loading="lazy"><span>海の案内人<small>何県の湯か当てる</small></span></button>
+<button type="button" data-k="uso"><img src="okami-uso.jpg" alt="" loading="lazy"><span>街角の嘘つき<small>嘘をひとつ見抜く</small></span></button>
 </div>
 <div class="st" hidden><img class="bg" alt=""><img class="fg" alt="こちらを見ている着物の女性"><i class="pt" style="left:12%;animation-delay:-0s;animation-duration:9s"></i><i class="pt" style="left:28%;animation-delay:-4s;animation-duration:11s"></i><i class="pt" style="left:45%;animation-delay:-7s;animation-duration:10s"></i><i class="pt" style="left:62%;animation-delay:-2s;animation-duration:12s"></i><i class="pt" style="left:78%;animation-delay:-5s;animation-duration:9s"></i><i class="pt" style="left:92%;animation-delay:-8s;animation-duration:11s"></i><i class="pt" style="left:104%;animation-delay:-3s;animation-duration:10s"></i><div class="hud"></div></div>
 <div class="say" aria-live="polite"></div>
@@ -1148,6 +1159,7 @@ if(window.IRO){
 }
 
 document.getElementById('mapc').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b||!map) return; document.querySelectorAll('#mapc button').forEach(x=>x.setAttribute('aria-pressed',x===b)); map.setPoints(b.dataset.v==='ken'?KP:PT);});
+Object.assign(window.ONSEN,{KEN,SHIN,H,fmtP});
 function all(){fig2();fig3();fig4();fig5();fig6();quiz();book();table();map&&map.draw();}
 const start=d=>{if(d&&d.o) ST=d; all();};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
