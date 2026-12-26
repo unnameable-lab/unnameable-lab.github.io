@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "なんでも解く", sub: "トンネルも、妖怪も、駅そばも、式に入れる",
     text: "身のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
     url: "https://unnameable-lab.github.io/toku/", repo: "", thumb: "img/toku-yokai.jpg",
-    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "計算"], note: "14の題材。温泉の11と合わせて25",
+    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "計算"], note: "19の題材。温泉の11と合わせて30",
     children: [
       { no: "壱", date: "2026-12-26", title: "トンネル", thumb: "img/toku-tunnel.jpg",
         text: "日本中のトンネルの土を積むと、約700mの山になる",
@@ -52,7 +52,7 @@ window.ITEMS = [
       { no: "玖", date: "2026-12-26", title: "漫画の必殺技", thumb: "img/toku-waza.jpg",
         text: "音速のパンチを打つと、打った本人が時速52kmで飛ぶ",
         url: "https://unnameable-lab.github.io/toku/waza/" },
-      { no: "拾", date: "2026-12-26", title: "怪獣", thumb: "img/toku-kaiju.jpg",
+      { no: "拾", date: "2026-12-26", title: "怪獣", thumb: "img/toku-kaiju-2.jpg",
         text: "身長50mの怪獣は、足の裏1m²に50トンかかる",
         url: "https://unnameable-lab.github.io/toku/kaiju/" },
       { no: "拾壱", date: "2026-12-26", title: "桜", thumb: "img/toku-sakura.jpg",
@@ -66,7 +66,22 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/toku/manhole/" },
       { no: "拾肆", date: "2026-12-26", title: "時刻表", thumb: "img/toku-jikoku.jpg",
         text: "10分おきの電車でも、ばらつくと平均10分待つ",
-        url: "https://unnameable-lab.github.io/toku/jikoku/" }
+        url: "https://unnameable-lab.github.io/toku/jikoku/" },
+      { no: "拾伍", date: "2026-12-26", title: "バスケ", thumb: "img/toku-basuke.jpg",
+        text: "フリースローは、51度で投げるといちばん弱い力で入る",
+        url: "https://unnameable-lab.github.io/toku/basuke/" },
+      { no: "拾陸", date: "2026-12-26", title: "宇宙", thumb: "img/toku-uchu.jpg",
+        text: "宇宙ステーションの高さでも、重力は地上の9割近くある",
+        url: "https://unnameable-lab.github.io/toku/uchu/" },
+      { no: "拾漆", date: "2026-12-26", title: "サーカス", thumb: "img/toku-circus.jpg",
+        text: "綱を水平に近づけると、体重の10倍の力で引かれる",
+        url: "https://unnameable-lab.github.io/toku/circus/" },
+      { no: "拾捌", date: "2026-12-26", title: "惣菜屋", thumb: "img/toku-souzai.jpg",
+        text: "詰め放題の袋は、どんなに上手でも4分の1が空気",
+        url: "https://unnameable-lab.github.io/toku/souzai/" },
+      { no: "拾玖", date: "2026-12-26", title: "遺跡", thumb: "img/toku-iseki.jpg",
+        text: "大ピラミッドを20年で積むには、2分17秒に1個ずつ石を置く",
+        url: "https://unnameable-lab.github.io/toku/iseki/" }
     ]
   },
   {
