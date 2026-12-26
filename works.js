@@ -23,7 +23,7 @@ window.ITEMS = [
     title: "なんでも解く", sub: "トンネルも、妖怪も、駅そばも、式に入れる",
     text: "身のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
     url: "https://unnameable-lab.github.io/toku/", repo: "", thumb: "img/toku-yokai.jpg",
-    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "計算"], note: "19の題材。温泉の11と合わせて30",
+    tags: ["トンネル", "妖怪", "駅そば", "橋", "初詣", "ダム", "桜", "怪獣", "宇宙", "バスケ", "月", "忍者", "花火", "計算"], note: "26の題材。温泉の11と合わせて37",
     children: [
       { no: "壱", date: "2026-12-26", title: "トンネル", thumb: "img/toku-tunnel.jpg",
         text: "日本中のトンネルの土を積むと、約700mの山になる",
@@ -81,7 +81,28 @@ window.ITEMS = [
         url: "https://unnameable-lab.github.io/toku/souzai/" },
       { no: "拾玖", date: "2026-12-26", title: "遺跡", thumb: "img/toku-iseki.jpg",
         text: "大ピラミッドを20年で積むには、2分17秒に1個ずつ石を置く",
-        url: "https://unnameable-lab.github.io/toku/iseki/" }
+        url: "https://unnameable-lab.github.io/toku/iseki/" },
+      { no: "弐拾", date: "2026-12-26", title: "月", thumb: "img/toku-tsuki.jpg",
+        text: "月まで歩くと、休みなしで11年かかる",
+        url: "https://unnameable-lab.github.io/toku/tsuki/" },
+      { no: "弐拾壱", date: "2026-12-26", title: "忍者", thumb: "img/toku-ninja.jpg",
+        text: "水蜘蛛で水に立つには、畳8枚ぶんの広さの板が要る",
+        url: "https://unnameable-lab.github.io/toku/ninja/" },
+      { no: "弐拾弐", date: "2026-12-26", title: "海", thumb: "img/toku-umi.jpg",
+        text: "砂浜に立って見える水平線は、4.4km先",
+        url: "https://unnameable-lab.github.io/toku/umi/" },
+      { no: "弐拾参", date: "2026-12-26", title: "くじ", thumb: "img/toku-kuji.jpg",
+        text: "1%のくじを100回引いても、3人に1人あまりは当たらない",
+        url: "https://unnameable-lab.github.io/toku/kuji/" },
+      { no: "弐拾肆", date: "2026-12-26", title: "霧", thumb: "img/toku-kiri.jpg",
+        text: "濃い霧をプールいっぱい集めても、水はコップ1杯に足りない",
+        url: "https://unnameable-lab.github.io/toku/kiri/" },
+      { no: "弐拾伍", date: "2026-12-26", title: "花火", thumb: "img/toku-hanabi.jpg",
+        text: "1km離れて見る花火は、音が3秒遅れて届く",
+        url: "https://unnameable-lab.github.io/toku/hanabi/" },
+      { no: "弐拾陸", date: "2026-12-26", title: "鍵", thumb: "img/toku-kagi.jpg",
+        text: "4けたの鍵は、1つ3秒で試すと8時間20分で必ず開く",
+        url: "https://unnameable-lab.github.io/toku/kagi/" }
     ]
   },
   {

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1%のくじを100回引いても、3人に1人あまりは当たらない ── なんでも解く 弐拾参 くじ</title>
+<meta name="description" content="1%のくじを引きつづけたときに当たる確率と、全種類そろえるのに要る回数。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1%のくじを100回引いても、3人に1人あまりは当たらない">
+<meta property="og:description" content="1%のくじを引きつづけたときに当たる確率と、全種類そろえるのに要る回数。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/kuji/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-kuji.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 弐拾参 くじ</div>
+<h1>1%のくじを100回引いても、3人に1人あまりは当たらない</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/uso-ki.webp" alt="街角の嘘つき・真" width="482" height="723"><div class="b"><b>街角の嘘つき・<ruby>真<rt>まこと</rt></ruby></b><span>ねえ、1%を100回引けば必ず当たる、って言ったら信じる？ ……うそ。</span></div></div>
+<ul class="sum"><li><b>63%</b><span>1%のくじを100回引いて、1回でも当たる確率</span></li><li><b>230回</b><span>当たる確率が9割に届くまでに引く回数</span></li><li><b>約29回</b><span>10種類のおまけを全部そろえるのに要る回数の平均</span></li></ul><section class="q"><div class="no">問一　1%を100回</div><h2>100回引いて「1回は当たる」のは、3人に2人もいない</h2><p class="lead">外れる確率を、引く回数だけ掛けます。0にはなりません。</p><div class="sl"><label>当たる確率<input type="range" id="a1" min="0.1" max="10" step="0.1" value="1"><output></output></label><label>引く回数<input type="range" id="a2" min="1" max="500" step="1" value="100"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>同じ回数を引いた100人。色つきが、1回でも当たった人</figcaption></figure><div id="f2"></div><p class="cap">毎回の確率が同じで、前の結果が次に影響しないくじです。引くたびに中身が減るくじや、決まった回数で必ず当たるしくみは別の計算になります。</p></section><section class="q"><div class="no">問二　全部そろえる</div><h2>最後の1つが、いちばん遠い</h2><p class="lead">どの種類も同じ割合で入っているとします。集まるほど、持っているものがまた出ます。</p><div class="sl"><label>種類の数<input type="range" id="b1" min="2" max="50" step="1" value="10"><output></output></label></div><p class="ans" id="ba"></p><div id="f3"></div><p class="cap">要る回数の平均＝種類の数×（1＋1/2＋1/3＋…＋1/種類の数）。棒は、新しい1つが出るまでの回数です。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>「100回外れたから、そろそろ当たる」はありません。次の1回も、同じ1%です。</li><li>平均の回数で全員がそろうわけではありません。運が悪ければ、平均の2倍かかる人もめずらしくありません。</li><li>交換してくれる友だちが1人いるだけで、問二の答えは大きく縮みます。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/basuke/">拾伍 バスケ</a><a href="../../toku/uchu/">拾陸 宇宙</a><a href="../../toku/circus/">拾漆 サーカス</a><a href="../../toku/souzai/">拾捌 惣菜屋</a><a href="../../toku/iseki/">拾玖 遺跡</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ninja/">弐拾壱 忍者</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kiri/">弐拾肆 霧</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a></nav><p class="src">出典：計算式だけで作ったページです。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+function q1(){const p=V('a1',v=>v.toFixed(1)+'%')/100,n=V('a2',v=>v+'回'),P=(1-(1-p)**n)*100,m=Math.ceil(Math.log(.1)/Math.log(1-p));$('aa').innerHTML=`1回でも当たるのは<b>${P>99.9?'99.9%以上':P.toFixed(P>99?1:0)+'%'}</b>。9割に届くのは${N0(m)}回です。`;
+ svg('f1',118,w=>{const g=Math.min(16,(w-10)/20),k=Math.round(P);let o='';for(let i=0;i<100;i++)o+=`<circle cx="${(w-20*g)/2+(i%20+.5)*g}" cy="${8+(Math.floor(i/20)+.5)*(g+4)}" r="${g*.38}" fill="${i<k?'var(--s2)':'none'}" stroke="${i<k?'var(--s2)':'var(--mute)'}" stroke-width="1.5"/>`;return o},'100人のうち当たった人');
+ curve('f2',{x:[1,500],y:[0,100],yt:[0,25,50,75,100],yf:v=>v+'%',xt:[1,100,200,300,400,500],yl:'1回でも当たる確率',xl:'引く回数',f:[[x=>(1-(1-p)**x)*100]],pt:[n,P]})}
+function q2(){const k=V('b1',v=>v+'種類'),h=Math.floor(k/2);let a=0,b=0;for(let i=0;i<k-1;i++){const e=k/(k-i);i<h?a+=e:b+=e}const s=a+b+k;$('ba').innerHTML=`平均<b>${N0(s)}回</b>。最後の1つだけで${k}回かかります。`;hbar('f3',[['1つめ',1],...(k>4?[[`${h}つめ`,k/(k-h+1)]]:[]),...(k>2?[['残り2つから',k/2]]:[]),['最後の1つ',k,1]],k,v=>'平均'+(v<10&&v%1?v.toFixed(1):N0(v))+'回',92,84)}
+on('a1 a2',q1);$('b1').oninput=q2;redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

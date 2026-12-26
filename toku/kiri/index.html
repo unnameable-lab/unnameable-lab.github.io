@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>濃い霧をプールいっぱい集めても、水はコップ1杯に足りない ── なんでも解く 弐拾肆 霧</title>
+<meta name="description" content="霧に含まれる水の量と、何度冷えたら霧が出るかを計算する。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="濃い霧をプールいっぱい集めても、水はコップ1杯に足りない">
+<meta property="og:description" content="霧に含まれる水の量と、何度冷えたら霧が出るかを計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/kiri/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-kiri.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 弐拾肆 霧</div>
+<h1>濃い霧をプールいっぱい集めても、水はコップ1杯に足りない</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/kotoha-ki.webp" alt="湯の歌人・言葉" width="482" height="723"><div class="b"><b>湯の歌人・<ruby>言葉<rt>ことは</rt></ruby></b><span>春に立てば霞、秋に立てば霧。量ってみれば、どちらもほんのひとしずく。</span></div></div>
+<ul class="sum"><li><b>141mL</b><span>見通し100mの霧を、25mプールの大きさだけ集めた水</span></li><li><b>約30倍</b><span>同じ空気に、見えないまま溶けている水蒸気（10℃）</span></li><li><b>3.4度</b><span>気温15℃・湿度80%の夜が、霧になるまでに冷える分</span></li></ul><section class="q"><div class="no">問一　霧を集める</div><h2>真っ白でも、水はほとんど入っていない</h2><p class="lead">霧は、小さな水の粒が光を散らして白く見えるものです。粒が小さいほど、少ない水で白くなります。</p><div class="sl"><label>見通せる距離<input type="range" id="a1" min="20" max="1000" step="10" value="100"><output></output></label><label>粒の半径<input type="range" id="a2" min="3" max="30" step="1" value="12"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>木が立つ場所：25m、50m、100m、200m、400m先</figcaption></figure><p class="cap">粒の大きさがそろっているとした計算です（コシュミーダーの式）。プールは25m×12m×深さ1.5m、コップは200mLとしました。</p></section><section class="q"><div class="no">問二　霧が出る温度</div><h2>湿った夜ほど、少し冷えるだけで霧になる</h2><p class="lead">空気は、冷えると抱えられる水蒸気が減ります。抱えきれなくなったところが、霧のはじまりです。</p><div class="sl"><label>いまの気温<input type="range" id="b1" min="-5" max="30" step="1" value="15"><output></output></label><label>いまの湿度<input type="range" id="b2" min="30" max="99" step="1" value="80"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">露点（水蒸気が水になりはじめる温度）を、マグヌスの式で出しています。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>冷えるだけでは霧にならないこともあります。風が強い夜は混ざってしまい、地面に露がつくだけの夜もあります。</li><li>見通しは場所ごと、数分ごとに変わります。霧の中の運転を、この計算で判断しないでください。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a><a href="../../toku/basuke/">拾伍 バスケ</a><a href="../../toku/uchu/">拾陸 宇宙</a><a href="../../toku/circus/">拾漆 サーカス</a><a href="../../toku/souzai/">拾捌 惣菜屋</a><a href="../../toku/iseki/">拾玖 遺跡</a><a href="../../toku/tsuki/">弐拾 月</a><a href="../../toku/ninja/">弐拾壱 忍者</a><a href="../../toku/umi/">弐拾弐 海</a><a href="../../toku/kuji/">弐拾参 くじ</a><a href="../../toku/hanabi/">弐拾伍 花火</a><a href="../../toku/kagi/">弐拾陸 鍵</a></nav><p class="src">出典：霧は見通せる距離が1km未満のもの：気象庁。濃い霧の目安（陸上で100m以下）：神戸市。粒の半径（気温が0℃より高いとき平均12.5〜15μm）：日本気象学会の英文誌（1962年）。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const es=t=>6.112*Math.exp(17.62*t/(243.12+t));
+function q1(){const v=V('a1',v=>N0(v)+'m'),r=V('a2',v=>(v/1000).toFixed(3)+'mm'),w=2*r*3.912/(3*v),m=w*450;$('aa').innerHTML=`空気1m³に水は${w.toFixed(w<.1?3:2)}g。プールいっぱい集めて<b>${N0(m)}mL</b>、コップ<b>${(m/200).toFixed(m<20?2:1)}杯</b>です。`;
+ svg('f1',170,W=>{let o=`<rect width="${W}" height="170" fill="#e9edef"/><rect y="120" width="${W}" height="50" fill="#cfd8d3"/>`;[400,200,100,50,25].forEach((d,i)=>{const s=[.32,.45,.62,.85,1.15][i],x=W*[.9,.73,.53,.31,.1][i],b=122+i*9,a=Math.exp(-3.912*d/v);o+=`<g opacity="${a.toFixed(3)}" fill="#1d3a2f"><rect x="${x-3*s}" y="${b-22*s}" width="${6*s}" height="${22*s}"/><path d="M${x} ${b-86*s}L${x+24*s} ${b-20*s}H${x-24*s}Z"/></g>`});return o},'霧の中の木')}
+function q2(){const t=V('b1',v=>v+'℃'),h=V('b2',v=>v+'%'),dw=(t,h)=>{const g=Math.log(h/100)+17.62*t/(243.12+t);return 243.12*g/(17.62-g)},d=dw(t,h);$('ba').innerHTML=`あと<b>${(t-d).toFixed(1)}度</b>冷えて、${d.toFixed(1)}℃になると霧が出はじめます。${d<0?'0℃より下なので、霜になることもあります。':''}`;curve('f2',{x:[30,99],y:[0,20],yt:[0,5,10,15,20],xt:[30,50,70,90],yl:'霧までに冷える分（度）',xl:'いまの湿度（%）',f:[[x=>t-dw(t,x)]],pt:[h,t-d]})}
+on('a1 a2',q1);on('b1 b2',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>
