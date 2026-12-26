@@ -37,7 +37,7 @@ window.ITEMS = [
       { no: "肆", date: "2026-12-27", title: "海の向こう", thumb: "img/sekkai-sekai-art.jpg",
         text: "日本の石灰は、年1,433万tが海を渡る。入ってくるのは44万t",
         url: "https://unnameable-lab.github.io/sekkai/sekai/" },
-      { no: "伍", date: "2026-12-27", title: "スラグの道", thumb: "img/sekkai-slag.jpg",
+      { no: "伍", date: "2026-12-27", title: "スラグの道", thumb: "img/sekkai-slag-art.jpg",
         text: "日本の水砕スラグは、およそ6割が海の外へ出ていく",
         url: "https://unnameable-lab.github.io/sekkai/slag/" }
     ]
