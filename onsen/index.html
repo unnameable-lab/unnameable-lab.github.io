@@ -50,6 +50,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 #kikiyu .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transition:transform .5s}
 #kikiyu .who button:hover img{transform:scale(1.04)}
 #kikiyu .who span{position:absolute;left:0;right:0;bottom:0;padding:40px 7px 8px;background:linear-gradient(transparent,rgba(4,7,15,.94) 62%);font-weight:700;font-size:13.5px;line-height:1.35}
+#kikiyu .who em{display:block;font-style:normal;font-size:20px;line-height:1.55;letter-spacing:.06em;color:#ffdf9e}#kikiyu .who rt{font-size:9px;font-weight:400;letter-spacing:0;color:#dbe2e5}
 #kikiyu .who small{display:block;font-weight:400;font-size:11.5px;color:#dbe2e5;line-height:1.4}
 #kikiyu .who [data-k=ban]{grid-column:1/-1;height:150px}
 #kikiyu .who .lock{cursor:default}
@@ -95,15 +96,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <section id="kikiyu" aria-label="ゲーム 利き湯">
 <div class="t"><b>利き湯 ── 九人と、数字で勝負する</b><span>湯の数字だけで競います。お相手を選んでください。</span></div>
 <div class="who">
-<button type="button" data-k="yoru"><img src="okami2-yoru.jpg" alt=""><span>夜の女将<small>どこの湯か当てる・難</small></span></button>
-<button type="button" data-k="hiru"><img src="kao2/hiru-ki.webp" alt=""><span>昼の案内役<small>どこの湯か当てる・易</small></span></button>
-<button type="button" data-k="tsuki"><img src="okami2-tsuki.jpg" alt=""><span>月夜の用心棒<small>どちらが熱いか選ぶ</small></span></button>
-<button type="button" data-k="lab"><img src="okami2-lab.jpg" alt=""><span>湯の分析官<small>pHを当てる</small></span></button>
-<button type="button" data-k="machi"><img src="okami2-machi.jpg" alt="" loading="lazy"><span>都心の掘削人<small>深さから泉温を当てる</small></span></button>
-<button type="button" data-k="majo"><img src="okami2-majo.jpg" alt="" loading="lazy"><span>熱の魔女<small>熱出力の大きいほう</small></span></button>
-<button type="button" data-k="kagi"><img src="okami2-kagi.jpg" alt="" loading="lazy"><span>源泉の鍵番<small>湯の多い県を選ぶ</small></span></button>
-<button type="button" data-k="umi"><img src="okami2-umi.jpg" alt="" loading="lazy"><span>海の案内人<small>何県の湯か当てる</small></span></button>
-<button type="button" data-k="uso"><img src="okami2-uso.jpg" alt="" loading="lazy"><span>街角の嘘つき<small>嘘をひとつ見抜く</small></span></button>
+<button type="button" data-k="yoru"><img src="okami2-yoru.jpg" alt=""><span>夜の女将<em><ruby>小夜<rt>さよ</rt></ruby></em><small>どこの湯か当てる・難</small></span></button>
+<button type="button" data-k="hiru"><img src="kao2/hiru-ki.webp" alt=""><span>昼の案内役<em><ruby>日和<rt>ひより</rt></ruby></em><small>どこの湯か当てる・易</small></span></button>
+<button type="button" data-k="tsuki"><img src="okami2-tsuki.jpg" alt=""><span>月夜の用心棒<em><ruby>朔<rt>さく</rt></ruby></em><small>どちらが熱いか選ぶ</small></span></button>
+<button type="button" data-k="lab"><img src="okami2-lab.jpg" alt=""><span>湯の分析官<em><ruby>澪<rt>みお</rt></ruby></em><small>pHを当てる</small></span></button>
+<button type="button" data-k="machi"><img src="okami2-machi.jpg" alt="" loading="lazy"><span>都心の掘削人<em><ruby>岩音<rt>いわね</rt></ruby></em><small>深さから泉温を当てる</small></span></button>
+<button type="button" data-k="majo"><img src="okami2-majo.jpg" alt="" loading="lazy"><span>熱の魔女<em><ruby>燈子<rt>とうこ</rt></ruby></em><small>熱出力の大きいほう</small></span></button>
+<button type="button" data-k="kagi"><img src="okami2-kagi.jpg" alt="" loading="lazy"><span>源泉の鍵番<em><ruby>環<rt>たまき</rt></ruby></em><small>湯の多い県を選ぶ</small></span></button>
+<button type="button" data-k="umi"><img src="okami2-umi.jpg" alt="" loading="lazy"><span>海の案内人<em><ruby>凪<rt>なぎ</rt></ruby></em><small>何県の湯か当てる</small></span></button>
+<button type="button" data-k="uso"><img src="okami2-uso.jpg" alt="" loading="lazy"><span>街角の嘘つき<em><ruby>真<rt>まこと</rt></ruby></em><small>嘘をひとつ見抜く</small></span></button>
 <button type="button" data-k="ban" class="lock" disabled><img src="okami2-ban.jpg" alt="" loading="lazy"><span>？？？</span></button>
 </div>
 <div class="st" hidden><img class="bg" alt=""><img class="fg" alt="対戦相手の女性。答えに合わせて表情が変わる"><i class="pt" style="left:12%;animation-delay:-0s;animation-duration:9s"></i><i class="pt" style="left:28%;animation-delay:-4s;animation-duration:11s"></i><i class="pt" style="left:45%;animation-delay:-7s;animation-duration:10s"></i><i class="pt" style="left:62%;animation-delay:-2s;animation-duration:12s"></i><i class="pt" style="left:78%;animation-delay:-5s;animation-duration:9s"></i><i class="pt" style="left:92%;animation-delay:-8s;animation-duration:11s"></i><i class="pt" style="left:104%;animation-delay:-3s;animation-duration:10s"></i><div class="hud"></div></div>
@@ -1169,6 +1170,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();fig5();fig6();},150)});
 }
 </script>
-<script src="kikiyu.js?v=2"></script>
+<script src="kikiyu.js?v=3"></script>
 </body>
 </html>

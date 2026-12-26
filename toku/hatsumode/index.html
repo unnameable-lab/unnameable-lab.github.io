@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三が日に300万人が参ると、1秒に20人が手を合わせている ── なんでも解く 伍 初詣</title>
+<meta name="description" content="手を合わせる人の列、参道がいちばん人を通す混み方、賽銭の重さ。初詣を3つの式で解く。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三が日に300万人が参ると、1秒に20人が手を合わせている">
+<meta property="og:description" content="手を合わせる人の列、参道がいちばん人を通す混み方、賽銭の重さ。初詣を3つの式で解く。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/hatsumode/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-hatsumode.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=3">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 伍 初詣</div>
+<h1>三が日に300万人が参ると、1秒に20人が手を合わせている</h1></header>
+
+<div class="guide big"><img src="../../onsen/kao2/miko-ki.webp" alt="神社の番人・十和" width="482" height="723"><div class="b"><b>神社の番人・<ruby>十和<rt>とわ</rt></ruby></b><span>願いごとは数えません。人数と、秒と、重さだけ数えます。……この十字ですか？ 十和の「十」です。</span></div></div>
+<ul class="sum"><li><b>毎秒20人</b><span>300万人が、門の開いている41時間に均等に来たとき</span></li><li><b>1.75人/m²</b><span>参道がいちばん多くの人を通す混み方。これより混むと、かえって流れない</span></li><li><b>11トン</b><span>300万人が全員5円玉を入れたときの、賽銭の重さ</span></li></ul>
+<section class="q"><div class="no">問一　拝殿の前</div><h2 id="ah"></h2><p class="lead">初詣の人出が日本一といわれる明治神宮を思いうかべて計算します。2026年の三が日に門が開いていたのは、合わせて約41時間でした。</p>
+<div class="sl"><label>三が日の人出<input type="range" id="a1" min="10" max="350" step="10" value="300"><output></output></label><label>ひとりの参拝<input type="range" id="a2" min="5" max="60" step="1" value="15"><output></output></label><label>奥への列の数<input type="range" id="a3" min="1" max="10" step="1" value="5"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>いま手を合わせている人。丸1つが1人（400人まで描く）</figcaption></figure>
+<p class="cap">同時にいる人数＝1秒に来る人数×参拝の秒数（リトルの法則）。横幅は1人60cmとしました。人出300万人は置いた値で、毎年の公式発表とは照らし合わせていません。</p></section>
+<section class="q"><div class="no">問二　参道</div><h2>詰めれば早く着く、は逆。1m²に1.75人が限度</h2><p class="lead">人が増えると、一歩が小さくなります。混みすぎると、人数が増えた分より速さの落ちた分のほうが大きくなり、通れる人数は減っていきます。</p>
+<div class="sl"><label>混み具合<input type="range" id="b1" min="0.2" max="5.3" step="0.05" value="1.75"><output></output></label></div><p class="ans" id="ba"></p><figure class="zu"><div id="f2b"></div><figcaption>参道3m×3mを上から見たところ</figcaption></figure><div id="f2"></div>
+<div class="guide"><img src="../../onsen/kao2/miko-ki.webp" alt="神社の番人・十和" width="482" height="723" loading=lazy><div class="b"><b>神社の番人・十和</b><span>前の人の背中を押しても、神さまには近づきません。式がそう言っています。</span></div></div>
+<p class="cap">歩く速さ＝1.34×(1−e^(−1.913(1/k−1/5.4)))。k は1m²あたりの人数。25の調査をまとめたワイドマンの式です。調査によって、いちばん流れる混み方は1.75〜7人とばらつきます。</p></section>
+<section class="q"><div class="no">問三　賽銭</div><h2 id="ch"></h2><div class="chips" id="c1"></div><p class="ans" id="ca"></p><figure class="zu"><div id="f3"></div><figcaption>硬貨を1列に積んだ高さ（問一の人出が1枚ずつ）</figcaption></figure>
+<p class="cap">重さと厚さは、1円 1g・1.5mm、5円 3.75g・1.5mm、10円 4.5g・1.5mm、50円 4g・1.7mm、100円 4.8g・1.7mm、500円 7.1g・1.8mm。</p></section>
+<section class="q note"><h2>割り引いて見る点</h2><ul><li>人は均等には来ません。大みそかの夜から元日の未明と、三が日の10時すぎに集まるので、山の時間はこの平均よりずっと多くなります。</li><li>参道の式は、一方向にふつうに歩く人の流れです。階段、曲がり角、立ち止まる人、向かい合う流れは入っていません。</li><li>混雑が安全かどうかは、このページでは判断できません。当日は、警備の人と神社の案内のほうが正しいです。</li></ul></section>
+<nav class="nav"><a href="../../onsen/">温泉の偏見</a><a href="../../onsen/toku/">壱 数学と物理</a><a href="../../onsen/toku/houritsu/">弐 法律</a><a href="../../onsen/toku/chishitsu/">参 地質</a><a href="../../onsen/toku/kagaku/">肆 化学</a><a href="../../toku/tunnel/">トンネル</a><a href="../../toku/yokai/">妖怪</a><a href="../../toku/ekisoba/">駅そば</a><a href="../../toku/hashi/">橋</a><a href="../../toku/hatsumode/">初詣</a></nav>
+<p class="src">出典：明治神宮の2026年の開閉門の時刻と、混みあう時間帯：JAL「OnTrip JAL」の記事（明治神宮の公式サイトを参考にしたもの）。歩く速さの式：Weidmann（1993）を引く arXiv:1512.03087。最大流量のばらつき：arXiv:0802.1620。</p>
+</main>
+<script src="../../toku/assets/lib.js"></script>
+
+<script>
+
+const HR=18.5+11+1/3+11+1/3,num=n=>Math.round(n).toLocaleString();
+function q1(){const m=+$('a1').value*1e4,t=+$('a2').value,r=+$('a3').value,s=m/HR/3600,n=s*t;$('a1').nextElementSibling.textContent=m/1e4+'万人';$('a2').nextElementSibling.textContent=t+'秒';$('a3').nextElementSibling.textContent=r+'列';
+ $('ah').textContent=`ひとり${t}秒なら、つねに${num(n)}人が手を合わせている`;$('aa').innerHTML=`1秒に<b>${s<10?s.toFixed(1):Math.round(s)}人</b>。横に<b>${num(n/r*.6)}m</b>ならんで、ようやく間に合います。`;
+ const w=$('f1').clientWidth||320,k=Math.min(400,Math.max(1,Math.round(n))),c=Math.min(Math.ceil(k/r),Math.floor((w-8)/4)),rows=Math.ceil(k/c),g=Math.min(16,(w-8)/c);let o='<path d="M4 6H'+(w-4)+'" stroke="var(--s2)" stroke-width="5"/>';for(let i=0;i<k;i++)o+=`<circle cx="${4+(i%c)*g+g/2}" cy="${20+Math.floor(i/c)*g}" r="${g*.38}" fill="var(--s1)"/>`;$('f1').innerHTML=`<svg viewBox="0 0 ${w} ${24+rows*g}" role="img" aria-label="手を合わせる人の列">${o}</svg>`;q3();}
+const v=k=>Math.max(0,1.34*(1-Math.exp(-1.913*(1/k-1/5.4)))),J=k=>k*v(k);
+let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;sd=7;const PT=[];while(PT.length<48){let b=null,bd=-1;for(let i=0;i<30;i++){const p=[rn(),rn()],d=PT.length?Math.min(...PT.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1]))):1;if(d>bd){bd=d;b=p}}PT.push(b)}
+function q2(){const k=+$('b1').value,s=+$('a1').value*1e4/HR/3600;$('b1').nextElementSibling.textContent=k.toFixed(2)+'人/m²';$('ba').innerHTML=`歩く速さは時速<b>${(v(k)*3.6).toFixed(1)}km</b>。幅1mあたり、1秒に${J(k).toFixed(2)}人通ります。${J(k)>.05?`問一の人出を通すには、行きだけで幅<b>${num(s/J(k))}m</b>の参道が要ります。`:'ほとんど動きません。'}`;
+ const w=$('f2b').clientWidth||320,S=Math.min(210,w),x0=(w-S)/2,n=Math.min(48,Math.round(k*9));$('f2b').innerHTML=`<svg viewBox="0 0 ${w} ${S+4}" role="img" aria-label="参道の混み具合"><rect x="${x0}" y="2" width="${S}" height="${S}" fill="var(--gold)" opacity=".18"/>`+[1,2].map(i=>`<path d="M${x0+S*i/3} 2v${S}M${x0} ${2+S*i/3}h${S}" stroke="var(--line)"/>`).join('')+PT.slice(0,n).map(p=>`<ellipse cx="${x0+12+p[0]*(S-24)}" cy="${12+p[1]*(S-22)}" rx="${S/3*.2}" ry="${S/3*.12}" fill="var(--s1)" opacity=".85"/>`).join('')+'</svg>';
+ const p=plot('f2',230,0,5.4,0,1.4,{label:'混み具合と通れる人数',yt:[0,.5,1],xt:[0,1,2,3,4,5],yl:'幅1mを1秒に通る人数（人）',xl:'1m²あたりの人数（人）'}),L=[];for(let x=.05;x<=5.4;x+=.05)L.push([x,J(x)]);p.line(L,{stroke:'var(--s1)','stroke-width':3});p.add('circle',{cx:p.X(k),cy:p.Y(J(k)),r:7,fill:'var(--s2)'});}
+const CO=[[1,1,1.5],[5,3.75,1.5],[10,4.5,1.5],[50,4,1.7],[100,4.8,1.7],[500,7.1,1.8]];let ci=1;$('c1').innerHTML=CO.map((c,i)=>`<button type="button" data-k="${i}">${c[0]}円玉</button>`).join('');
+function q3(){[...$('c1').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ci));const m=+$('a1').value*1e4,[y,g,t]=CO[ci],W=m*g/1e6,h=m*t/1000,yen=m*y/1e4;$('ch').textContent=`全員が${y}円玉なら、賽銭は${W<10?W.toFixed(1):Math.round(W)}トン`;
+ $('ca').innerHTML=`金額は<b>${yen>=1e4?(yen/1e4).toFixed(1)+'億':num(yen)+'万'}円</b>。積むと<b>${num(h)}m</b>${h>3776?'で、富士山を越えます。':h>634?'で、東京スカイツリーより高い。':'です。'}`;
+ const w=$('f3').clientWidth||320,H=170,M=Math.max(3776,h),sc=(H-44)/M,b=H-22,bar=(x,v,c,n)=>`<rect x="${x-16}" y="${b-v*sc}" width="32" height="${v*sc}" fill="${c}"/><text x="${x}" y="${b-v*sc-6}" text-anchor="middle">${num(v)}m</text><text x="${x}" y="${H-5}" text-anchor="middle">${n}</text>`;$('f3').innerHTML=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="硬貨の高さと富士山"><path d="M${w*.5-90} ${b}L${w*.5-8} ${b-3776*sc}H${w*.5+8}L${w*.5+90} ${b}Z" fill="var(--s1)" opacity=".45"/><text x="${w*.5}" y="${b-3776*sc-6}" text-anchor="middle">3,776m</text><text x="${w*.5}" y="${H-5}" text-anchor="middle">富士山</text>${bar(w*.14,h,'var(--s2)','賽銭')}${bar(w*.87,634,'var(--mute)','スカイツリー')}<path d="M0 ${b}H${w}" stroke="var(--ink)" stroke-width="1.5"/></svg>`;}
+for(const i of ['a1','a2','a3'])$(i).oninput=()=>{q1();q2()};$('b1').oninput=q2;chip('c1',k=>{ci=k;q3()});redraw(()=>{q1();q2()});
+
+</script>
+</body>
+</html>
