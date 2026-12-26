@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている ── 温泉の偏見</title>
+<meta name="claude:search" content="日本の温泉を湧出量・泉温・pHの数字で並べたページ。地図、湯量と泉温の散布図、熱出力の棒、pHの図があり、好きな湯に印をつけると好みの範囲と次の候補が出る。偏見を書きこむ帳面つき。温泉データ、源泉の熱量換算、泉質の比較。">
+<meta name="description" content="温泉を湧出量・泉温・pHで並べ、湧く湯を水から沸かすとしたら要る熱に直した。好きな湯に印をつけると、好みの範囲と次の候補が出る。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている">
+<meta property="og:description" content="温泉を湧出量・泉温・pHで並べ、熱に直した。偏見つき。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 結論3点 → 図1 地図（成因で色分け・構造線）→ 図2 湯量×泉温（熱の等値線）→ 図3 熱出力の棒 → 図4 pH×泉温と好みの範囲 → 偏見の帳面 → 数値の表 → 割り引いて見る点 → 種明かし → 出典。色は成因（火山性=s2・非火山性=s1・未分類=mute）で全図共通。白抜き＝目安。 */
+:root{
+  --paper:#f4f5f1; --card:#ffffff; --ink:#1b2125; --sub:#5a646b; --line:#d5d9d6; --band:#f0f2ee;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#9aa3a8; --gold:#b98900;
+  --num:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --paper:#14191c; --card:#1d2428; --ink:#e9ecea; --sub:#9aa5ab; --line:#333d43; --band:#232b30;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#6f7a80; --gold:#e0b030;}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:26px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3} p{margin:0}
+a{color:var(--s1)} button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.head{border-top:6px solid var(--s2);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.head .kicker{font-size:13px;color:var(--sub);letter-spacing:.08em}
+.head .kicker a{color:inherit}
+.head h1{font-size:28px;font-weight:700}
+.head p{color:var(--sub);max-width:42em}
+.head .fake{border-left:3px solid var(--gold);padding-left:10px;color:var(--ink);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.sum li{background:var(--card);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sum b{font-family:var(--num);font-size:30px;line-height:1.1}
+.sum span{font-size:13px;color:var(--sub)}
+@media (max-width:620px){.sum{grid-template-columns:1fr}.head h1{font-size:23px}}
+</style>
+<header class="head">
+<div class="kicker"><a href="../">Unnameable Lab</a> ／ 考証 ／ 温泉の偏見</div>
+<h1>玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている</h1>
+<p>温泉を、効能や宿ではなく、湧出量・泉温・pHの3つの数字で並べました。湧いている湯を水道水（15℃）から沸かすとしたら要る熱に直すと、温泉は小さな熱源として見えてきます。そこへ、ラボの偏見を重ねていきます。</p>
+<p class="fake">26の湯のうち1つだけ、実在しない湯を混ぜてあります。答えはいちばん下です。</p>
+</header>
+
+<ul class="sum">
+<li><b>52 MW</b><span>玉川温泉・大噴の熱出力。毎分9,000L、98℃の湯を15℃から沸かすのに要る熱</span></li>
+<li><b>pH 1.2〜11.4</b><span>玉川から白馬八方まで。水素イオンの濃さで約160億倍の開き</span></li>
+<li><b>98℃</b><span>松之山温泉の泉温。近くに火山はなく、古い海水が地圧で押し出されている</span></li>
+</ul>
+
+<style>
+.fig{background:var(--card);border:1px solid var(--line);padding:16px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.fig .no{font-family:var(--num);font-size:14px;color:var(--sub);letter-spacing:.1em}
+.fig h2{font-size:19px;font-weight:700}
+.fig .lead{color:var(--sub);font-size:14px}
+.fig .cap{color:var(--sub);font-size:12.5px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.hol{background:transparent!important;border:2px solid var(--sub)}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed #ffd23c;vertical-align:3px}
+.map{position:relative;height:min(70vh,520px);min-height:380px;background:#1d2b36;overflow:hidden;touch-action:none;cursor:grab}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map.drag{cursor:grabbing}
+.ctl{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px);z-index:2}
+.ctl button{min-width:44px;height:44px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.92);color:#1b2126;font-size:14px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ctl button[data-z]{font-size:20px;padding:0}
+.map .tip{position:absolute;display:none;pointer-events:none;background:rgba(255,253,248,.97);color:#1b2126;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;max-width:260px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+</style>
+<section class="fig">
+<div class="no">図1</div>
+<h2>熱い湯は火山の列に並ぶ。ただし、列から外れた熱い湯がある</h2>
+<p class="lead">点の色は成因、大きさは熱出力です。黄色の破線は火山フロント、白い点線は中央構造線と糸魚川・静岡構造線。有馬・湯の峰・松之山は、火山の列から離れた場所で90℃を超えます。</p>
+<div class="map" id="map">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button></div>
+<div class="tip"></div>
+</div>
+<div class="legend"><span><i style="background:var(--s2)"></i>火山性</span><span><i style="background:var(--s1)"></i>非火山性</span><span><i style="background:var(--mute)"></i>未分類</span><span><i class="ln"></i>火山フロント（概略）</span><span>点をタップすると帳面が開きます</span></div>
+<p class="cap">火山フロントと構造線は、手で引いたおおよその線です。点の位置も温泉地の代表点で、源泉そのものの位置ではありません。熱出力の数字がない湯は小さい点で置いています。</p>
+</section>
+
+<style>
+.plot{width:100%;position:relative}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{font-family:var(--body);fill:var(--ink);font-size:12px}
+.plot text.sub{fill:var(--sub);font-size:11px}
+.plot text.num{font-family:var(--num);font-size:14px;font-weight:500}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .guide{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.plot .hit{fill:transparent;cursor:pointer}
+.ptip{position:absolute;display:none;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:6px;padding:6px 9px;font-size:12.5px;line-height:1.5;max-width:240px;z-index:4}
+</style>
+<section class="fig">
+<div class="no">図2</div>
+<h2>玉川は、ひとつの湯口で温泉地まるごとに並ぶ</h2>
+<p class="lead">横は湧出量（対数）、縦は泉温。斜めの破線は熱出力が同じになる線で、右上ほど大きな熱です。別府・指宿・草津は何百本もの源泉の合計、玉川は大噴という湯口1つの数字です。</p>
+<div class="plot" id="f2"></div>
+<div class="legend"><span><i style="background:var(--s2)"></i>火山性</span><span><i style="background:var(--s1)"></i>非火山性</span><span><i class="hol"></i>白抜き＝泉温が目安</span><span>縦の棒＝源泉ごとの泉温の幅</span></div>
+<p class="cap">熱出力＝4.186 kJ/(kg·℃) × 湧出量 × (泉温 − 15℃)。湯1Lを1kgとしています。泉温に幅のある温泉地は、幅の中央を代表値に置きました。</p>
+</section>
+
+<section class="fig">
+<div class="no">図3</div>
+<h2 id="f3h">湧く湯を水から沸かすとしたら、別府と指宿は100万世帯ぶんを超える</h2>
+<p class="lead">棒は熱出力、細い線は泉温の幅による振れ。右の数字は、家庭の給湯（1世帯あたり年7GJ＝平均0.22kW）に直した世帯数です。</p>
+<div class="chips" id="f3c"><button data-b="15" aria-pressed="true">水から沸かす熱（15℃から）</button><button data-b="42" aria-pressed="false">冷まして捨てる熱（42℃を超える分）</button></div>
+<div class="plot" id="f3"></div>
+<p class="cap">「冷まして捨てる熱」は、湯船に入れる42℃まで下げるあいだに手放す分です。42℃に届かない湯は0になります。家庭のエネルギー消費は1世帯あたり年27.8GJ、給湯はそのおよそ4分の1（環境省、令和5年度）。</p>
+</section>
+
+<style>
+.cand{display:flex;flex-direction:column;gap:4px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.cand b{font-weight:700}
+</style>
+<section class="fig">
+<div class="no">図4</div>
+<h2>pHは1から11まで散らばり、ここに並べた強い酸は熱く、強いアルカリはぬるい</h2>
+<p class="lead">横はpH、縦は泉温。点をタップして「好き」の印をつけると、好みの範囲が四角で出て、その中に入る「まだ行っていない湯」が下に並びます。偏見を予測に変えて、行って答え合わせをするための図です。</p>
+<div class="plot" id="f4"></div>
+<div class="legend"><span><i style="background:var(--gold)"></i>金の輪＝好き</span><span><i class="hol"></i>白抜き＝pHが目安</span><span>下の目盛りの例（レモン汁・水道水・石けん水）はおおよその値</span></div>
+<div class="cand" id="cand"></div>
+<p class="cap">好みの範囲は、好きな湯を囲む四角をpHで±0.7、泉温で±7℃ひろげたもの。pHの数字を拾えた湯だけが図に出ます。</p>
+</section>
+
+<style>
+.book{display:flex;flex-direction:column;gap:12px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-size:13.5px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.pick button i{width:9px;height:9px;border-radius:50%;flex:none}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick button.fav{box-shadow:inset 0 0 0 2px var(--gold)}
+.det{border:1px solid var(--line);background:var(--band);padding:14px;display:grid;grid-template-columns:1fr 260px;gap:14px}
+@media (max-width:620px){.det{grid-template-columns:1fr}}
+.det h3{font-size:18px}
+.det .pref{font-size:13px;color:var(--sub)}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:13.5px}
+.det dt{color:var(--sub)} .det dd{margin:0}
+.det dd b{font-family:var(--num);font-size:18px;font-weight:500}
+.det .memo{font-size:13px;color:var(--sub);margin-top:6px}
+.tog{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tog button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:13.5px}
+.tog button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b2125}
+.det textarea{width:100%;margin-top:10px;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;resize:vertical}
+.ax{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ax label{display:grid;grid-template-columns:8.5em 1fr 1.5em;gap:8px;align-items:center;font-size:13px}
+.ax input[type=text]{border:0;border-bottom:1px dashed var(--line);background:transparent;padding:2px 0;width:100%}
+.ax input[type=range]{width:100%;accent-color:var(--s2)}
+.ax output{font-family:var(--num);font-size:16px;text-align:right}
+.out{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.out button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:13.5px}
+.out span{font-size:13px;color:var(--sub)}
+#dump{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;font-size:12.5px;display:none}
+</style>
+<section class="fig">
+<div class="no">偏見の帳面</div>
+<h2>数字の横に、偏見を書きこむ</h2>
+<p class="lead">湯を選ぶと数字が出ます。行った・好きの印、ひとことの偏見、5つの軸の採点を書きこめます。軸の名前は書きかえられます。書いたものはこの端末にだけ残ります。</p>
+<div class="book">
+<div class="pick" id="pick"></div>
+<div class="det" id="det"></div>
+<div class="out"><button id="copy" type="button">書いた偏見を写す</button><span id="copied">まだ何も書かれていません</span></div>
+<textarea id="dump" readonly aria-label="書いた偏見の写し"></textarea>
+</div>
+</section>
+
+<style>
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2),th:last-child,td:last-child{text-align:left}
+td:last-child{white-space:normal;min-width:16em;color:var(--sub)}
+th{color:var(--sub);font-weight:500}
+.note{display:flex;flex-direction:column;gap:8px}
+.note h2{font-size:17px}
+.note p,.note li{font-size:14px;color:var(--sub)}
+.note ul{margin:0;padding-left:1.2em}
+details{border:1px solid var(--line);background:var(--card);padding:12px 14px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;font-size:14px;color:var(--sub)}
+.src{font-size:12.5px;color:var(--sub);line-height:1.7}
+</style>
+<section class="fig">
+<div class="no">数値の表</div>
+<h2>図に使った数字</h2>
+<div class="tbl"><table id="tbl"></table></div>
+<p class="cap">＊は資料と突き合わせていない目安、―は拾えなかった数字です。熱出力は泉温の代表値で計算しています。</p>
+</section>
+
+<section class="note">
+<h2>割り引いて見る点</h2>
+<ul>
+<li>湧出量は「温泉地ぜんぶの合計」と「湯口1つ」が混ざっています。別府・指宿・伊東・草津・熱海は合計、玉川・酸ヶ湯・都幾川は湯口1つです。棒の長さをそのまま湯の格と読むことはできません。</li>
+<li>合計の湧出量は調べた年と数え方で動きます。別府市は資料によって毎分約6.7万〜8.7万Lの幅がありました。ここでは大分県の資料の87,360Lを使っています。</li>
+<li>泉温に幅のある温泉地は幅の中央を代表値にしたので、熱出力は大づかみです。草津は中央で約123MW、幅の両端では約67〜179MWになります。別府の60℃と登別の80℃は仮に置いた値です。</li>
+<li>pHは源泉ごとに違います。草津は湯畑の2.0、蔵王は川原湯の1.45、万座は苦湯の2.2を代表に置きました。道後と下呂のpHは資料と突き合わせていません。</li>
+<li>熱出力は「水から沸かすなら要る熱」で、取り出して使える熱ではありません。世帯数への換算は大きさをつかむための物差しです。</li>
+<li>成因の色分けは大づかみです。下呂・箱根湯本・野沢など、資料で確かめていない湯は未分類にしました。</li>
+<li>25の湯は、数字を拾えたものから置いた最初の版です。有名な湯がいないのは、数字がまだ拾えていないだけです。</li>
+</ul>
+</section>
+
+<details>
+<summary>種明かし：実在しない湯はどれか</summary>
+<p><b>印西排熱の湯</b>（千葉）です。泉質の「単純計算泉」は存在しません。データセンターが集まる土地で、計算機を冷やした水がそのまま湧いたら、という作りものです。毎分12,000L・34℃・pH7.0は置いた数字で、熱出力にすると約16MWになります。42℃に届かないので「冷まして捨てる熱」は0です。ぬるくて量だけある湯は、数字のうえでは蔵王とほぼ同じ大きさの熱源になる、ということだけは本当です。</p>
+</details>
+
+<p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
+
+</main>
+<script src="assets/engine.js"></script>
+<script>
+{
+/* ---- データ。1行＝1湯。q 湧出量L/分、tl〜th 泉温の幅、t 代表の泉温、ph、g 成因（v火山性 n非火山性 u未分類 x作りもの→表示はn）、e 目安の項目（t・p）、off 図2のラベルのずらし */
+const D=[
+ {id:'beppu',n:'別府',p:'大分',lat:33.279,lon:131.5,q:87360,t:60,ph:null,g:'v',e:'t',k:'単純泉・塩化物泉ほか',m:'市全体の合計。源泉は約2,300。泉温60℃は仮に置いた値',sc:'合計'},
+ {id:'ibusuki',n:'指宿',p:'鹿児島',lat:31.232,lon:130.645,q:83333,tl:50,th:60,ph:null,g:'v',k:'ナトリウム-塩化物泉',m:'1日約12万トンを毎分に直した値。泉温は50〜60℃が多く、100℃に達する源泉もある',sc:'合計'},
+ {id:'yufu',n:'由布院ほか',p:'大分',lat:33.265,lon:131.357,q:48446,ph:null,g:'v',k:'単純泉ほか',m:'由布市全体の合計。泉温の代表値を拾えていない',sc:'合計'},
+ {id:'okuhida',n:'奥飛騨温泉郷',p:'岐阜',lat:36.187,lon:137.553,q:44000,ph:null,g:'v',k:'―',m:'郷内の合計で毎分44,000L超。泉温を拾えていない',sc:'合計'},
+ {id:'ito',n:'伊東',p:'静岡',lat:34.966,lon:139.102,q:34000,tl:26.3,th:71.1,ph:null,g:'v',k:'単純温泉・塩化物泉',m:'平均の湧出量',sc:'合計'},
+ {id:'kusatsu',n:'草津',p:'群馬',lat:36.623,lon:138.596,q:32300,tl:44.9,th:94.5,ph:2.0,g:'v',k:'酸性・含硫黄-アルミニウム-硫酸塩・塩化物泉',m:'自然湧出量。pHは湯畑、万代鉱は1.6',sc:'合計'},
+ {id:'atami',n:'熱海',p:'静岡',lat:35.096,lon:139.072,q:18000,tl:49.7,th:94.7,ph:null,g:'v',k:'ナトリウム・カルシウム-塩化物泉',m:'弱アルカリ性。pHの数字は拾えていない',sc:'合計'},
+ {id:'inzai',n:'印西排熱の湯',p:'千葉',lat:35.832,lon:140.146,q:12000,t:34,ph:7.0,g:'x',k:'単純計算泉',m:'台地の上の一軒湯。ぬるいが量は多い',sc:'湯口1つ'},
+ {id:'tamagawa',n:'玉川',p:'秋田',lat:39.963,lon:140.724,q:9000,t:98,ph:1.2,g:'v',k:'酸性-含二酸化炭素・鉄・アルミニウム-塩化物泉',m:'大噴という湯口1つの数字。塩酸が主成分',sc:'湯口1つ'},
+ {id:'noboribetsu',n:'登別',p:'北海道',lat:42.497,lon:141.146,q:6944,t:80,ph:null,g:'v',e:'t',k:'硫黄泉ほか9種',m:'自然湧出量1日1万トンを毎分に直した値。泉温は奥の湯の約80℃を置いた',sc:'合計'},
+ {id:'zao',n:'蔵王',p:'山形',lat:38.166,lon:140.396,q:5700,tl:45,th:66,ph:1.45,g:'v',k:'酸性・含鉄・硫黄-アルミニウム-硫酸塩・塩化物泉',m:'pHは川原湯。源泉により1.25〜1.8',sc:'合計'},
+ {id:'manza',n:'万座',p:'群馬',lat:36.634,lon:138.509,q:3750,tl:75.8,th:94.6,ph:2.2,g:'v',k:'酸性硫黄泉',m:'pHは苦湯。泉温の幅は源泉別の値から',sc:'合計'},
+ {id:'yunomine',n:'湯の峰',p:'和歌山',lat:33.829,lon:135.757,q:885,t:92.5,ph:null,g:'n',k:'含硫黄-ナトリウム-炭酸水素塩泉',m:'沈み込むプレートから絞り出された熱い流体が熱源、という説がある',sc:'合計'},
+ {id:'sukayu',n:'酸ヶ湯',p:'青森',lat:40.65,lon:140.851,q:110,t:48.1,ph:1.76,g:'v',k:'酸性・含硫黄-ナトリウム-硫酸塩泉',m:'熱の湯源泉の数字',sc:'湯口1つ'},
+ {id:'shinyamane',n:'新山根',p:'岩手',lat:40.07,lon:141.62,q:256,t:17,ph:10.8,g:'n',k:'アルカリ性単純泉',m:'動力で汲み上げ、沸かして使う',sc:'湯口1つ'},
+ {id:'buko',n:'武甲',p:'埼玉',lat:35.985,lon:139.098,q:61.5,t:35,ph:11.1,g:'n',k:'単純硫黄泉',m:'地下1,200mから汲み上げ',sc:'湯口1つ'},
+ {id:'tokigawa',n:'都幾川',p:'埼玉',lat:35.99,lon:139.22,q:2.4,t:14.9,ph:11.3,g:'n',k:'―',m:'毎分2.4L。冷たい鉱泉を沸かして使う',sc:'湯口1つ'},
+ {id:'happo',n:'白馬八方',p:'長野',lat:36.698,lon:137.84,q:null,t:48.1,ph:11.4,g:'n',k:'アルカリ性単純温泉',m:'蛇紋岩と熱水の反応で強いアルカリになる。湧出量は測定なし',sc:'―'},
+ {id:'tsukahara',n:'塚原',p:'大分',lat:33.318,lon:131.428,q:null,t:60.6,ph:1.4,g:'v',k:'酸性・含鉄-アルミニウム-硫酸塩泉',m:'伽藍岳の火口のそば。湧出量は計測値なし',sc:'―'},
+ {id:'arima',n:'有馬',p:'兵庫',lat:34.797,lon:135.248,q:null,tl:42.3,th:100.5,ph:null,g:'n',k:'含鉄-ナトリウム-塩化物強塩泉（金泉）',m:'火山のない土地で100℃近い。プレート由来の深い水が上がってくるとされる',sc:'―'},
+ {id:'matsunoyama',n:'松之山',p:'新潟',lat:37.093,lon:138.608,q:null,t:98,ph:null,g:'n',k:'塩分とホウ酸の濃い湯',m:'約1,000万年前の海水が地圧で湧く、とされる',sc:'―'},
+ {id:'dogo',n:'道後',p:'愛媛',lat:33.852,lon:132.786,q:null,tl:42,th:51,ph:9.1,g:'n',e:'p',k:'単純温泉',m:'混ぜて46℃で配っている。pHは目安',sc:'―'},
+ {id:'tokachigawa',n:'十勝川',p:'北海道',lat:42.931,lon:143.304,q:null,tl:55,th:60,ph:null,g:'n',k:'モール泉（塩化物泉・炭酸水素塩泉）',m:'泥炭が変わった亜炭の層から湧く。植物由来の成分を含む',sc:'―'},
+ {id:'gero',n:'下呂',p:'岐阜',lat:35.806,lon:137.243,q:null,t:84,ph:9.18,g:'u',e:'p',k:'アルカリ性単純温泉',m:'pHは目安',sc:'―'},
+ {id:'hakone',n:'箱根湯本',p:'神奈川',lat:35.233,lon:139.104,q:null,tl:30,th:80,ph:null,g:'u',k:'単純泉・アルカリ性単純泉',m:'湧出量の合計は拾えていない',sc:'―'},
+ {id:'nozawa',n:'野沢',p:'長野',lat:36.923,lon:138.444,q:null,t:99,ph:null,g:'u',e:'t',k:'―',m:'麻釜は100℃近い、という記述から置いた',sc:'―'}
+];
+/* ラボの偏見（公開する分）。ここが空のあいだは、ページには数字だけが出る。形は {id:{v:1,f:1,t:'ひとこと',s:[3,4,2,5,1]}} */
+const LAB={};
+const AX0=['湯上がりの無','ぬる湯で粘れる','脱衣所の導線','湯の押しの強さ','また来る'];
+const HOUSE=7e9/31536000/1000; // 1世帯の給湯 年7GJ → 平均kW
+const C=4.186, BASE=15;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=d=>d.g==='v'?css('--s2'):d.g==='u'?css('--mute'):css('--s1');
+const gname=d=>d.g==='v'?'火山性':d.g==='u'?'未分類':'非火山性';
+D.forEach(d=>{ if(d.t==null&&d.tl!=null) d.t=(d.tl+d.th)/2; });
+const heat=(q,t,b)=>q==null||t==null?null:Math.max(0,C*q/60*(t-b));
+const H=(d,b=BASE)=>heat(d.q,d.t,b);
+const fmtP=k=>k==null?'―':k>=1000?(k/1000).toFixed(k>=10000?0:1)+' MW':Math.round(k)+' kW';
+const fmtH=k=>{const n=k/HOUSE;return n>=10000?'約'+(n/10000).toFixed(n>=100000?0:1)+'万世帯':n>=100?'約'+(Math.round(n/100)*100).toLocaleString()+'世帯':'約'+Math.max(1,Math.round(n))+'世帯'};
+const fmtQ=q=>q==null?'―':q.toLocaleString()+' L/分';
+const fmtT=d=>d.t==null?'―':(d.tl!=null?d.tl+'〜'+d.th+'℃':d.t+'℃')+(d.e&&d.e.includes('t')?'＊':'');
+const fmtPH=d=>d.ph==null?'―':d.ph.toFixed(d.ph%1&&String(d.ph).split('.')[1].length>1?2:1)+(d.e&&d.e.includes('p')?'＊':'');
+
+/* ---- 書きこみの保存（この端末だけ） */
+const KEY='onsen-henken-v1';
+let ST={ax:AX0.slice(),o:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.o){ST=s; if(!Array.isArray(ST.ax)||ST.ax.length!==5) ST.ax=AX0.slice();}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const rec=id=>Object.assign({v:0,f:0,t:'',s:[0,0,0,0,0]},LAB[id]||{},ST.o[id]||{});
+const put=(id,k,v)=>{const r=rec(id); r[k]=v; ST.o[id]={v:r.v,f:r.f,t:r.t,s:r.s.slice()}; save();};
+window.claude?.hot?.snapshot?.(()=>ST);
+let cur='tamagawa';
+
+/* ---- 図の共通 */
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,txt)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e;};
+function stage(id,h){const box=document.getElementById(id); box.innerHTML=''; const w=Math.max(300,box.clientWidth); const svg=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'}); box.appendChild(svg); const tip=document.createElement('div'); tip.className='ptip'; box.appendChild(tip); return {box,svg,w,h,tip};}
+function tipOn(S,node,html){const show=e=>{S.tip.innerHTML=html; S.tip.style.display='block'; const r=S.box.getBoundingClientRect(); let x=e.clientX-r.left+12,y=e.clientY-r.top+12; if(x+200>r.width) x=Math.max(0,x-220); S.tip.style.left=x+'px'; S.tip.style.top=y+'px';}; node.addEventListener('pointerenter',show); node.addEventListener('pointermove',show); node.addEventListener('pointerleave',()=>S.tip.style.display='none');}
+const dot=(S,x,y,d,hollow,r=6)=>{const c=el('circle',{cx:x,cy:y,r,fill:hollow?css('--card'):col(d),stroke:hollow?col(d):css('--card'),'stroke-width':2}); S.svg.appendChild(c); return c;};
+
+/* ---- 図2 湯量×泉温 */
+const OFF={beppu:[2,-12,'middle'],ibusuki:[2,22,'middle'],ito:[-9,4,'end'],kusatsu:[0,-8,'middle',94.5],atami:[-9,4,'end'],inzai:[9,4,'start'],tamagawa:[-9,4,'end'],noboribetsu:[-10,4,'end'],zao:[-9,4,'end'],manza:[-9,4,'end'],yunomine:[9,4,'start'],sukayu:[9,4,'start'],shinyamane:[9,4,'start'],buko:[9,4,'start'],tokigawa:[9,4,'start']};
+function fig2(){
+  const S=stage('f2',380), m={l:40,r:14,t:14,b:40}, W=S.w-m.l-m.r, Hh=S.h-m.t-m.b;
+  const X=q=>m.l+(Math.log10(q)-0)/(5.2)*W, Y=t=>m.t+(1-t/105)*Hh;
+  for(const t of [0,20,40,60,80,100]){S.svg.appendChild(el('line',{class:'grid',x1:m.l,x2:S.w-m.r,y1:Y(t),y2:Y(t)})); S.svg.appendChild(el('text',{class:'sub',x:m.l-6,y:Y(t)+4,'text-anchor':'end'},t));}
+  S.svg.appendChild(el('text',{class:'sub',x:m.l-34,y:m.t-2},'泉温（℃）'));
+  for(const q of [1,10,100,1000,10000,100000]){S.svg.appendChild(el('line',{class:'grid',x1:X(q),x2:X(q),y1:m.t,y2:S.h-m.b})); S.svg.appendChild(el('text',{class:'sub',x:X(q),y:S.h-m.b+16,'text-anchor':'middle'},q>=10000?(q/10000)+'万':q.toLocaleString()));}
+  S.svg.appendChild(el('text',{class:'sub',x:S.w-m.r,y:S.h-6,'text-anchor':'end'},'湧出量（L/分、目盛りは10倍ずつ）'));
+  for(const [P,lab] of [[100,'100 kW'],[1000,'1 MW'],[10000,'10 MW'],[100000,'100 MW']]){
+    let dd='';
+    for(let lq=0;lq<=5.2;lq+=.05){const q=10**lq,t=BASE+P/(C*q/60); if(t>105||t<BASE+.5) continue; dd+=(dd?'L':'M')+X(q).toFixed(1)+' '+Y(t).toFixed(1);}
+    S.svg.appendChild(el('path',{class:'guide',d:dd}));
+    const lq=Math.min(P/(C/60*13),10**5.12), lt=BASE+P/(C*lq/60); S.svg.appendChild(el('text',{class:'sub',x:X(lq)-4,y:Y(lt)+13,'text-anchor':'end'},lab));
+  }
+  for(const d of D.filter(d=>d.q&&d.t!=null)){
+    const x=X(d.q),y=Y(d.t);
+    if(d.tl!=null) S.svg.appendChild(el('line',{x1:x,x2:x,y1:Y(d.tl),y2:Y(d.th),stroke:col(d),'stroke-width':2,'stroke-linecap':'round',opacity:.55}));
+    dot(S,x,y,d,d.e&&d.e.includes('t'));
+    const o=OFF[d.id]||[9,4,'start']; S.svg.appendChild(el('text',{x:x+o[0],y:(o[3]?Y(o[3]):y)+o[1],'text-anchor':o[2]},d.n));
+    const h=el('circle',{class:'hit',cx:x,cy:y,r:16}); S.svg.appendChild(h);
+    tipOn(S,h,`<b>${esc(d.n)}</b>（${d.p}・${d.sc}）<br>${fmtQ(d.q)}　${fmtT(d)}<br>熱出力 ${fmtP(H(d))}`); h.addEventListener('click',()=>pick(d.id,true));
+  }
+}
+
+/* ---- 図3 熱出力の棒 */
+let base3=15;
+function fig3(){
+  const L=D.filter(d=>H(d)!=null).map(d=>({d,k:H(d,base3),lo:d.tl!=null?heat(d.q,d.tl,base3):null,hi:d.tl!=null?heat(d.q,d.th,base3):null})).sort((a,b)=>b.k-a.k);
+  const row=30, S=stage('f3',L.length*row+34), nw=S.w<480?64:96, vw=S.w<480?118:150, x0=nw, x1=S.w-vw, mx=Math.max(...L.map(r=>r.hi||r.k))||1;
+  const X=k=>x0+k/mx*(x1-x0);
+  S.svg.appendChild(el('line',{class:'grid',x1:x0,x2:x0,y1:0,y2:L.length*row}));
+  L.forEach((r,i)=>{
+    const y=i*row+6, d=r.d, est=d.e&&d.e.includes('t');
+    S.svg.appendChild(el('text',{x:x0-8,y:y+14,'text-anchor':'end'},d.n));
+    const w=Math.max(r.k>0?2:0,X(r.k)-x0);
+    if(w>0) S.svg.appendChild(el('path',{d:`M${x0} ${y}h${Math.max(0,w-4)}a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h${-Math.max(0,w-4)}z`,fill:est?css('--card'):col(d),stroke:col(d),'stroke-width':est?2:0}));
+    if(r.lo!=null){S.svg.appendChild(el('line',{x1:X(r.lo),x2:X(r.hi),y1:y+9,y2:y+9,stroke:css('--ink'),'stroke-width':1.5})); for(const k of [r.lo,r.hi]) S.svg.appendChild(el('line',{x1:X(k),x2:X(k),y1:y+5,y2:y+13,stroke:css('--ink'),'stroke-width':1.5}));}
+    const tx=Math.max(X(r.hi||r.k),x0)+8;
+    S.svg.appendChild(el('text',{class:'num',x:tx,y:y+11},r.k>0?fmtP(r.k):'0'));
+    if(r.k>0) S.svg.appendChild(el('text',{class:'sub',x:tx,y:y+23},fmtH(r.k)));
+    const h=el('rect',{class:'hit',x:0,y:y-4,width:S.w,height:row}); S.svg.appendChild(h);
+    tipOn(S,h,`<b>${esc(d.n)}</b>（${d.sc}）<br>${fmtQ(d.q)}　${fmtT(d)}<br>${fmtP(r.k)}${r.lo!=null?'（幅 '+fmtP(r.lo)+'〜'+fmtP(r.hi)+'）':''}`); h.addEventListener('click',()=>pick(d.id,true));
+  });
+  S.svg.appendChild(el('text',{class:'sub',x:x0,y:L.length*row+22},'熱出力（'+(base3===15?'15℃':'42℃')+'を基準。色は成因、白抜きは泉温が目安）'));
+  document.getElementById('f3h').textContent=base3===15?'湧く湯を水から沸かすとしたら、別府と指宿は100万世帯ぶんを超える':'冷まして捨てる分だけでも、玉川は1か所で35MWになる';
+}
+document.getElementById('f3c').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; base3=+b.dataset.b; document.querySelectorAll('#f3c button').forEach(x=>x.setAttribute('aria-pressed',x===b)); fig3();});
+
+/* ---- 図4 pH×泉温と好みの範囲 */
+const OFF4={tamagawa:[10,4,'start'],tsukahara:[10,14,'start'],zao:[-10,12,'end'],sukayu:[10,14,'start'],kusatsu:[10,-6,'start'],manza:[10,4,'start'],inzai:[0,-12,'middle'],dogo:[-10,4,'end'],gero:[-10,4,'end'],shinyamane:[-10,4,'end'],buko:[-10,-6,'end'],tokigawa:[10,14,'start'],happo:[0,-12,'middle']};
+function region(){const F=D.filter(d=>d.ph!=null&&d.t!=null&&rec(d.id).f); if(!F.length) return null; return {p0:Math.min(...F.map(d=>d.ph))-.7,p1:Math.max(...F.map(d=>d.ph))+.7,t0:Math.min(...F.map(d=>d.t))-7,t1:Math.max(...F.map(d=>d.t))+7,n:F.length};}
+function fig4(){
+  const S=stage('f4',360), m={l:40,r:14,t:14,b:56}, W=S.w-m.l-m.r, Hh=S.h-m.t-m.b;
+  const X=p=>m.l+p/12.5*W, Y=t=>m.t+(1-t/105)*Hh;
+  for(const t of [0,20,40,60,80,100]){S.svg.appendChild(el('line',{class:'grid',x1:m.l,x2:S.w-m.r,y1:Y(t),y2:Y(t)})); S.svg.appendChild(el('text',{class:'sub',x:m.l-6,y:Y(t)+4,'text-anchor':'end'},t));}
+  S.svg.appendChild(el('text',{class:'sub',x:m.l-34,y:m.t-2},'泉温（℃）'));
+  for(let p=0;p<=12;p+=2){S.svg.appendChild(el('line',{class:'grid',x1:X(p),x2:X(p),y1:m.t,y2:S.h-m.b})); S.svg.appendChild(el('text',{class:'sub',x:X(p),y:S.h-m.b+16,'text-anchor':'middle'},p));}
+  for(const [p,lab] of [[2,'レモン汁'],[7,'水道水'],[10,'石けん水']]){S.svg.appendChild(el('line',{x1:X(p),x2:X(p),y1:S.h-m.b+20,y2:S.h-m.b+26,stroke:css('--sub')})); S.svg.appendChild(el('text',{class:'sub',x:X(p),y:S.h-m.b+38,'text-anchor':'middle'},lab));}
+  S.svg.appendChild(el('text',{class:'sub',x:S.w-m.r,y:S.h-4,'text-anchor':'end'},'pH（小さいほど酸性）'));
+  const R=region();
+  if(R){const x=X(Math.max(0,R.p0)),xx=X(Math.min(12.5,R.p1)),y=Y(Math.min(105,R.t1)),yy=Y(Math.max(0,R.t0)); S.svg.appendChild(el('rect',{x,y,width:xx-x,height:yy-y,fill:css('--gold'),'fill-opacity':.13,stroke:css('--gold'),'stroke-width':1.5,'stroke-dasharray':'5 4',rx:4}));}
+  for(const d of D.filter(d=>d.ph!=null&&d.t!=null)){
+    const x=X(d.ph),y=Y(d.t),r=rec(d.id);
+    if(r.f) S.svg.appendChild(el('circle',{cx:x,cy:y,r:11,fill:'none',stroke:css('--gold'),'stroke-width':3}));
+    dot(S,x,y,d,d.e&&d.e.includes('p'));
+    const o=OFF4[d.id]||[10,4,'start']; S.svg.appendChild(el('text',{x:x+o[0],y:y+o[1],'text-anchor':o[2]},d.n));
+    const h=el('circle',{class:'hit',cx:x,cy:y,r:18,tabindex:0,role:'button','aria-label':d.n+'を好きにする・外す'}); S.svg.appendChild(h);
+    tipOn(S,h,`<b>${esc(d.n)}</b><br>pH ${fmtPH(d)}　${fmtT(d)}<br>タップで「好き」を切り替え`);
+    const tg=()=>{put(d.id,'f',r.f?0:1); if(!r.f) put(d.id,'v',1); cur=d.id; all();}; h.addEventListener('click',tg); h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});
+  }
+  const c=document.getElementById('cand');
+  if(!R){c.innerHTML='<span>まだ「好き」の印がありません。図の点をタップすると、ここに次の候補が出ます。</span>';return;}
+  const inR=D.filter(d=>d.ph!=null&&d.t!=null&&d.ph>=R.p0&&d.ph<=R.p1&&d.t>=R.t0&&d.t<=R.t1&&!rec(d.id).v);
+  c.innerHTML=`<span>好きな湯 <b>${R.n}</b>。好みの範囲は pH ${Math.max(0,R.p0).toFixed(1)}〜${R.p1.toFixed(1)}、泉温 ${Math.max(0,Math.round(R.t0))}〜${Math.min(100,Math.round(R.t1))}℃。</span>`+(inR.length?`<span>範囲に入る、まだ行っていない湯：<b>${inR.map(d=>esc(d.n)+'（'+d.p+'）').join('、')}</b></span>`:'<span>範囲に入る、まだ行っていない湯はありません。印を増やすか、湯を足すと出てきます。</span>');
+}
+
+/* ---- 帳面 */
+function radar(s,ax){
+  const w=280,c=140,R=70; let g=`<svg viewBox="0 0 ${w} ${w}" role="img" aria-label="5つの軸の採点" style="width:100%;max-width:280px;height:auto;justify-self:center">`;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5; return [c+Math.cos(a)*R*v/5,c+Math.sin(a)*R*v/5];};
+  for(const v of [1,3,5]) g+=`<polygon points="${[0,1,2,3,4].map(i=>pt(i,v).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${css('--line')}"/>`;
+  for(let i=0;i<5;i++){const [x,y]=pt(i,5),[lx,ly]=pt(i,6.6); g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="${css('--line')}"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="${css('--sub')}">${esc(ax[i].slice(0,8))}</text>`;}
+  if(s.some(v=>v>0)) g+=`<polygon points="${s.map((v,i)=>pt(i,v).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="${css('--s2')}" fill-opacity=".25" stroke="${css('--s2')}" stroke-width="2"/>`;
+  else g+=`<text x="${c}" y="${c+4}" text-anchor="middle" font-size="11" fill="${css('--sub')}">採点はまだ</text>`;
+  return g+'</svg>';
+}
+function book(){
+  document.getElementById('pick').innerHTML=D.map(d=>{const r=rec(d.id);return `<button type="button" data-id="${d.id}" aria-pressed="${d.id===cur}" class="${r.f?'fav':''}"><i style="background:${col(d)}"></i>${esc(d.n)}${r.v?' ✓':''}</button>`}).join('');
+  const d=D.find(x=>x.id===cur), r=rec(cur), k=H(d);
+  document.getElementById('det').innerHTML=`<div><h3>${esc(d.n)}</h3><div class="pref">${d.p}　${gname(d)}　${esc(d.k)}</div>
+<dl><dt>湧出量</dt><dd><b>${fmtQ(d.q)}</b>${d.sc!=='―'?'（'+d.sc+'）':''}</dd><dt>泉温</dt><dd><b>${fmtT(d)}</b></dd><dt>pH</dt><dd><b>${fmtPH(d)}</b></dd><dt>熱出力</dt><dd><b>${fmtP(k)}</b>${k?'　'+fmtH(k):''}</dd></dl>
+<p class="memo">${esc(d.m)}</p>
+<div class="tog"><button type="button" id="bv" aria-pressed="${!!r.v}">行った</button><button type="button" id="bf" aria-pressed="${!!r.f}">好き</button></div>
+<textarea id="tx" placeholder="ひとことの偏見（例：湯より廊下がいい）" aria-label="ひとことの偏見">${esc(r.t)}</textarea>
+<div class="ax">${ST.ax.map((a,i)=>`<label><input type="text" id="an${i}" value="${esc(a)}" aria-label="軸${i+1}の名前" maxlength="12"><input type="range" id="as${i}" min="0" max="5" step="1" value="${r.s[i]}" aria-label="${esc(a)}の採点"><output id="ao${i}">${r.s[i]}</output></label>`).join('')}</div></div>
+<div id="rad">${radar(r.s,ST.ax)}</div>`;
+  document.getElementById('bv').onclick=()=>{put(cur,'v',r.v?0:1); all();};
+  document.getElementById('bf').onclick=()=>{put(cur,'f',r.f?0:1); if(!r.f) put(cur,'v',1); all();};
+  document.getElementById('tx').oninput=e=>{put(cur,'t',e.target.value); count();};
+  ST.ax.forEach((_,i)=>{
+    document.getElementById('as'+i).oninput=e=>{const s=rec(cur).s.slice(); s[i]=+e.target.value; put(cur,'s',s); document.getElementById('ao'+i).textContent=s[i]; document.getElementById('rad').innerHTML=radar(s,ST.ax); count();};
+    document.getElementById('an'+i).onchange=e=>{ST.ax[i]=e.target.value.trim()||AX0[i]; save(); document.getElementById('rad').innerHTML=radar(rec(cur).s,ST.ax);};
+  });
+  count();
+}
+document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) pick(b.dataset.id);});
+function pick(id,scroll){cur=id; book(); map&&map.select(PT.find(p=>p.id===id)); if(scroll) document.getElementById('det').scrollIntoView({block:'center',behavior:'smooth'});}
+function dumpText(){
+  const L=D.filter(d=>{const r=rec(d.id);return r.v||r.f||r.t||r.s.some(v=>v)});
+  return ['【温泉の偏見】軸：'+ST.ax.join('／')].concat(L.map(d=>{const r=rec(d.id);return `${d.n}（${d.p}）${r.v?' 行った':''}${r.f?' 好き':''}${r.s.some(v=>v)?' 採点 '+r.s.join('-'):''}${r.t?' ｜ '+r.t:''}`})).join('\n');
+}
+function count(){const n=D.filter(d=>{const r=rec(d.id);return r.v||r.f||r.t||r.s.some(v=>v)}).length; document.getElementById('copied').textContent=n?n+'の湯に書きこみがあります':'まだ何も書かれていません';}
+document.getElementById('copy').addEventListener('click',async()=>{const t=dumpText(), box=document.getElementById('dump'); box.value=t; box.style.display='block'; try{await navigator.clipboard.writeText(t); document.getElementById('copied').textContent='写しました。そのまま貼りつけられます';}catch(e){box.select(); document.getElementById('copied').textContent='下の枠から写してください';}});
+
+/* ---- 表 */
+function table(){
+  document.getElementById('tbl').innerHTML='<tr><th>湯</th><th>県</th><th>湧出量 L/分</th><th>泉温 ℃</th><th>pH</th><th>熱出力</th><th>成因</th><th>覚え書き</th></tr>'+D.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.p}</td><td>${d.q==null?'―':d.q.toLocaleString()}</td><td>${fmtT(d).replace('℃','')}</td><td>${fmtPH(d)}</td><td>${fmtP(H(d))}</td><td>${gname(d)}</td><td>${esc(d.m)}</td></tr>`).join('');
+}
+
+/* ---- 図1 地図 */
+const VF=[[[145.2,44.1],[144.2,43.45],[142.9,43.55],[141.2,42.7],[140.8,42.5],[141.0,41.4],[140.9,40.65],[141.0,39.85],[140.8,38.95],[140.45,38.15],[140.25,37.65],[140.0,37.1],[139.5,36.8],[138.9,36.5],[138.52,36.4],[138.37,35.97],[138.73,35.36],[139.02,35.23],[139.4,34.72],[139.53,34.08],[139.77,33.13]],[[133.55,35.37],[132.62,35.14],[131.6,34.45],[131.25,33.1],[131.1,32.88],[130.86,31.93],[130.66,31.59],[130.53,31.18],[130.3,30.79]]];
+const TL=[[[138.1,35.9],[137.9,35.2],[137.5,34.75],[136.7,34.45],[135.8,34.3],[135.2,34.25],[134.6,34.15],[133.5,33.95],[132.7,33.75],[132.0,33.4],[131.6,33.2]],[[137.87,37.03],[137.9,36.6],[137.95,36.2],[138.1,36.0],[138.35,35.6],[138.45,35.0]]];
+const PT=D.map(d=>Object.assign({},d));
+let map=null;
+if(window.IRO){
+  map=IRO.create({el:document.getElementById('map'),points:PT,landUrl:'assets/land.json',landFill:'#3b4a55',tileFrom:260,
+    radius:p=>{const k=H(p); return k?3.5+Math.sqrt(k/1000)*.85:3.2;},
+    color:p=>p.g==='v'?'#f47230':p.g==='u'?'#9aa3a8':'#4a9df0',
+    ring:p=>!!rec(p.id).f,
+    tip:p=>`<b>${esc(p.n)}</b>（${p.p}）<br>${gname(p)}　${fmtT(p)}${p.ph!=null?'　pH '+fmtPH(p):''}<br>${p.q?fmtQ(p.q)+'　'+fmtP(H(p)):'湧出量は拾えていない'}`,
+    onPick:p=>{cur=p.id; book();},
+    overlay:(ctx,P)=>{
+      const ln=(L,c,dash,w)=>{ctx.save(); ctx.strokeStyle=c; ctx.lineWidth=w; ctx.setLineDash(dash); for(const l of L){ctx.beginPath(); l.forEach((q,i)=>{const [x,y]=P(q[0],q[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();} ctx.restore();};
+      ln(VF,'#ffd23c',[7,5],2); ln(TL,'rgba(255,255,255,.75)',[2,4],1.5);
+    }});
+}
+
+function all(){fig2();fig3();fig4();book();table();map&&map.draw();}
+const start=d=>{if(d&&d.o) ST=d; all();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();},150)});
+}
+</script>
+</body>
+</html>
