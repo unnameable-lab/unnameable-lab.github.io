@@ -6,7 +6,7 @@ const P=[ // [名前, 県, 泉温, 湧出量L/分, 景色]
 ['玉川','秋田',98,9000,'yama'],['小浜','長崎',93.9,10417,'umi'],['黒薙','富山',92.5,954,'tani'],['湯の峰','和歌山',92.5,885,'tani'],['和倉','石川',89.1,1600,'umi'],
 ['熱海','静岡',72.2,18000,'umi'],['草津','群馬',69.7,32300,'yama'],['銀山','山形',66.5,460,'yuki'],['百観音','埼玉',57.3,2250,'machi'],['蔵王','山形',55.5,5700,'yuki'],['伊東','静岡',48.7,34000,'umi']];
 const LO=41,HI=43,COLD=15,SEC=12,N=5,KC=.035,KEY='onsen-yumori-v1';
-const cv=root.querySelector('canvas'),cx=cv.getContext('2d'),bt=root.querySelector('.push'),go=root.querySelector('.go'),msg=root.querySelector('.msg');
+const cv=root.querySelector('canvas'),cx=cv.getContext('2d'),bt=root.querySelector('.push'),go=root.querySelector('.go'),msg=root.querySelector('.msg'),cover=root.querySelector('.cover'),say=cover.querySelector('figcaption');
 const kh=q=>.03+.045*Math.min(1,Math.max(0,(Math.log10(q)-2.6)/1.95));
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W=0,H=290,st='wait',run=[],ri=0,T=42,valve=0,hold=false,tm=0,ok=0,each=[],G=[],puffs=[],clock=0,last=0,gt=0,best=0,raf=0;
@@ -93,12 +93,13 @@ function step(dt){
   if(!still&&Math.random()<dt*(T-34)*.9) puffs.push({x:20+Math.random()*(W-90),y:206,l:1}); for(const p of puffs){p.l-=dt*.55;p.y-=dt*42;p.x+=dt*10;} puffs=puffs.filter(p=>p.l>0);
 }
 function loop(t){const dt=Math.min(.05,(t-last)/1000||0); last=t; step(dt); draw(); root.dataset.st=st; root.dataset.t=T.toFixed(2); if(st!=='wait'&&st!=='end') raf=requestAnimationFrame(loop);}
-function start(){size(); const a=P.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} run=a.slice(0,N); ri=0;each=[];G=[];puffs=[];T=40.5;tm=0;st='intro';hold=false; go.hidden=true;bt.hidden=false;bt.focus({preventScroll:true}); msg.textContent='緑の帯（41〜43℃）にいると、客が増える'; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);}
+function start(){size(); const a=P.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} run=a.slice(0,N); ri=0;each=[];G=[];puffs=[];T=40.5;tm=0;st='intro';hold=false; go.hidden=true;bt.hidden=false;cover.hidden=true;bt.focus({preventScroll:true}); msg.textContent='緑の帯（41〜43℃）にいると、客が増える'; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);}
 function end(){
   st='end'; const s=each.reduce((a,b)=>a+b,0), n=Math.round(s*10)/10, R=n>=50?['湯守','客はあなたに気づかない。湯加減がよいとき、湯守はいないことになっている。']:n>=36?['見習い','ときどき名湯、ときどき事故。']:n>=20?['薪割り','熱意は伝わった。湯にではなく、客の肌に。']:['客','守る側ではなく、つかる側の才能がある。'];
   const nb=n>best; if(nb){best=n; try{localStorage.setItem(KEY,n)}catch(e){}}
   const hi=each.indexOf(Math.max(...each)),lo=each.indexOf(Math.min(...each));
   msg.innerHTML=`<b>60秒のうち ${n.toFixed(1)}秒　${R[0]}</b><span>${R[1]}</span><span>${n>=1?`いちばん守れたのは${run[hi][0]}（${each[hi].toFixed(1)}秒）、手を焼いたのは${run[lo][0]}（${each[lo].toFixed(1)}秒）。`:''}${nb?'この端末での最高記録':'この端末の最高は '+best.toFixed(1)+'秒'}</span>`;
+  say.textContent=n>=50?'いいお湯でした。':n>=36?'おおむね、いいお湯でした。':n>=20?'今日は、少し荒れましたね。':'……沢の水、足しておきますね。'; cover.hidden=false;
   ri=N-1; go.textContent='もう一度'; go.hidden=false; bt.hidden=true; press(false);
 }
 function press(v){hold=v&&st==='play'; bt.classList.toggle('on',!!v); }
