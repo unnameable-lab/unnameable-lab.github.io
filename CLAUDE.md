@@ -91,4 +91,6 @@ git -c push.negotiate=true push
   - 「湯の問い」を頭に足し、見出しも替えた12ページ：tunnel・yokai・hashi・dam・ramen・manhole・obake・tanbo・ringo・take・kaitai・hotcake。中身を湯の話に書きかえた3ページ：souzai（土産物屋）・kuji（外湯めぐり）・kagi（脱衣所の鍵）。「湯の話」の枠を足した11ページ：ekisoba・hatsumode・saka・jikoku・sakura・yuki・hanabi・tsuki・umi・yakei・kiri。sento はそのまま。
   - 資料の値：卓球の台2.74mと跳ね返り23cm（ルール）、玉40mm・2.7g、等級ごとの星の数（EarthSky、累計として読んだ）、鉄輪の源泉98℃前後。コルク玉1g・秒速20m、ころの摩擦0.05、つかった体の割合、壁の吸う割合、地温勾配10℃/100m、ふたの熱の伝わり5W/m²℃ などは置いた値。
   - サムネの名前が変わった4つは `toku-souzai-2.jpg`・`toku-kuji-2.jpg`・`toku-ringo-2.jpg`・`toku-hotcake-2.jpg`。
-  - つぎ：本人から預かった絵19枚ぶん、温泉まわりの題材を増やす（絵はチャット側の作業場の `stock/`）。
+- なんでも解く 参拾陸〜伍拾肆（2026-12-26、預かった絵19枚ぶん。題材と名前は公開の前に本人が了承）：`sauna/`（サウナの熱波師＝焔 `homura`）・`yunohana/`（湯の花の採り手＝晶 `aki`）・`onsenpool/`（見張り＝葵 `aoi`）・`gyunyu/`（看板娘＝翔 `sho`）・`yakiire/`（刀鍛冶＝紫月 `shizuki`）・`kakushiyu/`（武者＝紫苑 `shion`）・`suzume/`（女将＝鈴 `suzu`）・`ishidan/`（案内人＝光里 `hikari`）・`rouka/`（仲居＝廻 `meguri`）・`konrei/`（花嫁＝結 `yui`）・`yuzame/`（真白 `mashiro`）・`youkihi/`（女官＝玉蘭 `gyokuran`）・`ressha/`（車掌＝澄 `sumi`）・`penkie/`（彩 `aya`）・`sunamushi/`（砂かけ＝砂月 `satsuki`）・`kane/`（鐘つき＝鐘音 `kanon`）・`hitou/`（静 `shizu`）・`yadoerabi/`（恋 `ren`）・`kinnoyu/`（踊り子＝金花 `kinka`）。どれも `toku/` の下。これで65ページ（なんでも54・温泉11）、案内役63人、使っていない絵は0枚。
+  - 資料の値：伊香保の石段365段、指宿の砂50〜55℃と約10分、有馬の金泉は湧きたては透明で酸化して茶褐色、華清池の湯43℃前後（旅行記事）。それ以外（逃げる熱500W/m²、湯の花の固まる割合1%、鉄100mg/L、小判17g/cm³、鐘110dB など）は置いた値で、各ページに書いてある。確率の答え（廊下・誕生日・宿選び・好みの重なり）は乱数の模擬と一致。
+  - `works.js` の「なんでも解く」の `children` は、チャット側の作業場の `works_sync.py` で作り直している。
