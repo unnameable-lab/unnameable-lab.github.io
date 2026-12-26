@@ -38,30 +38,64 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 <main>
 
 <style>
-#yumori{border:1px solid var(--line);background:#0c1318;color:#fff;display:flex;flex-direction:column}
-#yumori .t{padding:12px 14px 10px;display:flex;flex-direction:column;gap:2px}
-#yumori .t b{font-size:19px;line-height:1.4}
-#yumori .t span{font-size:13.5px;color:#b9c4ca;line-height:1.6}
-#yumori canvas{display:block;width:100%;height:290px}
-#yumori .stage{position:relative}
-#yumori .cover{position:absolute;inset:0;margin:0;background:#04070f;overflow:hidden}
-#yumori .cover[hidden]{display:none}
-#yumori .cover img{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-#yumori .cover figcaption{position:absolute;left:0;bottom:0;right:0;padding:44px 14px 10px;font-size:16px;font-weight:700;background:linear-gradient(transparent,rgba(4,7,15,.85))}
-@media (min-width:560px){#yumori .cover img{width:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}#yumori .cover figcaption{background:none;bottom:110px;font-size:20px;padding:0 24px}}
-#yumori .msg{padding:10px 14px 0;font-size:14px;color:#dbe2e5;min-height:34px;display:flex;flex-direction:column;gap:3px}
-#yumori .msg b{font-size:18px;color:#ffca6b}
-#yumori button{margin:10px 14px 14px;min-height:64px;border:0;border-radius:10px;font-weight:700;font-size:17px;cursor:pointer;background:#ffca6b;color:#1b2125;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#yumori .go{touch-action:manipulation}
-#yumori .push.on{background:#f47230;color:#1b2125}
-#yumori button[hidden]{display:none}
+#kikiyu{border:1px solid var(--line);background:#0c1318;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+#kikiyu [hidden]{display:none!important}
+#kikiyu .t{padding:12px 14px 10px;display:flex;flex-direction:column;gap:2px}
+#kikiyu .t b{font-size:19px;line-height:1.4}
+#kikiyu .t span{font-size:13.5px;color:#b9c4ca;line-height:1.6}
+#kikiyu[data-st] .t,#kikiyu[data-st] .who{display:none}
+#kikiyu button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#kikiyu .who{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+#kikiyu .who button{position:relative;border:0;padding:0;height:210px;background:#04070f;overflow:hidden;text-align:left}
+#kikiyu .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 30%;transition:transform .5s}
+#kikiyu .who [data-k=hiru] img{object-position:58% 30%}
+#kikiyu .who [data-k=tsuki] img{object-position:58% 50%}
+#kikiyu .who [data-k=lab] img{object-position:46% 50%}
+#kikiyu[data-who=tsuki] .st .fg{object-position:58% 50%}
+#kikiyu .who button:hover img{transform:scale(1.04)}
+#kikiyu .who span{position:absolute;left:0;right:0;bottom:0;padding:48px 12px 12px;background:linear-gradient(transparent,rgba(4,7,15,.9));font-weight:700;font-size:17px;line-height:1.4}
+#kikiyu .who small{display:block;font-weight:400;font-size:12.5px;color:#dbe2e5}
+#kikiyu .st{position:relative;height:300px;overflow:hidden;background:#04070f}
+#kikiyu .st .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.6)}
+#kikiyu .st .fg{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kk-br 7s ease-in-out infinite alternate}
+@keyframes kk-br{from{transform:scale(1)}to{transform:scale(1.035) translateY(-3px)}}
+@media (min-width:560px){#kikiyu .st{height:380px}#kikiyu .st .fg{width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}#kikiyu .who{grid-template-columns:repeat(4,1fr)}#kikiyu .who button{height:330px}}
+#kikiyu .st::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
+#kikiyu .st.good::after{background:radial-gradient(circle at 50% 60%,rgba(255,202,107,.75),transparent 70%);animation:kk-f 1.2s ease-out}
+#kikiyu .st.bad::after{background:rgba(30,80,130,.7);animation:kk-f 1s ease-out}
+@keyframes kk-f{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+#kikiyu .st.bad{animation:kk-s .35s}
+@keyframes kk-s{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+#kikiyu .pt{position:absolute;top:-20px;width:11px;height:8px;border-radius:80% 10% 80% 10%;background:#ffb3c4;opacity:0;animation:kk-p 9s linear infinite}
+@keyframes kk-p{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.85}90%{opacity:.7}100%{transform:translate(-90px,420px) rotate(520deg);opacity:0}}
+#kikiyu:not([data-st]) .say,#kikiyu:not([data-st]) .bt{display:none}
+#kikiyu .hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+#kikiyu .hud span{background:rgba(4,7,15,.72);padding:3px 11px;border-radius:999px}
+#kikiyu .say{position:relative;margin:-22px 10px 0;background:#f7f3e8;color:#1b2125;border-radius:12px;padding:16px 14px 12px;min-height:128px;font-size:16px;line-height:1.7}
+#kikiyu .say.in{animation:kk-in .3s ease-out}
+@keyframes kk-in{from{opacity:.2;transform:translateY(6px)}}
+#kikiyu .say b{position:absolute;top:-13px;left:12px;background:#b3324f;color:#fff;font-size:13px;line-height:1.5;padding:3px 12px;border-radius:999px}
+#kikiyu .say em{font-style:normal;font-weight:700;color:#a3283f}
+#kikiyu .say small{display:block;margin-top:6px;font-size:13.5px;color:#55595c;line-height:1.65}
+#kikiyu .lg{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:4px}
+#kikiyu .fl{color:#c93d60;margin-left:5px;letter-spacing:1px}#kikiyu .fl i{font-style:normal;color:#cfcabd}
+#kikiyu .bt{display:grid;gap:8px;padding:12px 10px 14px}
+#kikiyu .bt button{min-height:48px;border-radius:10px;border:1px solid #4a5a65;background:#1d2a33;font-weight:700;font-size:16px;padding:6px 12px}
+#kikiyu .bt .go{background:#ffca6b;color:#1b2125;border-color:#ffca6b}
+#kikiyu .bt .hint{background:none;font-weight:400;font-size:14.5px;min-height:44px}
+@media (min-width:560px){#kikiyu .bt{grid-template-columns:repeat(3,1fr)}#kikiyu .bt[data-c="2"]{grid-template-columns:1fr 1fr}#kikiyu .bt .hint,#kikiyu .bt .go{grid-column:1/-1}#kikiyu .say{margin:-30px 40px 0;min-height:112px}}
 </style>
-<section id="yumori" aria-label="ゲーム 湯守">
-<div class="t"><b>湯守 ── 60秒、42℃を守る</b><span>源泉は熱すぎて、そのままでは入れません。押すと源泉、離すと15℃の沢の水が入ります。5つの湯で12秒ずつ。</span></div>
-<div class="stage"><canvas aria-hidden="true"></canvas><figure class="cover"><img src="okami-yoru.jpg" alt="夜、花びらの舞うなかで振り向く、桜の髪飾りと紺と桃色の着物の女性" width="832" height="675"><figcaption>湯加減、お願いしますね。</figcaption></figure></div>
-<div class="msg" aria-live="polite">泉温は、本物の数字です。</div>
-<button type="button" class="go">湯を張る</button>
-<button type="button" class="push" hidden>押しているあいだ、源泉</button>
+<section id="kikiyu" aria-label="ゲーム 利き湯">
+<div class="t"><b>利き湯 ── 四人と、数字で勝負する</b><span>湯の数字だけで競います。お相手を選んでください。</span></div>
+<div class="who">
+<button type="button" data-k="yoru"><img src="okami-yoru.jpg" alt=""><span>夜の女将<small>どこの湯か当てる・難</small></span></button>
+<button type="button" data-k="hiru"><img src="okami-hiru-l.jpg" alt=""><span>昼の案内役<small>どこの湯か当てる・易</small></span></button>
+<button type="button" data-k="tsuki"><img src="okami-tsuki.jpg" alt=""><span>月夜の用心棒<small>どちらが熱いか選ぶ</small></span></button>
+<button type="button" data-k="lab"><img src="okami-lab.jpg" alt=""><span>湯の分析官<small>pHを当てる</small></span></button>
+</div>
+<div class="st" hidden><img class="bg" alt=""><img class="fg" alt="こちらを見ている着物の女性"><i class="pt" style="left:12%;animation-delay:-0s;animation-duration:9s"></i><i class="pt" style="left:28%;animation-delay:-4s;animation-duration:11s"></i><i class="pt" style="left:45%;animation-delay:-7s;animation-duration:10s"></i><i class="pt" style="left:62%;animation-delay:-2s;animation-duration:12s"></i><i class="pt" style="left:78%;animation-delay:-5s;animation-duration:9s"></i><i class="pt" style="left:92%;animation-delay:-8s;animation-duration:11s"></i><i class="pt" style="left:104%;animation-delay:-3s;animation-duration:10s"></i><div class="hud"></div></div>
+<div class="say" aria-live="polite"></div>
+<div class="bt"></div>
 </section>
 
 <style>
@@ -326,7 +360,7 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <li>合計の湧出量は調べた年と数え方で動きます。別府市は資料によって毎分約6.7万〜10.2万Lの幅がありました。ここでは大分県の令和7年3月末の値、101,856Lを使っています。</li>
 <li>泉温に幅のある温泉地は幅の中央を代表値にしたので、熱出力は大づかみです。草津は中央で約123MW、幅の両端では約67〜179MWになります。別府の60℃と登別の80℃は仮に置いた値です。</li>
 <li>pHは源泉ごとに違います。草津は湯畑の2.0、蔵王は川原湯の1.45、万座は苦湯の2.2を代表に置きました。道後と下呂のpHは資料と突き合わせていません。武甲は11.1とする記事もありますが、2つの一覧にあった10.59を使いました。都幾川の湧出量も、毎分2.4Lとするものと4Lとするものがあります。</li>
-<li>頭のゲーム「湯守」は、泉温だけが本物です。湯の勢いは湧出量の差を縮めて置いた値で、景色はその土地の写生ではありません。</li>
+<li>頭のゲーム「利き湯」の数字は、下の表と同じものです。合計と湯口1つが混ざっている点も同じなので、湧出量の大小だけで決めると外れることがあります。</li>
 <li>熱出力は「水から沸かすなら要る熱」で、取り出して使える熱ではありません。世帯数への換算は大きさをつかむための物差しです。</li>
 <li>成因の色分けは大づかみです。下呂・箱根湯本・野沢など、資料で確かめていない湯は未分類にしました。</li>
 <li>県ごとの集計（図5）は、環境省の表の数字そのままです。温度の区分は源泉の本数で、湧出量ではありません。区分のついていない源泉が全国で約3,200本あり、静岡・北海道・福島で多くなっています。県ごとの泉温が分からないので、県まるごとの熱出力は出していません。</li>
@@ -350,7 +384,6 @@ details p{margin-top:8px;font-size:14px;color:var(--sub)}
 <p class="src">出典：湧出量・泉温・pH：国土交通省 観光庁「地域観光資源の多言語解説文データベース」（玉川・草津・蔵王・白馬八方）、大分県の温泉統計資料（別府市・由布市）、環境省「国民保養温泉地計画書 蔵王温泉」、神戸市「有馬温泉」のページ（泉源）、ウィキペディア日本語版の各温泉の項目（伊東・熱海・指宿・登別・万座・湯の峰・松之山・道後・下呂・十勝川・箱根・野沢・奥飛騨・有馬。2025年4月時点の版）、旅マガジン「酸性度が強い温泉ランキング」「アルカリ度の高いツルツル温泉ランキング」（酸ヶ湯・塚原・都幾川・武甲・新山根ほか）、やませみ「温泉の科学」（万座の源泉別の値）。県ごとの集計：環境省「令和6年度温泉利用状況」（令和7年3月末現在。ページ内の配列と <a href="ken.csv">ken.csv</a>）。追加した湯：環境省「国民保養温泉地計画書」（田沢湖高原・土湯高湯・みなかみ町・奥飛騨・南小国・竹田・霧島・銀山・四万・奥日光湯元・白骨・湯原・熊野本宮）、各温泉の公式ページと温泉分析書の写し（和倉・鳴子・那須湯本・白浜・雲仙・嬉野・玉造・三朝）、ウィキペディア日本語版（城崎・和倉・小浜・朝里川）、るるぶ&amp;more.（朝里川の湧出量と泉温）、「秋田温泉元湯」の泉質情報、秋田県衛生科学研究所報 No.21（1977、秋田の揚湯量）。朝里川と秋田の位置：「Geolonia 住所データ」（CC BY 4.0）の町の代表点。深さ：<a href="https://www.pref.toyama.jp/documents/2904/r7gensenichiran.pdf">富山県源泉一覧表</a>（令和7年3月末）、沖縄県の温泉一覧（令和4年3月末）、「埼玉県の源泉総覧」（gauss.ninja-web.net）。熱い場所の深さ：長崎県地学会誌 第75号（小浜）、神奈川県温泉地学研究所報告（箱根）、大分県温泉調査研究会報告 第69号（宇佐）、嬉野温泉配湯株式会社。図6の数字は <a href="shindo.csv">shindo.csv</a>。家庭のエネルギー消費：環境省「家庭部門のCO2排出実態統計調査」令和5年度。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。火山フロントと構造線は手描きの概略で、出典のある線データではありません。</p>
 
 </main>
-<script src="yumori.js"></script>
 <script src="assets/engine.js"></script>
 <script>
 {
@@ -592,6 +625,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.o){ST=s; if(!
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const rec=id=>Object.assign({v:0,f:0,t:'',s:[0,0,0,0,0]},LAB[id]||{},ST.o[id]||{});
 const put=(id,k,v)=>{const r=rec(id); r[k]=v; ST.o[id]={v:r.v,f:r.f,t:r.t,s:r.s.slice()}; save();};
+window.ONSEN={D,HN,fmtQ,fmtPH,gname};
 window.claude?.hot?.snapshot?.(()=>ST);
 let cur='tamagawa';
 
@@ -1120,5 +1154,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{fig2();fig3();fig4();fig5();fig6();},150)});
 }
 </script>
+<script src="kikiyu.js"></script>
 </body>
 </html>
