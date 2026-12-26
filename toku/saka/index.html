@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10%の坂を時速10kmで上るには、256Wの力が要る ── なんでも解く 陸 坂</title>
+<meta name="description" content="坂の％と角度、自転車で上る力、下るときにブレーキが受け止める熱。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="10%の坂を時速10kmで上るには、256Wの力が要る">
+<meta property="og:description" content="坂の％と角度、自転車で上る力、下るときにブレーキが受け止める熱。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/saka/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-saka.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 陸 坂</div>
+<h1>10%の坂を時速10kmで上るには、256Wの力が要る</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/towako-ki.webp" alt="坂の郵便屋・登和子" width="482" height="723"><div class="b"><b>坂の郵便屋・<ruby>登和子<rt>とわこ</rt></ruby></b><span>坂の数字って、思ったより小さいよね。でも足は、思ったより正直。</span></div></div>
+<ul class="sum"><li><b>5.7度</b><span>10%の坂の角度。見た目よりずっと寝ている</span></li><li><b>256 W</b><span>重さ90kgの人と自転車が、10%の坂を時速10kmで上る力</span></li><li><b>水0.26 L</b><span>100m下るときの熱で、20℃から沸かせる水</span></li></ul><section class="q"><div class="no">問一　上る力</div><h2>％が2倍なら、要る力もほぼ2倍</h2><p class="lead">％は「100m進んで何m上がるか」です。上る力は、重さと、1秒に上がる高さで決まります。</p><div class="sl"><label>坂のきつさ<input type="range" id="a1" min="0" max="40" step="1" value="10"><output></output></label><label>速さ<input type="range" id="a2" min="3" max="30" step="1" value="10"><output></output></label><label>人と自転車<input type="range" id="a3" min="50" max="150" step="5" value="90"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f0"></div><figcaption>角度は実際のとおり</figcaption></figure><div id="f1"></div><p class="cap">力＝重さ×9.81×(上がる分＋転がり抵抗0.005)×速さ。空気の抵抗は小さいので外しました（時速20kmを超えると効いてきます）。</p></section><section class="q"><div class="no">問二　下る熱</div><h2>上った分は、下りでぜんぶ熱になる</h2><p class="lead">速さを変えずに下ると、高さのぶんのエネルギーはブレーキが受け止めます。</p><div class="sl"><label>下る高さ<input type="range" id="b1" min="10" max="800" step="10" value="100"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">重さは問一のまま。輪とパッドを合わせて鉄1kgとして、熱がまったく逃げなかった場合の上がり方です。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>人が出しつづけられる力は、鍛え方と時間で大きく違います。このページの数字は、運動の目標ではありません。</li><li>実際のブレーキは風で冷えるので、計算ほどは熱くなりません。それでも、長い下りで握りっぱなしにすると利きが落ちます。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a></nav><p class="src">出典：計算式だけで作ったページです。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const W=(s,v,m)=>m*9.81*(Math.sin(Math.atan(s/100))+.005)*v/3.6;
+function q1(){const s=V('a1',v=>v+'%'),v=V('a2',v=>'時速'+v+'km'),m=V('a3',v=>v+'kg'),w0=W(s,v,m),d=Math.atan(s/100)*180/Math.PI;$('aa').innerHTML=`角度は<b>${d.toFixed(1)}度</b>。要る力は<b>${N0(w0)}W</b>。${w0>400?'短い時間しか続きません。':w0>150?'息が上がる力です。':''}`;
+ svg('f0',130,w=>{const L=Math.min(w-40,260),h=L*s/100,x=(w-L)/2;return `<path d="M${x} 112H${x+L}V${112-h}Z" fill="var(--s1)" opacity=".35"/><path d="M${x} 112L${x+L} ${112-h}" stroke="var(--s1)" stroke-width="4"/><text x="${x+L/2}" y="127" text-anchor="middle" class="s">100m</text><text x="${x+L+4}" y="${112-h/2}" class="s">${s}m</text><g transform="translate(${x+L*.45} ${112-h*.45}) rotate(${-d})"><circle cx="-12" cy="-8" r="7.5" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="12" cy="-8" r="7.5" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M-12 -8L-3 -20H9L12 -8M-3 -20L2 -8H-12M2 -8L9 -20" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="0" cy="-38" r="5" fill="var(--s2)"/><path d="M-3 -21L-1 -33L8 -24" fill="none" stroke="var(--s2)" stroke-width="4"/></g>`},'坂の断面');
+ curve('f1',{x:[0,40],y:[0,1000],yt:[0,250,500,750,1000],xt:[0,10,20,30,40],yl:'要る力（W）',xl:'坂のきつさ（%）',f:[[x=>W(x,v,m)]],pt:[s,w0]});q2()}
+function q2(){const h=V('b1',v=>v+'m'),m=+$('a3').value,E=m*9.81*h/1000;$('ba').innerHTML=`${N0(E)}kJ。水なら<b>${(E/4.186/80).toFixed(2)}L</b>を20℃から沸かせ、ブレーキは逃げ場がなければ<b>${N0(E/.45)}℃</b>上がります。`;curve('f2',{x:[0,800],y:[0,3],yt:[0,1,2,3],xt:[0,200,400,600,800],yl:'沸かせる水（L）',xl:'下る高さ（m）',f:[[x=>m*9.81*x/1000/4.186/80]],pt:[h,E/4.186/80]})}
+on('a1 a2 a3',q1);$('b1').oninput=q2;redraw(q1);
+</script>
+</body>
+</html>

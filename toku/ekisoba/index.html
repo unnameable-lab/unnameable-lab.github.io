@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../toku/assets/toku.css?v=3">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
 </head>
 <body>
 <main>
@@ -33,22 +33,22 @@
 <div class="sl"><label>ふさぐ割合<input type="range" id="c1" min="0" max="90" step="5" value="50"><output></output></label></div><p class="ans" id="ca"></p><div id="f3"></div>
 <p class="cap">出だし80℃、直径16cm、まわりは20℃・湿度60%。蒸発と空気への伝わりと放射は<a href="../../onsen/toku/">湯船の計算</a>と同じ式です。具は熱をまったく通さないものとし、麺がつゆを冷やす分とどんぶりの冷たさは数えていません。湯船用の式なので、80℃では大まかな目安です。</p></section>
 <section class="q note"><h2>割り引いて見る点</h2><ul><li>8席・6分は置いた値です。実際の店を測ったものではありません。</li><li>「平均7人」は、1日1,000人と報じられた駅ホームの店に、いる時間6分・営業15時間を置いて出しました（客の数×いる時間÷営業時間）。混む時間とすいている時間をならした数字です。</li><li>答え合わせは、まだ半分です。店の前で10分、入った人数といた時間を数えれば、残りの半分ができます。</li></ul></section>
-<nav class="nav"><a href="../../onsen/">温泉の偏見</a><a href="../../onsen/toku/">壱 数学と物理</a><a href="../../onsen/toku/houritsu/">弐 法律</a><a href="../../onsen/toku/chishitsu/">参 地質</a><a href="../../onsen/toku/kagaku/">肆 化学</a><a href="../../toku/tunnel/">トンネル</a><a href="../../toku/yokai/">妖怪</a><a href="../../toku/ekisoba/">駅そば</a><a href="../../toku/hashi/">橋</a><a href="../../toku/hatsumode/">初詣</a></nav>
+<nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a><a href="../../toku/jikoku/">拾肆 時刻表</a></nav>
 <p class="src">出典：1日1,000人の駅そば店：Business Insider Japan（2017年）。待ち行列：アーランC式と、リトルの法則。水蒸気圧：マグナス型の近似式。</p>
 </main>
-<script src="../../toku/assets/lib.js"></script>
+<script src="../../toku/assets/lib.js?v=2"></script>
 
 <script>
 
-const V=()=>['a1','a2','a3'].map(i=>+$(i).value);
+const VV=()=>['a1','a2','a3'].map(i=>+$(i).value);
 function erl(c,a){let t=1,s=1;for(let k=1;k<c;k++){t*=a/k;s+=t}t*=a/c;const u=t*c/(c-a);return u/(s+u)}
 const wait=(l,c,m)=>{const a=l*m/60;return a>=c?null:{C:erl(c,a),W:erl(c,a)/(c/m-l/60),r:a/c,a}};
-function q1(){const [l,c,m]=V(),r=wait(l,c,m);$('a1').nextElementSibling.textContent=l+'人';$('a2').nextElementSibling.textContent=c+'席';$('a3').nextElementSibling.textContent=m+'分';
+function q1(){const [l,c,m]=VV(),r=wait(l,c,m);$('a1').nextElementSibling.textContent=l+'人';$('a2').nextElementSibling.textContent=c+'席';$('a3').nextElementSibling.textContent=m+'分';
  $('aa').innerHTML=r?`席は平均<b>${Math.round(r.r*100)}%</b>うまり、待ち時間は平均<b>${r.W<.1?'ほぼ0':r.W.toFixed(1)}分</b>。${Math.round(r.C*100)}%の人が、席につくまで待ちます。`:'<b>席が足りません。</b>来る客のほうが多く、行列は伸びつづけます。';
  const w=$('f0').clientWidth||320,n=r?Math.round(r.a):c,qn=r?Math.round(r.W*l/60):12,g=Math.min(34,(w-16)/c);let o=`<rect x="4" y="16" width="${g*c+8}" height="12" rx="3" fill="var(--gold)"/>`;for(let i=0;i<c;i++)o+=`<circle cx="${8+g*i+g/2}" cy="46" r="${Math.min(11,g*.38)}" fill="${i<n?'var(--s2)':'none'}" stroke="var(--mute)" stroke-width="1.5"/>`;const mx=Math.min(qn,Math.floor((w-70)/20));for(let i=0;i<mx;i++)o+=`<circle cx="${64+i*20}" cy="84" r="7" fill="var(--s1)"/>`;$('f0').innerHTML=`<svg viewBox="0 0 ${w} 98" role="img" aria-label="席と行列"><text x="4" y="11" class="s">カウンター</text>${o}<text x="4" y="89">行列</text>${mx?'':'<text x="58" y="89" class="s">なし</text>'}</svg>`;
  const p=plot('f1',230,0,100,0,15,{label:'席の埋まり具合と待ち時間',yt:[0,5,10,15],xt:[0,20,40,60,80,100],xf:v=>v+'%',yl:'平均の待ち時間（分）',xl:'席の埋まり具合'}),L=[];for(let x=1;x<99.5;x+=.5){const z=wait(x/100*c/m*60,c,m);if(z.W>15)break;L.push([x,z.W])}p.line(L,{stroke:'var(--s1)','stroke-width':3});if(r)p.add('circle',{cx:p.X(r.r*100),cy:p.Y(Math.min(15,r.W)),r:7,fill:'var(--s2)'});q2();}
 const pr=(t,l,c,m)=>{const r=wait(l,c,m),s=t-2-m;return !r||s<0?0:1-r.C*Math.exp(-(c/m-l/60)*s)};
-function q2(){const [l,c,m]=V(),t=+$('b1').value,P=pr(t,l,c,m);$('b1').nextElementSibling.textContent=t+'分';let n=4;while(n<60&&pr(n,l,c,m)<.9)n++;$('bh').textContent=n<60?`乗り換えに${n}分あれば、9割は間に合う`:'この混み方では、間に合うとは言えない';
+function q2(){const [l,c,m]=VV(),t=+$('b1').value,P=pr(t,l,c,m);$('b1').nextElementSibling.textContent=t+'分';let n=4;while(n<60&&pr(n,l,c,m)<.9)n++;$('bh').textContent=n<60?`乗り換えに${n}分あれば、9割は間に合う`:'この混み方では、間に合うとは言えない';
  $('ba').innerHTML=P?`${t}分で間に合う確率は<b>${Math.round(P*100)}%</b>。`:t<m+2?`${t}分では、待たずに座れても<b>間に合いません</b>。`:'<b>間に合いません。</b>';
  const p=plot('f2',210,4,25,0,100,{label:'乗り換え時間と間に合う確率',yt:[0,25,50,75,100],yf:v=>v+'%',xt:[5,10,15,20,25],yl:'間に合う確率',xl:'次の電車まで（分）'}),L=[];for(let x=4;x<=25;x+=.05)L.push([x,pr(x,l,c,m)*100]);p.line(L,{stroke:'var(--s1)','stroke-width':3});p.add('circle',{cx:p.X(t),cy:p.Y(P*100),r:7,fill:'var(--s2)'});}
 const es=T=>.61094*Math.exp(17.625*T/(T+243.04)),A=Math.PI*.08**2;

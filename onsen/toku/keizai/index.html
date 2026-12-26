@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25℃の湯を沸かして出すと、燃料は1日2万円 ── 温泉を解く 陸 経済</title>
+<meta name="description" content="ぬるい湯を沸かす燃料代と、もう100m掘る損得を計算する。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="25℃の湯を沸かして出すと、燃料は1日2万円">
+<meta property="og:description" content="ぬるい湯を沸かす燃料代と、もう100m掘る損得を計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/keizai/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-keizai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 陸 経済</div>
+<h1>25℃の湯を沸かして出すと、燃料は1日2万円</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/tama-ki.webp" alt="湯の番頭・珠" width="482" height="723"><div class="b"><b>湯の番頭・<ruby>珠<rt>たま</rt></ruby></b><span>お部屋代の話はいたしません。湯を42℃にしておくのに、いくらかかるかだけ。</span></div></div>
+<ul class="sum"><li><b>1日 約2万円</b><span>毎分50Lの25℃の湯を42℃まで沸かす灯油代</span></li><li><b>1℃ 年 約43万円</b><span>源泉が1℃熱いだけで浮く、年の燃料代</span></li><li><b>約8年</b><span>あと100m深く掘ったお金が、燃料代で戻るまで</span></li></ul><section class="q"><div class="no">問一　沸かす値段</div><h2>湯の熱さは、そのまま帳簿の数字になる</h2><p class="lead">法律では25℃あれば温泉です。でも、入るには42℃ほど要ります。足りない分は、燃やして足します。</p><div class="sl"><label>源泉の熱さ<input type="range" id="a1" min="10" max="60" step="1" value="25"><output></output></label><label>湯の量<input type="range" id="a2" min="5" max="200" step="5" value="50"><output></output></label><label>灯油の値段<input type="range" id="a3" min="60" max="200" step="5" value="120"><output></output></label></div><p class="ans" id="aa"></p><div id="f1"></div><p class="cap">灯油1Lの熱 36.5MJ、ボイラーの効率85%。熱交換で捨て湯の熱を取り戻していない場合です。</p></section><section class="q"><div class="no">問二　もう少し掘るか</div><h2>深く掘ると熱くなる。その1℃を、燃料代で買い戻す</h2><p class="lead">掘る深さを増やすと、100mで約3℃熱くなります。掘る費用を、浮いた燃料代で何年かけて取り戻せるかを出します。</p><div class="sl"><label>追加で掘る<input type="range" id="b1" min="50" max="800" step="50" value="100"><output></output></label><label>1mの費用<input type="range" id="b2" min="3" max="20" step="1" value="10"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">湯の量・灯油の値段・いまの熱さは問一のまま。1mあたりの費用は置いた値です。42℃を越えた分は、得に数えていません。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>灯油の値段も掘る費用も、私が置いた値です。実際の見積もりではありません。</li><li>深く掘っても、湯の量が増えるとは限りません。1本も出ない危険は、この計算に入っていません。</li><li>投資の判断に使うものではなく、熱とお金の大きさをつかむための計算です。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/seibutsu/">伍 生物</a><a href="../../../onsen/toku/kotoba/">漆 ことば</a><a href="../../../onsen/toku/rekishi/">捌 歴史</a><a href="../../../onsen/toku/ongaku/">玖 音楽</a><a href="../../../onsen/toku/ryori/">拾 料理</a><a href="../../../onsen/toku/shinri/">拾壱 心理</a></nav><p class="src">出典：灯油の発熱量36.5MJ/Lは一般的な値。井戸が深くなるほど熱くなる目安は<a href="../../">温泉の偏見</a>の図6と同じ。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const cost=(T,Q,p)=>Math.max(0,42-T)*Q*1.44*4.186/.85/36.5*p;
+function q1(){const T=V('a1',v=>v+'℃'),Q=V('a2',v=>'毎分'+v+'L'),p=V('a3',v=>v+'円/L'),c=cost(T,Q,p);$('aa').innerHTML=c?`1日<b>${c>=1e4?(c/1e4).toFixed(1)+'万':N0(c)}円</b>、1年で<b>${N0(c*365/1e4)}万円</b>。`:'沸かす必要がありません。<b>燃料代は0円</b>です。';
+ const M=cost(10,Q,p)*365/1e4,s=Math.ceil(M/4/50)*50;curve('f1',{x:[10,60],y:[0,s*4],yt:[0,s,s*2,s*3,s*4],xt:[10,20,30,40,50,60],yl:'1年の燃料代（万円）',xl:'源泉の熱さ（℃）',f:[[x=>cost(x,Q,p)*365/1e4]],pt:[T,c*365/1e4]});q2()}
+function yr(d,u){const T=+$('a1').value,Q=+$('a2').value,p=+$('a3').value,s=(cost(T,Q,p)-cost(Math.min(42,T+d*.03),Q,p))*365/1e4;return s>0?d*u/s:Infinity}
+function q2(){const d=V('b1',v=>v+'m'),u=V('b2',v=>v+'万円'),y=yr(d,u);$('ba').innerHTML=isFinite(y)?`費用は${N0(d*u)}万円。<b>${y.toFixed(1)}年</b>で取り戻せる計算です。`:'<b>取り戻せません。</b>もう十分に熱い湯です。';
+ curve('f2',{x:[50,800],y:[0,40],yt:[0,10,20,30,40],xt:[100,200,400,600,800],yl:'取り戻すまでの年数',xl:'追加で掘る深さ（m）',f:[[x=>yr(x,u)]],pt:[d,y]})}
+on('a1 a2 a3',q1);on('b1 b2',q2);redraw(q1);
+</script>
+</body>
+</html>

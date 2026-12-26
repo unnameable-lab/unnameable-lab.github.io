@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40kgのふたは、水の圧が14cmぶん上回ると浮く ── なんでも解く 拾参 マンホール</title>
+<meta name="description" content="ふたが丸いわけを形ごとに確かめ、水の圧でふたが浮く条件を計算する。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="40kgのふたは、水の圧が14cmぶん上回ると浮く">
+<meta property="og:description" content="ふたが丸いわけを形ごとに確かめ、水の圧でふたが浮く条件を計算する。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/manhole/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-manhole.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 拾参 マンホール</div>
+<h1>40kgのふたは、水の圧が14cmぶん上回ると浮く</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/madoka-ki.webp" alt="蓋の番・円" width="482" height="723"><div class="b"><b>蓋の番・<ruby>円<rt>まどか</rt></ruby></b><span>丸いのは、どこへ回しても同じ幅だから。この鍵も、そうならいいのにね。</span></div></div>
+<ul class="sum"><li><b>0</b><span>丸いふたを、どう回しても落とせる向きの数</span></li><li><b>1.41倍</b><span>四角い穴の対角線。ふたの辺より長いので落ちる</span></li><li><b>14 cm</b><span>40kgのふたが浮く、水の圧の上回り</span></li></ul><section class="q"><div class="no">問一　落ちない形</div><h2>丸だけではない。ふくらんだ三角も、落ちない</h2><p class="lead">ふたを立てて、いちばん細く見える向きで、穴のいちばん広い向きに通します。ふたの幅が、穴の広さより大きければ落ちません。</p><div class="chips" id="a1"></div><div class="sl"><label>穴のふちの出っぱり<input type="range" id="a2" min="0" max="30" step="1" value="3"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>外の線がふた、色の付いたところが穴</figcaption></figure><p class="cap">ふたの大きさは、どれも同じ差し渡し60cm。出っぱりは、穴がふたより片側で何cm小さいかです。</p></section><section class="q"><div class="no">問二　浮くふた</div><h2>重い鉄のふたも、水には14cmで負ける</h2><p class="lead">大雨で下水の管がいっぱいになると、水が下からふたを押します。ふたの重さと、押し上げる力をくらべます。</p><div class="sl"><label>ふたの重さ<input type="range" id="b1" min="10" max="150" step="5" value="40"><output></output></label><label>直径<input type="range" id="b2" min="40" max="90" step="5" value="60"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">「水の圧の上回り」は、ふたの裏の圧を水の深さに直したもの。閉じこめられた空気の勢いや、鍵つき・圧を抜くふたは考えていません。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>ふたが外れた穴は、にごった水の中では見えません。冠水した道には近づかないことが、計算より先です。</li><li>どこが冠水しやすいかは、このページや地名からは判断できません。自治体のハザードマップで確かめてください。</li><li>いまのふたには、圧を抜いたり、浮いても外れにくくしたりする仕組みを持つものがあります。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/jikoku/">拾肆 時刻表</a></nav><p class="src">出典：計算式だけで作ったページです。ふたの重さ40kgは置いた値です。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const D=60,S=[['丸',60,60],['四角',60,60*Math.SQRT2],['三角',60*Math.sqrt(3)/2,60],['ふくらんだ三角',60,60]];let k=0;$('a1').innerHTML=S.map((s,i)=>`<button type="button" data-k="${i}">${s[0]}</button>`).join('');
+function shape(i,c,y,r){if(i===0)return `M${c-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;if(i===1)return `M${c-r} ${y-r}h${2*r}v${2*r}h${-2*r}Z`;const s=2*r,h=s*Math.sqrt(3)/2,a=[c,y-h*2/3],b=[c+r,y+h/3],d=[c-r,y+h/3];return i===2?`M${a}L${b}L${d}Z`:`M${a}A${s} ${s} 0 0 1 ${b}A${s} ${s} 0 0 1 ${d}A${s} ${s} 0 0 1 ${a}Z`}
+function q1(){[...$('a1').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const g=V('a2',v=>v+'cm'),[n,wd,op]=S[k],inr=k===0?30:k===1?30:k===2?60/2/Math.sqrt(3):60-60/Math.sqrt(3),f=Math.max(0,(inr-g)/inr),o=op*f,ok=wd>o+.01||(g===0&&(k===0||k===3));$('aa').innerHTML=`ふたの細い向き${wd.toFixed(0)}cm、穴の広い向き${o.toFixed(0)}cm。${ok?(g===0?'<b>ぎりぎり落ちません。</b>':'<b>落ちません。</b>'):'<b>斜めにすると落ちます。</b>'}`;
+ svg('f1',180,w=>`<path d="${shape(k,w/2,k===2||k===3?100:90,70)}" fill="var(--mute)" opacity=".5" stroke="var(--ink)" stroke-width="2"/><path d="${shape(k,w/2,k===2||k===3?100:90,70*f)}" fill="var(--${ok?'s1':'s2'})" opacity=".85"/>`,'ふたと穴の形')}
+function q2(){const m=V('b1',v=>v+'kg'),d=V('b2',v=>v+'cm')/100,h=m/1000/(Math.PI*d*d/4)*100;$('ba').innerHTML=`水の圧が、ふたの裏で<b>${h.toFixed(0)}cmぶん</b>上回ると浮きます。`;curve('f2',{x:[10,150],y:[0,60],yt:[0,20,40,60],xt:[10,50,100,150],yl:'浮くときの水の圧（cm）',xl:'ふたの重さ（kg）',f:[[x=>x/10/(Math.PI*d*d/4)]],pt:[m,h]})}
+chip('a1',i=>{k=i;q1()});$('a2').oninput=q1;on('b1 b2',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

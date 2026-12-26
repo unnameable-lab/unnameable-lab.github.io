@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10分おきの電車でも、ばらつくと平均10分待つ ── なんでも解く 拾肆 時刻表</title>
+<meta name="description" content="電車の間隔がばらつくと待ち時間が伸びるわけと、反対の電車とすれちがう回数。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="10分おきの電車でも、ばらつくと平均10分待つ">
+<meta property="og:description" content="電車の間隔がばらつくと待ち時間が伸びるわけと、反対の電車とすれちがう回数。">
+<meta property="og:url" content="https://unnameable-lab.github.io/toku/jikoku/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-jikoku.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../">Unnameable Lab</a> ／ なんでも解く 拾肆 時刻表</div>
+<h1>10分おきの電車でも、ばらつくと平均10分待つ</h1></header>
+<div class="guide big"><img src="../../onsen/kao2/wake-ki.webp" alt="ダイヤの編み手・分" width="482" height="723"><div class="b"><b>ダイヤの編み手・<ruby>分<rt>わけ</rt></ruby></b><span>平均10分間隔、と聞いて5分待つつもりなら、統計に負けています。</span></div></div>
+<ul class="sum"><li><b>5分</b><span>きっちり10分おきのときの、平均の待ち時間</span></li><li><b>10分</b><span>間隔がばらばらになったときの、平均の待ち時間</span></li><li><b>12回</b><span>10分おきの線を1時間乗ったとき、反対の電車とすれちがう回数</span></li></ul><section class="q"><div class="no">問一　待ち時間</div><h2>人は、長くあいた間隔のほうにぶつかりやすい</h2><p class="lead">電車の数が同じでも、間隔がばらつくと平均の待ち時間は伸びます。長くあいた時間のほうが、駅に着く人を多く受け止めるからです。</p><div class="sl"><label>平均の間隔<input type="range" id="a1" min="2" max="60" step="1" value="10"><output></output></label><label>ばらつき<input type="range" id="a2" min="0" max="150" step="5" value="100"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f0"></div><figcaption>縦の線が電車、ふくらみがその間に着いた人の待ち時間</figcaption></figure><div id="f1"></div><p class="cap">平均の待ち時間＝間隔÷2×(1＋ばらつきの2乗)。ばらつき100%は、電車がでたらめに来るのと同じです。乗る人は時刻表を見ずに来るとしました。</p></section><section class="q"><div class="no">問二　すれちがい</div><h2>乗っているだけで、間隔の半分ごとにすれちがう</h2><p class="lead">斜めの線は電車です。横が時間、縦が場所。鉄道のダイヤは、もともとこの絵のことです。</p><div class="sl"><label>電車の間隔<input type="range" id="b1" min="3" max="60" step="1" value="10"><output></output></label><label>乗る時間<input type="range" id="b2" min="10" max="120" step="5" value="60"><output></output></label></div><p class="ans" id="ba"></p><figure class="zu"><div id="f2"></div><figcaption>太い線が、自分の乗った電車。丸がすれちがい</figcaption></figure><p class="cap">上りも下りも同じ速さ、同じ間隔とした場合。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>時刻表を見て来る人の待ち時間は、この式より短くなります。間隔が長い路線ほど、みんな時刻表を見ます。</li><li>遅れは電車どうしでつながります。1本遅れると客が増え、さらに遅れる、というつながりは入れていません。</li></ul></section><nav class="nav"><a href="../../toku/"><b>ぜんぶの一覧</b></a><a href="../../toku/tunnel/">壱 トンネル</a><a href="../../toku/yokai/">弐 妖怪</a><a href="../../toku/ekisoba/">参 駅そば</a><a href="../../toku/hashi/">肆 橋</a><a href="../../toku/hatsumode/">伍 初詣</a><a href="../../toku/saka/">陸 坂</a><a href="../../toku/dam/">漆 ダム</a><a href="../../toku/ramen/">捌 ラーメン</a><a href="../../toku/waza/">玖 漫画の必殺技</a><a href="../../toku/kaiju/">拾 怪獣</a><a href="../../toku/sakura/">拾壱 桜</a><a href="../../toku/sento/">拾弐 銭湯</a><a href="../../toku/manhole/">拾参 マンホール</a></nav><p class="src">出典：計算式だけで作ったページです。実在の路線の時刻表は使っていません。</p>
+</main>
+<script src="../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;const U=Array.from({length:40},rn).map(u=>-Math.log(1-u*.98));
+function q1(){const t=V('a1',v=>v+'分'),c=V('a2',v=>v+'%')/100,w0=t/2*(1+c*c);$('aa').innerHTML=`平均で<b>${w0.toFixed(1)}分</b>待ちます。きっちり来れば${(t/2).toFixed(1)}分です。`;
+ svg('f0',104,w=>{let g=[];const n=9,m=U.slice(0,n),a=m.reduce((x,y)=>x+y)/n;for(let i=0;i<n;i++)g.push(Math.max(.06,1+(m[i]/a-1)*c));const s=g.reduce((x,y)=>x+y),k=(w-16)/s,mx=Math.max(...g);let x=8,o='';for(const v of g){o+=`<path d="M${x} 88L${x} ${88-66*v/mx}L${x+v*k} 88Z" fill="var(--s1)" opacity=".5"/><path d="M${x} 14V92" stroke="var(--s2)" stroke-width="2.5"/>`;x+=v*k}return o+`<path d="M${x} 14V92" stroke="var(--s2)" stroke-width="2.5"/><path d="M4 88H${w-4}" stroke="var(--ink)"/>`},'電車の間隔と待ち時間');
+ const M=t/2*3.25,st=Math.ceil(M/4);curve('f1',{x:[0,150],y:[0,st*4],yt:[0,st,st*2,st*3,st*4],xt:[0,50,100,150],xf:v=>v+'%',yl:'平均の待ち時間（分）',xl:'間隔のばらつき',f:[[x=>t/2*(1+(x/100)**2)]],pt:[c*100,w0]})}
+function q2(){const h=V('b1',v=>v+'分'),T=V('b2',v=>v+'分'),n=Math.round(2*T/h);$('ba').innerHTML=`すれちがうのは<b>約${n}回</b>。${(h/2).toFixed(1).replace('.0','')}分に1回です。`;
+ svg('f2',210,w=>{const X=t=>10+(w-20)*t/T,y0=20,y1=176;let o='';for(let s=-T;s<=T;s+=h)o+=`<path d="M${X(s)} ${y0}L${X(s+T)} ${y1}" stroke="var(--s1)" stroke-width="1.4" opacity=".6"/>`;o+=`<path d="M${X(0)} ${y1}L${X(T)} ${y0}" stroke="var(--s2)" stroke-width="4"/>`;for(let s=-T;s<=T;s+=h){const t=(T+s)/2;if(t>=0&&t<=T)o+=`<circle cx="${X(t)}" cy="${y1-(y1-y0)*t/T}" r="${n>24?3:5}" fill="var(--card)" stroke="var(--s2)" stroke-width="2.5"/>`}return `<clipPath id="cp"><rect x="10" y="12" width="${w-20}" height="172"/></clipPath><g clip-path="url(#cp)">${o}</g><path d="M10 ${y0}H${w-10}M10 ${y1}H${w-10}" stroke="var(--ink)"/><text x="10" y="202">0分</text><text x="${w-10}" y="202" text-anchor="end">${T}分</text><text x="${w/2}" y="202" text-anchor="middle" class="s">時間 →</text>`},'ダイヤの図')}
+on('a1 a2',q1);on('b1 b2',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

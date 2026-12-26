@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>温泉の名前にいちばん多い字は、やっぱり「湯」だった ── 温泉を解く 漆 ことば</title>
+<meta name="description" content="91湯の名前を1字ずつばらして数える。泉質の名前の長さも測る。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="温泉の名前にいちばん多い字は、やっぱり「湯」だった">
+<meta property="og:description" content="91湯の名前を1字ずつばらして数える。泉質の名前の長さも測る。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/kotoba/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-kotoba.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 漆 ことば</div>
+<h1>温泉の名前にいちばん多い字は、やっぱり「湯」だった</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/kotoha-ki.webp" alt="湯の歌人・言葉" width="482" height="723"><div class="b"><b>湯の歌人・<ruby>言葉<rt>ことは</rt></ruby></b><span>名前をばらばらにしてみたよ。いちばん多い字、当てられる？</span></div></div>
+<ul class="sum"><li><b>20の名前</b><span>「湯」の字が入る湯</span></li><li><b>2文字</b><span>いちばん多い名前の長さ。半分以上がこれ</span></li><li><b>25文字</b><span>いちばん長い泉質の名前</span></li></ul><section class="q"><div class="no">問一　字をかぞえる</div><h2>「湯」の次に多いのは「川」</h2><p class="lead">91湯の名前から、同じ字を持つ湯を集めます。字を選ぶと、名前が並びます。</p><div class="chips" id="a1"></div><p class="ans" id="aa"></p><div id="f1"></div><p class="cap">かっこの中（所在地など）は外し、同じ名前は1つに数えました。</p></section><section class="q"><div class="no">問二　名前の長さ</div><h2>2文字で足りる。長いのは、泉質のほう</h2><p class="lead">湯の名前は短く、泉質の名前は長い。片方は呼ぶため、片方は間違えないためにあるからです。</p><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">泉質の名前は、陽イオン・陰イオンを多い順に「-」と「・」でつなぐ決まりなので、溶けているものが多いほど長くなります。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>選んだ91湯の名前の話で、日本中の温泉の名前を数えたものではありません。</li><li>川の字が多いのは、地名から取った名前が多いからとも言えます。湯が川のそばに湧くことを示す証拠にはなりません。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/seibutsu/">伍 生物</a><a href="../../../onsen/toku/keizai/">陸 経済</a><a href="../../../onsen/toku/rekishi/">捌 歴史</a><a href="../../../onsen/toku/ongaku/">玖 音楽</a><a href="../../../onsen/toku/ryori/">拾 料理</a><a href="../../../onsen/toku/shinri/">拾壱 心理</a></nav><p class="src">出典：湯の名前：<a href="../../">温泉の偏見</a>と同じ91湯。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+const NM=["みくりが池", "万座", "三朝", "上牧", "下呂", "丸尾", "仙人湯", "伊東", "別府", "十勝川", "南城", "和倉", "四万", "土湯", "城崎", "塚原", "大牧", "大釜", "奈女沢", "奥日光湯元", "奥飛騨温泉郷", "妙乃湯", "嬉野", "孫六", "宇奈月", "宮古R-1号井", "富山駅前", "小浜", "小田", "川古", "川湯", "平湯", "扇", "指宿", "新山根", "新平湯", "新穂高", "有馬", "朝里川", "東鷲宮", "松之山", "栃尾", "武甲", "氷見総湯", "法師", "渡瀬", "湯の峰", "湯之谷", "湯之野", "湯原", "湯宿", "熱海", "牛岳", "猿ヶ京", "玉川", "玉造", "田の原", "由布院ほか", "登別", "白川", "白浜", "白馬八方", "白骨", "硫黄谷", "祖母谷", "福地", "秋田", "箱根湯本", "粟巣野", "草津", "荻", "蔵王", "蟹場", "西表島", "赤岩", "道後", "那須湯本", "都幾川", "酸ヶ湯", "野沢", "銀山", "鐘釣", "長湯", "関平", "雲仙", "高湯", "鳴子", "鶴の湯", "黒川", "黒湯", "黒薙"];
+const C={};for(const n of NM)for(const c of new Set(n))(C[c]=C[c]||[]).push(n);const T=Object.entries(C).sort((a,b)=>b[1].length-a[1].length).slice(0,10);let k=0;$('a1').innerHTML=T.map((t,i)=>`<button type="button" data-k="${i}">${t[0]}</button>`).join('');
+function q1(){[...$('a1').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('aa').innerHTML=`「${T[k][0]}」は<b>${T[k][1].length}</b>の名前に入っています。${T[k][1].join('・')}。`;hbar('f1',T.map((t,i)=>[t[0],t[1].length,i===k]),20,v=>v+'湯',44)}
+function q2(){const c={};NM.forEach(n=>c[n.length]=(c[n.length]||0)+1);const K=Object.keys(c).map(Number),m=Math.max(...K);$('ba').innerHTML=`${NM.length}の名前のうち、2文字が<b>${c[2]}</b>。いちばん長い泉質名は「含硫黄-カルシウム・マグネシウム-炭酸水素塩泉ほか」の<b>25文字</b>です。`;hbar('f2',Array.from({length:m},(_,i)=>[(i+1)+'文字',c[i+1]||0,i===1]),c[2],v=>v+'湯',64)}
+chip('a1',i=>{k=i;q1()});redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>70℃の湯なら、卵の黄身は17分で固まりはじめる ── 温泉を解く 拾 料理</title>
+<meta name="description" content="卵の中まで熱が届く時間を解く。ついでに、玉川の湯で殻が溶ける量も。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="70℃の湯なら、卵の黄身は17分で固まりはじめる">
+<meta property="og:description" content="卵の中まで熱が届く時間を解く。ついでに、玉川の湯で殻が溶ける量も。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/ryori/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-ryori.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 拾 料理</div>
+<h1>70℃の湯なら、卵の黄身は17分で固まりはじめる</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/mukuri-ki.webp" alt="湯の料理番・蒸栗" width="482" height="723"><div class="b"><b>湯の料理番・<ruby>蒸栗<rt>むくり</rt></ruby></b><span>温泉たまご、待ち時間は計算で出るよ。急いでも、熱は急いでくれないからね。</span></div></div>
+<ul class="sum"><li><b>約17分</b><span>70℃の湯で、黄身の中心が65℃に届くまで</span></li><li><b>16湯</b><span>泉温の代表値が65〜75℃の湯。91湯のうち</span></li><li><b>約1.6 L</b><span>卵1個の殻を溶かしきる、玉川の湯</span></li></ul><section class="q"><div class="no">問一　黄身まで届く時間</div><h2>75℃なら14分、68℃なら20分。熱すぎると、白身まで固まる</h2><p class="lead">黄身は65〜70℃で固まり、白身は75〜80℃まで固まりきりません。湯をそのあいだに保つと、黄身だけが固まります。</p><div class="sl"><label>湯の熱さ<input type="range" id="a1" min="62" max="100" step="1" value="70"><output></output></label><label>つける時間<input type="range" id="a2" min="1" max="60" step="1" value="20"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f0"></div><figcaption>卵の断面。色が濃いほど固まっている</figcaption></figure><div id="f1"></div><p class="cap">卵を半径2.2cmの球、熱の伝わりやすさ0.14mm²/s、はじめ20℃とした熱伝導の式です。</p></section><section class="q"><div class="no">問二　殻が溶ける湯</div><h2>酸の湯につけると、卵は先に服を脱ぐ</h2><p class="lead">殻はほぼ炭酸カルシウムです。酸の湯では、泡を出して溶けていきます。1個ぶんの殻を溶かしきるのに要る湯の量です。</p><div class="sl"><label>湯のpH<input type="range" id="b1" min="1" max="4" step="0.05" value="1.2"><output></output></label></div><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">殻5g、炭酸カルシウム1molに水素イオン2mol。溶ける速さは数えていません。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>ほんとうの卵は球ではなく、大きさもまちまちです。数分のずれは出ます。</li><li>食べるための目安ではなく、熱の届き方の計算です。生に近い卵の食べ方は、パックの表示と体調が優先です。</li><li>源泉に勝手に卵を入れられない場所がほとんどです。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/seibutsu/">伍 生物</a><a href="../../../onsen/toku/keizai/">陸 経済</a><a href="../../../onsen/toku/kotoba/">漆 ことば</a><a href="../../../onsen/toku/rekishi/">捌 歴史</a><a href="../../../onsen/toku/ongaku/">玖 音楽</a><a href="../../../onsen/toku/shinri/">拾壱 心理</a></nav><p class="src">出典：黄身と白身の固まる温度：鹿児島大学教育学部の論文（2022）、東北大学 圓山重直「伝熱工学の基礎と応用」。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const A=1.4e-7,R=.022,T=(r,t,b)=>{const x=r/R;let s=0;for(let n=1;n<60;n++)s+=(-1)**(n+1)*(x<1e-6?1:Math.sin(n*Math.PI*x)/(n*Math.PI*x))*Math.exp(-n*n*Math.PI**2*A*t/R/R);return b-(b-20)*2*s};
+function tm(b){if(b<=65)return Infinity;let l=0,h=2e4;for(let i=0;i<50;i++){const m=(l+h)/2;T(0,m,b)<65?l=m:h=m}return l/60}
+function q1(){const b=V('a1',v=>v+'℃'),m=V('a2',v=>v+'分'),c=T(0,m*60,b),e=T(R*.85,m*60,b),n=tm(b);$('aa').innerHTML=`${m}分後、黄身の中心は<b>${c.toFixed(0)}℃</b>、白身は${e.toFixed(0)}℃。${c>=65&&e<75?'<b>温泉たまごです。</b>':c<65&&e>=75?'<b>半熟たまごです。</b>':c<65?'まだ生に近い状態です。':'<b>固ゆでです。</b>'}${isFinite(n)?`黄身が65℃に届くのは${n.toFixed(0)}分。`:'この湯では、黄身は固まりません。'}`;
+ svg('f0',170,w=>{const X=w/2,k=74;let o='';for(let i=12;i>=1;i--){const r=i/12,t=T(R*r,m*60,b),y=r<=.6,f=Math.max(0,Math.min(1,y?(t-60)/10:(t-60)/20));o+=`<ellipse cx="${X}" cy="84" rx="${k*r*1.2}" ry="${k*r}" fill="${y?`hsl(${46-12*f},95%,${78-26*f}%)`:`hsl(200,${20-20*f}%,${86+12*f}%)`}"/>`}return `<ellipse cx="${X}" cy="84" rx="${k*1.2+4}" ry="${k+4}" fill="none" stroke="#c9a27a" stroke-width="4"/>${o}<text x="${X}" y="89" text-anchor="middle" style="fill:#3a2a10">${c.toFixed(0)}℃</text>`},'卵の断面');
+ curve('f1',{x:[0,60],y:[20,100],yt:[20,40,60,80,100],xt:[0,15,30,45,60],yl:'温度（℃）',xl:'つける時間（分）',f:[[x=>T(0,Math.max(1,x*60),b),'var(--gold)','黄身',42,18],[x=>T(R*.85,Math.max(1,x*60),b),'var(--s1)','白身',12,-9]],pt:[m,c]})}
+function q2(){const p=V('b1',v=>'pH '+v.toFixed(2)),l=.1/10**-p;$('ba').innerHTML=`卵1個の殻に<b>${l<10?l.toFixed(1):N0(l)}L</b>。${l<5?'なべ1杯で足ります。':l<250?'湯船のなかなら溶けきります。':'湯船1杯では足りません。'}`;hbar('f2',[['玉川 1.2',.1/10**-1.2],['蔵王 1.45',.1/10**-1.45],['草津 2',10],['鳴子 2.8',.1/10**-2.8]],70,v=>v<10?v.toFixed(1)+'L':N0(v)+'L',84)}
+on('a1 a2',q1);$('b1').oninput=q2;redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

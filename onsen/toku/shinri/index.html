@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>満点の口コミ5件より、4.3点の200件のほうが当てになる ── 温泉を解く 拾壱 心理</title>
+<meta name="description" content="口コミの星は、件数で割り引く。1位の宿がかならず期待はずれになるわけ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="満点の口コミ5件より、4.3点の200件のほうが当てになる">
+<meta property="og:description" content="口コミの星は、件数で割り引く。1位の宿がかならず期待はずれになるわけ。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/shinri/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-shinri.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 拾壱 心理</div>
+<h1>満点の口コミ5件より、4.3点の200件のほうが当てになる</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/kokone-ki.webp" alt="湯の聞き役・心音" width="482" height="723"><div class="b"><b>湯の聞き役・<ruby>心音<rt>ここね</rt></ruby></b><span>星5つの宿、教えてあげようか。……件数は、聞かないの？</span></div></div>
+<ul class="sum"><li><b>4.0</b><span>5件で満点の宿を、割り引いた点</span></li><li><b>4.26</b><span>200件で4.3点の宿を、割り引いた点。こちらが上</span></li><li><b>約1.0点</b><span>100軒から1位を選んだときの、まぐれのかさ上げ</span></li></ul><section class="q"><div class="no">問一　星を割り引く</div><h2>件数の少ない満点は、まだ何も言っていない</h2><p class="lead">どの宿にも「ふつうの点を付けた客が10人いた」ことにして、平均を取り直します。件数が少ないほど、ふつうの点に引き戻されます。</p><div class="sl"><label>Aの点<input type="range" id="a1" min="1" max="5" step="0.1" value="5"><output></output></label><label>Aの件数<input type="range" id="a2" min="1" max="300" step="1" value="5"><output></output></label><label>Bの点<input type="range" id="a3" min="1" max="5" step="0.1" value="4.3"><output></output></label><label>Bの件数<input type="range" id="a4" min="1" max="300" step="1" value="200"><output></output></label></div><p class="ans" id="aa"></p><div id="f1"></div><p class="cap">ふつうの点は3.5、見えない客は10人と置きました（ベイズ平均）。</p></section><section class="q"><div class="no">問二　1位の呪い</div><h2>いちばん上を選ぶと、まぐれも一緒に選んでしまう</h2><p class="lead">実力がぴったり同じ宿を並べて、口コミだけで順位を付けます。1位になった宿の点は、どれだけ高く見えるでしょう。</p><div class="sl"><label>宿の数<input type="range" id="b1" min="2" max="300" step="1" value="100"><output></output></label><label>口コミの件数<input type="range" id="b2" min="1" max="100" step="1" value="6"><output></output></label></div><p class="ans" id="ba"></p><figure class="zu"><div id="f2"></div><figcaption>みんな実力3.5点。ばらつきは、ぜんぶまぐれ</figcaption></figure><div class="chips" id="b3"><button type="button" data-k="0">もう一度くじを引く</button></div><p class="cap">客ひとりの点のばらつきを1.0点と置き、乱数で400回くじを引いた平均です。点は1〜5で切っていません。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>口コミを書く人は、とても満足した人と、とても怒った人に偏ります。割り引いても、その偏りは残ります。</li><li>点の付け方は人によって違います。ここでは全員が同じ物差しを持つとしました。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/seibutsu/">伍 生物</a><a href="../../../onsen/toku/keizai/">陸 経済</a><a href="../../../onsen/toku/kotoba/">漆 ことば</a><a href="../../../onsen/toku/rekishi/">捌 歴史</a><a href="../../../onsen/toku/ongaku/">玖 音楽</a><a href="../../../onsen/toku/ryori/">拾 料理</a></nav><p class="src">出典：計算はこのページの中の乱数によるものです。実在の宿の点は使っていません。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const bz=(s,n)=>(s*n+35)/(n+10);
+function q1(){const a=V('a1',v=>v.toFixed(1)),m=V('a2',v=>v+'件'),b=V('a3',v=>v.toFixed(1)),n=V('a4',v=>v+'件'),x=bz(a,m),y=bz(b,n);$('aa').innerHTML=`割り引くと、A は<b>${x.toFixed(2)}</b>、B は<b>${y.toFixed(2)}</b>。${Math.abs(x-y)<.03?'ほぼ引き分けです。':x>y?'Aに分があります。':'Bに分があります。'}`;hbar('f1',[['Aの見た目',a],['Aの割引後',x,1],['Bの見た目',b],['Bの割引後',y,1]],5,v=>v.toFixed(2),92)}
+const G=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+function q2(){const N=V('b1',v=>v+'軒'),n=V('b2',v=>v+'件'),s=1/Math.sqrt(n);let t=0;for(let i=0;i<400;i++){let m=-9;for(let j=0;j<N;j++){const g=G();if(g>m)m=g}t+=m}t=t/400*s;$('ba').innerHTML=`1位の宿は、実力より平均<b>${t.toFixed(1)}点</b>高く見えます。行ってみて「ふつうだった」と感じるのは、宿のせいではありません。`;
+ const L=Array.from({length:N},()=>3.5+G()*s).sort((a,b)=>a-b);svg('f2',150,w=>{const lo=3.5-3.4*s,hi=3.5+3.4*s,X=v=>10+(w-20)*(v-lo)/(hi-lo),bin={};let o='';for(const v of L){const b=Math.round(X(v)/9);bin[b]=(bin[b]||0)+1;o+=`<circle cx="${b*9}" cy="${118-Math.min(12,bin[b])*8}" r="3.6" fill="${v===L[N-1]?'var(--s2)':'var(--s1)'}" opacity=".85"/>`}return `<path d="M${X(3.5)} 10V122" stroke="var(--ink)" stroke-dasharray="4 3"/>${o}<path d="M8 122H${w-8}" stroke="var(--ink)"/><text x="${X(3.5)}" y="142" text-anchor="middle">実力 3.5</text><text x="${Math.min(w-4,X(L[N-1])+18)}" y="142" text-anchor="end" style="fill:var(--s2);font-weight:700">1位 ${L[N-1].toFixed(1)}</text>`},'同じ実力の宿の点のばらつき')}
+on('a1 a2 a3 a4',q1);on('b1 b2',q2);chip('b3',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

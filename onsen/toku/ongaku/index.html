@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>湯気でいっぱいの浴室では、笛の音がほぼ半音上がる ── 温泉を解く 玖 音楽</title>
+<meta name="description" content="湯気の中の音の速さ、浴室の響き、よく響く高さ。お風呂で歌がうまく聞こえるわけ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="湯気でいっぱいの浴室では、笛の音がほぼ半音上がる">
+<meta property="og:description" content="湯気の中の音の速さ、浴室の響き、よく響く高さ。お風呂で歌がうまく聞こえるわけ。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/ongaku/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-ongaku.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 玖 音楽</div>
+<h1>湯気でいっぱいの浴室では、笛の音がほぼ半音上がる</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/ritsu-ki.webp" alt="湯の調律師・律" width="482" height="723"><div class="b"><b>湯の調律師・<ruby>律<rt>りつ</rt></ruby></b><span>お風呂で歌うと、うまくなった気がするよね。半分は、部屋のしわざ！</span></div></div>
+<ul class="sum"><li><b>約94セント</b><span>45℃・湯気いっぱいの浴室で、笛の音が上がる幅。100で半音</span></li><li><b>約2.3秒</b><span>タイルの家風呂で、手をたたいた音が消えるまで</span></li><li><b>約110 Hz</b><span>幅1.6mの浴室がいちばん鳴らしたがる高さ。低い男声のラ</span></li></ul><section class="q"><div class="no">問一　湯気と笛</div><h2>熱い空気では音が速い。だから笛の音が上がる</h2><p class="lead">笛の高さは、管の中を音が往復する速さで決まります。空気が熱いほど、湯気が多いほど、音は速くなります。</p><div class="sl"><label>浴室の温度<input type="range" id="a1" min="10" max="60" step="1" value="45"><output></output></label><label>湿り気<input type="range" id="a2" min="0" max="100" step="5" value="100"><output></output></label></div><p class="ans" id="aa"></p><div id="f1"></div><p class="cap">20℃・湿度50%を基準。速さ＝331.3√(1＋T/273.15)×(1＋0.16×水蒸気の割合)。管の中まで浴室と同じ空気になったとき。弦の楽器は別の理由で変わります。</p></section><section class="q"><div class="no">問二　響きと鳴る高さ</div><h2>硬くて小さい部屋は、低い声をひいきする</h2><p class="lead">向かい合う壁の間で、波がちょうど収まる高さがあります。その高さの声だけが、大きく返ってきます。</p><div class="sl"><label>壁の間<input type="range" id="b1" min="1" max="12" step="0.1" value="1.6"><output></output></label><label>壁の吸う割合<input type="range" id="b2" min="1" max="40" step="1" value="2"><output></output></label></div><p class="ans" id="ba"></p><figure class="zu"><div id="f2"></div><figcaption>壁と壁のあいだに収まる、いちばん長い波</figcaption></figure><p class="cap">鳴る高さ＝音の速さ÷(2×壁の間)。消えるまでの時間はセイビンの式 0.161V/(吸う割合×表面積)、部屋は壁の間×壁の間×高さ2m（6mより広いときは高さ5m）としました。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>笛を吹く人の息は、もともと温かく湿っています。実際の上がり方は、この計算より小さくなります。</li><li>人の体やタオルも音を吸います。ひとりで入ると、響きは少し短くなります。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/seibutsu/">伍 生物</a><a href="../../../onsen/toku/keizai/">陸 経済</a><a href="../../../onsen/toku/kotoba/">漆 ことば</a><a href="../../../onsen/toku/rekishi/">捌 歴史</a><a href="../../../onsen/toku/ryori/">拾 料理</a><a href="../../../onsen/toku/shinri/">拾壱 心理</a></nav><p class="src">出典：音の速さと残響の式は、音響学の教科書にある近似式です。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const es=T=>.61094*Math.exp(17.625*T/(T+243.04)),c=(T,h)=>331.3*Math.sqrt(1+T/273.15)*(1+.16*h/100*es(T)/101.325),ct=(T,h)=>1200*Math.log2(c(T,h)/c(20,50));
+function q1(){const T=V('a1',v=>v+'℃'),h=V('a2',v=>v+'%'),k=ct(T,h);$('aa').innerHTML=`音の速さは秒速${N0(c(T,h))}m。笛の音は<b>${Math.abs(Math.round(k))}セント${k<0?'下がり':'上がり'}ます</b>。${Math.abs(k)>85&&Math.abs(k)<115?'ほぼ半音です。':Math.abs(k)>=115?'半音を超えます。':Math.abs(k)<10?'耳ではまず分かりません。':''}`;curve('f1',{x:[10,60],y:[-50,200],yt:[-50,0,50,100,150,200],xt:[10,20,30,40,50,60],yl:'音の上がり方（セント）',xl:'浴室の温度（℃）',f:[[x=>ct(x,h)]],pt:[T,k]})}
+const NT=['ド','ド♯','レ','レ♯','ミ','ファ','ファ♯','ソ','ソ♯','ラ','ラ♯','シ'];
+function q2(){const L=V('b1',v=>v.toFixed(1)+'m'),a=V('b2',v=>v+'%')/100,f=c(40,90)/2/L,m=Math.round(69+12*Math.log2(f/440)),H=L>6?5:2,t=.161*L*L*H/(a*(2*L*L+4*L*H));$('ba').innerHTML=`鳴りやすいのは<b>${N0(f)}Hz</b>（${NT[(m%12+12)%12]}のあたり）。響きは<b>${t.toFixed(1)}秒</b>残ります。${f<70?'人の声より低く、歌の助けにはなりません。':f<260?'低い声の高さです。':''}`;
+ svg('f2',130,w=>{const W=Math.min(w-40,60+L*24),x=(w-W)/2;let d='';for(let i=0;i<=40;i++)d+=(i?'L':'M')+(x+W*i/40).toFixed(1)+' '+(60-30*Math.cos(Math.PI*i/40)).toFixed(1);let e='';for(let i=0;i<=40;i++)e+=(i?'L':'M')+(x+W*i/40).toFixed(1)+' '+(60+30*Math.cos(Math.PI*i/40)).toFixed(1);return `<rect x="${x-8}" y="10" width="8" height="100" fill="var(--ink)"/><rect x="${x+W}" y="10" width="8" height="100" fill="var(--ink)"/><path d="${d}" fill="none" stroke="var(--s2)" stroke-width="3"/><path d="${e}" fill="none" stroke="var(--s2)" stroke-width="2" opacity=".4"/><text x="${w/2}" y="126" text-anchor="middle">${L.toFixed(1)}m</text>`},'浴室の定在波')}
+on('a1 a2',q1);on('b1 b2',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

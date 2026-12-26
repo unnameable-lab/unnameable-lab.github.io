@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源泉のままで魚がすめるのは、38湯のうち3湯だけ ── 温泉を解く 伍 生物</title>
+<meta name="description" content="湯の熱さと酸っぱさで、どんな生き物がすめるかを分ける。38湯の住み分け図。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="源泉のままで魚がすめるのは、38湯のうち3湯だけ">
+<meta property="og:description" content="湯の熱さと酸っぱさで、どんな生き物がすめるかを分ける。38湯の住み分け図。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/seibutsu/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-seibutsu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 伍 生物</div>
+<h1>源泉のままで魚がすめるのは、38湯のうち3湯だけ</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/mono-ki.webp" alt="湯の生物学者・藻乃" width="482" height="723"><div class="b"><b>湯の生物学者・<ruby>藻乃<rt>もの</rt></ruby></b><span>湯は、だれかの家でもあります。住める条件を、熱さと酸っぱさで線引きします。</span></div></div>
+<ul class="sum"><li><b>3湯</b><span>38湯のうち、源泉のままで魚がすめる湯</span></li><li><b>60℃</b><span>核をもつ生き物（動物・植物・かび）の、ほぼ上限</span></li><li><b>122℃</b><span>知られているいちばん熱い暮らし。古細菌の一種</span></li></ul><section class="q"><div class="no">問一　住み分けの地図</div><h2>湯の住人は、熱さで決まり、酸っぱさでまた分かれる</h2><p class="lead">温度と酸っぱさが分かる38湯に、生き物のすめる範囲を重ねます。生き物を選ぶと、その家が光ります。</p><div class="chips" id="a1"></div><p class="ans" id="aa"></p><div id="f1"></div><p class="cap">熱さの上限は資料の値、酸っぱさの範囲はおおよその目安として置いた値です。</p></section><section class="q"><div class="no">問二　湯の川</div><h2>熱い湯は、流れながら住人を入れ替える</h2><p class="lead">源泉から流れ出た湯は、冷めながら下っていきます。だから1本の湯の川に、上流から順に別の住人が並びます。</p><div class="sl"><label>源泉の熱さ<input type="range" id="b1" min="50" max="98" step="1" value="90"><output></output></label><label>湯の量<input type="range" id="b2" min="10" max="600" step="10" value="100"><output></output></label></div><p class="ans" id="ba"></p><figure class="zu"><div id="f2"></div><figcaption>左が源泉。右へ下るほど、すめる生き物が増える</figcaption></figure><p class="cap">幅1m、気温15℃、水面から逃げる熱を1m²・1℃あたり60Wと置きました。T(x)＝15＋(T₀−15)e^(−x/L)。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>魚が3湯しかないのは、源泉の温度のままで数えたからです。冷ました湯や、湯が川に混じるところには、魚のいる場所があります。</li><li>すめる範囲に入っていても、栄養や金属の濃さでその生き物がいないことはあります。実際に採って確かめたものではありません。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/keizai/">陸 経済</a><a href="../../../onsen/toku/kotoba/">漆 ことば</a><a href="../../../onsen/toku/rekishi/">捌 歴史</a><a href="../../../onsen/toku/ongaku/">玖 音楽</a><a href="../../../onsen/toku/ryori/">拾 料理</a><a href="../../../onsen/toku/shinri/">拾壱 心理</a></nav><p class="src">出典：熱さの上限：Clarke（2014）「The thermal limits to life on Earth」、Tansey・Brock（1972）、温泉藻は Doemel・Brock（1970）、藍藻は Te Ara（ニュージーランドの百科事典）。湯の数字：<a href="../../">温泉の偏見</a>と同じ。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+const P=[["伊東", 48.7, 8.4], ["草津", 69.7, 2], ["玉川", 98, 1.2], ["蔵王", 55.5, 1.45], ["万座", 85.2, 2.2], ["酸ヶ湯", 48.1, 1.76], ["新山根", 17, 10.8], ["武甲", 35, 10.59], ["都幾川", 14.9, 11.3], ["白馬八方", 48.1, 11.4], ["塚原", 60.6, 1.4], ["道後", 46.5, 9.1], ["下呂", 84, 9.18], ["宇奈月", 70.3, 7.93], ["黒薙", 92.5, 7.81], ["祖母谷", 71.7, 7.25], ["鐘釣", 42.7, 8.04], ["仙人湯", 81.7, 3.25], ["みくりが池（地獄谷）", 43.5, 2.2], ["大牧", 57.6, 8.13], ["牛岳", 63.7, 8.55], ["粟巣野", 46.1, 9.99], ["氷見総湯", 65.5, 7.25], ["富山駅前（ホテルの井戸）", 42.2, 8.7], ["東鷲宮（百観音）", 57.3, 7.55], ["銀山", 66.5, 6.9], ["城崎", 60, 6.98], ["和倉", 89.1, 7.6], ["白浜（礦湯）", 74, 7.3], ["小浜", 93.9, 7.9], ["雲仙（新湯）", 51.2, 2.4], ["那須湯本（鹿の湯）", 53.7, 2.4], ["鳴子（滝の湯）", 46.2, 2.8], ["嬉野", 78.8, 8.01], ["玉造", 65.8, 8.5], ["湯原", 39.4, 9.4], ["朝里川（小樽）", 35.8, 8.1], ["秋田", 39, 8.5]];
+const B=[['魚',0,40,5,9.5],['藍藻（光合成する細菌）',20,70,5,11],['酸に強い温泉藻',20,57,.5,4],['細菌・古細菌',0,122,.5,11.5]];let k=0;$('a1').innerHTML=B.map((b,i)=>`<button type="button" data-k="${i}">${b[0]}</button>`).join('');
+function q1(){[...$('a1').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const [n,a,b,c,d]=B[k],inn=p=>p[1]>=a&&p[1]<=b&&p[2]>=c&&p[2]<=d,L=P.filter(inn);$('aa').innerHTML=`${n}の家になるのは<b>${L.length}湯</b>。${L.length&&L.length<9?L.map(p=>p[0].replace(/（.*/,'')).join('・')+'。':''}`;
+ const p=plot('f1',300,0,12,0,105,{label:'住み分け',yt:[0,20,40,60,80,100],xt:[0,2,4,6,8,10,12],yl:'泉温（℃）',xl:'湯のpH'});p.add('rect',{x:p.X(c),y:p.Y(Math.min(105,b)),width:p.X(d)-p.X(c),height:p.Y(a)-p.Y(Math.min(105,b)),fill:'var(--s2)',opacity:.16});for(const t of P)p.add('circle',{cx:p.X(t[2]),cy:p.Y(t[1]),r:5.5,fill:inn(t)?'var(--s2)':'var(--mute)',opacity:.85})}
+function q2(){const T=V('b1',v=>v+'℃'),Q=V('b2',v=>'毎分'+v+'L'),L=4186*Q/60/60,at=t=>T>t?L*Math.log((T-15)/(t-15)):0,Z=[['細菌・古細菌',70,'#b3324f'],['藍藻も',57,'#1b9e77'],['酸の湯なら温泉藻も',40,'#c98a00'],['魚も',0,'#257de0']],M=at(25);
+ $('ba').innerHTML=`${Math.round(at(57)*10)/10}m下ると57℃、<b>${at(40)<10?at(40).toFixed(1):N0(at(40))}m</b>下って、ようやく40℃になります。`;
+ svg('f2',150,w=>{const X=m=>8+(w-16)*Math.min(1,m/M);let p=0,o='';for(const [n,t,c] of Z){const e=t?at(t):M,a=X(p),b=X(e);if(b>a){o+=`<rect x="${a}" y="40" width="${b-a}" height="36" fill="${c}" opacity=".8"/>`}p=Math.max(p,e)}Z.forEach(([n,t,c],i)=>{o+=`<circle cx="${14+(i%2)*(w/2)}" cy="${106+(i>>1)*24}" r="6" fill="${c}"/><text x="${26+(i%2)*(w/2)}" y="${111+(i>>1)*24}">${n}</text>`});return o+`<text x="8" y="30">源泉 ${T}℃</text><text x="${w-8}" y="30" text-anchor="end">${N0(M)}m先 25℃</text>`},'湯の川の住み分け')}
+chip('a1',i=>{k=i;q1()});on('b1 b2',q2);redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>

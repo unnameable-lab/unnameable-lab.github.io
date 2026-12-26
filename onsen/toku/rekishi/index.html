@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玉川の湯は345年で1.6km³。琵琶湖の17分の1になった ── 温泉を解く 捌 歴史</title>
+<meta name="description" content="1681年に見つかった玉川の湯は、これまでにどれだけ流れたか。湖と比べる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="玉川の湯は345年で1.6km³。琵琶湖の17分の1になった">
+<meta property="og:description" content="1681年に見つかった玉川の湯は、これまでにどれだけ流れたか。湖と比べる。">
+<meta property="og:url" content="https://unnameable-lab.github.io/onsen/toku/rekishi/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/toku-rekishi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../toku/assets/toku.css?v=4">
+</head>
+<body>
+<main>
+<header class="head"><div class="kicker"><a href="../../../">Unnameable Lab</a> ／ <a href="../../">温泉の偏見</a> ／ 温泉を解く 捌 歴史</div>
+<h1>玉川の湯は345年で1.6km³。琵琶湖の17分の1になった</h1></header>
+<div class="guide big"><img src="../../../onsen/kao2/chitose-ki.webp" alt="湯の古文書係・千歳" width="482" height="723"><div class="b"><b>湯の古文書係・<ruby>千歳<rt>ちとせ</rt></ruby></b><span>帳面に残っている年号から、流れた湯の量を逆に数えてみます。</span></div></div>
+<ul class="sum"><li><b>1.6 km³</b><span>玉川の湯が、1681年からの345年で流した量</span></li><li><b>約96日</b><span>東京ドームをまるごと満たすのにかかる日数</span></li><li><b>38年</b><span>芦ノ湖をまるごと満たすのにかかる年数</span></li></ul><section class="q"><div class="no">問一　流れた湯</div><h2>見つかってから、ずっと出しっぱなし</h2><p class="lead">玉川温泉は1681年に見つかったと伝わります。毎分9,000Lが変わらず続いたとして、湖に貯めていきます。</p><div class="sl"><label>いつまで<input type="range" id="a1" min="1681" max="2100" step="1" value="2026"><output></output></label></div><p class="ans" id="aa"></p><figure class="zu"><div id="f1"></div><figcaption>丸の面積が、水の量</figcaption></figure><p class="cap">湖の量は、琵琶湖27.5km³、芦ノ湖0.18km³、東京ドーム0.00124km³としました。</p></section><section class="q"><div class="no">問二　何世代</div><h2>温泉の歴史は、ひいひいひい……で数えられる</h2><p class="lead">年号を、人の代に置きかえます。1代を28年として、いまの人から何代さかのぼるかです。</p><div class="chips" id="b1"></div><p class="ans" id="ba"></p><div id="f2"></div><p class="cap">代の長さ28年は置いた値です。</p></section><section class="q note"><h2>割り引いて見る点</h2><ul><li>湧き出す量が345年変わらなかった、という証拠はありません。測った記録は近代以降だけです。</li><li>流れた湯は、もとは雨や雪です。貯めておけたとしたら、という見立ての計算です。</li></ul></section><nav class="nav"><a href="../../../toku/"><b>ぜんぶの一覧</b></a><a href="../../../onsen/">温泉の偏見</a><a href="../../../onsen/toku/">壱 数学と物理</a><a href="../../../onsen/toku/houritsu/">弐 法律</a><a href="../../../onsen/toku/chishitsu/">参 地質</a><a href="../../../onsen/toku/kagaku/">肆 化学</a><a href="../../../onsen/toku/seibutsu/">伍 生物</a><a href="../../../onsen/toku/keizai/">陸 経済</a><a href="../../../onsen/toku/kotoba/">漆 ことば</a><a href="../../../onsen/toku/ongaku/">玖 音楽</a><a href="../../../onsen/toku/ryori/">拾 料理</a><a href="../../../onsen/toku/shinri/">拾壱 心理</a></nav><p class="src">出典：玉川温泉の発見（1681年）と湯治の開業（1884年）、毎分9,000L：観光庁「地域観光資源の多言語解説文データベース」。温泉法（1948年）：<a href="../houritsu/">弐 法律</a>。</p>
+</main>
+<script src="../../../toku/assets/lib.js?v=2"></script>
+
+<script>
+
+const Q=9000*525960/1e12,LK=[['東京ドーム',.00124],['芦ノ湖',.18],['玉川の湯',0],['琵琶湖',27.5]];
+function q1(){const y=V('a1',v=>v+'年'),v=(y-1681)*Q;$('aa').innerHTML=y>1681?`${y-1681}年で<b>${v.toFixed(2)}km³</b>。芦ノ湖の${(v/.18).toFixed(1)}杯ぶん、琵琶湖の<b>${(v/27.5*100).toFixed(1)}%</b>です。`:'見つかった年です。ここから数えます。';
+ svg('f1',190,w=>{const s=Math.min(78,w*.2)/Math.sqrt(27.5),P=[['芦ノ湖',.18,.12,'var(--mute)'],['玉川の湯',v,.38,'var(--s2)'],['琵琶湖',27.5,.75,'var(--s1)']];return P.map(([n,q,x,c])=>`<circle cx="${w*x}" cy="${160-Math.sqrt(q)*s}" r="${Math.max(1.5,Math.sqrt(q)*s)}" fill="${c}" opacity=".85"/><text x="${w*x}" y="182" text-anchor="middle">${n}</text>`).join('')},'湖と比べた湯の量')}
+const E=[['玉川温泉が見つかる',1681],['玉川で湯治が始まる',1884],['温泉法ができる',1948]];let k=0;$('b1').innerHTML=E.map((e,i)=>`<button type="button" data-k="${i}">${e[1]}年</button>`).join('');
+function q2(){[...$('b1').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const [n,y]=E[k],g=(2026-y)/28;$('ba').innerHTML=`${n}（${y}年）は、いまから<b>約${Math.round(g)}代</b>前。`;svg('f2',84,w=>{const m=Math.round((2026-1681)/28),d=(w-20)/m;let o='';for(let i=0;i<m;i++)o+=`<circle cx="${10+d*(m-i-.5)}" cy="30" r="${Math.min(9,d*.36)}" fill="${i<Math.round(g)?'var(--s2)':'var(--line)'}"/><path d="M${10+d*(m-i-.5)-d*.3} 56q${d*.3} -26 ${d*.6} 0z" fill="${i<Math.round(g)?'var(--s2)':'var(--line)'}"/>`;return o+`<text x="${w-10}" y="78" text-anchor="end">いま</text><text x="10" y="78">1681年</text>`},'世代の数')}
+$('a1').oninput=q1;chip('b1',i=>{k=i;q2()});redraw(()=>{q1();q2()});
+</script>
+</body>
+</html>
