@@ -587,7 +587,7 @@ document.getElementById('f3c').addEventListener('click',e=>{const b=e.target.clo
 document.getElementById('f3m').addEventListener('click',()=>{all3=!all3; fig3();});
 
 /* ---- 図4 pH×泉温と好みの範囲 */
-const OFF4={tamagawa:[10,4,'start'],tsukahara:[10,14,'start'],zao:[-10,12,'end'],sukayu:[10,14,'start'],kusatsu:[10,-6,'start'],manza:[10,4,'start'],inzai:[0,-12,'middle'],dogo:[-10,4,'end'],gero:[-10,4,'end'],shinyamane:[-10,4,'end'],buko:[-10,-6,'end'],tokigawa:[10,14,'start'],happo:[0,-12,'middle'],sennin:[10,4,'start'],kuronagi:[10,4,'start']};
+const OFF4={tamagawa:[10,4,'start'],tsukahara:[10,14,'start'],zao:[-10,1,'end'],sukayu:[-10,9,'end'],kusatsu:[10,-6,'start'],manza:[10,4,'start'],inzai:[0,20,'middle'],gero:[-10,4,'end'],shinyamane:[-10,4,'end'],buko:[0,20,'middle'],tokigawa:[10,14,'start'],happo:[0,-12,'middle'],sennin:[10,4,'start'],kuronagi:[10,4,'start']};
 function region(){const F=D.filter(d=>d.ph!=null&&d.t!=null&&rec(d.id).f); if(!F.length) return null; return {p0:Math.min(...F.map(d=>d.ph))-.7,p1:Math.max(...F.map(d=>d.ph))+.7,t0:Math.min(...F.map(d=>d.t))-7,t1:Math.max(...F.map(d=>d.t))+7,n:F.length};}
 function fig4(){
   const S=stage('f4',360), m={l:40,r:14,t:14,b:56}, W=S.w-m.l-m.r, Hh=S.h-m.t-m.b;
