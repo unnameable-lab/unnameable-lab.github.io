@@ -49,10 +49,10 @@ h1{font-size:clamp(24px,6vw,38px);font-weight:800}
 <header class="wrap head">
   <div class="eyebrow">蛇腹の縦断図　下書き</div>
   <h1>最上川は、盆地を出るたびに谷が狭くなる</h1>
-  <p class="lead">河口の酒田から上流へ、川に沿って約240kmをまっすぐに伸ばしました。上流から見ると、米沢盆地を出て河井山、長井を過ぎて荒砥（五百川峡谷）、山形盆地を出て大淀（三難所）、新庄の盆地を出て最上峡。<b>広い所と狭い所が、数珠のように交互に並びます。</b>大水のときは、狭い所のすぐ上で水位が上がりやすくなります。下の帯を横に送ると、10kmごとの折り目で上流へ進みます。</p>
+  <p class="lead">河口の酒田から上流へ、川に沿って約240kmをまっすぐに伸ばしました。上流から見ると、米沢盆地を出て河井山、長井を過ぎて荒砥（五百川峡谷）、山形盆地を出て大淀（三難所）、新庄の盆地を出て最上峡。<b>広い所と狭い所が、数珠のように交互に並びます。</b>大水のときは、狭い所のすぐ上で水位が上がりやすくなります。</p>
 </header>
 <style>
-.hero{margin:0;padding-top:8px}
+.hero{margin:0 auto;padding-top:8px}
 .hero img{display:block;width:100%;height:auto;border-radius:6px}
 .hero figcaption{font-size:12px;color:var(--muted);padding-top:4px}
 </style>
@@ -72,6 +72,23 @@ h1{font-size:clamp(24px,6vw,38px);font-weight:800}
 .kind{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-left:8px;vertical-align:middle;font-family:var(--body)}
 .kind.himo{color:var(--beni)} .kind.tama{color:var(--water)}
 </style>
+<style>
+.sw{display:flex;gap:0;padding-top:16px;padding-bottom:6px}
+.sw button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--ink);padding:6px 16px;min-height:44px;cursor:pointer}
+.sw button:first-child{border-radius:6px 0 0 6px}.sw button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.sw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+body.tate .yoko,body.yoko .tate{display:none}
+.tatebox{max-width:560px}
+.tatebox svg{display:block;width:100%;height:auto}
+.tatebox text{font-family:var(--body);fill:var(--ink)}
+.tatebox .mut{fill:var(--muted)}
+</style>
+<div class="wrap sw" role="group" aria-label="図の向き">
+  <button type="button" id="bT" aria-pressed="false">縦に見る</button><button type="button" id="bY" aria-pressed="true">横に送る</button>
+</div>
+<p class="wrap tate" style="font-size:12px;color:var(--muted)">上が源流、下が日本海。太さは谷の広さ、朱色は狭い谷、しま1つが10km。</p>
+<section class="wrap tate tatebox"><svg id="tate" viewBox="0 0 360 1060" role="img" aria-label="最上川を縦に立てた図。上が源流、下が河口。太い所は広い盆地、朱色の細い所は狭い谷"></svg></section>
+<div class="yoko">
 <section class="wrap now" aria-live="polite">
   <div class="map"><svg id="map" viewBox="0 0 120 190" role="img" aria-label="最上川の平面図。いま見ている位置に丸印"></svg></div>
   <div class="read">
@@ -114,6 +131,7 @@ h1{font-size:clamp(24px,6vw,38px);font-weight:800}
     <span><i style="background:var(--beni)"></i>狭い谷の区間</span>
   </div>
 </div>
+</div>
 
 <style>
 .sec{padding-top:34px;padding-bottom:6px;display:flex;flex-direction:column;gap:12px}
@@ -128,11 +146,18 @@ td .kind{margin-left:0;margin-right:8px}
 tr.himo td:first-child{font-weight:700}
 .bar{display:inline-block;height:8px;background:var(--wash);border:1px solid var(--water);border-radius:2px;vertical-align:middle;margin-right:6px}
 tr.himo .bar{background:var(--beni);border-color:var(--beni)}
+@media (max-width:640px){
+  table{min-width:0;font-size:13px}
+  th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3),.bar{display:none}
+  th,td{padding:8px 6px}
+  td:first-child{white-space:normal;line-height:1.45}
+  td .kind{display:block;width:fit-content;margin:0 0 2px}
+}
 .note{font-size:13px;color:var(--muted);max-width:44em}
 </style>
 <section class="wrap sec">
   <h2>いちばん長い狭い谷は、荒砥から左沢まで38km続く</h2>
-  <div class="tblwrap"><table id="tbl"><thead><tr><th>区間</th><th>河口から</th><th>長さ</th><th>落差</th><th>勾配</th><th>谷の広さ（平均）</th></tr></thead><tbody></tbody></table></div>
+  <div class="tblwrap"><table id="tbl"><thead><tr><th>区間</th><th>河口から</th><th>長さ</th><th>落差</th><th>勾配</th><th>谷の広さ</th></tr></thead><tbody></tbody></table></div>
   <p class="note">狭い所がいつも急とは限りません。最上峡は手前の庄内平野より3倍ほど急ですが、大淀と山形盆地はほぼ同じ、河井山は両側の盆地のあいだの値です。河井山は長さ約5kmの短いくびれで、ここだけは「まわりより狭い」程度です。区間の境目は、指標を見て置いた目安です。</p>
 </section>
 
@@ -226,6 +251,34 @@ const tb=document.querySelector("#tbl tbody");
 D.regs.forEach(r=>{const tr=document.createElement("tr");if(r.t==="紐")tr.className="himo";
   tr.innerHTML=`<td><span class="kind ${r.t==="紐"?"himo":"tama"}">${r.t==="紐"?"狭い谷":"平らな所"}</span>${r.name}</td><td>${r.a}〜${Math.min(r.b,Math.round(D.total))} km</td><td>${r.len} km</td><td>${r.drop} m</td><td>1/${r.grad.toLocaleString()}</td><td><span class="bar" style="width:${Math.round(r.v/16*70)+4}px"></span>${r.v} km²</td>`;
   tb.appendChild(tr)});
+// 縦の図：上が源流、下が河口
+{const s=document.getElementById("tate"),PX=4.05,T0=34,yy=k=>T0+(D.total-k)*PX,CX=150,hw=v=>Math.sqrt(Math.min(v,20)/20)*58+3;
+ const him=k=>D.regs.some(r=>r.t==="紐"&&k>=r.a&&k<r.b), yb=yy(0);
+ // 10kmごとの折り目
+ for(let k=0;k<D.total;k+=10){const a=yy(Math.min(k+10,D.total)),b=yy(k);
+  el("rect",{x:84,y:a,width:132,height:b-a,style:"fill:var(--fold)","fill-opacity":(k/10)%2?1:.25},s);
+  el("line",{x1:84,x2:216,y1:b,y2:b,style:"stroke:var(--line)"},s)}
+ // 数珠
+ D.regs.forEach(r=>{const ix=D.k.map((k,i)=>i).filter(i=>D.k[i]>=r.a-.4&&D.k[i]<=r.b+.4);let L="",R="";
+  ix.forEach(i=>{const y=Math.max(yy(r.b),Math.min(yy(r.a),yy(D.k[i]))).toFixed(1),h=hw(D.v[i]);L+=(L?"L":"M")+(CX-h).toFixed(1)+","+y;R="L"+(CX+h).toFixed(1)+","+y+R});
+  el("path",{d:L+R+"Z",style:"fill:"+(r.t==="紐"?"var(--beni)":"var(--water)")},s)});
+ el("line",{x1:CX,x2:CX,y1:yy(D.total),y2:yb,style:"stroke:var(--card)","stroke-width":1.4,"stroke-opacity":.8},s);
+ el("text",{x:CX,y:20,"font-size":13,"font-weight":700,"text-anchor":"middle"},s,"源流の山　"+D.top+" m");
+ el("text",{x:CX,y:yb+24,"font-size":13,"font-weight":700,"text-anchor":"middle"},s,"日本海　0 m");
+ // 町（左）
+ D.towns.forEach(t=>{const y=yy(t.k);
+  el("line",{x1:72,x2:CX,y1:y,y2:y,style:"stroke:var(--ink)","stroke-width":.8,"stroke-opacity":.55},s);
+  el("circle",{cx:CX,cy:y,r:2.8,style:"fill:var(--card);stroke:var(--ink)","stroke-width":1.4},s);
+  el("text",{x:68,y:y+1,"font-size":13,"font-weight":700,"text-anchor":"end"},s,t.n);
+  el("text",{x:68,y:y+13,"font-size":10,"text-anchor":"end",class:"mut"},s,Math.round(t.e)+" m")});
+ // 区間（右）
+ D.regs.forEach(r=>{const h=r.t==="紐",a=yy(Math.min(r.b,D.total)),b=yy(r.a),m=(a+b)/2,n=r.name.replace(/の狭窄部.*/,""),c=h?"fill:var(--beni)":"";
+  el("line",{x1:224,x2:224,y1:a+2,y2:b-2,style:"stroke:"+(h?"var(--beni)":"var(--water)"),"stroke-width":h?4:2},s);
+  if(b-a<30){const q=el("text",{x:232,y:m+4,"font-size":13,"font-weight":700,style:c},s,n);el("tspan",{"font-size":10,"font-weight":400,class:"mut",dx:6},q,"勾配 1/"+r.grad.toLocaleString())}
+  else{el("text",{x:232,y:m-1,"font-size":13,"font-weight":700,style:c},s,n);
+   el("text",{x:232,y:m+14,"font-size":10,class:"mut"},s,"勾配 1/"+r.grad.toLocaleString()+"　"+Math.round(r.len)+" km")}});
+ s.setAttribute("viewBox",`0 0 360 ${Math.ceil(yb+36)}`)}
+const muki=m=>{document.body.className=m;document.getElementById("bT").setAttribute("aria-pressed",m==="tate");document.getElementById("bY").setAttribute("aria-pressed",m==="yoko");if(m==="yoko")read()};
 // 読み取り
 const strip=document.getElementById("strip"),$=id=>document.getElementById(id);
 function read(){
@@ -242,7 +295,8 @@ addEventListener("resize",read);
 const go=d=>strip.scrollBy({left:d*PW,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(1);e.preventDefault()}if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}});
-read();
+document.getElementById("bT").onclick=()=>muki("tate");document.getElementById("bY").onclick=()=>muki("yoko");
+muki(matchMedia("(max-width:760px)").matches?"tate":"yoko");
 </script>
 </body>
 </html>
