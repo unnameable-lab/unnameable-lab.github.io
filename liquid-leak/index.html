@@ -550,9 +550,8 @@ void main(){
   var hin=document.getElementById('hiniku'), hinDone=false;
   function hiniku(){
     if(hinDone) return; hinDone=true;
-    var w=shown()[1]?'建物':'蓮';
     hin.firstChild.textContent=leaked>0?'穴をあけたのは、あなたです。':'あなたは、見ていただけです。';
-    hin.lastChild.textContent=leaked>0?w+'は、その隙に消しました。':w+'は、その目の前で消しました。';
+    hin.lastChild.textContent=leaked>0?'公園は、その隙に変えました。':'公園は、その目の前で変えました。';
     hintEl.style.opacity=0;
     hin.classList.add('on'); setTimeout(hinOff,12000);
   }
