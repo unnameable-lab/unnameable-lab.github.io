@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>つや姫の卵かけご飯には、醤油を半分にして、かつお節を1g ── Opusにご飯を食べさせる</title>
-<meta name="description" content="舌のないAI（Claude Opus）に、つや姫と普通の卵で卵かけご飯を8膳食べさせ、味の感想を図に打った実験。AIが「食べる」と何が起きるかを見る。">
+<title>つや姫の卵かけご飯には、醤油を半分にして、かつお節を1g ── Opus 5.6にご飯を食べさせる</title>
+<meta name="description" content="舌のないAI（Claude Opus 5.6）に、つや姫と普通の卵で卵かけご飯を8膳食べさせ、味の感想を図に打った実験。AIが「食べる」と何が起きるかを見る。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="つや姫の卵かけご飯には、醤油を半分にして、かつお節を1g">
 <meta property="og:description" content="舌のないAIに卵かけご飯を8膳食べさせ、味の感想を図に打った。AIが「食べる」と何が起きるか。">
@@ -53,7 +53,7 @@ ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin-bottom:7px}
 <nav class="nav"><a href="../">← Unnameable Lab</a><b><span class="rn">Ⅰ</span>　8つの味</b><a href="kome/"><span class="rn">Ⅱ</span>　14の米</a></nav>
 <figure class="hero"><img src="../img/tamago-hero.jpg" width="1200" height="630" alt="朱の漆椀に盛った卵かけご飯の油彩画。かつお節と、数滴の醤油"></figure>
 <h1>つや姫の<wbr>卵かけご飯には、<wbr>醤油を半分にして、<wbr>かつお節を1g</h1>
-<p>Claude Opus に、つや姫と普通の卵で卵かけご飯を8膳出した。Opusに舌はない。人が味について書いてきた言葉でできた頭だけで食べ、感想を図に打った。知りたいのは人の舌に合うかどうかではなく、AIが「食べる」と何が起きるか。</p>
+<p>Claude Opus 5.6 に、つや姫と普通の卵で卵かけご飯を8膳出した。Opusに舌はない。人が味について書いてきた言葉でできた頭だけで食べ、感想を図に打った。知りたいのは人の舌に合うかどうかではなく、AIが「食べる」と何が起きるか。</p>
 
 <div class="zen"><svg id="big" viewBox="-110 -110 220 220" role="img" aria-label="選んだ一膳を上から見た絵"></svg>
 <div aria-live="polite"><h3 id="nm"></h3><p class="k" id="kan"></p><div class="ten" id="ten"></div></div></div>
@@ -68,6 +68,13 @@ ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin-bottom:7px}
 <h2>ひと口の15秒</h2>
 <figure><svg id="cur" viewBox="0 0 400 330" role="img" aria-label="ひと口のあいだの味の強さの移り変わり"></svg>
 <figcaption>口に入れてから飲み込んだあとまで、何がいつ来るかの想像。山が選んだ一膳、点線が「卵だけ」。</figcaption></figure>
+
+<h2>つや姫は、<wbr>いちばん甘い組にいて、<wbr>粒が立つ</h2>
+<p>14の米を、私が感じた甘みと粒立ちで並べた。甘みがいちばん高い米は3つ。そのうち、ゆめぴりかとだて正夢は粒がほどけ、つや姫だけが離れて上にいる。いちばん近いのは新之助。</p>
+<figure><svg id="ichi" viewBox="0 0 400 392" role="img" aria-label="14の米の甘みと粒立ちの散布図。つや姫は右上"></svg>
+<figcaption>どちらの軸も、Opus 5.6がつけた0〜10の印象で、測った値ではない。</figcaption></figure>
+<figure><svg id="suji" viewBox="0 0 400 190" role="img" aria-label="粘り、粒立ち、甘みの3本の線の上での、つや姫の位置"></svg>
+<figcaption>丸が米ひとつ。黄色がつや姫、同じ点の米は縦に重ねた。粘りはまんなかの少し上、粒立ちも上のほう。甘くて、もたつかない。だから、かつお節をのせても重くならないと感じた。</figcaption></figure>
 
 <h2>作り方</h2>
 <ol>
@@ -91,7 +98,7 @@ ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin-bottom:7px}
 <h2>出典</h2>
 <ul class="src">
 <li>つや姫に合うもの：三菱電機「お米塾」山形の生産者の話</li>
-<li>感想・点・文章・図：Claude Opus（2026-12-28）。頭の油彩ふうの絵：Unnameable Lab（AIで描いたもの）</li>
+<li>感想・点・文章・図：Claude Opus 5.6（2026-12-28）。頭の油彩ふうの絵：Unnameable Lab（AIで描いたもの）</li>
 </ul>
 </main>
 <script src="bowl.js"></script>
@@ -114,5 +121,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)
 $('map').addEventListener('keydown',e=>{const b=e.target.closest('[data-i]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=b.dataset.i;show(+i);$('map').querySelector(`[data-i="${i}"]`).focus()}});
 $('tb').innerHTML='<tr><th>一膳<th>濃さ<th>輪郭<th>好き</tr>'+Z.map((o,i)=>`<tr${i==4?' class="win"':''}><td>${o.n}<td>${o.k}<td>${o.t}<td>${o.l}</tr>`).join('');
 show(4);
+// 14の米の中の、つや姫の位置 [名前,粘り,粒立ち,甘み]（kome/chokkan.json と同じ点）
+{const R=[["コシヒカリ",7.5,5,8],["つや姫",7,7,8.5],["青天の霹靂",4.5,8.5,5.5],["ゆめぴりか",9,4,8.5],["ミルキークイーン",9.5,3,8],["だて正夢",9,4,8.5],["ササニシキ",2.5,8,4.5],["ひとめぼれ",7,5.5,7],["あきたこまち",6.5,6.5,6.5],["ななつぼし",5.5,7,5.5],["はえぬき",5.5,7.5,6],["雪若丸",5,9,6],["新之助",7,7.5,8],["ヒノヒカリ",6.5,5.5,6.5]],T='つや姫',x=v=>44+(v-4)*67,y=v=>346-(v-2)*41;let s='';
+for(const v of[4,6.5,9])s+=`<path d="M${x(v)} ${y(10)}V${y(2)}" stroke="var(--line)"/>`;for(const v of[2,6,10])s+=`<path d="M${x(4)} ${y(v)}H${x(9)}" stroke="var(--line)"/>`;
+s+=`<text class="t2" x="44" y="370">← 控えめ</text><text class="t2" x="379" y="370" text-anchor="end">甘い →</text><text class="t2" transform="translate(32 346) rotate(-90)">← ほどける</text><text class="t2" transform="translate(32 18) rotate(-90)" text-anchor="end">粒が立つ →</text>`;
+const L={'ササニシキ':[0,21,'middle'],'ゆめぴりか':[30,-12,'end'],'だて正夢':[0,22,'middle'],'ミルキークイーン':[-11,5,'end'],'コシヒカリ':[-11,5,'end'],'ひとめぼれ':[12,5,'start'],'ヒノヒカリ':[-11,5,'end'],'ななつぼし':[-11,8,'end'],'青天の霹靂':[-11,3,'end'],'はえぬき':[12,5,'start'],'新之助':[-10,-9,'middle']};
+const seen={};[...R].sort((a,b)=>(a[0]===T)-(b[0]===T)).forEach(o=>{const k=o[3]+','+o[2];if(seen[k]){seen[k].push(o[0]);return}seen[k]=[o[0]]});
+R.forEach(o=>{const g=seen[o[3]+','+o[2]];if(g[0]!==o[0])return;const on=o[0]===T,l=L[o[0]]||[0,-13,'middle'];s+=`<circle cx="${x(o[3])}" cy="${y(o[2])}" r="${on?10:6}" fill="${on?'var(--ki)':'var(--dot)'}" stroke="var(--card)" stroke-width="2"/><text x="${x(o[3])+l[0]}" y="${y(o[2])+(on?-16:l[1])}" text-anchor="${l[2]}" ${on?'font-weight="700" style="font-size:15px"':''}>${g.join('・')}</text>`});$('ichi').innerHTML=s;
+s='';['粘り','粒立ち','甘み'].forEach((h,j)=>{const Y=44+j*58,X=v=>76+v*30,n={};s+=`<text x="60" y="${Y+4}" text-anchor="end">${h}</text><path d="M76 ${Y}H376" stroke="var(--line)"/>`;[...R].sort((a,b)=>(b[0]===T)-(a[0]===T)).forEach(o=>{const v=o[j+1],c=n[v]=(n[v]||0)+1,on=o[0]===T;s+=`<circle cx="${X(v)}" cy="${Y-(c-1)*12}" r="${on?7:5}" fill="${on?'var(--ki)':'var(--dot)'}"><title>${o[0]} ${v}</title></circle>`;if(on)s+=`<text x="${X(v)}" y="${Y+21}" text-anchor="middle" font-weight="700">${v}</text>`})});s+='<text class="t2" x="76" y="186">0</text><text class="t2" x="376" y="186" text-anchor="end">10</text>';$('suji').innerHTML=s}
 </script>
 </body></html>
