@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5eb">
+  <meta name="description" content="波をひとつ送って、浜からひと筋の砂を採る。Unnameable Lab の『Berm』をもとにした、触って読める砂浜の実験。">
+  <title>波のあと | Berm · Unnameable Lab</title>
+  <link rel="canonical" href="https://unnameable-lab.github.io/nami-no-ato/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unnameable Lab">
+  <meta property="og:title" content="波のあと ── 砂浜の実験">
+  <meta property="og:description" content="ひと波を送って、砂を採る。引いていった波を、浜に残った縞から読めるだろうか。">
+  <meta property="og:url" content="https://unnameable-lab.github.io/nami-no-ato/">
+  <meta property="og:image" content="https://unnameable-lab.github.io/nami-no-ato/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./mark.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#experiment">実験へ移動</a>
+<div class="wrap">
+  <header class="masthead">
+    <a class="brand" href="https://unnameable-lab.github.io/" aria-label="Unnameable Labのサイト">
+      <span class="brand-mark" aria-hidden="true"></span><span>Unnameable Lab</span>
+    </a>
+    <nav aria-label="作品内ナビゲーション">
+      <a href="#experiment">実験</a>
+      <a href="#notebook">標本帳<span id="nav-count" class="nav-count" hidden></span></a>
+      <button type="button" class="guide-link" id="open-guide"><span class="help-icon" aria-hidden="true">?</span>手引き</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="intro-title">
+        <p class="kicker"><span lang="en">BERM</span><i></i>砂浜の実験</p>
+        <h1>波のあと</h1>
+      </div>
+      <p class="intro-copy">ひと波を送って、砂を採る。<br>引いていった波を、浜に残った縞から読めるだろうか。</p>
+    </div>
+    <section id="experiment" aria-label="波と砂の実験">
+      <div class="bench">
+        <figure class="figure">
+          <div class="scene" id="scene">
+            <canvas id="beach" role="img" aria-label="左が沖、右が浜の断面。波を送ると海水が寄せて引き、砂の縞が変わります。"></canvas>
+            <div class="scene-label" aria-hidden="true"><span class="section-glyph"></span>浜の断面</div>
+            <div class="marker" id="marker" aria-hidden="true"><span class="marker-tail"></span></div>
+            <div class="shore-label sea-side" aria-hidden="true">沖</div><div class="shore-label land-side" aria-hidden="true">陸</div>
+          </div>
+          <figcaption class="position-control">
+            <label for="position"><span class="position-target" aria-hidden="true"></span>採取位置</label>
+            <input type="range" id="position" name="position" min="0" max="100" step="1" value="64" aria-describedby="position-hint">
+            <output for="position" id="position-value">64<span> %</span></output>
+          </figcaption>
+          <p id="position-hint" class="figure-hint">断面をタップして採る位置を選べます。</p>
+        </figure>
+        <div class="instruments">
+          <div class="panel-rule"></div>
+          <fieldset id="wave-choices">
+            <legend>波を選ぶ</legend>
+            <div class="choices">
+              <label class="wave-option">
+                <input type="radio" name="wave" value="ripple">
+                <span class="wave-graphic" data-icon="ripple" aria-hidden="true"></span>
+                <span class="wave-name">さざ波</span><span class="choice-dot" aria-hidden="true"></span>
+              </label>
+              <label class="wave-option">
+                <input type="radio" name="wave" value="swell">
+                <span class="wave-graphic" data-icon="swell" aria-hidden="true"></span>
+                <span class="wave-name">うねり</span><span class="choice-dot" aria-hidden="true"></span>
+              </label>
+              <label class="wave-option">
+                <input type="radio" name="wave" value="storm" checked>
+                <span class="wave-graphic" data-icon="storm" aria-hidden="true"></span>
+                <span class="wave-name">大波</span><span class="choice-dot" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="button" class="button send" id="send"><span class="send-icon" aria-hidden="true"></span><span id="send-label">波を送る</span></button>
+            <button type="button" class="button sample" id="sample"><span class="tube-icon" aria-hidden="true"></span>ここで砂を採る</button>
+          </div>
+          <div class="session-line"><span>届いた波 <b id="wave-count">0</b> 回</span><button type="button" class="text-button" id="reset" disabled>浜を戻す</button></div>
+          <p class="status" id="status" role="status">最初の浜です。</p>
+        </div>
+      </div>
+    </section>
+    <section id="notebook" class="notebook" aria-labelledby="book-heading">
+      <div class="book-heading">
+        <div><span class="book-icon" aria-hidden="true"></span><h2 id="book-heading">標本帳</h2><span id="book-count">0 本</span></div>
+        <button id="compare" type="button" class="text-button compare-button" hidden>2本を見比べる</button>
+      </div>
+      <div id="collection"></div>
+      <p id="storage-note" class="storage-note" hidden></p>
+    </section>
+  </main>
+  <footer><span class="footer-credit">Unnameable Lab <span aria-hidden="true">/</span> Berm</span><a href="https://unnameable-lab.github.io/unnameable-lab-berm/">原作「Berm ── 遡上域の砂」</a></footer>
+</div>
+
+<dialog id="guide-dialog" aria-labelledby="guide-title" class="paper-dialog">
+  <div class="dialog-inner">
+    <div class="dialog-head"><span class="kicker">実験の手引き</span><button class="close" type="button" data-close aria-label="手引きを閉じる">閉じる</button></div>
+    <h2 id="guide-title">砂の読み方</h2>
+    <ol class="guide-steps">
+      <li><b>ひと波、送る。</b><p>「大波」を送り、次に「さざ波」を送ってみてください。運ばれた砂が、浜の別々の場所に積もります。</p></li>
+      <li><b>気になる場所で採る。</b><p>断面をタップするか、つまみを動かします。「ここで砂を採る」で、その位置の表面から同じ深さまで切り取ります。</p></li>
+      <li><b>縞を読んで、照合する。</b><p>標本は上が新しい層です。「大波の跡」があるか予想したら、その場所に残った波の記録を開けます。沖と陸の標本を並べてみてください。</p></li>
+    </ol>
+    <div class="guide-model"><p>縞の色は、この実験で波を見分けるための目印です。あとから来た波に削られると、跡が途切れることもあります。</p><p>原作は波崎の遡上域の漂砂を扱った『Berm』。ここでは採取と読み取りのため、堆積・侵食を簡略化しています。</p><p>この模型では、大きい波ほど陸側に多く積む、という約束にしています。実際の浜では、波の周期や長周期波のかかり方で、同じ大きさの波でも積もる側にも削る側にもなります。</p></div>
+  </div>
+</dialog>
+
+<dialog id="sample-dialog" aria-labelledby="detail-title" class="paper-dialog">
+  <div class="dialog-inner">
+    <div class="dialog-head"><span class="kicker">標本帳</span><button class="close" type="button" data-close aria-label="標本を閉じる">閉じる</button></div>
+    <h2 id="detail-title">砂の標本</h2>
+    <p class="detail-meta" id="detail-meta"></p>
+    <div class="specimen-view">
+      <div class="tube-stand"><span>表面</span><canvas id="detail-core" role="img" aria-label="採取した砂の層"></canvas><span>深部</span></div>
+      <div class="reading">
+        <p class="reading-question" id="quiz-question">この標本に、大波の跡は残っている？</p>
+        <div class="quiz-actions" id="quiz-actions"><button type="button" data-answer="yes">残っている</button><button type="button" data-answer="no">見当たらない</button></div>
+        <p id="answer" class="answer" role="status" hidden></p>
+        <p class="clue"><i class="swatch storm"></i>破線が実験前の砂との境目です。その上の赤茶の筋が、大波の目印です。</p>
+        <details id="layer-record"><summary>層の記録を開く</summary><ol id="layer-list"></ol></details>
+      </div>
+    </div>
+    <button class="button sample dialog-bottom" id="back-to-experiment" type="button">実験へ戻る</button>
+    <p class="discard-line"><button class="text-button" id="discard" type="button">この標本を捨てる</button></p>
+  </div>
+</dialog>
+
+<dialog id="compare-dialog" aria-labelledby="compare-title" class="paper-dialog">
+  <div class="dialog-inner">
+    <div class="dialog-head"><span class="kicker">標本帳</span><button type="button" class="close" data-close aria-label="比較を閉じる">閉じる</button></div>
+    <h2 id="compare-title">ふたつの断面</h2>
+    <p class="detail-meta">同じ深さを、同じ縮尺で並べます。</p>
+    <div class="comparison" id="compare-slots"></div>
+    <p class="compare-result" id="compare-result" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<dialog id="reset-dialog" aria-labelledby="reset-title" class="paper-dialog small-dialog">
+  <div class="dialog-inner"><h2 id="reset-title">最初の浜に戻す？</h2><p>今の浜をならして、波を0回から始めます。採った砂は標本帳に残ります。</p><div class="reset-actions"><button type="button" class="button sample" data-close>このまま続ける</button><button type="button" class="button send" id="confirm-reset">浜を戻す</button></div></div>
+</dialog>
+<noscript>この砂浜の実験ではJavaScriptを使います。</noscript>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
