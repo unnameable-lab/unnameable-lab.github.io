@@ -171,7 +171,7 @@ const hit=new Uint8Array(N),dk=new Float32Array(N);let st=null,vmin=9,vmax=0; //
 let rs=0,vs=0,trav=0,dux=1,duy=0,kas=0,strokes=0,tape={init:null,ops:[],t0:0},saved=null,play=null; // 筆の勢いと、書いた手順の記録
 const D=.2,MOB=.74,FIX=.022;
 const gpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
-const dip=()=>{for(let b=0;b<B;b++){boff[b]=clamp(-1+2*(b+.5)/B+(Math.random()-.5)*.09,-1,1);bink[b]=1;bcon[b]=Math.random();brate[b]=.00045*(.45+Math.random()*1.2)}dirty=true};
+const dip=()=>{for(let b=0;b<B;b++){boff[b]=clamp(-1+2*(b+.5)/B+(Math.random()-.5)*.09,-1,1);bink[b]=1;bcon[b]=Math.random();brate[b]=.00016*(.45+Math.random()*1.2)}dirty=true};
 const load=()=>{let s=0;for(let b=0;b<B;b++)s+=bink[b];return s/B};
 
 function paper(){
@@ -412,7 +412,7 @@ function runTape(){ // 記録した手順を、書いたときと同じ間合い
 }
 (function loop(){
   if(play)runTape();hum();
-  if(down&&performance.now()-lt>170){if(st)st.hold+=16;const L=load();if(L>0){stamp(lx,ly,(2.5+4*L)*size*pf(),.035*L,conc,0,0);for(let b=0;b<B;b++)bink[b]=Math.max(0,bink[b]-.0025)}}
+  if(down&&performance.now()-lt>170){if(st)st.hold+=16;const L=load();if(L>0){stamp(lx,ly,(2.5+4*L)*size*pf(),.035*L,conc,0,0);for(let b=0;b<B;b++)bink[b]=Math.max(0,bink[b]-.001)}}
   if(wet>0||down){const was=wet;step();step();if((bx1-bx0)*(by1-by0)<45000)step();render();if(++frame%20===0||(was>0&&wet===0))grade()}
   else if(dirty)render();
   requestAnimationFrame(loop);
