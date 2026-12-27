@@ -21,15 +21,16 @@ canvas{position:fixed;top:0;left:50%;transform:translateX(-50%);height:100%;widt
 #ttl b{font-style:italic;font-weight:400;font-size:20px;letter-spacing:.04em}
 #ttl span{display:block;font-size:11px;opacity:.85;margin-top:2px;letter-spacing:.2em}
 #ttl small{display:block;font-size:9.5px;line-height:1.55;opacity:.72;margin-top:5px;letter-spacing:.02em}
-#hint{left:0;right:0;top:46%;text-align:center;font-size:13px;letter-spacing:.4em;opacity:.95}
+#hint{left:0;right:0;top:46%;text-align:center;font-size:14px;letter-spacing:.2em;opacity:.95}
+#hint span{background:rgba(5,6,13,.72);padding:6px 14px;border-radius:14px}
 #hud{left:12px;top:130px;font-size:11.5px;line-height:1.75;letter-spacing:.04em;font-variant-numeric:tabular-nums;background:rgba(5,6,13,.58);padding:5px 9px;border-radius:3px}
 #hud:empty{display:none}
 #marks{left:0;top:0}
 #marks span{position:fixed;transform:translate(-50%,-50%);font-size:10.5px;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
 #marks .tick{opacity:.75}
 #marks .land{font-size:12px;background:rgba(5,6,13,.62);padding:1px 6px;border-radius:9px;color:#d8ffe6}
-#side{left:12px;top:auto;bottom:14px;transform:none;width:150px;height:100px;background:rgba(5,6,13,.62);border-radius:3px;image-rendering:auto}
-body.im #marks,body.im #side{opacity:0}
+#side{left:8px;top:auto;bottom:10px;transform:none;width:108px;height:72px;background:rgba(5,6,13,.62);border-radius:3px;image-rendering:auto}
+body.im #marks,body.im #side,body.im #lot{opacity:0}
 #hud i{font-style:normal;opacity:.7}
 #btn,#rec{bottom:14px;pointer-events:auto;font:inherit;font-size:12px;color:#f3efff;
   background:rgba(10,10,30,.5);border:1px solid rgba(243,239,255,.5);border-radius:3px;padding:8px 12px;letter-spacing:.2em}
@@ -39,9 +40,17 @@ body.im #marks,body.im #side{opacity:0}
 #stay i{font-style:normal;opacity:.75;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 body.im #stay{opacity:.3}
 body.im #ans{opacity:.35}
-#ans{right:10px;top:60px;pointer-events:auto;font:inherit;font-size:12px;color:#f3efff;background:rgba(10,10,30,.6);border:1px solid rgba(243,239,255,.6);border-radius:3px;padding:7px 11px;letter-spacing:.2em}
+#ans{left:50%;top:56%;transform:translate(-50%,-50%);pointer-events:auto;font:inherit;font-size:15px;line-height:1.7;color:#fff;background:rgba(10,10,30,.86);border:1.5px solid #ffe9a8;border-radius:6px;padding:12px 22px;letter-spacing:.14em;box-shadow:0 0 24px rgba(255,233,168,.35);white-space:nowrap}
+#ans small{display:block;font-size:11px;letter-spacing:.06em;opacity:.85}
+#lot span{position:fixed;transform:translate(-50%,-50%);font-size:11px;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#eafff0;background:rgba(5,6,13,.7);border-radius:9px;padding:2px 8px;text-align:center}
+#lot i{display:block;height:4px;width:58px;margin:2px auto 1px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+#lot i b{display:block;height:100%;width:0;background:#a8f5c4}
+#lot .wet{box-shadow:0 0 0 1.5px #a8f5c4}
+.tap{position:fixed;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:tap .6s ease-out forwards}
+.tap.no{border-color:#ff9c9c}
+@keyframes tap{to{transform:scale(5);opacity:0}}
 #rev span{position:fixed;transform:translate(-50%,-50%);pointer-events:none}
-#rev .ring{width:74px;height:74px;border:1.5px dashed #ffe9a8;border-radius:50%;box-shadow:0 0 12px rgba(255,233,168,.5)}
+#rev .ring{width:104px;height:104px;border:2px solid #ffe9a8;border-radius:50%;box-shadow:0 0 12px rgba(255,233,168,.5)}
 #rev .lab{font-size:11px;line-height:1.5;letter-spacing:.04em;background:rgba(5,6,13,.78);padding:4px 8px;border-radius:3px;white-space:nowrap;color:#fff3cf;text-align:center}
 #rev .ba{font-size:13px;letter-spacing:.3em;background:rgba(5,6,13,.78);padding:5px 12px;border-radius:14px;color:#fff}
 #rec.on{border-color:#ff6b6b;color:#ff9c9c}
@@ -54,11 +63,12 @@ body.im #rec{opacity:0;pointer-events:none}
 <body>
 <canvas id="c"></canvas>
 <div class="ui" id="ttl"><b>Liquid Leak</b><span>柱から漏れる</span><small>落合陽一《リキッドユニバース：蒼氓蟲譜》<br>（TOKYO LIGHTS 2026・新宿中央公園／LEDビジョン：株式会社セイビ堂）<br>の雰囲気を借りた二次創作です。蓮の絵と仕掛けは Unnameable Lab のもので、<br>公式の作品ではありません。</small></div>
-<div class="ui" id="hint">柱に穴をあけて、蓮に水を</div>
+<div class="ui" id="hint"><span>柱を押すと穴があく。水を蓮に当てる</span></div>
 <div class="ui" id="hud"></div>
 <div class="ui" id="marks"></div>
 <canvas class="ui" id="side" width="300" height="200"></canvas>
-<div class="ui" id="stay">一分ほど、眺めていてください<br><i id="clk">0:00</i></div>
+<div class="ui" id="stay">一分ほど、眺めていてください</div>
+<div class="ui" id="lot"></div>
 <button class="ui" id="ans" type="button" hidden>答え合わせ</button>
 <div class="ui" id="rev" hidden></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
@@ -79,6 +89,7 @@ uniform sampler2D uMask;
 uniform sampler2D uB;       // 建物のない版（右奥の一角だけ）
 uniform float uFade;      // 0＝建物あり → 1＝建物なし
 uniform vec2 uLt[3];       // 水をやる蓮の地面の位置（m）
+uniform vec4 uR0,uRv;      // 答え合わせの輪：中心3つ・半径・出ているか
 uniform vec3 uBl;          // それぞれの咲き具合 0〜1
 uniform float uNew;       // 0 → 1：奥のアジサイの色が、少しずつはっきりする
 
@@ -198,11 +209,22 @@ void main(){
     float dr=length(g-vec2(-.149,Z0));
     float ring=smoothstep(.035,.012,abs(fract(dr+.5)-.5))*step(.5,dr)*step(dr,6.5)*step(Z,Z0+.3)*step(p.y,.43);
     col+=vec3(.75,1.,.85)*.30*ring*(1.-m)*(1.-side);
-    // 蓮の花は水の上に出ている：水たまりは花のまわりをよけて広がる
+    // 蓮の花びらだけを絵から拾う（pt：花びら 0〜1、pb：その蓮の咲き具合）。水は花の下を流れる
+    float pt=0.,pb=0.;
+    vec3 fl0=texture2D(uTex,iu).rgb;
+    float isP=max(smoothstep(-.02,.06,fl0.b-fl0.g)*smoothstep(.30,.46,fl0.r),smoothstep(.62,.80,dot(fl0,vec3(.3,.59,.11))));
     for(int i=0;i<3;i++){
-      vec2 e=(g-uLt[i]-vec2(0.,.32))*vec2(1.,.55);
-      pool*=smoothstep(.26,.46,length(e));
+      vec2 c0=(i==0)?vec2(244.,1150.):((i==1)?vec2(822.,1158.):vec2(495.,1358.));
+      vec2 r0=(i==2)?vec2(112.,88.):vec2(90.,64.);
+      float b=(i==0)?uBl.x:((i==1)?uBl.y:uBl.z);
+      float in0=smoothstep(1.05,.88,length((vec2(p.x,1.-p.y)*1448.-c0)/r0));
+      pt=max(pt,in0*isP); pb+=in0*b;
     }
+    pool*=1.-pt;
+    // 水をもらう前の蓮は暗くしおれた色、水が入るほど色が戻り、咲くと灯る
+    float pl=dot(col,vec3(.3,.59,.11));
+    vec3 dry=mix(vec3(pl),col,.35)*.34;
+    col=mix(col,mix(dry,col*1.25+vec3(.05,.03,.05),clamp(pb,0.,1.)),pt);
     pool*=(1.-m)*(1.-side);
     if(pool>.001){
       // 柱の中の絵が、地面に寝て流れ出る（遠近で潰れる）
@@ -225,9 +247,8 @@ void main(){
       float d=length(g-uLt[i]);
       float tg=smoothstep(.035,.0,abs(d-.5))*(.6+.4*sin(uT*2.2+float(i)*2.));
       col+=vec3(.75,1.,.85)*.42*tg*(1.-smoothstep(.45,.55,b))*(1.-m)*(1.-side);
-      float gl=exp(-d*d/.22);
-      col*=1.+b*.9*gl;
-      col+=vec3(.62,1.,.78)*b*(.13*gl+.22*smoothstep(.05,.0,abs(d-fract(uT*.35+float(i)*.3)*1.3))*(1.-fract(uT*.35+float(i)*.3)))*(1.-m)*(1.-side);
+      float gl=exp(-d*d/.22)*smoothstep(.5,1.,b);
+      col+=vec3(.62,1.,.78)*smoothstep(.5,1.,b)*(.10*gl+.30*smoothstep(.05,.0,abs(d-fract(uT*.35+float(i)*.3)*1.3))*(1.-fract(uT*.35+float(i)*.3)))*(1.-m)*(1.-side);
     }
   }
 
@@ -261,6 +282,11 @@ void main(){
   jc+=.25*smoothstep(.6,1.,jet);
   col=mix(col,jc,jet*.93);
 
+  if(uRv.w>.5){
+    float o=1.;
+    for(int i=0;i<3;i++) o=min(o,smoothstep(uRv.z*.92,uRv.z*1.08,length(p-((i==0)?uR0.xy:((i==1)?uR0.zw:uRv.xy)))));
+    col*=1.-.78*o;
+  }
   gl_FragColor=vec4(col,1.);
 }
 </script>
@@ -319,10 +345,10 @@ void main(){
   tex(0,'e.jpg'); tex(1,'m.png'); tex(2,'b.jpg');
 
   // 水をやる蓮：絵の中の3つ（柱の前に届くもの）。絵の座標(px)を地面の座標(m)へ直す
-  var NEED=0.012, RHIT=0.5;      // 咲くまでに要る水 12L、当たりの半径 0.5m
+  var NEED=0.010, RHIT=0.5;      // 咲くまでに要る水 10L（満水1回をうまく当てると1つに約12L入る）、当たりの半径 0.5m
   var LT=[[244,1150],[820,1160],[494,1372]].map(function(q){
     var py=1-q[1]/1448, Z=F*HC/(YH-py);
-    return {X:(q[0]/1448-XC)*Z/F, Z:Z, got:0};
+    return {X:(q[0]/1448-XC)*Z/F, Z:Z, got:0,wet:-9,px:q};
   });
   var aBl=new Float32Array(3), aLt=new Float32Array(6), uBl=U('uBl');
   LT.forEach(function(q,i){ aLt[i*2]=q.X; aLt[i*2+1]=q.Z; });
@@ -348,19 +374,26 @@ void main(){
   }
   var hintEl=document.getElementById('hint'), noteT=0;
   function note(txt){
-    hintEl.textContent=txt; hintEl.style.opacity=.95;
+    hintEl.firstChild.textContent=txt; hintEl.style.opacity=.95;
     clearTimeout(noteT); noteT=setTimeout(function(){ hintEl.style.opacity=0; },1400);
   }
+  // 押した場所に輪を出す（白＝あいた、赤＝あかない）
+  function tapMark(e,ok){
+    var d=document.createElement('span'); d.className='tap'+(ok?'':' no'); d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); },650);
+  }
   cv.addEventListener('pointerdown',function(e){
+    if(revOn) return;
     var u=pos(e);
-    if(!onPillar(u[0]*1086,u[1]*1448)) return;
+    if(!onPillar(u[0]*1086,u[1]*1448)){ tapMark(e,false); note('穴があくのは、光る柱だけ'); return; }
     var X=(u[0]*IA-XC)*Z0/F, Y=HC+((1-u[1])-YH)*Z0/F;
     Y=Math.max(.05,Math.min(HMAX-.05,Y));
     var th=Math.max(-.22,Math.min(.22,(X-X0)/.4*.22));   // 柱の左を押すと左へ、右を押すと右へ振れる
     // 一度に開いている穴は3つまで。3つ開いている間は、新しい穴はあかない。
     // 水位が穴の高さまで下がると、その穴はふさがり、また新しい穴をあけられる
-    if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ note('穴は3つまで'); return; }
-    if(Y>=level-.02){ note('水面より上'); return; }
+    if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ tapMark(e,false); note('穴は3つまで。水位が下がるとふさがる'); return; }
+    if(Y>=level-.02){ tapMark(e,false); note('ここには、もう水がない'); return; }
+    tapMark(e,true);
     var h=holes[next]; next=(next+1)%N;
     // 入れ替わる穴の水たまりは、いちばん大きい水たまりに足しておく（体積を消さない）
     if(h.V>0){ var big=null; for(var i=0;i<N;i++){ if(holes[i]!==h && (!big||holes[i].V>big.V)) big=holes[i]; } if(big){ big.V+=h.V; } }
@@ -382,7 +415,7 @@ void main(){
       level-=dV/AT; h.v=v; Q+=q; flowing=true;
       var sl=flight(v,h.Y), lx=h.X+v*CA*h.sn*sl, lz=Math.max(4.9,Z0-v*CA*h.cs*sl);
       for(var k=0;k<3;k++){ var L=LT[k], dx=lx-L.X, dz=lz-L.Z;
-        if(dx*dx+dz*dz<RHIT*RHIT && L.got<NEED){ L.got+=dV; if(L.got>=NEED) bloomed(); } }
+        if(dx*dx+dz*dz<RHIT*RHIT && L.got<NEED){ L.got+=dV; L.wet=t; if(L.got>=NEED) bloomed(); } }
       var Vn=h.V+dV;
       h.cx=(h.cx*h.V+lx*dV)/Vn; h.cz=(h.cz*h.V+lz*dV)/Vn; h.V=Vn;
     }
@@ -406,7 +439,19 @@ void main(){
   var marks=document.getElementById('marks'), ticks=[], lands=[];
   for(var i=1;i<=5;i++){ var sp=document.createElement('span'); sp.className='tick'; sp.textContent=i+' m'; marks.appendChild(sp); ticks.push(sp); }
   for(var j=0;j<N;j++){ var ld=document.createElement('span'); ld.className='land'; ld.style.display='none'; marks.appendChild(ld); lands.push(ld); }
+  var lotEl=document.getElementById('lot'), lots=LT.map(function(){ var q=document.createElement('span'); lotEl.appendChild(q); q.innerHTML='<em style="font-style:normal"></em><i><b></b></i>'; return q; });
+  function placeLots(t){
+    LT.forEach(function(L,i){
+      var el=lots[i], c=toScreen(L.px[0]/1448,1-(L.px[1]-(i===2?118:82))/1448), done=L.got>=NEED;
+      el.style.left=Math.max(42,Math.min(window.innerWidth-42,c[0]))+'px'; el.style.top=c[1]+'px';
+      el.className=(!done&&t-L.wet<.25)?'wet':'';
+      el.firstChild.textContent=done?'咲いた':'水 '+(L.got*1000).toFixed(0)+' / '+(NEED*1000).toFixed(0)+' L';
+      el.lastChild.style.display=done?'none':'block';
+      el.lastChild.firstChild.style.width=Math.min(100,L.got/NEED*100)+'%';
+    });
+  }
   function placeMarks(){
+    placeLots(now());
     for(var i=0;i<5;i++){
       var d=i+1, q=ground(X0-.42, Z0-Math.sqrt(d*d-.42*.42));
       ticks[i].style.left=q[0]+'px'; ticks[i].style.top=q[1]+'px';
@@ -447,19 +492,19 @@ void main(){
     }
   }
 
-  var hud=document.getElementById('hud'), clk=document.getElementById('clk'), hudT=0;
+  var hud=document.getElementById('hud'), hudT=0;
   function showHud(Q,t){
     if(t-hudT<.2) return; hudT=t;
-    var sc=Math.floor(seen); clk.textContent=Math.floor(sc/60)+':'+('0'+sc%60).slice(-2);   // 見ている時間（手がかり）
-    if(!touched){ hud.textContent=''; return; }
+    var sc=Math.floor(seen), tm='<i>時間</i> '+Math.floor(sc/60)+':'+('0'+sc%60).slice(-2)+' / 1:00　<i>咲いた蓮</i> '+nBloom()+' / 3<br>';
+    if(!touched){ hud.innerHTML=tm.slice(0,-4); return; }
     var V=0; for(var i=0;i<N;i++) V+=holes[i].V;
-    var s='<i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s　<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
+    var s=tm+'<i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s　<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
     if(last && last.on){
       var head=Math.max(0,level-last.Y), v1=Math.sqrt(2*G*head), rng=v1*CA*flight(v1,last.Y);
-      s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m<br><i>穴の口は上向き30°</i>';
+      s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m';
     }
     var nOpen=0; for(var j=0;j<N;j++) if(holes[j].on) nOpen++;
-    s+='<br><i>あいている穴</i> '+nOpen+' / '+MAXOPEN+'　<i>咲いた蓮</i> '+nBloom()+' / 3';
+    s+='<br><i>あいている穴</i> '+nOpen+' / '+MAXOPEN;
     hud.innerHTML=s;
   }
 
@@ -475,17 +520,23 @@ void main(){
     revEl.push([r,l]);
   });
   var revBA=document.createElement('span'); revBA.className='ba'; rev.appendChild(revBA);
+  var RR=new Float32Array(8), uR0=U('uR0'), uRv=U('uRv');
   function placeRev(){
-    var W=window.innerWidth;
+    var W=window.innerWidth, r=cv.getBoundingClientRect(), asp=r.width/r.height;
     REV.forEach(function(q,i){
-      var c=toScreen(q.x,q.y), x=Math.max(44,Math.min(W-44,c[0]));
+      var c=toScreen(q.x,q.y), x=Math.max(r.left+56,Math.min(r.right-56,c[0]));
       revEl[i][0].style.left=x+'px'; revEl[i][0].style.top=c[1]+'px';
-      revEl[i][1].style.left=Math.max(74,Math.min(W-74,x))+'px'; revEl[i][1].style.top=(c[1]+58)+'px';
+      revEl[i][1].style.left=Math.max(74,Math.min(W-74,x))+'px'; revEl[i][1].style.top=(c[1]+76)+'px';
+      RR[i*2]=(((x-r.left)/r.width-.5)*asp/IA+.5)*IA; RR[i*2+1]=1-(c[1]-r.top)/r.height;
     });
-    var m=toScreen(XC,.5); revBA.style.left=(W/2)+'px'; revBA.style.top=(m[1]-window.innerHeight*.22)+'px';
+    RR[6]=52/r.height;
+    revBA.style.left=(W/2)+'px'; revBA.style.top=(r.top+r.height*.30)+'px';
   }
   ans.addEventListener('click',function(){
-    revOn=!revOn; revT=now(); rev.hidden=!revOn; ans.textContent=revOn?'閉じる':'答え合わせ';
+    revOn=!revOn; revT=now(); rev.hidden=!revOn; ans.innerHTML=revOn?'閉じる':'もう一度 答え合わせ';
+    ans.style.top=revOn?'':'12px'; ans.style.left=revOn?'':'auto'; ans.style.right=revOn?'':'10px'; ans.style.transform=revOn?'':'none';
+    ans.style.fontSize=revOn?'':'12px'; ans.style.padding=revOn?'':'6px 12px';
+    lotEl.style.display=marks.style.display=hud.style.display=hintEl.style.display=revOn?'none':'';
     if(revOn) placeRev();
   });
   window.addEventListener('resize',function(){ if(revOn) placeRev(); });
@@ -555,7 +606,8 @@ void main(){
     gl.uniform1f(uT,t);
     gl.uniform1f(uLv,level);
     // 触っていなくても進む（見えている時間で数える）：一分で変わり終わる
-    if(!revReady && seen>=60){ revReady=true; ans.hidden=false; stay.firstChild.nodeValue='一分たちました'; }
+    if(!revReady && seen>=60){ revReady=true; ans.hidden=false; stay.style.display='none'; ans.innerHTML='一分たちました<small>この公園で、変わったところが2つあります</small>答え合わせ'; }
+    gl.uniform4f(uR0,RR[0],RR[1],RR[2],RR[3]); gl.uniform4f(uRv,RR[4],RR[5],RR[6],revOn?1:0);
     var rm=revOn?revMix(t):1;
     gl.uniform1f(uFade,ease((seen-6)/22)*rm);     // 建物：6〜28秒
     gl.uniform1f(uNew,ease((seen-30)/30)*rm);     // アジサイ：30〜60秒
