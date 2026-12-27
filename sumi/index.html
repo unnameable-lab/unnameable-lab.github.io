@@ -64,7 +64,7 @@ button{padding:7px 10px;font-size:14px}
 .guide{margin-top:8px;background:var(--card);border:1px solid var(--line);padding:6px 10px;position:relative}
 .guide::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--card);border-right:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
 .guide p{margin:0;font-size:13px;line-height:1.5;min-height:4.5em}
-.sensei{position:absolute;right:-6px;bottom:-2px;width:138px;height:auto;pointer-events:none;z-index:2;transition:opacity .25s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+.sensei{position:absolute;right:-6px;bottom:-2px;width:128px;height:auto;pointer-events:none;z-index:2;transition:opacity .25s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 body.drawing .sensei{opacity:.22} /* 書いている間は透けて、紙の邪魔をしない */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
 .tabs button{border-radius:0;padding:8px 0;font-family:var(--display);font-weight:700;font-size:15px}
@@ -98,7 +98,7 @@ details.how p{margin:4px 0 0}
   <section class="guide" aria-label="解説と講評">
   <p id="say" aria-live="polite">ようこそ。一画書くたびに、どの技法になったかをお伝えします。やり方は「技法」の札からどうぞ。</p>
   </section>
-  <img class="sensei" src="sensei-cut.webp" alt="案内役" width="429" height="418">
+  <img class="sensei" id="sensei" src="sensei-ki.webp" alt="案内役" width="432" height="660">
 </div>
 
 <div class="tabs" role="tablist" aria-label="道具の種類">
@@ -276,6 +276,7 @@ function seal(){
   c.font='700 42px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('習',x+s/2,y+s/2+3);
   for(let k=0;k<220;k++){c.beginPath();c.arc(x+Math.random()*s,y+Math.random()*s,Math.random()*1.3,0,7);c.fill()}
   c.globalCompositeOperation='source-over';dirty=true;
+  say('落款が入ると、急に作品らしくなりますね。見ているこちらが照れます。','haji');
 }
 function guide(ch){ // お手本: 見えている字と、採点に使う型は同じもの
   const gc=guideCv.getContext('2d');gc.clearRect(0,0,W*SC,H*SC);
@@ -325,7 +326,10 @@ const WAZA={
   kasure:['かすれ','筆を浸さずに書き続けるか、思い切り速く引きます。鳥の子の紙だと出やすくなります。'],
   nijimi:['にじみ','一か所で指を止めて待ちます。画仙紙だとよく広がります。先に水を引いておくと、もっと流れます。']};
 let done={};try{done=JSON.parse(localStorage.getItem('sumi.waza'))||{}}catch(e){}
-const say=t=>{$('say').textContent=t};
+// 表情: 喜（ふだん）・怒（決まらない離し方）・哀（続けて決まらない、にじみすぎ）・楽（札に印がついた、よく整った）・恥（落款）
+const FACES=['ki','do','ai','raku','haji'];FACES.forEach(k=>{new Image().src=`sensei-${k}.webp`});
+const face=k=>{const im=$('sensei'),u=`sensei-${k}.webp`;if(!im.src.endsWith(u))im.src=u};
+const say=(t,f)=>{$('say').textContent=t;face(f||'ki')};let nuke=0;
 const chips=()=>document.querySelectorAll('#waza button').forEach(b=>b.setAttribute('aria-pressed',!!done[b.dataset.w]));
 document.querySelectorAll('#waza button').forEach(b=>b.addEventListener('click',()=>{const z=WAZA[b.dataset.w];say(`${z[0]}。${z[1]}`)}));
 chips();
@@ -344,7 +348,9 @@ function judge(s,len,dur,gap,vend){
   const fresh=got.filter(g=>!done[g]);fresh.forEach(g=>done[g]=1);
   if(fresh.length){t+=`　「${fresh.map(g=>WAZA[g][0]).join('」「')}」の札に印をつけました。`;chips();try{localStorage.setItem('sumi.waza',JSON.stringify(done))}catch(e){}
     if(Object.keys(WAZA).every(g=>done[g]))t+='六つそろいました。あとは好きに書いてください。'}
-  say(t);
+  let f='ki';if(type==='nuke'){nuke++;f=nuke>=2?'ai':'do'}else nuke=0;
+  if(type==='tome'&&s.hold>900)f='ai';if(fresh.length)f='raku';
+  say(t,f);
 }
 // 作品の講評: 余白・にじみ・かすれ・重心・緩急を数えて、言葉にする
 function review(){
@@ -354,7 +360,7 @@ function review(){
   const yo=Math.round((1-ink/N)*100),nj=Math.round(bled/ink*100),ks=Math.round(sk/sd*100),cx=mx/sd/W-.5,cy=my/sd/H-.5;
   const dir=((Math.abs(cx)>.07?(cx<0?'左':'右'):'')+(Math.abs(cy)>.07?(cy<0?'上':'下'):''))||'中央',kk=vmax>0?Math.min(20,vmax/Math.max(vmin,.02)):0;
   const c=yo>93?'余白がたっぷりあります。その静けさは残しておきたいですね。':yo<55?'紙いっぱいに書かれています。次は余白も一画のつもりでどうぞ。':nj>45?'紙がずいぶん手伝ってくれました。にじみは止めどきで決まります。':ks>35?'かすれが多めです。筆を浸すか、ゆっくり引くと潤いが戻ります。':kk&&kk<1.6?'速さがほぼ一定です。緩急をつけると線に表情が出ます。':dir!=='中央'?`重心が${dir}に寄っています。狙ってのことなら、良い偏りです。`:'整っています。次は一つだけ崩してみてください。';
-  say(`余白${yo}%、にじみ${nj}%、かすれ${ks}%。重心は${dir}${kk?`、緩急は${kk.toFixed(1)}倍`:''}です。${wet>0?'まだ乾いていないので、もう少し動きます。':''}${c}`);
+  say(`余白${yo}%、にじみ${nj}%、かすれ${ks}%。重心は${dir}${kk?`、緩急は${kk.toFixed(1)}倍`:''}です。${wet>0?'まだ乾いていないので、もう少し動きます。':''}${c}`,yo>93?'raku':yo<55?'do':nj>45?'ai':ks>35?'ai':kk&&kk<1.6?'do':dir!=='中央'?'ki':'raku');
 }
 $('sumi-review').onclick=review;
 const pr=e=>e.pointerType==='pen'&&e.pressure>0?e.pressure:-1;
