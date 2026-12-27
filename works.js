@@ -4,6 +4,8 @@
   {
     date:  "2026-12-08",          // できた日（年-月-日）
     kind:  "map",                 // map 地図 / art 純アート / gesaku 戯作（げさく、遊びの作品） / manga 読み物（漫画・文章） / survey 考証（調査・分析：公開データで問いに答えたもの） / study 研究（研究材料：モデル・シミュレーション・模型の素材） / tool 道具 / life 生活 / muen 無縁塚
+    era:   "name",                // 読んでいる時代（「時代の順」の層）。future これから / now いま / eighty この80年 / name 人が名を付けた時代 / land 地形ができた時代 / rock 岩ができた時代。
+                                  // 書かなければ「地下水」（式・道具・流れの作品など、時代を持たないもの）に入る。children にも書ける（断面図でその層にも名前が出る）
     title: "題名",
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
@@ -27,7 +29,7 @@ window.ITEMS = [
     tags: ["墨", "書", "紙", "触って遊ぶ"], note: "絵は画像生成、墨と紙はコードで描いています"
   },
   {
-    date: "2026-12-27", kind: "study",
+    date: "2026-12-27", kind: "study", era: "rock",
     title: "石灰の経路", sub: "地盤改良を、石灰石の移動として見る",
     text: "地盤改良の材料をたどると、石灰石の山に行きつく。山から窯へ、窯から船に乗って遠くの港へ。その経路を地図に引いていくシリーズ。地面の下に入った量を大きな工事と家から数え、海の外へ出た分と、石灰石の代わりになるスラグは世界地図で追う。",
     url: "https://unnameable-lab.github.io/sekkai/", repo: "", thumb: "img/sekkai-art.jpg",
@@ -51,7 +53,7 @@ window.ITEMS = [
     ]
   },
   {
-    date: "2026-12-26", kind: "survey",
+    date: "2026-12-26", kind: "survey", era: "name",
     title: "湯のまわりを解く", sub: "湯の街で出会うものを、式に入れる",
     text: "温泉街の卓球、射的、まんじゅう、湯けむり。湯のまわりのものを、問い → 式 → 答え合わせの順で解いていくシリーズ。案内役と図つき。スライダーを動かすと答えが変わる。",
     url: "https://unnameable-lab.github.io/toku/", repo: "", thumb: "img/yt-list.jpg",
@@ -78,7 +80,7 @@ window.ITEMS = [
     ]
   },
   {
-    date: "2026-12-26", kind: "survey",
+    date: "2026-12-26", kind: "survey", era: "name",
     title: "温泉の偏見", sub: "玉川の湯口ひとつから、23万世帯ぶんの給湯にあたる熱が出ている",
     text: "温泉を湧出量・泉温・pHの3つの数字で並べ、湧く湯を水から沸かすとしたら要る熱に直した。好きな湯に印をつけると、好みの範囲と次の候補が出る。92の湯のうち1つは実在しない。47都道府県の集計と、井戸213本の深さと泉温の図つき。",
     url: "https://unnameable-lab.github.io/onsen/", repo: "", thumb: "img/onsen-art.jpg",
@@ -123,7 +125,7 @@ window.ITEMS = [
     ]
   },
   {
-    date: "2026-12-24", kind: "study",
+    date: "2026-12-24", kind: "study", era: "now",
     title: "虫から見た土木", sub: "手・目・弔いの3話と、その続き",
     text: "川とダムと導水路を、そこに住む虫の側から見直す。壱は、川底に網を張るトビケラの手。弐は、ダムを粒に落とす複眼の目。参は、虫の字の町と虫塚の地図。",
     url: "https://unnameable-lab.github.io/mushi/", repo: "", thumb: "img/mushi-art.jpg",
@@ -150,14 +152,14 @@ window.ITEMS = [
     ]
   },
   {
-    date: "2026-12-23", kind: "survey",
+    date: "2026-12-23", kind: "survey", era: "eighty",
     title: "建設投資と工事費の65年", sub: "名目は84兆円の9割まで戻った。実質では、まだ6割",
     text: "1960〜2025年度の建設投資を、建設工事費デフレーターで割り戻して実質にし、政権と政策の時期を帯で重ねた。ここ数年の名目の伸びは、ほとんどが値上がりの分。山と谷には年表の番号をつけた。",
     url: "https://unnameable-lab.github.io/kensetsu-toushi/", repo: "", thumb: "img/kensetsu-toushi-art.jpg",
     tags: ["建設", "統計", "物価"], note: "国土交通省の公表値をつないだもの。2015年度に系列の段差あり"
   },
   {
-    date: "2026-12-23", kind: "survey",
+    date: "2026-12-23", kind: "survey", era: "eighty",
     title: "計算機のスペックを並べる", sub: "7つの角度から",
     text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した7ページ。パソコンに詳しくなければ「壱」から。",
     url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "", thumb: "img/spec-rekishi-art-2.jpg",
@@ -195,7 +197,7 @@ window.ITEMS = [
     tags: ["クレーン", "仮設", "施工計画", "早見表"], note: "見比べと当たり付け用。作業計画には実機の仕様書・取扱説明書の値を使ってください"
   },
   {
-    date: "2026-12-23", kind: "life",
+    date: "2026-12-23", kind: "life", era: "future",
     title: "こどもNISAの設計", sub: "いくら積み立てて、何歳で渡すか",
     text: "子どもの年齢・毎月の積立・利回り・渡す年齢から、渡すときの額と、そのあと放置した場合の年齢ごとの額を出す。目標額から必要な積立も逆算できる。子どもは複数人並べられる。年60万円・合計600万円の上限と、18歳で積立が止まることを計算に入れている。",
     url: "https://unnameable-lab.github.io/kodomo-nisa/", repo: "",
@@ -203,7 +205,7 @@ window.ITEMS = [
     tags: ["お金", "複利", "ブラウザで動く"], note: "利回りは仮定。投資の助言ではない"
   },
   {
-    date: "2026-12-23", kind: "life",
+    date: "2026-12-23", kind: "life", era: "future",
     title: "資産形成", sub: "使う前に、そのお金の行き先を比べる",
     text: "欲しい物の値段や毎月の出費を、高配当株（配当は再投資）・投資信託・現金に回した場合の将来の価値で比べる。固定費を並べると、FIREの目標額のうちいくらがその分か、やめると何ヶ月早まるかが出る。年代・資産・積立の3つだけで試せる「かんたん」つき。入れた数字はその端末のブラウザにだけ残る。",
     url: "https://unnameable-lab.github.io/shisan/", repo: "",
@@ -235,7 +237,7 @@ window.ITEMS = [
     tags: ["河川", "水理", "ブラウザで動く"]
   },
   {
-    date: "2026-12-22", kind: "study",
+    date: "2026-12-22", kind: "study", era: "land",
     title: "実際の比率で見ると、盆地はほぼ真っ平らだった", sub: "川西町（山形県）の地形を3Dで回す",
     text: "山形県川西町とそのまわり約22km四方の地形を、国土地理院の標高データから3Dにした。高さを実際の比率にすると、標高200〜830mの山は見えても盆地の起伏は消える。10倍まで強調でき、触った場所の標高が出る。",
     url: "https://unnameable-lab.github.io/kawanishi-3d/", repo: "",
@@ -243,7 +245,7 @@ window.ITEMS = [
     tags: ["地形", "標高", "3D", "山形"], note: "紺の線は、同じ範囲を21枚に分けて3Dプリントする地形模型の区画です"
   },
   {
-    date: "2026-12-21", kind: "survey",
+    date: "2026-12-21", kind: "survey", era: "now",
     title: "効く場所は、もう空いていない。空いている場所には、入れる理由がない", sub: "浸透型の雨水施設が使える地形を数える",
     text: "雨水を地面に染みこませる施設は、水害で困る低地では使えず、効くのは上流の台地と扇状地だけ。都市の8流域ではその8割がもう宅地で、地方では半分空いているのに入れる理由がない。色分け地図と表つき。",
     url: "https://unnameable-lab.github.io/shintou/", repo: "",
@@ -299,7 +301,7 @@ window.ITEMS = [
     tags: ["水力", "事業性", "ブラウザで動く"], note: "概略比較用の簡易計算です。借入・物価上昇・市場価格の変動は含めていません"
   },
   {
-    date: "2026-12-08", kind: "map",
+    date: "2026-12-08", kind: "map", era: "name",
     title: "地図の澱", sub: "ちずのおり",
     text: "地名、土、川、発電所。地図の底にたまった土地の記憶を、データで一層ずつ掬いあげて確かめる物知りページ。地図シリーズの入口です。",
     url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "img/chizu-cover.jpg",
@@ -308,10 +310,10 @@ window.ITEMS = [
       { no: "壱", date: "2026-12-07", title: "色地名の地図シリーズ", thumb: "https://unnameable-lab.github.io/chizu/img/card-iro.webp?v=2",
         text: "色の字を含む5,182の地名を、地価・土・方位・鉱山・水・時代・草木・温泉・崩れ・対の10枚の地図で答え合わせ",
         url: "https://unnameable-lab.github.io/iro-chimei/" },
-      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp?v=3",
+      { no: "弐", date: "2026-12-08", title: "日本の水力発電所マップ", era: "now", thumb: "https://unnameable-lab.github.io/chizu/img/card-suiryoku.webp?v=3",
         text: "既設の水力発電所・FIT認定の水力・ダムを、自然公園や送電線と重ねた地図",
         url: "https://unnameable-lab.github.io/suiryoku/" },
-      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）", thumb: "https://unnameable-lab.github.io/chizu/img/card-dengen.webp?v=2",
+      { no: "参", date: "2026-12-08", title: "日本の発電所マップ（全電源）", era: "now", thumb: "https://unnameable-lab.github.io/chizu/img/card-dengen.webp?v=2",
         text: "水力・原子力・火力・地熱・風力・太陽光・バイオマスの発電所を一枚に重ね、出力順に並べ替えられる地図",
         url: "https://unnameable-lab.github.io/dengen/" },
       { no: "肆", date: "2026-12-08", title: "水の地名", thumb: "https://unnameable-lab.github.io/chizu/img/card-mizu.webp?v=2",
@@ -328,7 +330,7 @@ window.ITEMS = [
     tags: ["ライフゲーム", "音楽"], note: ""
   },
   {
-    date: "2026-12-06", kind: "manga",
+    date: "2026-12-06", kind: "manga", era: "future",
     title: "時の澱", sub: "ときのおり",
     text: "千年後、魔法が当たり前になった世界。見習いの魔法使いミオが、山に残る古い水路式水力発電所を放水路から上流へ遡っていく漫画。全18話・293ページと副読本。",
     url: "https://unnameable-lab.github.io/tokinoori/", repo: "tokinoori",
@@ -336,7 +338,7 @@ window.ITEMS = [
     tags: ["漫画", "水力", "土木"], note: ""
   },
   {
-    date: "2026-12-04", kind: "study",
+    date: "2026-12-04", kind: "study", era: "eighty",
     title: "Berm", sub: "遡上域の砂",
     text: "砂浜の岸沖断面を十数万粒の砂で作り、潮が上下するなかで波が砂を運ぶ様子を見る作品。2009年の海岸工学講演会論文を、波を数値で解いて動かしました。",
     url: "https://unnameable-lab.github.io/unnameable-lab-berm/", repo: "unnameable-lab-berm",
@@ -352,7 +354,7 @@ window.ITEMS = [
     tags: ["わさび", "水"], note: ""
   },
   {
-    date: "2026-11-29", kind: "art",
+    date: "2026-11-29", kind: "art", era: "land",
     title: "Samidare", sub: "五月雨をあつめて涼し／早し最上川",
     text: "地形は描かず、本物の標高データに雨を降らせて流れた跡だけを残す。しばらく見ていると、最上川と山形の形が浮かんできます。",
     url: "https://unnameable-lab.github.io/unnameable-lab-samidare/", repo: "unnameable-lab-samidare",
@@ -360,7 +362,7 @@ window.ITEMS = [
     tags: ["川", "標高データ", "芭蕉"], note: ""
   },
   {
-    date: "2026-11-27", kind: "art",
+    date: "2026-11-27", kind: "art", era: "rock",
     title: "Liquid Strata", sub: "積もる生命",
     text: "ライフゲームが阿蘇の地層を積む。上は生きている平面、下はその歴史の断面。ときどき、ブワッと流されます。",
     url: "https://unnameable-lab.github.io/unnameable-lab-liquid-strata/", repo: "unnameable-lab-liquid-strata",
@@ -368,7 +370,7 @@ window.ITEMS = [
     tags: ["ライフゲーム", "地層", "阿蘇"], note: ""
   },
   {
-    date: "2026-12-08", kind: "survey",
+    date: "2026-12-08", kind: "survey", era: "rock",
     title: "黒は黒い片岩、赤は火山岩、白は花崗岩の上に", sub: "色地名の答え合わせ（地質）",
     text: "黒岩・赤岩・白石のように岩の色を呼んだ地名が、本当にその色の岩の上にあるかを全国の地質図で確かめた。黒は結晶片岩に1.9倍、赤は玄武岩・安山岩に1.6倍、白は花崗岩に1.4倍。青だけはどの岩にも寄らなかった。",
     url: "https://unnameable-lab.github.io/iro-chimei/maps/11-chishitsu/", repo: "iro-chimei",
@@ -376,7 +378,7 @@ window.ITEMS = [
     tags: ["地名", "地質"], note: "地図の澱 壱「色地名」の11枚目"
   },
   {
-    date: "2026-12-08", kind: "survey",
+    date: "2026-12-08", kind: "survey", era: "land",
     title: "雨が山から海へ落ちる力の、2割を電気にしている", sub: "川の理論上の力と、包蔵水力・既開発の比較",
     text: "全国の標高と雨量から、川が海へ落ちるまでに持っている理論上の力を計算した。年に約4,100億kWh。資源エネルギー庁が使えると数える包蔵水力は33%、もう取っているのは22%。富山は61%を取り、香川や大阪はほぼ0%。",
     url: "https://unnameable-lab.github.io/suiryoku/torishiro/", repo: "suiryoku",
@@ -384,7 +386,7 @@ window.ITEMS = [
     tags: ["水力", "流域", "包蔵水力"], note: "地図の澱 弐「水力」の答え合わせ"
   },
   {
-    date: "2026-12-08", kind: "survey",
+    date: "2026-12-08", kind: "survey", era: "eighty",
     title: "沼と池の田には、50年たっても家が建たなかった", sub: "水の地名の答え合わせ②（1976→2021年の土地利用）",
     text: "1976年に田や水辺だった町が、2021年までに宅地になったかを比べた。沼・潟・池の町は同じ県の町の半分から3分の2しか家が建たず、台の町は1.4倍建っていた。同じ市町村の中で比べても変わらない。",
     url: "https://unnameable-lab.github.io/mizu-chimei/takuchi/", repo: "mizu-chimei",
@@ -408,7 +410,7 @@ window.ITEMS = [
     tags: ["河川", "水理", "ブラウザで動く"]
   },
   {
-    date: "2026-12-08", kind: "survey",
+    date: "2026-12-08", kind: "survey", era: "name",
     title: "水の地名は今も低いか", sub: "沼と潟の町は田の上に、沢と滝の町は谷の底にある",
     text: "水の字を持つ全国24,569の町を、標高と1976年の土地利用で答え合わせ。ひとまとめにすると何も言えないが、字ごとに分けると、沼・潟・江・溝は平らな低地の田と水辺に、沢・滝は山の谷底に、はっきり寄っていた。",
     url: "https://unnameable-lab.github.io/mizu-chimei/kotae/", repo: "mizu-chimei",
@@ -464,7 +466,7 @@ window.ITEMS = [
     tags: ["WebGL", "流体"], note: "落合陽一氏「リキッドユニバース」の同人作品（非公式）"
   },
 {
-    date: "2026-10", kind: "study",
+    date: "2026-10", kind: "study", era: "now",
     title: "ハエの全脳で、水から逃げる", sub: "シミュレーション",
     text: "公開されているハエの全脳モデル（約14万個の神経細胞の配線図）と体の物理シミュレーションをつなぎ、水がたまるアンダーパスから逃げられるかを試しました。同じ脳・同じ状況でも結果は毎回変わり、8回中1回は逃げ遅れます。",
     url: "https://unnameable-lab.github.io/works/fly.mp4", repo: "",
@@ -472,7 +474,7 @@ window.ITEMS = [
     tags: ["脳", "防災", "動画"], note: "防災訓練で大人向けに上映"
   },
   {
-    date: "2026-10-04", kind: "life",
+    date: "2026-10-04", kind: "life", era: "now",
     title: "みまもり隊 ぼうさいミッション", sub: "子ども向けの防災ゲーム",
     text: "大雨のとき、水はどこにたまる？ 停電でポンプが止まったアンダーパスを守るミッションと、雨を降らせてハザードマップを読み解くミッションの2本。ふりがな付きで、オフラインでも動きます。",
     url: "https://unnameable-lab.github.io/mamore-underpass/", repo: "mamore-underpass",
@@ -480,7 +482,7 @@ window.ITEMS = [
     tags: ["ゲーム", "防災", "3D"], note: "市の総合防災訓練の展示ブース用"
   },
   {
-    date: "2009-09-01", kind: "study",
+    date: "2009-09-01", kind: "study", era: "eighty",
     title: "沖の波では、砂の行き先は分からなかった", sub: "波崎海岸の遡上域の漂砂（修士研究）",
     text: "波崎の観測桟橋で2年半とり続けた波と砂面の記録から、汀線の砂が沖へ行くか岸へ来るかを決めるものを探した。砂村のCパラメータでも砕波帯の波でも分からず、遡上域の波の形でだけ分かれた。",
     url: "https://unnameable-lab.github.io/hazaki-2009/",

@@ -87,6 +87,27 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .kc span{font-size:12px;color:var(--mute)}
 
 
+/* 並べ方の切り替えと、時代の順の断面図 */
+.order{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--glass);padding:4px;margin:0 0 22px}
+.order button{font:inherit;font-size:14px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 20px;cursor:pointer}
+.order button[aria-pressed=true]{color:#fff;background:#3567e6}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);margin:0 0 26px;border-radius:22px;overflow:hidden;color:#f3efe6;font-size:14px}
+.sec[hidden]{display:none}
+.sec a{color:inherit;text-decoration:none}
+.sec .ly{grid-column:1;background:var(--b);padding:14px 20px 26px;position:relative;margin-top:-12px;clip-path:polygon(0 8px,12% 3px,27% 0,43% 5px,58% 12px,74% 9px,88% 3px,100% 6px,100% 100%,0 100%)}
+.sec .ly:first-child{margin-top:0;clip-path:none}
+.sec h3{font-family:"Zen Old Mincho",serif;font-size:19px;font-weight:900;margin:0 0 4px}
+.sec h3 a:hover,.sec li a:hover{text-decoration:underline}
+.sec ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px;line-height:1.75}
+.sec li.off{opacity:.3}
+.sec .gw{grid-column:2;grid-row:1/span 6;background:linear-gradient(180deg,#2f8fb8,#1f6d9a 45%,#164f7a);padding:14px 18px 20px}
+.sec .gw ul{display:block}
+.era{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:14px 0 0;border-top:4px solid var(--b);scroll-margin-top:90px}
+.era[hidden]{display:none}
+.era h3{font-family:"Zen Old Mincho",serif;font-size:26px;margin:0}
+.era p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:620px){.sec{grid-template-columns:minmax(0,1fr) 84px;font-size:13px}.sec .ly{padding:14px 14px 24px}.sec .gw{padding:14px 10px}.sec .gw ul{display:none}.sec .gw h3{font-size:16px}.sec .gw h3 a{display:block}}
+
 /* 検索 */
 .find{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}
 .find label{flex:0 1 460px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--mute)}
@@ -230,10 +251,12 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
   <div class="head">
     <div>
       <p class="eyebrow">STRATA</p>
-      <h2>積もった順</h2>
-      <p>新しいものが上。地層と同じ並びです。</p>
+      <h2 id="ordT">積もった順</h2>
+      <p id="ordP">新しいものが上。地層と同じ並びです。</p>
     </div>
   </div>
+  <div class="order" id="order" role="group" aria-label="並べ方"><button type="button" data-o="made" aria-pressed="true">作った順</button><button type="button" data-o="era" aria-pressed="false">時代の順</button></div>
+  <div class="sec" id="sec" hidden></div>
   <div class="bal" id="bal"></div>
   <div class="find" role="search">
     <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="ことばで探す（例：温泉、砂、水力）" aria-label="ことばで探す" autocomplete="off" enterkeyhint="search"></label>
@@ -371,6 +394,33 @@ const cards=items.map((it,i)=>{const k=KINDS[it.kind]||{},el=document.getElement
     kids:(it.children||[]).map((c,j)=>({li:el.querySelectorAll(".kids>li")[j],t:norm([c.no,c.title,c.text].join(" "))}))}});
 const q=document.getElementById("q"),hit=document.getElementById("hit"),none=document.getElementById("none");
 let kindNow="all";
+/* 時代の順：作品が読んでいる時間で層に分ける。era のないものは「地下水」 */
+const ERAS=[
+  ["future","これから","まだ来ていない時間","#46688a"],
+  ["now","いま","今日も動いているもの","#2f7467"],
+  ["eighty","この80年","数字の記録が残る時代","#7a6428"],
+  ["name","人が名を付けた時代","土地と湯に、ことばが付いたころ","#8f4f2c"],
+  ["land","地形ができた時代","山と谷と盆地","#5d4636"],
+  ["rock","岩ができた時代","いちばん下","#38333a"],
+  ["water","地下水","時代を持たないもの。式・道具・流れの作品は、どの層も通っている","#1f6d9a"]
+];
+const eraOf=x=>ERAS.some(e=>e[0]===x.era)?x.era:"water";
+let order="made";const heads={};
+ERAS.forEach(([id,name,sub,col])=>{const h=document.createElement("div");h.className="era";h.id="era-"+id;h.style.setProperty("--b",col);h.innerHTML=`<h3>${name}</h3><p>${sub}</p>`;heads[id]=h});
+document.getElementById("sec").innerHTML=ERAS.map(([id,name,sub,col])=>{
+  const li=items.flatMap((it,i)=>[...(eraOf(it)===id?[[it,i]]:[]),...(it.children||[]).filter(c=>c.era&&c.era!==it.era&&eraOf(c)===id).map(c=>[c,i])]);
+  return `<div class="${id==="water"?"gw":"ly"}" style="--b:${col}"><h3><a href="#era-${id}">${name}</a></h3><ul>${li.map(([x,i])=>`<li data-w="${i}"><a href="${esc(x.url||"#w"+i)}">${esc(x.title)}</a></li>`).join("")}</ul></div>`}).join("");
+function setOrder(o){
+  order=o;const era=o==="era";
+  document.querySelectorAll("#order button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===o));
+  document.getElementById("ordT").textContent=era?"時代の順":"積もった順";
+  document.getElementById("ordP").textContent=era?"作品が読んでいる時間で並べた断面です。上が新しい層。どの層に置くかは、作り手の目安です。":"新しいものが上。地層と同じ並びです。";
+  document.getElementById("sec").hidden=!era;
+  if(era)ERAS.forEach(([id])=>{grid.append(heads[id]);cards.forEach((c,i)=>{if(eraOf(items[i])===id)grid.append(c.el)})});
+  else{Object.values(heads).forEach(h=>h.remove());cards.forEach(c=>grid.append(c.el))}
+  apply();
+}
+document.getElementById("order").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setOrder(b.dataset.o)});
 function apply(){
   const ws=norm(q.value).split(/\s+/).filter(Boolean);let n=0,m=0;
   cards.forEach(c=>{
@@ -382,7 +432,10 @@ function apply(){
   });
   hit.textContent=ws.length&&n?`${n}枚${m?`、その中の話 ${m}本`:""}`:"";
   none.hidden=n>0;
+  if(order==="era")ERAS.forEach(([id])=>heads[id].hidden=!cards.some((c,i)=>!c.el.hidden&&eraOf(items[i])===id));
+  document.querySelectorAll("#sec li").forEach(l=>l.classList.toggle("off",cards[l.dataset.w].el.hidden));
   const u=new URL(location.href);q.value.trim()?u.searchParams.set("q",q.value.trim()):u.searchParams.delete("q");
+  order==="era"?u.searchParams.set("by","era"):u.searchParams.delete("by");
   if(u.href!==location.href)history.replaceState(null,"",u);
 }
 function setFilter(k){
@@ -391,12 +444,13 @@ function setFilter(k){
   apply();
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFilter(b.dataset.k)});
-document.querySelectorAll("nav [data-k]").forEach(a=>a.addEventListener("click",()=>{q.value="";setFilter(a.dataset.k)}));
+document.querySelectorAll("nav [data-k]").forEach(a=>a.addEventListener("click",()=>{q.value="";if(a.dataset.k==="all")setOrder("made");setFilter(a.dataset.k)}));
 q.addEventListener("input",apply);
 q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)q.blur()});
 document.getElementById("clr").addEventListener("click",()=>{q.value="";setFilter("all");q.focus()});
 document.querySelector("nav .sr").addEventListener("click",e=>{e.preventDefault();q.scrollIntoView({block:"center",behavior:"instant"});q.focus({preventScroll:true})});
 q.value=new URLSearchParams(location.search).get("q")||"";
+if(new URLSearchParams(location.search).get("by")==="era")setOrder("era");
 if(q.value){apply();history.scrollRestoration="manual";q.scrollIntoView({block:"center",behavior:"instant"});addEventListener("load",()=>q.scrollIntoView({block:"center",behavior:"instant"}))}
 }
 </script>
