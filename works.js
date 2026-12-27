@@ -25,7 +25,7 @@ window.ITEMS = [
     title: "最上川の蛇腹", sub: "河口から源流まで、一本に伸ばす",
     text: "最上川を河口の酒田から約240km、まっすぐに伸ばした縦断図。横に送ると10kmごとの折り目で上流へ進む。谷の広さを太さにすると、盆地と狭い谷が数珠のように交互に並んだ。いつか紙の蛇腹にするための下書き。",
     url: "https://unnameable-lab.github.io/mogami/", repo: "",
-    thumb: "img/mogami-jabara.jpg",
+    thumb: "img/mogami-jabara-art.jpg",
     tags: ["最上川", "川", "縦断図", "地形", "標高", "山形", "狭窄部", "蛇腹"], note: "約60m刻みの標高から計算した川筋で、長さや境目は目安です。浸水の危険はハザードマップで確かめてください"
   },
   {
