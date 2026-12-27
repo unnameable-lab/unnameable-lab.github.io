@@ -171,7 +171,7 @@ const hit=new Uint8Array(N),dk=new Float32Array(N);let st=null,vmin=9,vmax=0; //
 let rs=0,vs=0,trav=0,dux=1,duy=0,kas=0,strokes=0,tape={init:null,ops:[],t0:0},saved=null,play=null; // 筆の勢いと、書いた手順の記録
 const D=.2,MOB=.74,FIX=.022;
 const gpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
-const dip=()=>{for(let b=0;b<B;b++){boff[b]=clamp(-1+2*(b+.5)/B+(Math.random()-.5)*.09,-1,1);bink[b]=1;bcon[b]=Math.random();brate[b]=.0009*(.45+Math.random()*1.2)}dirty=true};
+const dip=()=>{for(let b=0;b<B;b++){boff[b]=clamp(-1+2*(b+.5)/B+(Math.random()-.5)*.09,-1,1);bink[b]=1;bcon[b]=Math.random();brate[b]=.00045*(.45+Math.random()*1.2)}dirty=true};
 const load=()=>{let s=0;for(let b=0;b<B;b++)s+=bink[b];return s/B};
 
 function paper(){
@@ -211,7 +211,7 @@ const pf=()=>press<0?1:.3+1.3*press; // ペンの筆圧。指のときは速さ�
 function stroke(x0,y0,x1,y1,v,k){ // k: 払いで穂先が抜けていく度合い（1→0）
   if(k===undefined)k=1;
   const dist=Math.hypot(x1-x0,y1-y0);if(dist<1e-3)return;
-  const ux=(x1-x0)/dist,uy=(y1-y0)/dist;v=Math.min(v,1.4);
+  const ux=(x1-x0)/dist,uy=(y1-y0)/dist;v=Math.min(v*.45,1.4); // 指の速さを筆の速さに直す（ふつうの速さではかすれない）
   const L=load(),rT=(2.5+5.5*L)*clamp(1.15-v*.7,.5,1.15)*size*pf();rs=rs?rs+(rT-rs)*.4:rT; // 太さは急に変わらない
   const r=rs*clamp(.5+trav/8,.5,1)*k,slow=clamp(1.25-v*1.1,.35,1.25),rb=Math.max(1.3,r*2.6/B),n=Math.max(1,Math.ceil(dist/.8));
   for(let s=1;s<=n;s++){
@@ -221,7 +221,7 @@ function stroke(x0,y0,x1,y1,v,k){ // k: 払いで穂先が抜けていく度合�
       const xx=cx-uy*boff[b]*r,yy=cy+ux*boff[b]*r,xi=xx|0,yi=yy|0;
       if(xi<0||yi<0||xi>=W||yi>=H)continue;
       bcon[b]=clamp(bcon[b]+(Math.random()-.5)*.22,0,1); // 毛一本ごとの当たり。ゆっくり変わるので筋になる
-      const thr=clamp((v-.25)*1.1+(1-ink)*.95-.1+P.kas+(1-k)*.22,0,.92);kas=thr;if(st&&k===1){st.all++;if(thr>.2)st.dry++}
+      const thr=clamp((v-.25)*1.1+(1-ink)*.75-.1+P.kas+(1-k)*.22,0,.92);kas=thr;if(st&&k===1){st.all++;if(thr>.2)st.dry++}
       if(.65*bcon[b]+.35*grain[yi*W+xi]<thr)continue; // 割れた穂先は紙の谷に届かない
       const dry=1-thr*.75;
       stamp(xx,yy,thr>.2?Math.max(1.05,rb*dry):rb,(.04+.11*ink)*slow*dry,conc,0,thr>.2?.55*thr*ink*conc/1.8:0); // かすれは水を伴わず、墨だけが紙の山に乗る
@@ -304,15 +304,15 @@ function demo(){ // 見本の一画: 入りは遅く、送りは速く、止め�
   dip();
 }
 function rec(o){if(!tape.ops.length){tape.t0=performance.now();tape.init={conc,size}}o.t=performance.now()-tape.t0;tape.ops.push(o)}
-function penDown(x,y,pr,ts){down=true;press=pr;lx=x;ly=y;lt=ts;rs=0;vs=0;trav=0;strokes++;st={t0:ts,hold:0,dry:0,all:0,pts:[[x,y]],flick:false};rec({k:'d',x,y,pr});const L=load();stamp(x,y,(2.5+4*L)*size*pf()*.7,.1*L+.02,conc,0,0);$('sumi-kaku').textContent=kakuText()}
+function penDown(x,y,pr,ts){down=true;press=pr;lx=x;ly=y;lt=ts;rs=0;vs=0;trav=0;strokes++;st={t0:ts,hold:0,dry:0,all:0,pts:[[x,y]],flick:false};rec({k:'d',x,y,pr});const L=load();stamp(x,y,(2.5+4*L)*size*pf()*.85,.22*L+.03,conc,0,0);$('sumi-kaku').textContent=kakuText()}
 function penMove(x,y,pr,ts){if(!down)return;if(pr>=0)press=pr;const dist=Math.hypot(x-lx,y-ly),dt=Math.max(1,ts-lt),v=dist/dt;vs=!vs?v:v>vs?vs*.3+v*.7:vs*.6+v*.4;if(dist>.01){dux=(x-lx)/dist;duy=(y-ly)/dist} // 速くなるときはすぐ追い、遅くなるときはなだらかに
   if(st)st.pts.push([x,y]);if(trav>4){if(vs<vmin)vmin=vs;if(vs>vmax)vmax=vs}
   rec({k:'m',x,y,pr});stroke(lx,ly,x,y,vs);lx=x;ly=y;lt=ts}
 function penUp(ts){if(!down)return;down=false;rec({k:'u'});
   const gap=ts-lt,vend=vs,len=trav;
-  if(gap<60&&vs>.12&&trav>6){ // 払い: 勢いのまま穂先が抜ける
+  if(gap<60&&vs>.32&&trav>6){ // 払い: 勢いのまま穂先が抜ける
     if(st)st.flick=true;
-    const tl=clamp(vs*52,8,58);let px=lx,py=ly;
+    const tl=clamp(vs*16,5,20);let px=lx,py=ly;
     for(let i=1;i<=8;i++){const nx=px+dux*tl/8,ny=py+duy*tl/8;stroke(px,py,nx,ny,vs,Math.pow(1-i/8.4,1.3));px=nx;py=ny}
   }
   if(st){judge(st,len,ts-st.t0,gap,vend);st=null}
@@ -365,7 +365,7 @@ function review(){
 $('sumi-review').onclick=review;
 const pr=e=>e.pointerType==='pen'&&e.pressure>0?e.pressure:-1;
 cv.addEventListener('pointerdown',e=>{if(play)return;document.body.classList.add('drawing');cv.setPointerCapture(e.pointerId);const[x,y]=gpos(e);penDown(x,y,pr(e),e.timeStamp);e.preventDefault()});
-cv.addEventListener('pointermove',e=>{if(play||!down)return;const[x,y]=gpos(e);penMove(x,y,pr(e),e.timeStamp)});
+cv.addEventListener('pointermove',e=>{if(play||!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of(evs.length?evs:[e])){const[x,y]=gpos(q);penMove(x,y,pr(q),q.timeStamp||e.timeStamp)}});
 const up=e=>{document.body.classList.remove('drawing');if(!play)penUp(e.timeStamp)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 const mist=()=>{rec({k:'mist'});for(let k=0;k<70;k++)stamp(Math.random()*W,Math.random()*H,2+Math.random()*6,.22+Math.random()*.3,0,0,0)};
 const fan=()=>{rec({k:'fan'});dryUntil=performance.now()+1600};
@@ -412,7 +412,7 @@ function runTape(){ // 記録した手順を、書いたときと同じ間合い
 }
 (function loop(){
   if(play)runTape();hum();
-  if(down&&performance.now()-lt>70){if(st)st.hold+=16;const L=load();if(L>0){stamp(lx,ly,(2.5+4*L)*size*pf(),.035*L,conc,0,0);for(let b=0;b<B;b++)bink[b]=Math.max(0,bink[b]-.0025)}}
+  if(down&&performance.now()-lt>170){if(st)st.hold+=16;const L=load();if(L>0){stamp(lx,ly,(2.5+4*L)*size*pf(),.035*L,conc,0,0);for(let b=0;b<B;b++)bink[b]=Math.max(0,bink[b]-.0025)}}
   if(wet>0||down){const was=wet;step();step();if((bx1-bx0)*(by1-by0)<45000)step();render();if(++frame%20===0||(was>0&&wet===0))grade()}
   else if(dirty)render();
   requestAnimationFrame(loop);
