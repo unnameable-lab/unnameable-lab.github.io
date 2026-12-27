@@ -66,7 +66,8 @@ uniform sampler2D uTex;
 uniform sampler2D uMask;
 uniform sampler2D uB;       // 建物のない版（右奥の一角だけ）
 uniform float uFade;      // 0＝建物あり → 1＝建物なし
-uniform float uNew;       // 0 → 1：遠くにもう一本の柱が立つ
+uniform float uNew;       // 0 → 1：彼岸花が一輪、現れる
+uniform sampler2D uHg;    // 彼岸花（ページの中で線から描いたもの）
 
 // 絵に合わせたカメラ（望遠に置いた値。噴流が落ちる場所を画面に収めるため）：水平線の高さ、焦点距離、目の高さ（m）、柱までの距離（m）、画面の中心
 const float YH=.50, F=2.3226, HC=1.067, Z0=10.5, XC=.375, G=9.8;
@@ -155,20 +156,6 @@ void main(){
   col=mix(col,vec3(.015,.015,.04),empty*.94);
   col+=m*vec3(.7,.8,1.)*.5*smoothstep(.006,0.,abs(p.y-lvl))*(1.-step(3.19,uLv));
 
-  // 1分たつと、道の向こうにもう一本、小さな柱が立っている（手前の柱と同じ中身・同じ水位）
-  if(uNew>0.){
-    vec2 r0=vec2(232./1448.,1.-757./1448.), r1=vec2(304./1448.,1.-531./1448.);
-    vec2 q2=(p-r0)/(r1-r0);
-    if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){
-      vec2 sp=mix(vec2(364./1448.,1.-1100./1448.),vec2(708./1448.,1.-18./1448.),q2);
-      vec2 su2=vec2(sp.x/uIA,sp.y);
-      vec3 mk2=texture2D(uMask,su2).rgb;
-      vec3 c2=texture2D(uTex,su2+wob*mk2.r).rgb;
-      c2=mix(c2,vec3(.015,.015,.04),mk2.r*smoothstep(lvl-.003,lvl+.003,sp.y)*.94);
-      col=mix(col,c2*.88,clamp(mk2.r+mk2.g,0.,1.)*uNew);
-    }
-  }
-
   // 地面の水たまり：画面の点を地面の座標（m）へ戻す。奥は薄く、手前は大きく見える
   if(p.y<YH-.012){
     float Z=F*HC/(YH-p.y);
@@ -203,6 +190,17 @@ void main(){
       spc=mix(mix(under,spc,.5),spc,smoothstep(0.,.45,deep));
       col=mix(col,spc,pool);
       col+=vec3(.80,1.,.86)*.5*pool*(1.-smoothstep(.0,.12,deep));
+    }
+  }
+
+  // 1分たつころから、柱の右の地面に彼岸花が一輪、ごくゆっくり現れる
+  if(uNew>0.){
+    vec2 f0=vec2(722./1448.,1.-1004./1448.), f1=vec2(818./1448.,1.-876./1448.);
+    vec2 qf=(p-f0)/(f1-f0);
+    qf.x-=(sin(uT*.9+1.3)*.035+sin(uT*2.3)*.008)*qf.y*qf.y;      // 風で頭が揺れる
+    if(qf.x>0.&&qf.x<1.&&qf.y>0.&&qf.y<1.){
+      vec4 hc=texture2D(uHg,qf);
+      col=mix(col,hc.rgb,hc.a*uNew*(1.-m)*(1.-side));
     }
   }
 
@@ -271,7 +269,7 @@ void main(){
   function U(n){ return gl.getUniformLocation(pr,n); }
   var uRes=U('uRes'),uT=U('uT'),uLv=U('uLv'),uH=U('uH'),uHb=U('uHb'),uPl=U('uPl');
   gl.uniform1f(U('uIA'),IA);
-  gl.uniform1i(U('uTex'),0); gl.uniform1i(U('uMask'),1); gl.uniform1i(U('uB'),2);
+  gl.uniform1i(U('uTex'),0); gl.uniform1i(U('uMask'),1); gl.uniform1i(U('uB'),2); gl.uniform1i(U('uHg'),3);
   var uFade=U('uFade'), uNew=U('uNew');
   function ease(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
 
@@ -292,6 +290,43 @@ void main(){
     im.src=src;
   }
   tex(0,'e.jpg'); tex(1,'m.png'); tex(2,'b.jpg');
+
+  // 彼岸花を一輪、線で描いてテクスチャにする（絵は借りない）
+  (function(){
+    var c=document.createElement('canvas'); c.width=240; c.height=320;
+    var x=c.getContext('2d'), cx=120, cy=112, seed=7;
+    function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+    x.lineCap='round';
+    var g=x.createLinearGradient(0,320,0,120); g.addColorStop(0,'#1c3420'); g.addColorStop(1,'#4f7c3c');
+    x.strokeStyle=g; x.lineWidth=5; x.beginPath(); x.moveTo(115,318); x.quadraticCurveTo(127,215,cx,cy+6); x.stroke();
+    x.shadowColor='rgba(255,40,40,.6)'; x.shadowBlur=9;
+    var i,a,len,k;
+    for(i=0;i<20;i++){                       // 反り返る細い花びら
+      a=(-205+230*i/19+(rnd()-.5)*8)*Math.PI/180; len=44+rnd()*16;
+      for(k=0;k<2;k++){
+        x.strokeStyle=k?'#ff4038':'#b80d22'; x.lineWidth=k?2.4:5.2;
+        x.beginPath(); x.moveTo(cx,cy);
+        x.bezierCurveTo(cx+Math.cos(a)*len*.55,cy+Math.sin(a)*len*.55+4, cx+Math.cos(a)*len*1.05,cy+Math.sin(a)*len*.8, cx+Math.cos(a)*len*.82,cy+Math.sin(a)*len*.8-15);
+        x.stroke();
+      }
+    }
+    x.shadowBlur=5;
+    for(i=0;i<28;i++){                       // 長く伸びて上へ曲がる蕊
+      a=(-215+250*i/27+(rnd()-.5)*6)*Math.PI/180; len=72+rnd()*24;
+      var ex=cx+Math.cos(a)*len, ey=cy+Math.sin(a)*len*.55-24-rnd()*12;
+      x.strokeStyle='#ff6b58'; x.lineWidth=1.4;
+      x.beginPath(); x.moveTo(cx,cy); x.quadraticCurveTo(cx+Math.cos(a)*len*.75,cy+Math.sin(a)*len*.5+12,ex,ey); x.stroke();
+      x.fillStyle='#ffdcb4'; x.beginPath(); x.arc(ex,ey,1.9,0,6.3); x.fill();
+    }
+    var t=gl.createTexture();
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  })();
 
   var N=6, holes=[], next=0;
   for(var i=0;i<N;i++) holes.push({on:false,X:0,Y:0,v:0,t0:0,sn:0,cs:1,V:0,cx:0,cz:0});
@@ -469,9 +504,9 @@ void main(){
     gl.uniform2f(uRes,cv.width,cv.height);
     gl.uniform1f(uT,t);
     gl.uniform1f(uLv,level);
-    // 触っていなくても進む：8〜38秒で右奥の建物が消え、60〜85秒で遠くに柱が立つ
+    // 触っていなくても進む：8〜38秒で右奥の建物が消え、55〜115秒で彼岸花が一輪、ごくゆっくり現れる
     gl.uniform1f(uFade,ease((t-8)/30));
-    gl.uniform1f(uNew,ease((t-60)/25));
+    gl.uniform1f(uNew,ease((t-55)/60));
     gl.uniform4fv(uH,aH); gl.uniform4fv(uHb,aHb); gl.uniform4fv(uPl,aPl);
     gl.drawArrays(gl.TRIANGLES,0,3);
     showHud(Q,t);
