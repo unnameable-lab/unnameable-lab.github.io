@@ -6,9 +6,9 @@
 <meta name="description" content="夜の公園に立つ光る柱に穴をあけると、トリチェリの式どおりの速さで液体が噴き出し、地面に薄い緑の水たまりが広がる。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liquid Leak — 柱から漏れる">
-<meta property="og:description" content="光る柱に穴をあける。いちばん遠くへ飛ぶ高さはどこか。">
+<meta property="og:description" content="光る柱に穴をあける。上の穴は手前に落ち、下の穴ほど遠くへ飛ぶ。">
 <meta property="og:url" content="https://unnameable-lab.github.io/liquid-leak/">
-<meta property="og:image" content="https://unnameable-lab.github.io/img/liquid-leak.jpg">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/liquid-leak-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
@@ -58,6 +58,8 @@ uniform sampler2D uMask;
 
 // 絵に合わせたカメラ：水平線の高さ、焦点距離、目の高さ（m）、柱までの距離（m）、画面の中心
 const float YH=.50, F=1.106, HC=1.067, Z0=5., XC=.375, G=9.8;
+// 穴の口は上向き30°（sin, cos）
+const float SA=.5, CA=.8660254;
 
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float vn(vec2 p){
@@ -144,7 +146,7 @@ void main(){
     }
   }
 
-  // 穴と噴流：トリチェリの流速で水平に出て、放物線で手前へ落ちる
+  // 穴と噴流：トリチェリの流速で上向き30°に出て、放物線で手前へ落ちる
   float jet=0.,js=0.;
   for(int i=0;i<6;i++){
     vec4 h=uH[i],hb=uHb[i];
@@ -154,13 +156,14 @@ void main(){
     col=mix(col,vec3(0.),smoothstep(.0085,.0055,dh));
     col+=vec3(.8,.9,1.)*.6*smoothstep(.003,0.,abs(dh-.0085));
     if(h.z<.05) continue;
-    float sl=sqrt(2.*h.y/G);
+    float vv=h.z*SA, vh=h.z*CA;
+    float sl=(vv+sqrt(vv*vv+2.*G*h.y))/G;
     float fly=min(sl,uT-h.w);
-    for(int k=0;k<10;k++){
-      float s0=sl*float(k)/10.;
+    for(int k=0;k<14;k++){
+      float s0=sl*float(k)/14.;
       if(s0>fly) break;
-      float s1=min(sl*float(k+1)/10.,fly);
-      vec3 P1=vec3(h.x+h.z*hb.x*s1,h.y-.5*G*s1*s1,Z0-h.z*hb.y*s1);
+      float s1=min(sl*float(k+1)/14.,fly);
+      vec3 P1=vec3(h.x+vh*hb.x*s1,h.y+vv*s1-.5*G*s1*s1,Z0-vh*hb.y*s1);
       if(P1.z<.5) break;
       vec2 b=proj(P1);
       float w=F*(.04+.05*s1)/P1.z*(.85+.3*vn(vec2(s1*9.-uT*6.,float(i)*3.)));
@@ -184,6 +187,9 @@ void main(){
   var YH=.50,F=1.106,HC=1.067,Z0=5,XC=.375,G=9.8;
   // 柱を水槽として見る：幅0.8m×厚さ0.1m×高さ3.2m、穴は0.004m²、流量係数0.62
   var HMAX=3.2, AT=0.8*0.1, AH=0.004, CD=0.62, FILM=0.012, X0=-0.149;
+  // 穴の口は上向き30°。30°以上なら、上の穴ほど手前に落ち、下の穴ほど遠くへ飛ぶ
+  var SA=0.5, CA=Math.sqrt(3)/2;
+  function flight(v,Y){ var vv=v*SA; return (vv+Math.sqrt(vv*vv+2*G*Y))/G; }
 
   var cv=document.getElementById('c'), err=document.getElementById('err');
   var gl=cv.getContext('webgl',{antialias:false});
@@ -264,7 +270,7 @@ void main(){
       if(head<=0) continue;
       var v=Math.sqrt(2*G*head), q=CD*AH*v, dV=Math.min(q*dt,head*AT);
       level-=dV/AT; h.v=v; Q+=q; flowing=true;
-      var sl=Math.sqrt(2*h.Y/G), lx=h.X+v*h.sn*sl, lz=Math.max(1.2,Z0-v*h.cs*sl);
+      var sl=flight(v,h.Y), lx=h.X+v*CA*h.sn*sl, lz=Math.max(1.2,Z0-v*CA*h.cs*sl);
       var Vn=h.V+dV;
       h.cx=(h.cx*h.V+lx*dV)/Vn; h.cz=(h.cz*h.V+lz*dV)/Vn; h.V=Vn;
     }
@@ -286,8 +292,8 @@ void main(){
     var V=0; for(var i=0;i<N;i++) V+=holes[i].V;
     var s='<i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s　<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
     if(last && last.on){
-      var head=Math.max(0,level-last.Y), rng=2*Math.sqrt(head*last.Y);
-      s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m';
+      var head=Math.max(0,level-last.Y), v1=Math.sqrt(2*G*head), rng=v1*CA*flight(v1,last.Y);
+      s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m<br><i>穴の口は上向き30°</i>';
     }
     hud.innerHTML=s;
   }
