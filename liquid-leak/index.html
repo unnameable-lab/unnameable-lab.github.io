@@ -54,11 +54,11 @@ body.im #rec{opacity:0;pointer-events:none}
 <body>
 <canvas id="c"></canvas>
 <div class="ui" id="ttl"><b>Liquid Leak</b><span>柱から漏れる</span><small>落合陽一《リキッドユニバース：蒼氓蟲譜》<br>（TOKYO LIGHTS 2026・新宿中央公園／LEDビジョン：株式会社セイビ堂）<br>の雰囲気を借りた二次創作です。蓮の絵と仕掛けは Unnameable Lab のもので、<br>公式の作品ではありません。</small></div>
-<div class="ui" id="hint">光る柱に穴をあける</div>
+<div class="ui" id="hint">柱に穴をあけて、蓮に水を</div>
 <div class="ui" id="hud"></div>
 <div class="ui" id="marks"></div>
 <canvas class="ui" id="side" width="300" height="200"></canvas>
-<div class="ui" id="stay">二分ほど、眺めていてください<br><i id="clk">0:00</i></div>
+<div class="ui" id="stay">一分ほど、眺めていてください<br><i id="clk">0:00</i></div>
 <button class="ui" id="ans" type="button" hidden>答え合わせ</button>
 <div class="ui" id="rev" hidden></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
@@ -78,6 +78,8 @@ uniform sampler2D uTex;
 uniform sampler2D uMask;
 uniform sampler2D uB;       // 建物のない版（右奥の一角だけ）
 uniform float uFade;      // 0＝建物あり → 1＝建物なし
+uniform vec2 uLt[3];       // 水をやる蓮の地面の位置（m）
+uniform vec3 uBl;          // それぞれの咲き具合 0〜1
 uniform float uNew;       // 0 → 1：奥のアジサイの色が、少しずつはっきりする
 
 // 絵に合わせたカメラ（望遠に置いた値。噴流が落ちる場所を画面に収めるため）：水平線の高さ、焦点距離、目の高さ（m）、柱までの距離（m）、画面の中心
@@ -196,6 +198,11 @@ void main(){
     float dr=length(g-vec2(-.149,Z0));
     float ring=smoothstep(.035,.012,abs(fract(dr+.5)-.5))*step(.5,dr)*step(dr,6.5)*step(Z,Z0+.3)*step(p.y,.43);
     col+=vec3(.75,1.,.85)*.30*ring*(1.-m)*(1.-side);
+    // 蓮の花は水の上に出ている：水たまりは花のまわりをよけて広がる
+    for(int i=0;i<3;i++){
+      vec2 e=(g-uLt[i]-vec2(0.,.32))*vec2(1.,.55);
+      pool*=smoothstep(.26,.46,length(e));
+    }
     pool*=(1.-m)*(1.-side);
     if(pool>.001){
       // 柱の中の絵が、地面に寝て流れ出る（遠近で潰れる）
@@ -211,6 +218,16 @@ void main(){
       spc=mix(mix(under,spc,.5),spc,smoothstep(0.,.45,deep));
       col=mix(col,spc,pool);
       col+=vec3(.80,1.,.86)*.5*pool*(1.-smoothstep(.0,.12,deep));
+    }
+    // 水をやる蓮：まだの蓮は地面に薄い輪、咲いた蓮は明るく灯って波紋を出す
+    for(int i=0;i<3;i++){
+      float b=(i==0)?uBl.x:((i==1)?uBl.y:uBl.z);
+      float d=length(g-uLt[i]);
+      float tg=smoothstep(.035,.0,abs(d-.5))*(.6+.4*sin(uT*2.2+float(i)*2.));
+      col+=vec3(.75,1.,.85)*.42*tg*(1.-smoothstep(.45,.55,b))*(1.-m)*(1.-side);
+      float gl=exp(-d*d/.22);
+      col*=1.+b*.9*gl;
+      col+=vec3(.62,1.,.78)*b*(.13*gl+.22*smoothstep(.05,.0,abs(d-fract(uT*.35+float(i)*.3)*1.3))*(1.-fract(uT*.35+float(i)*.3)))*(1.-m)*(1.-side);
     }
   }
 
@@ -301,6 +318,15 @@ void main(){
   }
   tex(0,'e.jpg'); tex(1,'m.png'); tex(2,'b.jpg');
 
+  // 水をやる蓮：絵の中の3つ（柱の前に届くもの）。絵の座標(px)を地面の座標(m)へ直す
+  var NEED=0.012, RHIT=0.5;      // 咲くまでに要る水 12L、当たりの半径 0.5m
+  var LT=[[244,1150],[820,1160],[494,1372]].map(function(q){
+    var py=1-q[1]/1448, Z=F*HC/(YH-py);
+    return {X:(q[0]/1448-XC)*Z/F, Z:Z, got:0};
+  });
+  var aBl=new Float32Array(3), aLt=new Float32Array(6), uBl=U('uBl');
+  LT.forEach(function(q,i){ aLt[i*2]=q.X; aLt[i*2+1]=q.Z; });
+  gl.uniform2fv(U('uLt'),aLt);
   var N=6, MAXOPEN=3, holes=[], next=0;
   for(var i=0;i<N;i++) holes.push({on:false,X:0,Y:0,v:0,t0:0,sn:0,cs:1,V:0,cx:0,cz:0});
   var aH=new Float32Array(N*4), aHb=new Float32Array(N*4), aPl=new Float32Array(N*4);
@@ -330,7 +356,7 @@ void main(){
     if(!onPillar(u[0]*1086,u[1]*1448)) return;
     var X=(u[0]*IA-XC)*Z0/F, Y=HC+((1-u[1])-YH)*Z0/F;
     Y=Math.max(.05,Math.min(HMAX-.05,Y));
-    var th=Math.max(-.09,Math.min(.09,(X-X0)/.4*.09));
+    var th=Math.max(-.22,Math.min(.22,(X-X0)/.4*.22));   // 柱の左を押すと左へ、右を押すと右へ振れる
     // 一度に開いている穴は3つまで。3つ開いている間は、新しい穴はあかない。
     // 水位が穴の高さまで下がると、その穴はふさがり、また新しい穴をあけられる
     if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ note('穴は3つまで'); return; }
@@ -343,6 +369,8 @@ void main(){
     if(!touched){ touched=true; document.getElementById('hint').style.opacity=0; }
   });
 
+  function nBloom(){ var n=0; for(var i=0;i<3;i++) if(LT[i].got>=NEED) n++; return n; }
+  function bloomed(){ var n=nBloom(); note(n>=3?'三つとも、咲いた':'蓮が咲いた　'+n+' / 3'); }
   function step(dt,t){
     var flowing=false, Q=0;
     for(var i=0;i<N;i++){
@@ -353,6 +381,8 @@ void main(){
       var v=Math.sqrt(2*G*head), q=CD*AH*v, dV=Math.min(q*dt,head*AT);
       level-=dV/AT; h.v=v; Q+=q; flowing=true;
       var sl=flight(v,h.Y), lx=h.X+v*CA*h.sn*sl, lz=Math.max(4.9,Z0-v*CA*h.cs*sl);
+      for(var k=0;k<3;k++){ var L=LT[k], dx=lx-L.X, dz=lz-L.Z;
+        if(dx*dx+dz*dz<RHIT*RHIT && L.got<NEED){ L.got+=dV; if(L.got>=NEED) bloomed(); } }
       var Vn=h.V+dV;
       h.cx=(h.cx*h.V+lx*dV)/Vn; h.cz=(h.cz*h.V+lz*dV)/Vn; h.V=Vn;
     }
@@ -429,15 +459,15 @@ void main(){
       s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m<br><i>穴の口は上向き30°</i>';
     }
     var nOpen=0; for(var j=0;j<N;j++) if(holes[j].on) nOpen++;
-    s+='<br><i>あいている穴</i> '+nOpen+' / '+MAXOPEN;
+    s+='<br><i>あいている穴</i> '+nOpen+' / '+MAXOPEN+'　<i>咲いた蓮</i> '+nBloom()+' / 3';
     hud.innerHTML=s;
   }
 
   // 答え合わせ：二分たつとボタンが出る。押すと、変わった場所に印が付き、はじめの姿といまの姿が交互に出る
   var ans=document.getElementById('ans'), rev=document.getElementById('rev'), stay=document.getElementById('stay');
   var revOn=false, revT=0, revReady=false, revEl=[];
-  var REV=[ {x:930/1448, y:1-360/1448, t:'① 建物が消えた<br>0:08〜0:38'},
-            {x:170/1448, y:1-640/1448, t:'② アジサイが色づいた<br>0:55〜1:55'},
+  var REV=[ {x:930/1448, y:1-360/1448, t:'① 建物が消えた<br>0:06〜0:28'},
+            {x:170/1448, y:1-640/1448, t:'② アジサイが色づいた<br>0:30〜1:00'},
             {x:890/1448, y:1-690/1448, t:'② こちらも'} ];
   REV.forEach(function(q){
     var r=document.createElement('span'); r.className='ring'; rev.appendChild(r);
@@ -524,11 +554,13 @@ void main(){
     gl.uniform2f(uRes,cv.width,cv.height);
     gl.uniform1f(uT,t);
     gl.uniform1f(uLv,level);
-    // 触っていなくても進む（見えている時間で数える）：8〜38秒で右奥の建物が消え、55〜115秒で奥のアジサイの色がはっきりする
-    if(!revReady && seen>=120){ revReady=true; ans.hidden=false; stay.firstChild.nodeValue='二分たちました'; }
+    // 触っていなくても進む（見えている時間で数える）：一分で変わり終わる
+    if(!revReady && seen>=60){ revReady=true; ans.hidden=false; stay.firstChild.nodeValue='一分たちました'; }
     var rm=revOn?revMix(t):1;
-    gl.uniform1f(uFade,ease((seen-8)/30)*rm);
-    gl.uniform1f(uNew,ease((seen-55)/60)*rm);
+    gl.uniform1f(uFade,ease((seen-6)/22)*rm);     // 建物：6〜28秒
+    gl.uniform1f(uNew,ease((seen-30)/30)*rm);     // アジサイ：30〜60秒
+    for(var b3=0;b3<3;b3++) aBl[b3]+=((LT[b3].got>=NEED?1:LT[b3].got/NEED*.5)-aBl[b3])*Math.min(1,dt*2.5);
+    gl.uniform3fv(uBl,aBl);
     gl.uniform4fv(uH,aH); gl.uniform4fv(uHb,aHb); gl.uniform4fv(uPl,aPl);
     gl.drawArrays(gl.TRIANGLES,0,3);
     showHud(Q,t);
