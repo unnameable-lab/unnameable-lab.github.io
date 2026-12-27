@@ -308,19 +308,25 @@ void main(){
     var sx=(e.clientX-r.left)/r.width, sy=(e.clientY-r.top)/r.height;
     return [ (sx-.5)*(r.width/r.height)/IA+.5, sy ];
   }
+  var hintEl=document.getElementById('hint'), noteT=0;
+  function note(txt){
+    hintEl.textContent=txt; hintEl.style.opacity=.95;
+    clearTimeout(noteT); noteT=setTimeout(function(){ hintEl.style.opacity=0; },1400);
+  }
   cv.addEventListener('pointerdown',function(e){
     var u=pos(e);
     if(!onPillar(u[0]*1086,u[1]*1448)) return;
     var X=(u[0]*IA-XC)*Z0/F, Y=HC+((1-u[1])-YH)*Z0/F;
     Y=Math.max(.05,Math.min(HMAX-.05,Y));
     var th=Math.max(-.09,Math.min(.09,(X-X0)/.4*.09));
+    // 一度に開いている穴は3つまで。3つ開いている間は、新しい穴はあかない。
+    // 水位が穴の高さまで下がると、その穴はふさがり、また新しい穴をあけられる
+    if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ note('穴は3つまで'); return; }
+    if(Y>=level-.02){ note('水面より上'); return; }
     var h=holes[next]; next=(next+1)%N;
     // 入れ替わる穴の水たまりは、いちばん大きい水たまりに足しておく（体積を消さない）
     if(h.V>0){ var big=null; for(var i=0;i<N;i++){ if(holes[i]!==h && (!big||holes[i].V>big.V)) big=holes[i]; } if(big){ big.V+=h.V; } }
     h.on=true; h.X=X; h.Y=Y; h.v=0; h.t0=now(); h.sn=Math.sin(th); h.cs=Math.cos(th); h.V=0; h.cx=X; h.cz=Z0;
-    // 一度に開いている穴は3つまで。4つ目をあけると、いちばん古い穴がふさがる（水たまりは残る）
-    var op=holes.filter(function(g){return g.on;});
-    if(op.length>MAXOPEN){ op.sort(function(a,b){return a.t0-b.t0;}); op[0].on=false; }
     last=h; lastTouch=now(); lastFlow=now();
     if(!touched){ touched=true; document.getElementById('hint').style.opacity=0; }
   });
@@ -331,7 +337,7 @@ void main(){
       var h=holes[i]; h.v=0;
       if(!h.on) continue;
       var head=level-h.Y;
-      if(head<=0) continue;
+      if(head<=.005){ h.on=false; continue; }   // 水位が穴まで下がったら、穴はふさがる
       var v=Math.sqrt(2*G*head), q=CD*AH*v, dV=Math.min(q*dt,head*AT);
       level-=dV/AT; h.v=v; Q+=q; flowing=true;
       var sl=flight(v,h.Y), lx=h.X+v*CA*h.sn*sl, lz=Math.max(4.9,Z0-v*CA*h.cs*sl);
@@ -409,6 +415,8 @@ void main(){
       var head=Math.max(0,level-last.Y), v1=Math.sqrt(2*G*head), rng=v1*CA*flight(v1,last.Y);
       s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m<br><i>穴の口は上向き30°</i>';
     }
+    var nOpen=0; for(var j=0;j<N;j++) if(holes[j].on) nOpen++;
+    s+='<br><i>あいている穴</i> '+nOpen+' / '+MAXOPEN;
     hud.innerHTML=s;
   }
 
