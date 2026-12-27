@@ -208,6 +208,8 @@ a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px
 
 footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
+.divs{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;padding-left:14px;border-left:2px solid var(--k-survey)}.divs[hidden]{display:none}
+.chips .divs button{font-size:13px;padding:5px 14px}
 </style>
 </head>
 <body>
@@ -293,6 +295,16 @@ const KINDS = {
   about: {label:"経歴", color:"var(--k-about)"},
   muen:  {label:"無縁塚", color:"var(--k-muen)"}
 };
+/* 考証の小分け（works.js の div）。円グラフと絞り込みは、この単位で分けて出す */
+const DIVS = {
+  tochi: {label:"土地", color:"#8f5a35"},
+  utsuri:{label:"移り変わり", color:"#e2b98c"},
+  yu:    {label:"温泉", color:"#a8552f"},
+  machi: {label:"湯のまわり", color:"#c08552"}
+};
+const CATS = {};
+Object.entries(KINDS).forEach(([k,v])=>{if(k==="survey")Object.entries(DIVS).forEach(([d,w])=>CATS["survey-"+d]=w);CATS[k]=v});
+const catOf = i => i.kind==="survey"&&DIVS[i.div] ? "survey-"+i.div : i.kind;
 const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = d => String(d).slice(0,4);
@@ -348,7 +360,7 @@ grid.innerHTML = items.map((it,i)=>{
   return `<${tag} class="card${it.url?"":" soon"}${series?" series":""}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url&&!kids.length?`href="${esc(it.url)}"`:""}>
     ${series?'<div class="left">':''}<div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${pic}</div>
     <div class="body">
-      <div class="meta"><span class="k">${k.html||esc(k.label)}</span><span class="d">${fmt(it.date)}</span></div>
+      <div class="meta"><span class="k">${k.html||esc(k.label)}${catOf(it)!==it.kind?`・${DIVS[it.div].label}`:""}</span><span class="d">${fmt(it.date)}</span></div>
       <h3>${kids.length&&it.url?`<a class="main" href="${esc(it.url)}">${esc(it.title)}</a>`:esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
       <p>${esc(it.text)}</p>
       ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
@@ -360,8 +372,8 @@ grid.innerHTML = items.map((it,i)=>{
 
 /* バランスのグラフ */
 (function(){
-  const flat = items.flatMap(i=>[{kind:i.kind,date:i.date},...(i.children||[]).flatMap(many).map(c=>({kind:i.kind,date:c.date||i.date}))]);
-  const ks = Object.keys(KINDS).filter(k=>flat.some(f=>f.kind===k));
+  const flat = items.flatMap(i=>[{kind:catOf(i),date:i.date},...(i.children||[]).flatMap(many).map(c=>({kind:catOf(i),date:c.date||i.date}))]);
+  const ks = Object.keys(CATS).filter(k=>flat.some(f=>f.kind===k));
   const n = k=>flat.filter(f=>f.kind===k).length, tot=flat.length, mx=Math.max(...ks.map(n));
   /* 引き出し線つきのドーナツ */
   const CX=270,CY=150,R1=96,R0=60;let a0=-Math.PI/2;
@@ -375,12 +387,12 @@ grid.innerHTML = items.map((it,i)=>{
     for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<34)L[i].y=L[i-1].y+34;
     const over=L.length?L.at(-1).y-282:0;if(over>0)L.forEach(l=>l.y-=over);
     for(let i=L.length-2;i>=0;i--)if(L[i+1].y-L[i].y<34)L[i].y=L[i+1].y-34}
-  const svg=`<svg class="donut" viewBox="0 0 540 300" role="img" aria-label="種類のバランス">${sl.map(s=>`<path d="${arc(s)}" fill="${KINDS[s.k].color}" data-k="${s.k}" stroke="#0b1020" stroke-width="2"><title>${KINDS[s.k].label} ${n(s.k)}</title></path>`).join("")}
+  const svg=`<svg class="donut" viewBox="0 0 540 300" role="img" aria-label="種類のバランス">${sl.map(s=>`<path d="${arc(s)}" fill="${CATS[s.k].color}" data-k="${s.k}" stroke="#0b1020" stroke-width="2"><title>${CATS[s.k].label} ${n(s.k)}</title></path>`).join("")}
     <text x="${CX}" y="${CY-4}" text-anchor="middle" class="dn">${tot}</text><text x="${CX}" y="${CY+18}" text-anchor="middle" class="dl">層</text>
-    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${KINDS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${KINDS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${KINDS[l.k].label} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
+    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${CATS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${CATS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${CATS[l.k].label} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
   const mo = [...new Set(flat.map(f=>String(f.date).slice(0,4)))].sort();
   const mmax = Math.max(...mo.map(m=>flat.filter(f=>String(f.date).startsWith(m)).length));
-  const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${KINDS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
+  const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${CATS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
   document.getElementById("bal").innerHTML = `<div><h4>種類のバランス（全${tot}層）</h4>${svg}</div><div><h4>年ごとの積もり方</h4><div class="months">${cols}</div></div>`;
   document.getElementById("bal").addEventListener("click",e=>{const d=e.target.closest("[data-k]");if(d)setFilter(d.dataset.k)});
 })();
@@ -389,12 +401,13 @@ grid.innerHTML = items.map((it,i)=>{
 const chips=document.getElementById("chips");
 const used=[...new Set(items.map(i=>i.kind))];
 chips.innerHTML = `<button data-k="all" aria-pressed="true">すべて ${items.length}</button>` +
-  Object.entries(KINDS).filter(([k])=>used.includes(k)).map(([k,v])=>`<button data-k="${k}" aria-pressed="false"><i style="background:${v.color}"></i>${v.html||v.label} ${items.filter(i=>i.kind===k).length}</button>`).join("");
+  Object.entries(KINDS).filter(([k])=>used.includes(k)).map(([k,v])=>`<button data-k="${k}" aria-pressed="false"><i style="background:${v.color}"></i>${v.html||v.label} ${items.filter(i=>i.kind===k).length}</button>`).join("") +
+  `<div class="divs" id="divs" hidden><button data-k="survey" aria-pressed="false">ぜんぶ</button>${Object.entries(DIVS).filter(([d])=>items.some(i=>i.div===d)).map(([d,v])=>`<button data-k="survey-${d}" aria-pressed="false"><i style="background:${v.color}"></i>${v.label} ${items.filter(i=>i.div===d).length}</button>`).join("")}</div>`;
 /* 検索：全角半角・大文字小文字・ひらがなカタカナの違いは無視。空白で区切ると全部を含むものだけ。
    シリーズは、当たった話だけを残す（札の説明だけに当たったときは全話を出す） */
 const norm=t=>String(t??"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const cards=items.map((it,i)=>{const k=KINDS[it.kind]||{},el=document.getElementById("w"+i);
-  return {el,kind:it.kind,own:norm([it.title,it.sub,it.text,it.note,k.label,k.yomi,...(it.tags||[])].join(" ")),
+  return {el,kind:it.kind,cat:catOf(it),own:norm([it.title,it.sub,it.text,it.note,k.label,k.yomi,DIVS[it.div]?.label,...(it.tags||[])].join(" ")),
     kids:(it.children||[]).map((c,j)=>({li:el.querySelectorAll(".kids>li")[j],t:norm([c.no,c.title,c.text].join(" "))}))}});
 const q=document.getElementById("q"),hit=document.getElementById("hit"),none=document.getElementById("none");
 let kindNow="all";
@@ -431,7 +444,7 @@ function apply(){
     const own=ws.every(w=>c.own.includes(w));
     const hits=ws.length?c.kids.filter(x=>ws.some(w=>x.t.includes(w))&&ws.every(w=>x.t.includes(w)||c.own.includes(w))):[];
     c.kids.forEach(x=>x.li.hidden=hits.length>0&&!hits.includes(x));
-    const show=(kindNow==="all"||c.kind===kindNow)&&(own||hits.length>0);
+    const show=(kindNow==="all"||c.kind===kindNow||c.cat===kindNow)&&(own||hits.length>0);
     c.el.hidden=!show;if(show){n++;m+=hits.length||c.kids.length}
   });
   hit.textContent=ws.length&&n?`${n}枚${m?`、その中の話 ${m}本`:""}`:"";
@@ -444,7 +457,9 @@ function apply(){
 }
 function setFilter(k){
   kindNow=k;
-  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  const sv=k.startsWith("survey");
+  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k||(sv&&b.dataset.k==="survey"&&!b.closest("#divs"))));
+  document.getElementById("divs").hidden=!sv;
   apply();
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFilter(b.dataset.k)});
