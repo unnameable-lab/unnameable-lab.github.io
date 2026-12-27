@@ -337,5 +337,6 @@ $('copy').onclick=async()=>{if(!RES)return;try{await navigator.clipboard.writeTe
 $('csv').onclick=()=>{if(!RES)return;const head=`流量,${RES.Q}\n下流端条件,${$('bc').selectedOptions[0].text},${$('bcv').value}\n\n`;const blob=new Blob(['﻿'+head+tsv(',')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='不等流計算.csv';document.body.appendChild(a);a.click();a.remove()};
 ui();load('trap');$('sample').value='trap';
 </script>
+<script src="../keisan-save.js" data-key="futouryu" data-table="secs" data-add="add" data-run="run"></script>
 </body>
 </html>

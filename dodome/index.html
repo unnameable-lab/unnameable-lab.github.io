@@ -221,5 +221,6 @@ $('run').onclick=run;$('sample').onchange=e=>{if(e.target.value)load(e.target.va
 $('copy').onclick=async()=>{if(!RES)return;const t=['深さ m\t土圧 kN/m2\t水圧 kN/m2\t曲げモーメント kN·m/m\t変位 mm',...RES.rows.map(r=>[f(r.z),f(r.p,1),f(r.w,1),f(r.M,2),f(r.y*1000,1)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}setTimeout(()=>$('copy').textContent='表をコピー（Excel貼付用）',1500)};
 let RES=null;load('sand');$('sample').value='sand';
 </script>
+<script src="../keisan-save.js" data-key="dodome" data-table="lay" data-add="addL" data-run="run"></script>
 </body>
 </html>
