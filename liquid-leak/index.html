@@ -385,7 +385,7 @@ void main(){
     var th=Math.max(-.22,Math.min(.22,(X-X0)/.4*.22));   // 柱の左を押すと左へ、右を押すと右へ振れる
     // 一度に開いている穴は3つまで。3つ開いている間は、新しい穴はあかない。
     // 水位が穴の高さまで下がると、その穴はふさがり、また新しい穴をあけられる
-    if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ tapMark(e,false); note('穴は3つまで。水位が下がるとふさがる'); return; }
+    if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ tapMark(e,false); note('穴は3つまで'); return; }
     if(Y>=level-.02){ tapMark(e,false); note('ここには、もう水がない'); return; }
     tapMark(e,true);
     var h=holes[next]; next=(next+1)%N;
