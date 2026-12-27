@@ -289,7 +289,7 @@ void main(){
   }
   tex(0,'e.jpg'); tex(1,'m.png'); tex(2,'b.jpg');
 
-  var N=6, holes=[], next=0;
+  var N=6, MAXOPEN=3, holes=[], next=0;
   for(var i=0;i<N;i++) holes.push({on:false,X:0,Y:0,v:0,t0:0,sn:0,cs:1,V:0,cx:0,cz:0});
   var aH=new Float32Array(N*4), aHb=new Float32Array(N*4), aPl=new Float32Array(N*4);
   var level=HMAX, t0=performance.now(), prev=0, lastFlow=0, lastTouch=-99, touched=false, last=null;
@@ -318,6 +318,9 @@ void main(){
     // 入れ替わる穴の水たまりは、いちばん大きい水たまりに足しておく（体積を消さない）
     if(h.V>0){ var big=null; for(var i=0;i<N;i++){ if(holes[i]!==h && (!big||holes[i].V>big.V)) big=holes[i]; } if(big){ big.V+=h.V; } }
     h.on=true; h.X=X; h.Y=Y; h.v=0; h.t0=now(); h.sn=Math.sin(th); h.cs=Math.cos(th); h.V=0; h.cx=X; h.cz=Z0;
+    // 一度に開いている穴は3つまで。4つ目をあけると、いちばん古い穴がふさがる（水たまりは残る）
+    var op=holes.filter(function(g){return g.on;});
+    if(op.length>MAXOPEN){ op.sort(function(a,b){return a.t0-b.t0;}); op[0].on=false; }
     last=h; lastTouch=now(); lastFlow=now();
     if(!touched){ touched=true; document.getElementById('hint').style.opacity=0; }
   });
