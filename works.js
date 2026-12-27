@@ -191,7 +191,7 @@ window.ITEMS = [
     ]
   },
   {
-    date: "2026-12-23", kind: "survey", div: "utsuri", era: "eighty",
+    date: "2026-12-23", kind: "manga", era: "eighty",
     title: "建設投資と工事費の65年", sub: "名目は84兆円の9割まで戻った。実質では、まだ6割",
     text: "1960〜2025年度の建設投資を、建設工事費デフレーターで割り戻して実質にし、政権と政策の時期を帯で重ねた。ここ数年の名目の伸びは、ほとんどが値上がりの分。山と谷には年表の番号をつけた。",
     url: "https://unnameable-lab.github.io/kensetsu-toushi/", repo: "", thumb: "img/kensetsu-toushi-art.jpg",
