@@ -72,6 +72,13 @@ body.drawing .sensei{opacity:.22} /* 書いている間は透けて、紙の邪�
 .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--wall)}
 .panel{border:1px solid var(--line);border-top:0;padding:2px 8px 10px;min-height:96px}
 .panel[hidden]{display:none}
+#sumi-inji{width:3.2em;font:inherit;text-align:center;padding:5px 2px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:0}
+#pic{position:fixed;inset:0;z-index:20;background:rgba(18,20,22,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px}
+#pic[hidden]{display:none}
+#pic img{max-width:100%;max-height:calc(100svh - 110px);box-shadow:0 6px 28px rgba(0,0,0,.5)}
+#pic .row{justify-content:center}
+#pic button,#pic a.btn{color:#eee;border:1px solid #777;background:transparent;padding:7px 14px;font:inherit;text-decoration:none}
+#pic p{color:#aaa;font-size:12px;margin:4px 0 0}
 .waza{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .waza button{padding:6px 7px;font-family:var(--display);font-weight:700}
 .waza button[aria-pressed="true"]::before{content:"✓";font-family:var(--body);font-weight:400;margin-right:2px}
@@ -131,7 +138,9 @@ details.how p{margin:4px 0 0}
   <div class="row"><button id="sumi-odai">お手本を出す</button><button id="sumi-review">講評を聞く</button></div>
 </div>
 <div class="panel" id="p-shiage" hidden>
-  <div class="row"><button id="sumi-seal">落款を押す</button><button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button></div>
+  <div class="row"><button id="sumi-seal">落款を押す</button><div class="seg" id="sumi-in"><button data-v="0" aria-pressed="true">白文</button><button data-v="1" aria-pressed="false">朱文</button></div>
+    <label class="lab" for="sumi-inji">印の字</label><input id="sumi-inji" maxlength="2" value="習" autocomplete="off"></div>
+  <div class="row"><button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button><button id="sumi-pic">完成を見る</button></div>
   <div class="row"><button id="sumi-replay">同じ筆跡でもう一度</button><button id="sumi-sound" class="tog" aria-pressed="false">筆の音</button></div>
 </div>
 <p class="note" id="sumi-msg" aria-live="polite"></p>
@@ -140,12 +149,16 @@ details.how p{margin:4px 0 0}
   <summary>遊び方</summary>
   <p>ゆっくり書くとにじみ、速く書くと穂先が割れてかすれ、止めると溜まります。勢いよく離すと払い、止めてから離すと止めになります。ペンなら筆圧で太さが変わります。</p>
   <p>紙は、画仙紙がよくにじみ、鳥の子はにじまずかすれます。紙の種類を変えると新しい紙になります。先に水を引いてから墨を置くと大きく流れ、霧を吹くと乾きかけの墨がもう一度動きます。</p>
-  <p>紙を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。最初の一画は見本です。</p>
+  <p>紙を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。</p>
+  <p>落款は、白文か朱文と印の字を選び、「落款を押す」のあと紙の押したいところに触れます。押すたびに朱のむらと傾きが少し変わります。「完成を見る」で作品だけの画面になり、画像で残せます。</p>
 </details>
 
 <p class="note" style="margin-top:16px"><a href="../" style="color:inherit">Unnameable Lab</a>　絵は画像生成、墨と紙はコードで描いています。</p>
 
 </main>
+<div id="pic" hidden><img id="pic-img" alt="書いた作品">
+  <div class="row"><a id="pic-save" class="btn">画像を保存</a><button id="pic-share" hidden>共有</button><button id="pic-close">閉じる</button></div>
+  <p>絵を長押ししても保存できます。</p></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -166,6 +179,8 @@ const odai=['永','一','水','花','山','無'];let oi=-1;
 let w,p,d,perm,grain,P=PAPERS[1],hue=0;const dw=new Float32Array(N),dp=new Float32Array(N);
 let bx0=W,bx1=-1,by0=H,by1=-1,ix0=W,ix1=-1,iy0=H,iy1=-1,wet=0,dirty=true,dryUntil=0,frame=0;
 const B=16,boff=new Float32Array(B),bink=new Float32Array(B),brate=new Float32Array(B),bcon=new Float32Array(B);
+let inType=0,inJi='習',arm=false,picUrl=null;try{const o=JSON.parse(localStorage.getItem('sumi.rakkan'));if(o){inType=o.t?1:0;inJi=String(o.j||'習').slice(0,4)}}catch(e){}
+const keepSeal=()=>{try{localStorage.setItem('sumi.rakkan',JSON.stringify({t:inType,j:inJi}))}catch(e){}};
 let conc=1.8,size=1,down=false,lx=0,ly=0,lt=0,press=-1,gmask=null,gcount=0;
 const hit=new Uint8Array(N),dk=new Float32Array(N);let st=null,vmin=9,vmax=0; // 筆が直接触れた所、かすれで乗った墨、一画ごとの記録、速さの幅
 let rs=0,vs=0,trav=0,dux=1,duy=0,kas=0,strokes=0,tape={init:null,ops:[],t0:0},saved=null,play=null; // 筆の勢いと、書いた手順の記録
@@ -193,7 +208,7 @@ function paper(){
   }
   const g2=new Float32Array(N);
   for(let i=2;i<N-2;i++)g2[i]=.5*grain[i]+.1*(grain[i-2]+grain[i-1]+grain[i]+grain[i+1]+grain[i+2]);
-  grain=g2;sealCv.getContext('2d').clearRect(0,0,W*SC,H*SC);
+  grain=g2;sealCv.getContext('2d').clearRect(0,0,W*SC,H*SC);if(arm)armSeal(false);
   img.data.fill(0);bx0=ix0=W;bx1=ix1=-1;by0=iy0=H;by1=iy1=-1;wet=0;dirty=true;down=false;hit.fill(0);dk.fill(0);vmin=9;vmax=0;st=null;
   if(tape.ops.length)saved=tape;tape={init:null,ops:[],t0:0};strokes=0;if($('sumi-kaku'))$('sumi-kaku').textContent=typeof oi==='number'?kakuText():'0';grade();
 }
@@ -270,13 +285,43 @@ function render(){
   ctx.drawImage(off,0,0,W*SC,H*SC);ctx.drawImage(sealCv,0,0);dirty=false;
   $('sumi-bar').style.width=(load()*100).toFixed(0)+'%';
 }
-function seal(){
-  const c=sealCv.getContext('2d'),s=60,x=34,y=H*SC-s-44;c.clearRect(0,0,W*SC,H*SC);
-  c.fillStyle='rgba(176,36,30,.86)';c.fillRect(x,y,s,s);c.globalCompositeOperation='destination-out';
-  c.font='700 42px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('習',x+s/2,y+s/2+3);
-  for(let k=0;k<220;k++){c.beginPath();c.arc(x+Math.random()*s,y+Math.random()*s,Math.random()*1.3,0,7);c.fill()}
-  c.globalCompositeOperation='source-over';dirty=true;
-  say('落款が入ると、急に作品らしくなりますね。見ているこちらが照れます。','haji');
+function seal(gx,gy){ // 押すたびに、朱のむら・欠け・傾きが変わる
+  const ch=[...(inJi||'習')].slice(0,2),s=60,m=8,z=ch.length>1?1.2:1.05,t=mk((s+m*2)*z,(s+m*2)*z),c=t.getContext('2d');c.scale(z,z);
+  c.translate(m,m);c.fillStyle=c.strokeStyle='rgba(176,36,30,'+(.8+Math.random()*.14)+')';c.lineJoin='round';
+  if(inType){c.lineWidth=4.5;c.strokeRect(2.25,2.25,s-4.5,s-4.5)}else{c.fillRect(0,0,s,s);c.globalCompositeOperation='destination-out'}
+  c.textAlign='center';c.textBaseline='middle';c.lineWidth=inType?1.8:1.2;
+  ch.forEach((g,i)=>{c.save();
+    if(ch.length>1){c.translate(s/2,s*(.29+.44*i)+1);c.scale(1.4,.9);c.font='700 '+(inType?25:27)+'px '+FONT}
+    else{c.translate(s/2,s/2+3);c.font='700 '+(inType?37:42)+'px '+FONT}
+    c.fillText(g,0,0);c.strokeText(g,0,0);c.restore()});
+  c.globalCompositeOperation='destination-out';
+  for(let k=0,n=120+Math.random()*260;k<n;k++){c.beginPath();c.arc(Math.random()*s,Math.random()*s,Math.random()*1.4,0,7);c.fill()}
+  const a=Math.random()*6.28,g=c.createLinearGradient(s/2+Math.cos(a)*s*.62,s/2+Math.sin(a)*s*.62,s/2,s/2); // 朱肉の薄い側
+  g.addColorStop(0,'rgba(0,0,0,'+(.25+Math.random()*.4)+')');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-m,-m,s+m*2,s+m*2);
+  c.fillStyle='#000';for(let k=0,n=1+Math.random()*3|0;k<n;k++){const e=Math.random()*4|0,u=Math.random()*s,r=2+Math.random()*3.5;c.beginPath();c.arc(e==0?0:e==1?s:u,e==2?0:e==3?s:u,r,0,7);c.fill()} // 縁の欠け
+  const sc=sealCv.getContext('2d'),h=s*z/2+6;sc.save();sc.translate(clamp(gx*SC,h,W*SC-h),clamp(gy*SC,h,H*SC-h));sc.rotate((Math.random()-.5)*.11);sc.drawImage(t,-t.width/2,-t.height/2);sc.restore();
+  dirty=true;say('落款が入ると、急に作品らしくなりますね。見ているこちらが照れます。','haji');
+}
+function armSeal(on){arm=on;$('sumi-seal').textContent=on?'押すのをやめる':'落款を押す';$('sumi-msg').textContent=on?'紙の、押したいところに触れてください。':''}
+function picture(){ // 作品だけを1枚の絵にする
+  const jiku=$('sumi-work').classList.contains('jiku'),k=1.5,pw=W*SC,ph=H*SC,mx=jiku?54:0,mt=jiku?120:0,mb=jiku?160:0;
+  const o=mk((pw+mx*2)*k,(ph+mt+mb)*k),c=o.getContext('2d');c.scale(k,k);
+  if(jiku){
+    c.fillStyle='#39443f';c.fillRect(0,0,pw+mx*2,ph+mt+mb);
+    c.fillStyle='#b89b5a';c.fillRect(mx-5,mt-24,pw+10,ph+48);c.fillStyle='#39443f';c.fillRect(mx-5,mt-6,pw+10,1.5);c.fillRect(mx-5,mt+ph+4.5,pw+10,1.5);
+    c.fillStyle='#2a1d14';c.fillRect(0,0,pw+mx*2,8);c.fillRect(0,ph+mt+mb-16,pw+mx*2,16);
+    c.translate(mx,mt);
+  }
+  c.imageSmoothingQuality='high';c.drawImage(cv,0,0);return o;
+}
+function showPic(){
+  if(dirty)render();const o=picture();
+  o.toBlob(b=>{if(!b)return;if(picUrl)URL.revokeObjectURL(picUrl);picUrl=URL.createObjectURL(b);
+    const n=new Date(),z=v=>String(v).padStart(2,'0'),name='sumi-'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+'-'+z(n.getHours())+z(n.getMinutes())+'.png';
+    $('pic-img').src=picUrl;const a=$('pic-save');a.href=picUrl;a.download=name;
+    let f=null;try{f=new File([b],name,{type:'image/png'})}catch(e){}
+    const sh=$('pic-share');sh.hidden=!(f&&navigator.canShare&&navigator.canShare({files:[f]}));sh.onclick=()=>{navigator.share({files:[f]}).catch(()=>{})};
+    $('pic').hidden=false},'image/png');
 }
 function guide(ch){ // お手本: 見えている字と、採点に使う型は同じもの
   const gc=guideCv.getContext('2d');gc.clearRect(0,0,W*SC,H*SC);
@@ -294,14 +339,6 @@ function grade(){
   const u=gcount+ink-inter;
   $('sumi-hit').textContent=u?Math.round(inter/u*100):0;$('sumi-out').textContent=ink?Math.round((ink-inter)/ink*100):0;
   $('sumi-dry').textContent=wet>0?'まだ乾いていません。にじむと点が動きます。':ink?'乾きました。':'';
-}
-function demo(){ // 見本の一画: 入りは遅く、送りは速く、止めて溜める
-  const pts=[];for(let s=0;s<=70;s++)pts.push([62+s*2.5,206-Math.sin(s/70*Math.PI)*8-s*.14]);
-  stamp(pts[0][0],pts[0][1],7,.5,conc,0,0);
-  for(let s=1;s<pts.length;s++)stroke(pts[s-1][0],pts[s-1][1],pts[s][0],pts[s][1],s<9||s>62?.06:.42);
-  for(let k=0;k<5;k++)stamp(pts[70][0],pts[70][1],6,.14,conc,0,0);
-  for(let k=0;k<700;k++)step();
-  dip();
 }
 function rec(o){if(!tape.ops.length){tape.t0=performance.now();tape.init={conc,size}}o.t=performance.now()-tape.t0;tape.ops.push(o)}
 function penDown(x,y,pr,ts){down=true;press=pr;lx=x;ly=y;lt=ts;rs=0;vs=0;trav=0;strokes++;st={t0:ts,hold:0,dry:0,all:0,pts:[[x,y]],flick:false};rec({k:'d',x,y,pr});const L=load();stamp(x,y,(2.5+4*L)*size*pf()*.85,.22*L+.03,conc,0,0);$('sumi-kaku').textContent=kakuText()}
@@ -364,9 +401,9 @@ function review(){
 }
 $('sumi-review').onclick=review;
 const pr=e=>e.pointerType==='pen'&&e.pressure>0?e.pressure:-1;
-cv.addEventListener('pointerdown',e=>{if(play)return;document.body.classList.add('drawing');cv.setPointerCapture(e.pointerId);const[x,y]=gpos(e);penDown(x,y,pr(e),e.timeStamp);e.preventDefault()});
+cv.addEventListener('pointerdown',e=>{if(play)return;if(arm){const[x,y]=gpos(e);armSeal(false);seal(x,y);e.preventDefault();return}document.body.classList.add('drawing');cv.setPointerCapture(e.pointerId);const[x,y]=gpos(e);penDown(x,y,pr(e),e.timeStamp);e.preventDefault()});
 cv.addEventListener('pointermove',e=>{if(play||!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of(evs.length?evs:[e])){const[x,y]=gpos(q);penMove(x,y,pr(q),q.timeStamp||e.timeStamp)}});
-const up=e=>{document.body.classList.remove('drawing');if(!play)penUp(e.timeStamp)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const up=e=>{document.body.classList.remove('drawing');if(!play&&down)penUp(e.timeStamp)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 const mist=()=>{rec({k:'mist'});for(let k=0;k<70;k++)stamp(Math.random()*W,Math.random()*H,2+Math.random()*6,.22+Math.random()*.3,0,0,0)};
 const fan=()=>{rec({k:'fan'});dryUntil=performance.now()+1600};
 const dipRec=()=>{rec({k:'dip'});dip()};
@@ -388,7 +425,9 @@ $('sumi-load').onclick=dipRec;
 const setTone=seg('sumi-tone',(v,q)=>{conc=v;if(!q)rec({k:'tone',v})}),setSize=seg('sumi-size',(v,q)=>{size=v;if(!q)rec({k:'size',v})});
 seg('sumi-paper',v=>{play=null;P=PAPERS[v];paper();dip()});
 seg('sumi-hue',v=>{hue=v;dirty=true});
-$('sumi-seal').onclick=seal;
+$('sumi-seal').onclick=()=>armSeal(!arm);
+const setIn=seg('sumi-in',v=>{inType=v;keepSeal()});setIn(inType);$('sumi-inji').value=inJi;$('sumi-inji').oninput=e=>{inJi=[...e.target.value.trim()].slice(0,2).join('');keepSeal()};
+$('sumi-pic').onclick=showPic;$('pic-close').onclick=()=>{$('pic').hidden=true};
 $('sumi-mist').onclick=()=>{if(!play)mist()};
 $('sumi-fan').onclick=()=>{if(!play)fan()};
 $('sumi-new').onclick=()=>{play=null;paper();dip()};
@@ -403,7 +442,7 @@ $('sumi-replay').onclick=e=>{
 };
 if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "Shippori Mincho"','永一水花山無習').then(()=>{if(oi>=0)guide(odai[oi])}).catch(()=>{});
 document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(o=>o.setAttribute('aria-selected',o===t));for(const k of['fude','kami','waza','shiage'])$('p-'+k).hidden=k!==t.dataset.p}));
-paper();dip();demo();render();
+paper();dip();render();
 function runTape(){ // 記録した手順を、書いたときと同じ間合いで流す
   const now=performance.now();
   while(play&&play.i<play.ops.length&&play.ops[play.i].t<=now-play.t0){const o=play.ops[play.i++],ts=play.t0+o.t;
