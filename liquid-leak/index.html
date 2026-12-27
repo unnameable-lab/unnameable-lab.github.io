@@ -54,15 +54,9 @@ body.im #ans{opacity:.35}
 #rev .ba{font-size:13px;letter-spacing:.3em;background:rgba(5,6,13,.78);padding:5px 12px;border-radius:14px;color:#fff}
 #hiniku{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,4,10,.86);opacity:0;transition:opacity 1.6s;z-index:5;pointer-events:none}
 #hiniku.on{opacity:1;pointer-events:auto}
-#hiniku>*{opacity:0;transition:opacity 1.2s}
-#hiniku.on>*{opacity:1}
-#hiniku h2{margin:0 0 14px;font-size:15px;font-weight:400;letter-spacing:.5em;text-indent:.5em}
-#hiniku dl{margin:0;display:grid;grid-template-columns:auto auto;text-align:left;font-size:14px;line-height:1.5;border-top:1px solid rgba(243,239,255,.35)}
-#hiniku dt,#hiniku dd{margin:0;padding:9px 10px;border-bottom:1px solid rgba(243,239,255,.35)}
-#hiniku dt{opacity:.75} #hiniku dd small{display:block;font-size:11px;opacity:.7}
-#hiniku .han{margin-top:22px;font-size:19px;letter-spacing:.2em;text-indent:.2em;color:#ff7a6b;border:2px solid #ff7a6b;border-radius:4px;padding:5px 14px;transform:rotate(-5deg)}
-#hiniku p{margin:24px 0 0;font-size:13px;letter-spacing:.06em;color:#ffe9a8}
-#hiniku.on h2,#hiniku.on dl{transition-delay:.8s} #hiniku.on .han{transition-delay:4s;transition-duration:.15s} #hiniku.on p{transition-delay:6s}
+#hiniku p{margin:0;padding:0 18px;font-size:16px;line-height:2;letter-spacing:.06em;opacity:0;transition:opacity 1.6s}
+#hiniku p+p{margin-top:22px;color:#ffe9a8}
+#hiniku.on p{opacity:1;transition-delay:.8s} #hiniku.on p+p{transition-delay:3.2s}
 #rec.on{border-color:#ff6b6b;color:#ff9c9c}
 body.im #ttl,body.im #hint,body.im #hud{opacity:0}
 body.im #btn{opacity:.25}
@@ -100,7 +94,7 @@ body.im #rec{opacity:0;pointer-events:none}
 
 <button class="ui" id="ans" type="button" hidden>答え合わせ</button>
 <div class="ui" id="rev" hidden></div>
-<div class="ui" id="hiniku"><h2>点検結果</h2><dl></dl><div class="han">異常なし</div><p></p></div>
+<div class="ui" id="hiniku"><p></p><p>ほかは、漏れなく<br>ご覧いただけたことと思います。</p></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
 <button class="ui" id="btn" type="button">没入</button>
 <div class="ui" id="err"></div>
@@ -366,7 +360,6 @@ void main(){
   // 確認用：手元（localhost）でだけ、?skip=90 で90秒後から始める。公開先のURLに付く ?t=… などは読まない
   var TOFF=(location.hostname==='localhost')?+((location.search.match(/[?&]skip=(\d+)/)||[0,0])[1]):0;
   function now(){ return (performance.now()-t0)/1000; }
-  var made=0;      // あけた穴の数（皮肉の点検結果に使う）
   var leaked=0;    // 漏れた量の累計（皮肉のせりふに使う）
   var seen=TOFF;   // 実際に描いた時間だけ進む時計。裏で開いたまま待っていた時間は数えない
 
@@ -401,7 +394,7 @@ void main(){
     // 水位が穴の高さまで下がると、その穴はふさがり、また新しい穴をあけられる
     if(holes.filter(function(g){return g.on;}).length>=MAXOPEN){ tapMark(e,false); note('穴は3つまで'); return; }
     if(Y>=level-.02){ tapMark(e,false); note('ここには、もう水がない'); return; }
-    tapMark(e,true); made++;
+    tapMark(e,true);
     var h=holes[next]; next=(next+1)%N;
     // 入れ替わる穴の水たまりは、いちばん大きい水たまりに足しておく（体積を消さない）
     if(h.V>0){ var big=null; for(var i=0;i<N;i++){ if(holes[i]!==h && (!big||holes[i].V>big.V)) big=holes[i]; } if(big){ big.V+=h.V; } }
@@ -557,12 +550,10 @@ void main(){
   var hin=document.getElementById('hiniku'), hinDone=false;
   function hiniku(){
     if(hinDone) return; hinDone=true;
-    var L=Math.round(leaked*1000), t=shown()[1]?['建物','1棟 減少']:['蓮','1輪 減少'];
-    hin.querySelector('dl').innerHTML='<dt>漏水</dt><dd>'+L+' L<small>'+(made?'原因：点検者があけた穴 '+made+'か所':'点検者は見ていただけ')+'</small></dd>'
-      +'<dt>'+t[0]+'</dt><dd>'+t[1]+'<small>点検対象外</small></dd>';
-    hin.querySelector('p').textContent=made?'以上、漏れなく点検しました。':'穴のない、見事な点検でした。';
+    var L=Math.round(leaked*1000);
+    hin.firstChild.textContent=L>0?'水は、'+L+'リットル漏れました。':'水は、一滴も漏れませんでした。';
     hintEl.style.opacity=0;
-    hin.classList.add('on'); setTimeout(hinOff,18000);
+    hin.classList.add('on'); setTimeout(hinOff,12000);
   }
   function hinOff(){ hin.classList.remove('on'); }
   hin.addEventListener('click',hinOff);
