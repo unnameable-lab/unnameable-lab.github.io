@@ -198,7 +198,7 @@ window.ITEMS = [
     tags: ["建設", "統計", "物価"], note: "国土交通省の公表値をつないだもの。2015年度に系列の段差あり"
   },
   {
-    date: "2026-12-23", kind: "survey", div: "utsuri", era: "eighty",
+    date: "2026-12-23", kind: "manga", era: "eighty",
     title: "計算機のスペックを並べる", sub: "7つの角度から",
     text: "マイコン、ラズパイ、ゲーム機、スマホ、パソコン、そして80年前の最初の計算機。速さ・電気・脳・値段と目盛りを替えながら、同じ機械を並べ直した7ページ。パソコンに詳しくなければ「壱」から。",
     url: "https://unnameable-lab.github.io/spec/rekishi/", repo: "", thumb: "img/spec-rekishi-art-2.jpg",
