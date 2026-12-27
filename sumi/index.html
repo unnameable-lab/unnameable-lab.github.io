@@ -33,101 +33,110 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <main>
 
 <style>
-.plate{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);padding:10px 12px;margin-bottom:12px}
-.plate h1{font-family:var(--display);font-weight:700;font-size:26px;margin:0;line-height:1.3;letter-spacing:.06em}
-.plate p{margin:4px 0 0;font-size:13px;color:var(--mute)}
-</style>
-<header class="plate">
-  <h1>にじむ墨</h1>
-  <p>指かペンで書くと、紙の繊維に沿って墨が広がります。ゆっくり書くとにじみ、速く書くと穂先が割れてかすれ、止めると溜まります。書いたものは消せません。案内役が技法を解説し、一画ごとに見立てます。最初の一画は見本です。</p>
-</header>
-
-<style>
-.work{position:relative;border:1px solid var(--line);background:#f2eddf;line-height:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+/* スマホの一画面に、紙・ひとこと・道具が収まる並び。道具は種類ごとに切り替える */
+main{padding-top:12px}
+.plate{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.plate h1{font-family:var(--display);font-weight:700;font-size:20px;margin:0;line-height:1.3;letter-spacing:.06em}
+.plate p{margin:0;font-size:12px;color:var(--mute)}
+.work{position:relative;border:1px solid var(--line);background:#f2eddf;line-height:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);width:min(100%,calc(54vh*300/380));width:min(100%,calc(54svh*300/380));margin:0 auto}
 .work canvas{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
-.work.jiku{padding:38px 18px 46px;background:#39443f;border-color:#2b332f}
+.work.jiku{padding:30px 14px 36px;background:#39443f;border-color:#2b332f}
 .work.jiku canvas{outline:4px solid #b89b5a}
 .work.jiku::before,.work.jiku::after{content:"";position:absolute;left:-7px;right:-7px;height:9px;background:#2a1d14;border-radius:4px}
 .work.jiku::before{top:-5px;left:0;right:0;height:5px}
 .work.jiku::after{bottom:-5px}
-.readout{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;align-items:baseline;min-height:1.7em}
-.readout b{font-family:var(--display);font-size:20px;font-weight:700;margin-left:6px}
+.readout{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font-size:12px;align-items:baseline}
+.readout b{font-family:var(--display);font-size:17px;font-weight:700;margin-left:4px}
 .readout[hidden]{display:none}
-</style>
-<div class="work" id="sumi-work"><canvas id="sumi-cv" aria-label="墨を書く紙"></canvas></div>
-<div class="readout" id="sumi-grade" hidden><span>お手本との重なり<b class="num" id="sumi-hit">0</b>%</span><span>はみ出し<b class="num" id="sumi-out">0</b>%</span><span>画数<b class="num" id="sumi-kaku">0</b></span><span id="sumi-dry" style="color:var(--mute)"></span></div>
-
-<style>
-.guide{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--card);border:1px solid var(--line);padding:10px 12px}
-.guide img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
-.guide .who{font-size:11px;color:var(--mute);letter-spacing:.08em}
-.guide p{margin:2px 0 8px;font-size:14px;line-height:1.65;min-height:3.3em}
-.waza button{padding:6px 10px;font-family:var(--display);font-weight:700}
-.waza button[aria-pressed="true"]::before{content:"✓ ";font-family:var(--body);font-weight:400}
-</style>
-<section class="guide" aria-label="解説と講評">
-  <img src="sensei.jpg" alt="案内役の肖像" width="72" height="72">
-  <div>
-    <div class="who">解説と講評</div>
-    <p id="say" aria-live="polite">ようこそ。下の技法の札を押すと、やり方をお話しします。一画書くたびに、どの技法になったかをお伝えします。</p>
-    <button id="sumi-review">講評を聞く</button>
-  </div>
-</section>
-<div class="row waza" id="waza">
-  <span class="lab">技法</span>
-  <button class="tog" data-w="tome" aria-pressed="false">とめ</button>
-  <button class="tog" data-w="hane" aria-pressed="false">はね</button>
-  <button class="tog" data-w="harai" aria-pressed="false">はらい</button>
-  <button class="tog" data-w="ten" aria-pressed="false">点</button>
-  <button class="tog" data-w="kasure" aria-pressed="false">かすれ</button>
-  <button class="tog" data-w="nijimi" aria-pressed="false">にじみ</button>
-</div>
-
-<style>
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.lab{font-size:12px;color:var(--mute);min-width:2.4em}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.lab{font-size:12px;color:var(--mute)}
+button{padding:7px 10px;font-size:14px}
 .seg{display:inline-flex}
 .seg button+button{border-left:0}
 .seg button[aria-pressed="true"],button.tog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--wall)}
-.meter{flex:1 1 120px;min-width:120px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.meter{flex:1 1 60px;min-width:60px;display:flex;align-items:center}
 .meter i{flex:1;height:6px;background:var(--line);position:relative;display:block}
 .meter i b{position:absolute;inset:0 auto 0 0;background:var(--ink);width:100%}
-.note{font-size:12px;color:var(--mute);margin:12px 0 0}
+.guide{display:flex;gap:10px;align-items:center;margin-top:8px;background:var(--card);border:1px solid var(--line);padding:6px 10px}
+.guide img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.guide p{margin:0;font-size:13px;line-height:1.5;min-height:3em;flex:1}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
+.tabs button{border-radius:0;padding:8px 0;font-family:var(--display);font-weight:700;font-size:15px}
+.tabs button+button{border-left:0}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--wall)}
+.panel{border:1px solid var(--line);border-top:0;padding:2px 8px 10px;min-height:96px}
+.panel[hidden]{display:none}
+.waza{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.waza button{padding:6px 7px;font-family:var(--display);font-weight:700}
+.waza button[aria-pressed="true"]::before{content:"✓";font-family:var(--body);font-weight:400;margin-right:2px}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+#sumi-msg:empty{display:none}
+details.how{margin-top:12px;font-size:12px;color:var(--mute)}
+details.how summary{cursor:pointer;padding:6px 0;font-size:13px}
+details.how p{margin:4px 0 0}
 </style>
-<div class="row">
-  <span class="lab">墨</span>
-  <div class="seg" id="sumi-tone"><button data-v="1.8" aria-pressed="true">濃墨</button><button data-v="0.4" aria-pressed="false">薄墨</button><button data-v="0" aria-pressed="false">水</button></div>
-  <span class="lab">筆</span>
-  <div class="seg" id="sumi-size"><button data-v="1" aria-pressed="true">太</button><button data-v="0.5" aria-pressed="false">細</button></div>
-</div>
+<header class="plate">
+  <h1>にじむ墨</h1>
+  <p>指で書くと墨がにじみます。書いたものは消せません。</p>
+</header>
+
+<div class="work" id="sumi-work"><canvas id="sumi-cv" aria-label="墨を書く紙"></canvas></div>
+<div class="readout" id="sumi-grade" hidden><span>重なり<b class="num" id="sumi-hit">0</b>%</span><span>はみ出し<b class="num" id="sumi-out">0</b>%</span><span>画数<b class="num" id="sumi-kaku">0</b></span><span id="sumi-dry" style="color:var(--mute)"></span></div>
+
 <div class="row">
   <button id="sumi-load">筆を浸す</button>
-  <div class="meter">筆の含み<i><b id="sumi-bar"></b></i></div>
-</div>
-<div class="row">
-  <span class="lab">紙</span>
-  <div class="seg" id="sumi-paper"><button data-v="0" aria-pressed="false">画仙紙</button><button data-v="1" aria-pressed="true">半紙</button><button data-v="2" aria-pressed="false">鳥の子</button></div>
-</div>
-<div class="row">
-  <span class="lab">墨色</span>
-  <div class="seg" id="sumi-hue"><button data-v="0" aria-pressed="true">青</button><button data-v="1" aria-pressed="false">茶</button></div>
-  <button id="sumi-mist">霧を吹く</button>
-  <button id="sumi-fan">乾かす</button>
-  <button id="sumi-seal">落款を押す</button>
-</div>
-<div class="row">
-  <button id="sumi-odai">お手本を出す</button>
-  <button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button>
+  <div class="meter" aria-label="筆の含み"><i><b id="sumi-bar"></b></i></div>
   <button id="sumi-new">紙を替える</button>
 </div>
-<div class="row">
-  <button id="sumi-replay">同じ筆跡でもう一度</button>
-  <button id="sumi-sound" class="tog" aria-pressed="false">筆の音</button>
-</div>
-<p class="note" id="sumi-msg" aria-live="polite" style="min-height:1.7em;margin-top:8px"></p>
-<p class="note">画仙紙はよくにじみ、鳥の子はにじまずかすれます。紙の種類を変えると新しい紙になります。先に水を引いてから墨を置くと大きく流れ、霧を吹くと乾きかけの墨がもう一度動きます。ペンなら筆圧で太さが変わります。勢いよく離すと払いになり、止めてから離すと止めになります。紙の種類を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。</p>
 
-<p class="note" style="margin-top:28px"><a href="../" style="color:inherit">Unnameable Lab</a>　絵は画像生成、墨と紙はコードで描いています。</p>
+<section class="guide" aria-label="解説と講評">
+  <img src="sensei.jpg" alt="案内役の肖像" width="44" height="44">
+  <p id="say" aria-live="polite">ようこそ。一画書くたびに、どの技法になったかをお伝えします。やり方は「技法」の札からどうぞ。</p>
+</section>
+
+<div class="tabs" role="tablist" aria-label="道具の種類">
+  <button role="tab" data-p="fude" aria-selected="true">筆</button>
+  <button role="tab" data-p="kami" aria-selected="false">紙</button>
+  <button role="tab" data-p="waza" aria-selected="false">技法</button>
+  <button role="tab" data-p="shiage" aria-selected="false">仕上げ</button>
+</div>
+<div class="panel" id="p-fude">
+  <div class="row"><span class="lab">墨</span>
+    <div class="seg" id="sumi-tone"><button data-v="1.8" aria-pressed="true">濃墨</button><button data-v="0.4" aria-pressed="false">薄墨</button><button data-v="0" aria-pressed="false">水</button></div></div>
+  <div class="row"><span class="lab">太さ</span>
+    <div class="seg" id="sumi-size"><button data-v="1" aria-pressed="true">太</button><button data-v="0.5" aria-pressed="false">細</button></div>
+    <span class="lab">墨色</span>
+    <div class="seg" id="sumi-hue"><button data-v="0" aria-pressed="true">青</button><button data-v="1" aria-pressed="false">茶</button></div></div>
+</div>
+<div class="panel" id="p-kami" hidden>
+  <div class="row"><div class="seg" id="sumi-paper"><button data-v="0" aria-pressed="false">画仙紙</button><button data-v="1" aria-pressed="true">半紙</button><button data-v="2" aria-pressed="false">鳥の子</button></div></div>
+  <div class="row"><button id="sumi-mist">霧を吹く</button><button id="sumi-fan">乾かす</button></div>
+</div>
+<div class="panel" id="p-waza" hidden>
+  <div class="waza" id="waza">
+    <button class="tog" data-w="tome" aria-pressed="false">とめ</button>
+    <button class="tog" data-w="hane" aria-pressed="false">はね</button>
+    <button class="tog" data-w="harai" aria-pressed="false">はらい</button>
+    <button class="tog" data-w="ten" aria-pressed="false">点</button>
+    <button class="tog" data-w="kasure" aria-pressed="false">かすれ</button>
+    <button class="tog" data-w="nijimi" aria-pressed="false">にじみ</button>
+  </div>
+  <div class="row"><button id="sumi-odai">お手本を出す</button><button id="sumi-review">講評を聞く</button></div>
+</div>
+<div class="panel" id="p-shiage" hidden>
+  <div class="row"><button id="sumi-seal">落款を押す</button><button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button></div>
+  <div class="row"><button id="sumi-replay">同じ筆跡でもう一度</button><button id="sumi-sound" class="tog" aria-pressed="false">筆の音</button></div>
+</div>
+<p class="note" id="sumi-msg" aria-live="polite"></p>
+
+<details class="how">
+  <summary>遊び方</summary>
+  <p>ゆっくり書くとにじみ、速く書くと穂先が割れてかすれ、止めると溜まります。勢いよく離すと払い、止めてから離すと止めになります。ペンなら筆圧で太さが変わります。</p>
+  <p>紙は、画仙紙がよくにじみ、鳥の子はにじまずかすれます。紙の種類を変えると新しい紙になります。先に水を引いてから墨を置くと大きく流れ、霧を吹くと乾きかけの墨がもう一度動きます。</p>
+  <p>紙を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。最初の一画は見本です。</p>
+</details>
+
+<p class="note" style="margin-top:16px"><a href="../" style="color:inherit">Unnameable Lab</a>　絵は画像生成、墨と紙はコードで描いています。</p>
 
 </main>
 <script>
@@ -311,7 +320,7 @@ const WAZA={
 let done={};try{done=JSON.parse(localStorage.getItem('sumi.waza'))||{}}catch(e){}
 const say=t=>{$('say').textContent=t};
 const chips=()=>document.querySelectorAll('#waza button').forEach(b=>b.setAttribute('aria-pressed',!!done[b.dataset.w]));
-document.querySelectorAll('#waza button').forEach(b=>b.addEventListener('click',()=>{const z=WAZA[b.dataset.w];say(`${z[0]}。${z[1]}${done[b.dataset.w]?'　もう一度できています。':''}`)}));
+document.querySelectorAll('#waza button').forEach(b=>b.addEventListener('click',()=>{const z=WAZA[b.dataset.w];say(`${z[0]}。${z[1]}`)}));
 chips();
 function judge(s,len,dur,gap,vend){
   const P=s.pts,n=P.length,hy=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);let turn=0;
@@ -380,6 +389,7 @@ $('sumi-replay').onclick=e=>{
   e.currentTarget.textContent='書き直しを止める';$('sumi-msg').textContent='同じ手の動きを、同じ速さで書き直しています。';
 };
 if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "Shippori Mincho"','永一水花山無習').then(()=>{if(oi>=0)guide(odai[oi])}).catch(()=>{});
+document.querySelectorAll('.tabs button').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(o=>o.setAttribute('aria-selected',o===t));for(const k of['fude','kami','waza','shiage'])$('p-'+k).hidden=k!==t.dataset.p}));
 paper();dip();demo();render();
 function runTape(){ // 記録した手順を、書いたときと同じ間合いで流す
   const now=performance.now();
