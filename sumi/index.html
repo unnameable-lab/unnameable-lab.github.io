@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>にじむ墨</title>
+<meta name="description" content="指やペンで書くと、紙の繊維に沿って墨がにじむ。ゆっくり書くとにじみ、速く書くとかすれ、止めると溜まる。案内役がとめ・はね・はらいの技法を解説し、一画ごとに見立てる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="にじむ墨">
+<meta property="og:description" content="指やペンで書くと、紙の繊維に沿って墨がにじむ。ゆっくり書くとにじみ、速く書くとかすれ、止めると溜まる。案内役がとめ・はね・はらいの技法を解説し、一画ごとに見立てる。">
+<meta property="og:url" content="https://unnameable-lab.github.io/sumi/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/sumi-art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 展示室の見立て: 壁(wall)に紙(canvas)を一枚掛け、横に作品札(card)。道具は紙の下に並べる */
+:root{--wall:#e4e6e9;--card:#f8f9f9;--ink:#15181c;--mute:#59616b;--line:#c3c8cf;--accent:#2a3fc2;
+--display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wall:#1a1c1f;--card:#24272b;--ink:#eceef0;--mute:#9da4ad;--line:#3b4047;--accent:#96a3ff;color-scheme:dark}}
+:root[data-theme="dark"]{--wall:#1a1c1f;--card:#24272b;--ink:#eceef0;--mute:#9da4ad;--line:#3b4047;--accent:#96a3ff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wall);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:8px 12px;line-height:1.3;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.plate{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);padding:10px 12px;margin-bottom:12px}
+.plate h1{font-family:var(--display);font-weight:700;font-size:26px;margin:0;line-height:1.3;letter-spacing:.06em}
+.plate p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+</style>
+<header class="plate">
+  <h1>にじむ墨</h1>
+  <p>指かペンで書くと、紙の繊維に沿って墨が広がります。ゆっくり書くとにじみ、速く書くと穂先が割れてかすれ、止めると溜まります。書いたものは消せません。案内役が技法を解説し、一画ごとに見立てます。最初の一画は見本です。</p>
+</header>
+
+<style>
+.work{position:relative;border:1px solid var(--line);background:#f2eddf;line-height:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.work canvas{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+.work.jiku{padding:38px 18px 46px;background:#39443f;border-color:#2b332f}
+.work.jiku canvas{outline:4px solid #b89b5a}
+.work.jiku::before,.work.jiku::after{content:"";position:absolute;left:-7px;right:-7px;height:9px;background:#2a1d14;border-radius:4px}
+.work.jiku::before{top:-5px;left:0;right:0;height:5px}
+.work.jiku::after{bottom:-5px}
+.readout{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;align-items:baseline;min-height:1.7em}
+.readout b{font-family:var(--display);font-size:20px;font-weight:700;margin-left:6px}
+.readout[hidden]{display:none}
+</style>
+<div class="work" id="sumi-work"><canvas id="sumi-cv" aria-label="墨を書く紙"></canvas></div>
+<div class="readout" id="sumi-grade" hidden><span>お手本との重なり<b class="num" id="sumi-hit">0</b>%</span><span>はみ出し<b class="num" id="sumi-out">0</b>%</span><span>画数<b class="num" id="sumi-kaku">0</b></span><span id="sumi-dry" style="color:var(--mute)"></span></div>
+
+<style>
+.guide{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--card);border:1px solid var(--line);padding:10px 12px}
+.guide img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.guide .who{font-size:11px;color:var(--mute);letter-spacing:.08em}
+.guide p{margin:2px 0 8px;font-size:14px;line-height:1.65;min-height:3.3em}
+.waza button{padding:6px 10px;font-family:var(--display);font-weight:700}
+.waza button[aria-pressed="true"]::before{content:"✓ ";font-family:var(--body);font-weight:400}
+</style>
+<section class="guide" aria-label="解説と講評">
+  <img src="sensei.jpg" alt="案内役の肖像" width="72" height="72">
+  <div>
+    <div class="who">解説と講評</div>
+    <p id="say" aria-live="polite">ようこそ。下の技法の札を押すと、やり方をお話しします。一画書くたびに、どの技法になったかをお伝えします。</p>
+    <button id="sumi-review">講評を聞く</button>
+  </div>
+</section>
+<div class="row waza" id="waza">
+  <span class="lab">技法</span>
+  <button class="tog" data-w="tome" aria-pressed="false">とめ</button>
+  <button class="tog" data-w="hane" aria-pressed="false">はね</button>
+  <button class="tog" data-w="harai" aria-pressed="false">はらい</button>
+  <button class="tog" data-w="ten" aria-pressed="false">点</button>
+  <button class="tog" data-w="kasure" aria-pressed="false">かすれ</button>
+  <button class="tog" data-w="nijimi" aria-pressed="false">にじみ</button>
+</div>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.lab{font-size:12px;color:var(--mute);min-width:2.4em}
+.seg{display:inline-flex}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"],button.tog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--wall)}
+.meter{flex:1 1 120px;min-width:120px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.meter i{flex:1;height:6px;background:var(--line);position:relative;display:block}
+.meter i b{position:absolute;inset:0 auto 0 0;background:var(--ink);width:100%}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0}
+</style>
+<div class="row">
+  <span class="lab">墨</span>
+  <div class="seg" id="sumi-tone"><button data-v="1.8" aria-pressed="true">濃墨</button><button data-v="0.4" aria-pressed="false">薄墨</button><button data-v="0" aria-pressed="false">水</button></div>
+  <span class="lab">筆</span>
+  <div class="seg" id="sumi-size"><button data-v="1" aria-pressed="true">太</button><button data-v="0.5" aria-pressed="false">細</button></div>
+</div>
+<div class="row">
+  <button id="sumi-load">筆を浸す</button>
+  <div class="meter">筆の含み<i><b id="sumi-bar"></b></i></div>
+</div>
+<div class="row">
+  <span class="lab">紙</span>
+  <div class="seg" id="sumi-paper"><button data-v="0" aria-pressed="false">画仙紙</button><button data-v="1" aria-pressed="true">半紙</button><button data-v="2" aria-pressed="false">鳥の子</button></div>
+</div>
+<div class="row">
+  <span class="lab">墨色</span>
+  <div class="seg" id="sumi-hue"><button data-v="0" aria-pressed="true">青</button><button data-v="1" aria-pressed="false">茶</button></div>
+  <button id="sumi-mist">霧を吹く</button>
+  <button id="sumi-fan">乾かす</button>
+  <button id="sumi-seal">落款を押す</button>
+</div>
+<div class="row">
+  <button id="sumi-odai">お手本を出す</button>
+  <button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button>
+  <button id="sumi-new">紙を替える</button>
+</div>
+<div class="row">
+  <button id="sumi-replay">同じ筆跡でもう一度</button>
+  <button id="sumi-sound" class="tog" aria-pressed="false">筆の音</button>
+</div>
+<p class="note" id="sumi-msg" aria-live="polite" style="min-height:1.7em;margin-top:8px"></p>
+<p class="note">画仙紙はよくにじみ、鳥の子はにじまずかすれます。紙の種類を変えると新しい紙になります。先に水を引いてから墨を置くと大きく流れ、霧を吹くと乾きかけの墨がもう一度動きます。ペンなら筆圧で太さが変わります。勢いよく離すと払いになり、止めてから離すと止めになります。紙の種類を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。</p>
+
+<p class="note" style="margin-top:28px"><a href="../" style="color:inherit">Unnameable Lab</a>　絵は画像生成、墨と紙はコードで描いています。</p>
+
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const seg=(id,fn)=>{const bs=[...$(id).children],set=(v,quiet)=>{bs.forEach(o=>o.setAttribute('aria-pressed',+o.dataset.v===v));fn(v,quiet)};bs.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.v)));return set};
+const W=300,H=380,N=W*H,SC=2,cv=$('sumi-cv'),ctx=cv.getContext('2d');
+cv.width=W*SC;cv.height=H*SC;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const off=mk(W,H),octx=off.getContext('2d'),img=octx.createImageData(W,H),paperCv=mk(W*SC,H*SC),sealCv=mk(W*SC,H*SC),guideCv=mk(W*SC,H*SC);
+const FONT='"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif';
+// 紙ごとの性質: 地の通しやすさ、繊維の効き、繊維の数、紙が抱える水、乾く速さ、かすれやすさ、紙色
+const PAPERS=[
+  {base:.14,var:.2,fib:.75,n:2700,hold:.04,ev:.0006,kas:-.05,col:[244,241,232]},
+  {base:.1,var:.16,fib:.7,n:2400,hold:.05,ev:.0007,kas:0,col:[242,237,223]},
+  {base:.025,var:.05,fib:.22,n:1100,hold:.11,ev:.0011,kas:.13,col:[239,230,207]}];
+const HUES=[[40,44,56,28,31,40],[58,47,38,42,34,27]]; // 淡いところの色と、濃くなるにつれて引く量
+const odai=['永','一','水','花','山','無'];let oi=-1;
+let w,p,d,perm,grain,P=PAPERS[1],hue=0;const dw=new Float32Array(N),dp=new Float32Array(N);
+let bx0=W,bx1=-1,by0=H,by1=-1,ix0=W,ix1=-1,iy0=H,iy1=-1,wet=0,dirty=true,dryUntil=0,frame=0;
+const B=16,boff=new Float32Array(B),bink=new Float32Array(B),brate=new Float32Array(B),bcon=new Float32Array(B);
+let conc=1.8,size=1,down=false,lx=0,ly=0,lt=0,press=-1,gmask=null,gcount=0;
+const hit=new Uint8Array(N),dk=new Float32Array(N);let st=null,vmin=9,vmax=0; // 筆が直接触れた所、かすれで乗った墨、一画ごとの記録、速さの幅
+let rs=0,vs=0,trav=0,dux=1,duy=0,kas=0,strokes=0,tape={init:null,ops:[],t0:0},saved=null,play=null; // 筆の勢いと、書いた手順の記録
+const D=.2,MOB=.74,FIX=.022;
+const gpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+const dip=()=>{for(let b=0;b<B;b++){boff[b]=clamp(-1+2*(b+.5)/B+(Math.random()-.5)*.09,-1,1);bink[b]=1;bcon[b]=Math.random();brate[b]=.0009*(.45+Math.random()*1.2)}dirty=true};
+const load=()=>{let s=0;for(let b=0;b<B;b++)s+=bink[b];return s/B};
+
+function paper(){
+  w=new Float32Array(N);p=new Float32Array(N);d=new Float32Array(N);perm=new Float32Array(N);grain=new Float32Array(N);
+  for(let i=0;i<N;i++){perm[i]=P.base+P.var*Math.random();grain[i]=Math.random()}
+  const pc=paperCv.getContext('2d');pc.fillStyle=`rgb(${P.col})`;pc.fillRect(0,0,W*SC,H*SC);
+  const id=pc.getImageData(0,0,W*SC,H*SC),px=id.data;
+  for(let i=0;i<px.length;i+=4){const n=(Math.random()-.5)*9;px[i]+=n;px[i+1]+=n;px[i+2]+=n}
+  pc.putImageData(id,0,0);pc.lineWidth=1;
+  for(let k=0;k<P.n;k++){ // 繊維: 水の通り道で、紙の見た目でもある
+    let x=Math.random()*W,y=Math.random()*H,th=Math.random()*Math.PI*2;const len=12+Math.random()*36;
+    pc.beginPath();pc.moveTo(x*SC,y*SC);
+    for(let s=0;s<len;s++){
+      const xi=x|0,yi=y|0;if(xi<0||yi<0||xi>=W||yi>=H)break;
+      const i=yi*W+xi;perm[i]=Math.min(1,perm[i]+P.fib);
+      x+=Math.cos(th);y+=Math.sin(th);th+=(Math.random()-.5)*.3;pc.lineTo(x*SC,y*SC);
+    }
+    pc.strokeStyle=k%3?'rgba(255,255,255,.2)':'rgba(120,100,70,.07)';pc.stroke();
+  }
+  const g2=new Float32Array(N);
+  for(let i=2;i<N-2;i++)g2[i]=.5*grain[i]+.1*(grain[i-2]+grain[i-1]+grain[i]+grain[i+1]+grain[i+2]);
+  grain=g2;sealCv.getContext('2d').clearRect(0,0,W*SC,H*SC);
+  img.data.fill(0);bx0=ix0=W;bx1=ix1=-1;by0=iy0=H;by1=iy1=-1;wet=0;dirty=true;down=false;hit.fill(0);dk.fill(0);vmin=9;vmax=0;st=null;
+  if(tape.ops.length)saved=tape;tape={init:null,ops:[],t0:0};strokes=0;if($('sumi-kaku'))$('sumi-kaku').textContent=typeof oi==='number'?kakuText():'0';grade();
+}
+function stamp(x,y,r,water,c,thr,dry){
+  const x0=Math.max(0,Math.floor(x-r)),x1=Math.min(W-1,Math.ceil(x+r)),y0=Math.max(0,Math.floor(y-r)),y1=Math.min(H-1,Math.ceil(y+r)),rr=r*r;
+  if(x1<x0||y1<y0)return;
+  for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){
+    const q=((xx-x)*(xx-x)+(yy-y)*(yy-y))/rr;if(q>=1)continue;
+    const i=yy*W+xx;if(thr>0&&grain[i]<thr)continue;
+    const a=water*(1-q);w[i]=Math.min(1.7,w[i]+a);p[i]+=a*c;if(c>0)hit[i]=1;if(dry){d[i]+=dry*(1-q);dk[i]+=dry*(1-q)}
+  }
+  if(x0<bx0)bx0=x0;if(x1>bx1)bx1=x1;if(y0<by0)by0=y0;if(y1>by1)by1=y1;wet=1;
+}
+const pf=()=>press<0?1:.3+1.3*press; // ペンの筆圧。指のときは速さだけで決まる
+function stroke(x0,y0,x1,y1,v,k){ // k: 払いで穂先が抜けていく度合い（1→0）
+  if(k===undefined)k=1;
+  const dist=Math.hypot(x1-x0,y1-y0);if(dist<1e-3)return;
+  const ux=(x1-x0)/dist,uy=(y1-y0)/dist;v=Math.min(v,1.4);
+  const L=load(),rT=(2.5+5.5*L)*clamp(1.15-v*.7,.5,1.15)*size*pf();rs=rs?rs+(rT-rs)*.4:rT; // 太さは急に変わらない
+  const r=rs*clamp(.5+trav/8,.5,1)*k,slow=clamp(1.25-v*1.1,.35,1.25),rb=Math.max(1.3,r*2.6/B),n=Math.max(1,Math.ceil(dist/.8));
+  for(let s=1;s<=n;s++){
+    const cx=x0+(x1-x0)*s/n,cy=y0+(y1-y0)*s/n;
+    for(let b=0;b<B;b++){
+      const ink=bink[b];if(ink<=0)continue;
+      const xx=cx-uy*boff[b]*r,yy=cy+ux*boff[b]*r,xi=xx|0,yi=yy|0;
+      if(xi<0||yi<0||xi>=W||yi>=H)continue;
+      bcon[b]=clamp(bcon[b]+(Math.random()-.5)*.22,0,1); // 毛一本ごとの当たり。ゆっくり変わるので筋になる
+      const thr=clamp((v-.25)*1.1+(1-ink)*.95-.1+P.kas+(1-k)*.22,0,.92);kas=thr;if(st&&k===1){st.all++;if(thr>.2)st.dry++}
+      if(.65*bcon[b]+.35*grain[yi*W+xi]<thr)continue; // 割れた穂先は紙の谷に届かない
+      const dry=1-thr*.75;
+      stamp(xx,yy,thr>.2?Math.max(1.05,rb*dry):rb,(.04+.11*ink)*slow*dry,conc,0,thr>.2?.55*thr*ink*conc/1.8:0); // かすれは水を伴わず、墨だけが紙の山に乗る
+    }
+  }
+  for(let b=0;b<B;b++)bink[b]=Math.max(0,bink[b]-dist*brate[b]);
+  trav+=dist;
+}
+function step(){
+  const x0=Math.max(0,bx0-1),x1=Math.min(W-1,bx1+1),y0=Math.max(0,by0-1),y1=Math.min(H-1,by1+1);
+  if(x1<x0){wet=0;return}
+  const HOLD=P.hold,EV=P.ev*(performance.now()<dryUntil?9:1);
+  for(let y=y0;y<=y1;y++){const a=y*W+x0,b=y*W+x1+1;dw.fill(0,a,b);dp.fill(0,a,b)}
+  for(let y=y0;y<=y1;y++){const row=y*W;for(let x=x0;x<=x1;x++){
+    const i=row+x,wi=w[i],ai=wi>HOLD?wi-HOLD:0;
+    if(x<x1){const j=i+1,wj=w[j],aj=wj>HOLD?wj-HOLD:0;
+      if(ai>0||aj>0){const f=D*.5*(perm[i]+perm[j])*(ai-aj),c=f>0?p[i]/(wi+1e-6):p[j]/(wj+1e-6),m=f*c*MOB;dw[i]-=f;dw[j]+=f;dp[i]-=m;dp[j]+=m}}
+    if(y<y1){const j=i+W,wj=w[j],aj=wj>HOLD?wj-HOLD:0;
+      if(ai>0||aj>0){const f=D*.5*(perm[i]+perm[j])*(ai-aj),c=f>0?p[i]/(wi+1e-6):p[j]/(wj+1e-6),m=f*c*MOB;dw[i]-=f;dw[j]+=f;dp[i]-=m;dp[j]+=m}}
+  }}
+  let n=0,nx0=W,nx1=-1,ny0=H,ny1=-1;
+  for(let y=y0;y<=y1;y++){const row=y*W;for(let x=x0;x<=x1;x++){
+    const i=row+x;let wi=w[i]+dw[i],pi=p[i]+dp[i];if(pi<0)pi=0;
+    if(wi>0){
+      const nd=(x>0&&w[i-1]<=0?1:0)+(x<W-1&&w[i+1]<=0?1:0)+(y>0&&w[i-W]<=0?1:0)+(y<H-1&&w[i+W]<=0?1:0);
+      wi-=EV*(1+1.5*nd); // 縁ほど早く乾き、水と墨が縁へ引かれる
+      if(wi<=0){d[i]+=pi;pi=0;wi=0}
+      else{if(wi>.25){const lf=d[i]*.004;d[i]-=lf;pi+=lf} // 濡れ直すと、定着しかけた墨がまた浮く
+        const mv=pi*(FIX*(1-Math.min(wi/.5,1))+.0015)*(.7+.6*grain[i]);pi-=mv;d[i]+=mv;n++;
+        if(x<nx0)nx0=x;if(x>nx1)nx1=x;if(y<ny0)ny0=y;if(y>ny1)ny1=y}
+    }
+    w[i]=wi;p[i]=pi;
+  }}
+  if(x0<ix0)ix0=x0;if(x1>ix1)ix1=x1;if(y0<iy0)iy0=y0;if(y1>iy1)iy1=y1;
+  bx0=nx0;bx1=nx1;by0=ny0;by1=ny1;wet=n;
+}
+function render(){
+  const px=img.data,h=HUES[hue];
+  for(let y=Math.max(0,Math.min(iy0,by0));y<=Math.min(H-1,Math.max(iy1,by1));y++)for(let x=Math.max(0,Math.min(ix0,bx0));x<=Math.min(W-1,Math.max(ix1,bx1));x++){
+    const i=y*W+x,k=i*4,a=1-Math.exp(-(d[i]+p[i])*2),A=a+.07*Math.min(w[i],1)*(1-a);
+    px[k]=h[0]-h[3]*a;px[k+1]=h[1]-h[4]*a;px[k+2]=h[2]-h[5]*a;px[k+3]=A*255;
+  }
+  octx.putImageData(img,0,0);
+  ctx.drawImage(paperCv,0,0);if(gmask)ctx.drawImage(guideCv,0,0);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(off,0,0,W*SC,H*SC);ctx.drawImage(sealCv,0,0);dirty=false;
+  $('sumi-bar').style.width=(load()*100).toFixed(0)+'%';
+}
+function seal(){
+  const c=sealCv.getContext('2d'),s=60,x=34,y=H*SC-s-44;c.clearRect(0,0,W*SC,H*SC);
+  c.fillStyle='rgba(176,36,30,.86)';c.fillRect(x,y,s,s);c.globalCompositeOperation='destination-out';
+  c.font='700 42px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('習',x+s/2,y+s/2+3);
+  for(let k=0;k<220;k++){c.beginPath();c.arc(x+Math.random()*s,y+Math.random()*s,Math.random()*1.3,0,7);c.fill()}
+  c.globalCompositeOperation='source-over';dirty=true;
+}
+function guide(ch){ // お手本: 見えている字と、採点に使う型は同じもの
+  const gc=guideCv.getContext('2d');gc.clearRect(0,0,W*SC,H*SC);
+  if(!ch){gmask=null;$('sumi-grade').hidden=true;dirty=true;return}
+  const draw=(c,k)=>{c.font=`700 ${W*.8*k}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=7*k;c.strokeText(ch,W/2*k,(H/2+W*.02)*k);c.fillText(ch,W/2*k,(H/2+W*.02)*k)};
+  gc.fillStyle=gc.strokeStyle='rgba(21,24,28,.085)';gc.lineWidth=0;
+  const one=mk(W*SC,H*SC),oc=one.getContext('2d');oc.fillStyle=oc.strokeStyle='#000';draw(oc,SC);gc.globalAlpha=.085;gc.drawImage(one,0,0);gc.globalAlpha=1;
+  const m=mk(W,H).getContext('2d',{willReadFrequently:true});m.fillStyle=m.strokeStyle='#000';draw(m,1);
+  const a=m.getImageData(0,0,W,H).data;gmask=new Uint8Array(N);gcount=0;for(let i=0;i<N;i++)if(a[i*4+3]>100){gmask[i]=1;gcount++}
+  $('sumi-grade').hidden=false;dirty=true;grade();
+}
+function grade(){
+  if(!gmask)return;let inter=0,ink=0;
+  for(let i=0;i<N;i++)if(d[i]+p[i]>.22){ink++;if(gmask[i])inter++}
+  const u=gcount+ink-inter;
+  $('sumi-hit').textContent=u?Math.round(inter/u*100):0;$('sumi-out').textContent=ink?Math.round((ink-inter)/ink*100):0;
+  $('sumi-dry').textContent=wet>0?'まだ乾いていません。にじむと点が動きます。':ink?'乾きました。':'';
+}
+function demo(){ // 見本の一画: 入りは遅く、送りは速く、止めて溜める
+  const pts=[];for(let s=0;s<=70;s++)pts.push([62+s*2.5,206-Math.sin(s/70*Math.PI)*8-s*.14]);
+  stamp(pts[0][0],pts[0][1],7,.5,conc,0,0);
+  for(let s=1;s<pts.length;s++)stroke(pts[s-1][0],pts[s-1][1],pts[s][0],pts[s][1],s<9||s>62?.06:.42);
+  for(let k=0;k<5;k++)stamp(pts[70][0],pts[70][1],6,.14,conc,0,0);
+  for(let k=0;k<700;k++)step();
+  dip();
+}
+function rec(o){if(!tape.ops.length){tape.t0=performance.now();tape.init={conc,size}}o.t=performance.now()-tape.t0;tape.ops.push(o)}
+function penDown(x,y,pr,ts){down=true;press=pr;lx=x;ly=y;lt=ts;rs=0;vs=0;trav=0;strokes++;st={t0:ts,hold:0,dry:0,all:0,pts:[[x,y]],flick:false};rec({k:'d',x,y,pr});const L=load();stamp(x,y,(2.5+4*L)*size*pf()*.7,.1*L+.02,conc,0,0);$('sumi-kaku').textContent=kakuText()}
+function penMove(x,y,pr,ts){if(!down)return;if(pr>=0)press=pr;const dist=Math.hypot(x-lx,y-ly),dt=Math.max(1,ts-lt),v=dist/dt;vs=!vs?v:v>vs?vs*.3+v*.7:vs*.6+v*.4;if(dist>.01){dux=(x-lx)/dist;duy=(y-ly)/dist} // 速くなるときはすぐ追い、遅くなるときはなだらかに
+  if(st)st.pts.push([x,y]);if(trav>4){if(vs<vmin)vmin=vs;if(vs>vmax)vmax=vs}
+  rec({k:'m',x,y,pr});stroke(lx,ly,x,y,vs);lx=x;ly=y;lt=ts}
+function penUp(ts){if(!down)return;down=false;rec({k:'u'});
+  const gap=ts-lt,vend=vs,len=trav;
+  if(gap<60&&vs>.12&&trav>6){ // 払い: 勢いのまま穂先が抜ける
+    if(st)st.flick=true;
+    const tl=clamp(vs*52,8,58);let px=lx,py=ly;
+    for(let i=1;i<=8;i++){const nx=px+dux*tl/8,ny=py+duy*tl/8;stroke(px,py,nx,ny,vs,Math.pow(1-i/8.4,1.3));px=nx;py=ny}
+  }
+  if(st){judge(st,len,ts-st.t0,gap,vend);st=null}
+}
+// 一画の見立て: 長さ・止めた時間・離すときの速さ・終わりの向きの変わり方から技法を決める
+const WAZA={
+  tome:['とめ','ゆっくり引いて、終わりで指を止めてから離します。止めた分だけ墨が溜まって、線の終わりが締まります。'],
+  hane:['はね','線の終わりでいったん止め、向きを変えて短く払い上げます。止めずに曲げると、ただの曲がり角になります。'],
+  harai:['はらい','終わりに向かって少しずつ速くして、止めずにそのまま指を離します。離す勢いで先が細く抜けます。'],
+  ten:['点','短く置いて、すぐ離します。置いたまま待つと丸くにじみます。'],
+  kasure:['かすれ','筆を浸さずに書き続けるか、思い切り速く引きます。鳥の子の紙だと出やすくなります。'],
+  nijimi:['にじみ','一か所で指を止めて待ちます。画仙紙だとよく広がります。先に水を引いておくと、もっと流れます。']};
+let done={};try{done=JSON.parse(localStorage.getItem('sumi.waza'))||{}}catch(e){}
+const say=t=>{$('say').textContent=t};
+const chips=()=>document.querySelectorAll('#waza button').forEach(b=>b.setAttribute('aria-pressed',!!done[b.dataset.w]));
+document.querySelectorAll('#waza button').forEach(b=>b.addEventListener('click',()=>{const z=WAZA[b.dataset.w];say(`${z[0]}。${z[1]}${done[b.dataset.w]?'　もう一度できています。':''}`)}));
+chips();
+function judge(s,len,dur,gap,vend){
+  const P=s.pts,n=P.length,hy=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);let turn=0;
+  if(n>4){let j=n-1,acc=0;while(j>0&&acc<12){acc+=hy(j,j-1);j--}let i=j,acc2=0;while(i>0&&acc2<30){acc2+=hy(i,i-1);i--}
+    if(acc2>10){const a1=Math.atan2(P[n-1][1]-P[j][1],P[n-1][0]-P[j][0]),a0=Math.atan2(P[j][1]-P[i][1],P[j][0]-P[i][0]);turn=Math.abs(((a1-a0+Math.PI*3)%(Math.PI*2))-Math.PI)}}
+  const ks=s.all?s.dry/s.all:0,type=len<14&&dur<700?'ten':s.flick&&turn>.9?'hane':s.flick?'harai':gap>120||vend<.06?'tome':'nuke';
+  let t={ten:'点です。'+(s.hold>250?'少し置いたので、丸く溜まりました。':'軽く置けています。'),
+    hane:'はねです。止めてから向きを変えられています。'+(vend>.4?'勢いがあります。':'もう少し鋭く払い上げると形が立ちます。'),
+    harai:'はらいです。'+(vend>.4?'先が細く、長く抜けました。':'抜けが短めです。終わりに向かってもう少し速くすると伸びます。'),
+    tome:'とめです。'+(s.hold>900?'長く止めたので、にじみが広がっています。':s.hold>100?'しっかり止まっています。':'止めが浅いので、終わりが軽く見えます。'),
+    nuke:'とめでもはらいでもない離し方でした。終わりを決めると線が締まります。'}[type];
+  const got=[];if(WAZA[type])got.push(type);if(ks>.35){got.push('kasure');t+='かすれも出ています。'}
+  if(s.hold>600){got.push('nijimi');if(type!=='tome')t+='止めた所がにじんでいます。'}
+  const fresh=got.filter(g=>!done[g]);fresh.forEach(g=>done[g]=1);
+  if(fresh.length){t+=`　「${fresh.map(g=>WAZA[g][0]).join('」「')}」の札に印をつけました。`;chips();try{localStorage.setItem('sumi.waza',JSON.stringify(done))}catch(e){}
+    if(Object.keys(WAZA).every(g=>done[g]))t+='六つそろいました。あとは好きに書いてください。'}
+  say(t);
+}
+// 作品の講評: 余白・にじみ・かすれ・重心・緩急を数えて、言葉にする
+function review(){
+  let ink=0,bled=0,sd=0,sk=0,mx=0,my=0;
+  for(let i=0;i<N;i++){const q=d[i]+p[i];if(q>.12){ink++;if(!hit[i])bled++;sd+=q;sk+=Math.min(dk[i],q);mx+=q*(i%W);my+=q*((i/W)|0)}}
+  if(!ink){say('まだ白い紙です。最初の一画をどうぞ。');return}
+  const yo=Math.round((1-ink/N)*100),nj=Math.round(bled/ink*100),ks=Math.round(sk/sd*100),cx=mx/sd/W-.5,cy=my/sd/H-.5;
+  const dir=((Math.abs(cx)>.07?(cx<0?'左':'右'):'')+(Math.abs(cy)>.07?(cy<0?'上':'下'):''))||'中央',kk=vmax>0?Math.min(20,vmax/Math.max(vmin,.02)):0;
+  const c=yo>93?'余白がたっぷりあります。その静けさは残しておきたいですね。':yo<55?'紙いっぱいに書かれています。次は余白も一画のつもりでどうぞ。':nj>45?'紙がずいぶん手伝ってくれました。にじみは止めどきで決まります。':ks>35?'かすれが多めです。筆を浸すか、ゆっくり引くと潤いが戻ります。':kk&&kk<1.6?'速さがほぼ一定です。緩急をつけると線に表情が出ます。':dir!=='中央'?`重心が${dir}に寄っています。狙ってのことなら、良い偏りです。`:'整っています。次は一つだけ崩してみてください。';
+  say(`余白${yo}%、にじみ${nj}%、かすれ${ks}%。重心は${dir}${kk?`、緩急は${kk.toFixed(1)}倍`:''}です。${wet>0?'まだ乾いていないので、もう少し動きます。':''}${c}`);
+}
+$('sumi-review').onclick=review;
+const pr=e=>e.pointerType==='pen'&&e.pressure>0?e.pressure:-1;
+cv.addEventListener('pointerdown',e=>{if(play)return;cv.setPointerCapture(e.pointerId);const[x,y]=gpos(e);penDown(x,y,pr(e),e.timeStamp);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(play||!down)return;const[x,y]=gpos(e);penMove(x,y,pr(e),e.timeStamp)});
+const up=e=>{if(!play)penUp(e.timeStamp)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const mist=()=>{rec({k:'mist'});for(let k=0;k<70;k++)stamp(Math.random()*W,Math.random()*H,2+Math.random()*6,.22+Math.random()*.3,0,0,0)};
+const fan=()=>{rec({k:'fan'});dryUntil=performance.now()+1600};
+const dipRec=()=>{rec({k:'dip'});dip()};
+const KAKU={'永':5,'一':1,'水':4,'花':7,'山':3,'無':12};
+const kakuText=()=>oi>=0?`${strokes} / ${KAKU[odai[oi]]}`:String(strokes);
+// 筆の音: 紙をこする雑音を、速さで大きく、かすれで高くする
+let ac=null,ng=null,nf=null,sound=false;
+$('sumi-sound').onclick=e=>{
+  sound=!sound;
+  if(sound&&!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;nf=ac.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=.6;ng=ac.createGain();ng.gain.value=0;src.connect(nf);nf.connect(ng);ng.connect(ac.destination);src.start()}
+    catch(err){sound=false;ac=null;$('sumi-msg').textContent='この画面では音を出せませんでした。'}}
+  if(ac){try{sound?ac.resume():ac.suspend()}catch(err){}}
+  e.currentTarget.setAttribute('aria-pressed',sound);
+};
+function hum(){if(!ac||!sound)return;const moving=down&&performance.now()-lt<90,t=ac.currentTime;
+  ng.gain.setTargetAtTime(moving?clamp(vs*.55,0,.2)*(.35+.65*load()):0,t,.04);nf.frequency.setTargetAtTime(900+2800*kas,t,.05)}
+$('sumi-load').onclick=dipRec;
+const setTone=seg('sumi-tone',(v,q)=>{conc=v;if(!q)rec({k:'tone',v})}),setSize=seg('sumi-size',(v,q)=>{size=v;if(!q)rec({k:'size',v})});
+seg('sumi-paper',v=>{play=null;P=PAPERS[v];paper();dip()});
+seg('sumi-hue',v=>{hue=v;dirty=true});
+$('sumi-seal').onclick=seal;
+$('sumi-mist').onclick=()=>{if(!play)mist()};
+$('sumi-fan').onclick=()=>{if(!play)fan()};
+$('sumi-new').onclick=()=>{play=null;paper();dip()};
+$('sumi-jiku').onclick=e=>{const on=$('sumi-work').classList.toggle('jiku');e.currentTarget.setAttribute('aria-pressed',on)};
+
+$('sumi-odai').onclick=e=>{oi++;if(oi>=odai.length){oi=-1;guide(null);e.currentTarget.textContent='お手本を出す';return}guide(odai[oi]);e.currentTarget.textContent=oi===odai.length-1?'お手本をしまう':'お手本を替える';$('sumi-kaku').textContent=kakuText()};
+$('sumi-replay').onclick=e=>{
+  if(play){play=null;penUp(performance.now());e.currentTarget.textContent='同じ筆跡でもう一度';$('sumi-msg').textContent='';return}
+  const src=tape.ops.length?tape:saved;if(!src||!src.ops.length){$('sumi-msg').textContent='まだ筆跡がありません。何か書いてから押してください。';return}
+  paper();dip();setTone(src.init.conc,true);setSize(src.init.size,true);play={ops:src.ops,i:0,t0:performance.now()};
+  e.currentTarget.textContent='書き直しを止める';$('sumi-msg').textContent='同じ手の動きを、同じ速さで書き直しています。';
+};
+if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "Shippori Mincho"','永一水花山無習').then(()=>{if(oi>=0)guide(odai[oi])}).catch(()=>{});
+paper();dip();demo();render();
+function runTape(){ // 記録した手順を、書いたときと同じ間合いで流す
+  const now=performance.now();
+  while(play&&play.i<play.ops.length&&play.ops[play.i].t<=now-play.t0){const o=play.ops[play.i++],ts=play.t0+o.t;
+    if(o.k==='d')penDown(o.x,o.y,o.pr,ts);else if(o.k==='m')penMove(o.x,o.y,o.pr,ts);else if(o.k==='u')penUp(ts);else if(o.k==='dip')dipRec();else if(o.k==='mist')mist();else if(o.k==='fan')fan();else if(o.k==='tone'){setTone(o.v,true);rec({k:'tone',v:o.v})}else if(o.k==='size'){setSize(o.v,true);rec({k:'size',v:o.v})}}
+  if(play&&play.i>=play.ops.length){play=null;$('sumi-replay').textContent='同じ筆跡でもう一度';$('sumi-msg').textContent='書き直しました。にじみ方の違いは紙と偶然のぶんです。'}
+}
+(function loop(){
+  if(play)runTape();hum();
+  if(down&&performance.now()-lt>70){if(st)st.hold+=16;const L=load();if(L>0){stamp(lx,ly,(2.5+4*L)*size*pf(),.035*L,conc,0,0);for(let b=0;b<B;b++)bink[b]=Math.max(0,bink[b]-.0025)}}
+  if(wet>0||down){const was=wet;step();step();if((bx1-bx0)*(by1-by0)<45000)step();render();if(++frame%20===0||(was>0&&wet===0))grade()}
+  else if(dirty)render();
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
+</body>
+</html>
