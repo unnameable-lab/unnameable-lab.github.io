@@ -65,6 +65,7 @@ uniform sampler2D uTex;
 uniform sampler2D uMask;
 uniform sampler2D uB;       // 建物のない版（右奥の一角だけ）
 uniform float uFade;      // 0＝建物あり → 1＝建物なし
+uniform float uNew;       // 0 → 1：遠くにもう一本の柱が立つ
 
 // 絵に合わせたカメラ（望遠に置いた値。噴流が落ちる場所を画面に収めるため）：水平線の高さ、焦点距離、目の高さ（m）、柱までの距離（m）、画面の中心
 const float YH=.50, F=2.3226, HC=1.067, Z0=10.5, XC=.375, G=9.8;
@@ -152,6 +153,20 @@ void main(){
   float empty=m*smoothstep(lvl-.003,lvl+.003,p.y);
   col=mix(col,vec3(.015,.015,.04),empty*.94);
   col+=m*vec3(.7,.8,1.)*.5*smoothstep(.006,0.,abs(p.y-lvl))*(1.-step(3.19,uLv));
+
+  // 1分たつと、道の向こうにもう一本、小さな柱が立っている（手前の柱と同じ中身・同じ水位）
+  if(uNew>0.){
+    vec2 r0=vec2(232./1448.,1.-757./1448.), r1=vec2(304./1448.,1.-531./1448.);
+    vec2 q2=(p-r0)/(r1-r0);
+    if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){
+      vec2 sp=mix(vec2(364./1448.,1.-1100./1448.),vec2(708./1448.,1.-18./1448.),q2);
+      vec2 su2=vec2(sp.x/uIA,sp.y);
+      vec3 mk2=texture2D(uMask,su2).rgb;
+      vec3 c2=texture2D(uTex,su2+wob*mk2.r).rgb;
+      c2=mix(c2,vec3(.015,.015,.04),mk2.r*smoothstep(lvl-.003,lvl+.003,sp.y)*.94);
+      col=mix(col,c2*.88,clamp(mk2.r+mk2.g,0.,1.)*uNew);
+    }
+  }
 
   // 地面の水たまり：画面の点を地面の座標（m）へ戻す。奥は薄く、手前は大きく見える
   if(p.y<YH-.012){
@@ -256,7 +271,8 @@ void main(){
   var uRes=U('uRes'),uT=U('uT'),uLv=U('uLv'),uH=U('uH'),uHb=U('uHb'),uPl=U('uPl');
   gl.uniform1f(U('uIA'),IA);
   gl.uniform1i(U('uTex'),0); gl.uniform1i(U('uMask'),1); gl.uniform1i(U('uB'),2);
-  var uFade=U('uFade'), fade=0;
+  var uFade=U('uFade'), uNew=U('uNew');
+  function ease(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
 
   var loaded=0;
   function tex(unit,src){
@@ -280,7 +296,8 @@ void main(){
   for(var i=0;i<N;i++) holes.push({on:false,X:0,Y:0,v:0,t0:0,sn:0,cs:1,V:0,cx:0,cz:0});
   var aH=new Float32Array(N*4), aHb=new Float32Array(N*4), aPl=new Float32Array(N*4);
   var level=HMAX, t0=performance.now(), prev=0, lastFlow=0, lastTouch=-99, touched=false, last=null;
-  function now(){ return (performance.now()-t0)/1000; }
+  var TOFF=+((location.search.match(/[?&]t=(\d+)/)||[0,0])[1]);   // 確認用：?t=90 で90秒後から始める
+  function now(){ return (performance.now()-t0)/1000+TOFF; }
 
   function onPillar(ix,iy){   // 絵のピクセル
     if(ix<364||ix>628) return false;
@@ -441,8 +458,6 @@ void main(){
     var t=now(), dt=Math.min(.1,t-prev); prev=t;
     var Q=0, n=Math.max(1,Math.ceil(dt/.02));
     for(var k=0;k<n;k++) Q=step(dt/n,t);
-    // 噴いている間だけ、右奥の建物が少しずつ消えていく（流れた時間で30秒。戻らない）
-    if(Q>0) fade=Math.min(1,fade+dt/30);
     for(var i=0;i<N;i++){
       var h=holes[i], o=i*4;
       aH[o]=h.X; aH[o+1]=h.Y; aH[o+2]=h.v; aH[o+3]=h.t0;
@@ -452,7 +467,9 @@ void main(){
     gl.uniform2f(uRes,cv.width,cv.height);
     gl.uniform1f(uT,t);
     gl.uniform1f(uLv,level);
-    gl.uniform1f(uFade,fade*fade*(3-2*fade));
+    // 触っていなくても進む：8〜38秒で右奥の建物が消え、60〜85秒で遠くに柱が立つ
+    gl.uniform1f(uFade,ease((t-8)/30));
+    gl.uniform1f(uNew,ease((t-60)/25));
     gl.uniform4fv(uH,aH); gl.uniform4fv(uHb,aHb); gl.uniform4fv(uPl,aPl);
     gl.drawArrays(gl.TRIANGLES,0,3);
     showHud(Q,t);
