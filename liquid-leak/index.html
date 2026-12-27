@@ -94,7 +94,7 @@ body.im #rec{opacity:0;pointer-events:none}
 
 <button class="ui" id="ans" type="button" hidden>答え合わせ</button>
 <div class="ui" id="rev" hidden></div>
-<div class="ui" id="hiniku"><p></p><p>ほかは、漏れなく<br>ご覧いただけたことと思います。</p></div>
+<div class="ui" id="hiniku"><p></p><p></p></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
 <button class="ui" id="btn" type="button">没入</button>
 <div class="ui" id="err"></div>
@@ -360,7 +360,7 @@ void main(){
   // 確認用：手元（localhost）でだけ、?skip=90 で90秒後から始める。公開先のURLに付く ?t=… などは読まない
   var TOFF=(location.hostname==='localhost')?+((location.search.match(/[?&]skip=(\d+)/)||[0,0])[1]):0;
   function now(){ return (performance.now()-t0)/1000; }
-  var leaked=0;    // 漏れた量の累計（皮肉のせりふに使う）
+  var leaked=0;    // 漏れた量の累計（穴をあけたかどうかで、最後のせりふを変える）
   var seen=TOFF;   // 実際に描いた時間だけ進む時計。裏で開いたまま待っていた時間は数えない
 
   function onPillar(ix,iy){   // 絵のピクセル
@@ -550,8 +550,9 @@ void main(){
   var hin=document.getElementById('hiniku'), hinDone=false;
   function hiniku(){
     if(hinDone) return; hinDone=true;
-    var L=Math.round(leaked*1000);
-    hin.firstChild.textContent=L>0?'水は、'+L+'リットル漏れました。':'水は、一滴も漏れませんでした。';
+    var w=shown()[1]?'建物':'蓮';
+    hin.firstChild.textContent=leaked>0?'穴をあけたのは、あなたです。':'あなたは、見ていただけです。';
+    hin.lastChild.textContent=leaked>0?w+'は、その隙に消しました。':w+'は、その目の前で消しました。';
     hintEl.style.opacity=0;
     hin.classList.add('on'); setTimeout(hinOff,12000);
   }
