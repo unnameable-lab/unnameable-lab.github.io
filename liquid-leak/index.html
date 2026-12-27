@@ -296,7 +296,8 @@ void main(){
   for(var i=0;i<N;i++) holes.push({on:false,X:0,Y:0,v:0,t0:0,sn:0,cs:1,V:0,cx:0,cz:0});
   var aH=new Float32Array(N*4), aHb=new Float32Array(N*4), aPl=new Float32Array(N*4);
   var level=HMAX, t0=performance.now(), prev=0, lastFlow=0, lastTouch=-99, touched=false, last=null;
-  var TOFF=+((location.search.match(/[?&]t=(\d+)/)||[0,0])[1]);   // 確認用：?t=90 で90秒後から始める
+  // 確認用：手元（localhost）でだけ、?skip=90 で90秒後から始める。公開先のURLに付く ?t=… などは読まない
+  var TOFF=(location.hostname==='localhost')?+((location.search.match(/[?&]skip=(\d+)/)||[0,0])[1]):0;
   function now(){ return (performance.now()-t0)/1000+TOFF; }
 
   function onPillar(ix,iy){   // 絵のピクセル
