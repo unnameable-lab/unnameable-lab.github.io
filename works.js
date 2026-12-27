@@ -26,11 +26,11 @@ window.ITEMS = [
     title: "Opusにご飯を食べさせる", sub: "舌のないAIの、卵かけご飯",
     text: "AIに固有の、食の好みを探す実験。卵かけご飯を8つの味と14の米で食べさせ、だれも食べたことのない食べものも選ばせました。好きだったのは、混ざりきっていないもの。",
     url: "https://unnameable-lab.github.io/tamago/", repo: "",
-    thumb: "img/tamago.jpg",
+    thumb: "img/tamago-art.jpg",
     tags: ["卵かけご飯", "TKG", "つや姫", "青天の霹靂", "米", "銘柄", "ご飯", "卵", "醤油", "かつお節", "好み", "味", "食べもの", "AI", "Claude", "直感", "実験"], note: "感想はAIの印象で、測った値ではありません",
     children: [
-      { no: "Ⅰ", date: "2026-12-28", title: "8つの味", thumb: "img/tamago.jpg", text: "つや姫に何をのせるか。いちばんは、醤油を半分にして、かつお節を1g。", url: "https://unnameable-lab.github.io/tamago/" },
-      { no: "Ⅱ", date: "2026-12-28", title: "14の米", thumb: "img/tamago-kome.jpg", text: "Opusは軽いところで決めて、理由をあとから足す。", url: "https://unnameable-lab.github.io/tamago/kome/" }
+      { no: "Ⅰ", date: "2026-12-28", title: "8つの味", thumb: "img/tamago-fuda.jpg", text: "つや姫に何をのせるか。いちばんは、醤油を半分にして、かつお節を1g。", url: "https://unnameable-lab.github.io/tamago/" },
+      { no: "Ⅱ", date: "2026-12-28", title: "14の米", thumb: "img/tamago-kome-fuda.jpg", text: "Opusは軽いところで決めて、理由をあとから足す。", url: "https://unnameable-lab.github.io/tamago/kome/" }
     ]
   },
   {
