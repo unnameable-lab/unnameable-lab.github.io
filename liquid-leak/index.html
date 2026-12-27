@@ -560,7 +560,7 @@ void main(){
     var L=Math.round(leaked*1000), t=shown()[1]?['建物','1棟 減少']:['蓮','1輪 減少'];
     hin.querySelector('dl').innerHTML='<dt>漏水</dt><dd>'+L+' L<small>'+(made?'原因：点検者があけた穴 '+made+'か所':'点検者は見ていただけ')+'</small></dd>'
       +'<dt>'+t[0]+'</dt><dd>'+t[1]+'<small>点検対象外</small></dd>';
-    hin.querySelector('p').textContent=made?'たいへん丁寧な点検でした。':'見守り、おつかれさまでした。';
+    hin.querySelector('p').textContent=made?'以上、漏れなく点検しました。':'穴のない、見事な点検でした。';
     hintEl.style.opacity=0;
     hin.classList.add('on'); setTimeout(hinOff,18000);
   }
