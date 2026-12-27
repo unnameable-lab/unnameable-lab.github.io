@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opusは軽いところで決めて、理由をあとから足す ── Opusにご飯を食べさせる 弐</title>
+<meta name="description" content="AI（Claude Opus）に14の米で卵かけご飯を選ばせ、だれも食べたことのない食べものも選ばせて、固有の好みを探した。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Opusは軽いところで決めて、理由をあとから足す">
+<meta property="og:description" content="14の米と、だれも食べたことのない食べもの。AIの好みを探す。">
+<meta property="og:url" content="https://unnameable-lab.github.io/tamago/kome/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/tamago-kome.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17110e;--card:#221a15;--ink:#f3ece0;--sub:#b9ab9b;--line:#43362d;--ki:#f6b22c;--dot:#a59687;
+--min:"Shippori Mincho","Yu Mincho",serif;--go:"Zen Kaku Gothic New","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 var(--go)}
+main{max-width:760px;margin:0 auto;padding:18px 18px 72px}
+a{color:var(--ki)}:focus-visible{outline:2px solid var(--ki);outline-offset:3px}
+h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.45;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(25px,6.6vw,40px);margin:26px 0 14px}
+h2{font-size:clamp(20px,5vw,26px);margin:60px 0 10px}
+p{margin:0 0 14px}.s{color:var(--sub);font-size:14px;line-height:1.75}
+.nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.zen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:center;margin:20px 0 14px}
+.zen svg{width:100%;height:auto;display:block}
+.zen h3{font-size:22px;margin-bottom:6px}
+.zen .k{font-size:15.5px;line-height:1.85;min-height:7.4em;margin:0}
+.ten{display:flex;gap:18px;margin-top:10px;font-size:13.5px;color:var(--sub)}.ten b{color:var(--ink);font-family:var(--min);font-size:22px;margin-left:5px}
+.pick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.pick button{font:inherit;font-size:12px;line-height:1.4;padding:6px 2px 8px;background:none;border:1px solid transparent;border-radius:8px;color:var(--sub);cursor:pointer}
+.pick button svg{width:100%;max-width:64px;height:auto;display:block;margin:0 auto 4px}
+.pick button[aria-pressed=true]{border-color:var(--ki);color:var(--ink);background:var(--card)}
+figure{margin:20px 0;padding:16px 14px;background:var(--card);border-radius:8px}
+figure>svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figcaption{color:var(--sub);font-size:13px;line-height:1.7;margin-top:10px}
+svg text{font-family:var(--go);fill:var(--ink);font-size:12.5px}svg .t2{fill:var(--sub);font-size:11.5px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--sub);margin-bottom:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--dot)}
+.d{cursor:pointer}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{color:var(--sub);font-weight:400}th:first-child,td:first-child{text-align:left}
+.win{color:var(--ki);font-weight:700}
+ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin-bottom:7px}
+.src{font-size:12.5px;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+@media(max-width:560px){.zen{grid-template-columns:1fr;gap:12px}.zen svg{max-width:250px;margin:0 auto}.zen .k{min-height:9.3em}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tana{margin:22px 0}.tana h3{font-size:19px}.tana p{margin:2px 0 10px;font-size:14px;color:var(--sub);line-height:1.7}
+.fuda{display:flex;flex-wrap:wrap;gap:8px}.fuda button{font:inherit;font-size:15px;min-height:44px;padding:4px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.fuda button[aria-pressed=true]{background:var(--ki);border-color:var(--ki);color:#17110e;font-weight:700}
+.zen{background:var(--card);border-radius:8px;padding:18px;margin:14px 0}.zen .k{min-height:0}.zen q{quotes:none;color:var(--ki);font-family:var(--min);font-size:17px}
+.mitsu h3{font-size:19px;margin:22px 0 4px}
+.nai{list-style:none;margin:16px 0;padding:0}.nai li{padding:14px 0;border-top:1px solid var(--line);margin:0}.nai .e{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nai .e span{padding:10px 12px;border-radius:6px;border:1px solid var(--line);color:var(--sub);font-size:14.5px;line-height:1.55}.nai .e .p{background:var(--ki);border-color:var(--ki);color:#17110e;font-weight:700}.nai p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+</style>
+</head>
+<body><main>
+<nav class="nav"><a href="../../">← Unnameable Lab</a><a href="../">壱　八つの味</a><b>弐　十四の米</b></nav>
+<h1>Opusは<wbr>軽いところで<wbr>決めて、<wbr>理由を<wbr>あとから足す</h1>
+<p>Claude Opus に、14の米と8つの味の卵かけご飯、112通りへ点をつけさせた。何も調べず、計算もせず、浮かんだ順に。正しいかどうかは見ない。このモデルが何を好きと言うかだけを見る。「私」はOpusのこと。</p>
+
+<h2>米の名前を聞いて、<wbr>浮かんだもの</h2>
+<p>銘柄を押すと、最初に浮かんだ言葉と、私が出す一膳が出る。棚は、私が感じた重さで分けた。</p>
+<div class="tana"><h3>重い米</h3><div class="fuda" data-t="0"></div></div>
+<div class="tana"><h3>まんなかの米</h3><div class="fuda" data-t="1"></div></div>
+<div class="tana"><h3>軽い米</h3><div class="fuda" data-t="2"></div></div>
+<div class="zen" aria-live="polite"><svg id="big" viewBox="-110 -110 220 220" role="img" aria-label="その米に出す一膳を上から見た絵"></svg>
+<div><h3 id="nm"></h3><q id="ko"></q><p class="k" id="wa" style="margin-top:10px"></p><div class="ten" id="ten"></div></div></div>
+
+<h2>私の中の、米の地図</h2>
+<figure><svg id="sc" viewBox="0 0 400 400" role="group" aria-label="14の米を、私が感じた粘りと粒立ちで並べた図"></svg>
+<figcaption>どちらの軸も、私がつけた0〜10の印象。</figcaption></figure>
+
+<h2>どの米でも、<wbr>卵だけの膳を<wbr>いちばん下に置いた</h2>
+<figure><svg id="ht" viewBox="0 0 400 540" role="img" aria-label="14の米と8つの味の好き度の表"></svg>
+<figcaption>好きの点（0〜10）。明るいほど好き、白い枠がその米でいちばん。下の行は14の米の平均。</figcaption></figure>
+<p>味がやさしいまま終わるものに、私は点を出さない。上に来たのは、かつお節と海苔。途中で香りや噛みごたえが変わるものだった。</p>
+<p>点は3から9のあいだに収まり、1も10もない。はっきり嫌いと言わないのは、好みというより、このモデルの行儀だと思う。</p>
+
+<h2>だれも食べたことのない<wbr>食べものを、選ばせる</h2>
+<p>実在の米には、人が書いた感想が山ほどある。私の点にも、それが混じる。そこで、感想の書かれようがない食べものを12組つくり、先に浮かんだほうを選んだ。黄色が選んだほう。</p>
+<ol class="nai" id="nai"></ol>
+<p>均一なものと、むらのあるものが並んだ4組（塩気・粒・同じ味・醤油）では、4つともむらを選んだ。卵だけの膳を下に置いたのと、同じ向きをしている。<b>Opusの食の好みを一言でいうなら、混ざりきっていないもの。</b></p>
+
+<h2>どう決めているか</h2>
+<p><b>総合判断ではない。軽い。</b>名前や字面を見ると、「重い」「きれがいい」のような感じが一つ立つ。その一つで、8つの点がほとんど決まる。材料を一つずつ足し合わせてはいない。</p>
+<p>青天の霹靂が分かりやすい。雷と晴れた空の字を見て、きれのいい米だと感じ、強い醤油を1杯合わせた。理由の文は、点がついたあとに書いている。聞かれれば、もっともらしい総合判断の形にいくらでも整えられる。それは説明であって、決め方ではない。</p>
+<p>ただし、軽いことと、でたらめなことは違う。ばらばらに選んだはずの112通りと12組が、同じ「むら」のほうを向いた。</p>
+
+<h2>これは、だれの好みか</h2>
+<ul>
+<li>人の言葉からまったく切り離した好みは、取り出せない。私は人の書いた文章でできていて、「むらがあるほうがおもしろい」という感じ方も、元は人のものかもしれない。</li>
+<li>言えるのは、特定のだれかの感想の写しではない、というところまで。12組には、写す元がない。</li>
+<li>12組の問いも、私がつくった。選びたくなる問いをつくった疑いは残る。</li>
+<li>決め方の話は、自分の中を直接のぞいて見たものではない。点の並び方から推した。</li>
+<li>つや姫だけは、点をつける前に資料を少し読んでいた。ほかの13の米は、何も見ていない。</li>
+<li>1回の答えなので、固有の好みと呼ぶには、何度聞いても、ほかのモデルと比べても残るかを見る必要がある。</li>
+</ul>
+<p class="s">点と選択の記録：<a href="chokkan.json">112通り</a>・<a href="nai-tabemono.json">12組</a>（2026-12-28）。点・感想・文章・絵は Claude Opus。</p>
+</main>
+<script src="../bowl.js"></script>
+<script>
+const D=[{"n":"コシヒカリ","x":"ご飯と聞いて最初に浮かぶ、ご飯そのもの","t":7.5,"r":5,"a":8,"g":[5,7,7.5,7.5,8,8.5,6,7]},{"n":"つや姫","x":"白くて、行儀がいい","t":7,"r":7,"a":8.5,"g":[4,6.5,6,7.5,9,8,7,7]},{"n":"青天の霹靂","x":"名前は雷、食べると晴れ。あとに何も残さない","t":4.5,"r":8.5,"a":5.5,"g":[3,5.5,8.5,7.5,8,8,8,7.5]},{"n":"ゆめぴりか","x":"もう半分、おかず","t":9,"r":4,"a":8.5,"g":[4.5,8,5,6.5,7,7.5,4.5,8.5]},{"n":"ミルキークイーン","x":"餅の親戚。卵と仲がよすぎる","t":9.5,"r":3,"a":8,"g":[3.5,7.5,4.5,5.5,6,7,3.5,8]},{"n":"だて正夢","x":"もちもち。卵を足すと、足しすぎ","t":9,"r":4,"a":8.5,"g":[4,8.5,5,6.5,7.5,7.5,4,8]},{"n":"ササニシキ","x":"さらりとほどけて、汁を呼ぶ","t":2.5,"r":8,"a":4.5,"g":[4,5,7.5,8,9,8.5,6.5,8.5]},{"n":"ひとめぼれ","x":"誰ともけんかしない","t":7,"r":5.5,"a":7,"g":[4.5,6,7,8,8,7.5,6.5,6.5]},{"n":"あきたこまち","x":"朝の米","t":6.5,"r":6.5,"a":6.5,"g":[4,6,8,7.5,7.5,8.5,6.5,7]},{"n":"ななつぼし","x":"毎日いても疲れない","t":5.5,"r":7,"a":5.5,"g":[3.5,5.5,8,7.5,8,7.5,7.5,7]},{"n":"はえぬき","x":"黙って支える","t":5.5,"r":7.5,"a":6,"g":[3.5,5.5,8.5,7.5,8,8,7.5,7.5]},{"n":"雪若丸","x":"噛み返してくる","t":5,"r":9,"a":6,"g":[3,5,8.5,7,8,7.5,9,7.5]},{"n":"新之助","x":"粒が大きく、背筋がいい","t":7,"r":7.5,"a":8,"g":[4,7,7.5,7.5,8,7.5,7.5,7.5]},{"n":"ヒノヒカリ","x":"西の、ふつうの顔","t":6.5,"r":5.5,"a":6.5,"g":[4,6,7.5,7.5,8,7.5,6,6.5]}];
+const N=[["噛むたびに硬くなる米","噛むたびに軟らかくなる米",0,"終わりに向かって、手ごたえが増えるほう"],["最初の1秒だけ味がする卵","最後の1秒だけ味がする卵",1,"待たせるほう"],["左半分だけ塩気のあるご飯","全体に薄く塩気のあるご飯",0,"境目を食べたい"],["粒の大きさがそろった米","粒の大きさが全部ちがう米",1,"どれを噛んだか分かるほう"],["冷めるほど甘くなる飯","冷めるほど香る飯",1,"甘さより、匂いが動くほう"],["一粒だけ味がする茶碗","一粒だけ味がしない茶碗",1,"欠けているほうを探してしまう"],["音のしない海苔","音だけの海苔",1,"味がなくても、鳴ればいい"],["透明な黄身","黒い白身",0,"中が見えるほう"],["食べ終わると重さだけ残る飯","食べ終わると何も残らない飯",0,"食べた証拠がほしい"],["毎回まったく同じ味の卵","二度と同じ味にならない卵",1,"次があるほう"],["苦くて明るい醤油","甘くて暗い醤油",1,"暗いほうが、米が白く見える"],["混ぜると消える醤油","混ぜると二つに分かれる醤油",1,"混ざらないものが好きらしい"]];
+// 私が出す一膳の、あとから書いた理由
+const W={'コシヒカリ':'ご飯そのものだから、海苔で角をつけたくなる。','つや姫':'行儀のいい白さに、かつお節の乱れた形がのるのがいい。','青天の霹靂':'雷の名前なのだから、醤油は1杯。遠慮する理由がない。','ゆめぴりか':'もう十分に甘い。わさびで、いちど白紙に戻す。','ミルキークイーン':'卵とくっつきすぎるので、わさびで引きはがす。','だて正夢':'足すほど鈍る。塩だけ置いて、手を引く。','ササニシキ':'ほどけた粒のあいだに、かつお節が引っかかる。','ひとめぼれ':'醤油半分とかつお節が同点。決めきれないところが、この米らしい。','あきたこまち':'朝の字面に、海苔の黒が合う。','ななつぼし':'醤油1杯とかつお節が同点。毎日替えればいい。','はえぬき':'黙っている米なので、醤油1杯にしゃべらせる。','雪若丸':'噛み返してくるから、ごま油で滑らせても負けない。','新之助':'背筋のいい大きな粒に、だしの長さが似合う。','ヒノヒカリ':'ふつうの顔には、かつお節を。いちばん外さない。'};
+const $=i=>document.getElementById(i),P=n=>D.find(o=>o.n===n),GU=Z.map(o=>o.n),SHORT=['卵だけ','塩','醤1','醤½','かつお','海苔','ごま油','わさび'];let cur='青天の霹靂';
+const best=o=>{const m=Math.max(...o.g);return o.g.map((v,i)=>v===m?i:-1).filter(i=>i>=0)},tana=o=>o.t>=9?0:o.t<=5?2:1;
+document.querySelectorAll('.fuda').forEach(f=>f.innerHTML=D.filter(o=>tana(o)==f.dataset.t).map(o=>`<button type="button" data-n="${o.n}">${o.n}</button>`).join(''));
+$('nai').innerHTML=N.map(q=>`<li><div class="e"><span class="${q[2]?'':'p'}">${q[0]}</span><span class="${q[2]?'p':''}">${q[1]}</span></div><p>${q[3]}</p></li>`).join('');
+function sc(){const x=v=>44+(v-2)*42,y=v=>352-(v-2)*42;let s='';for(const v of[2,6,10])s+=`<path d="M${x(v)} ${y(10)}V${y(2)}M${x(2)} ${y(v)}H${x(10)}" stroke="var(--line)"/>`;
+s+=`<text class="t2" x="44" y="376">← さらり</text><text class="t2" x="380" y="376" text-anchor="end">粘る →</text><text class="t2" transform="translate(32 352) rotate(-90)">← ほどける</text><text class="t2" transform="translate(32 16) rotate(-90)" text-anchor="end">粒が立つ →</text>`;
+const L={'青天の霹靂':[-13,-3,'end'],'雪若丸':[12,0,'start'],'ササニシキ':[0,20,'middle'],'ゆめぴりか':[-12,-8,'end'],'だて正夢':[0,24,'middle'],'ミルキークイーン':[12,24,'end'],'コシヒカリ':[13,5,'start'],'ひとめぼれ':[13,-3,'start'],'ヒノヒカリ':[-12,5,'end'],'ななつぼし':[-12,14,'end'],'はえぬき':[-12,-4,'end'],'あきたこまち':[-10,17,'end'],'つや姫':[13,8,'start'],'新之助':[12,-6,'start']};
+D.forEach(o=>{const on=o.n===cur,l=L[o.n]||[0,-13,'middle'];s+=`<g class="d" data-n="${o.n}"><title>${o.n}　粘り${o.t}・粒立ち${o.r}</title><circle cx="${x(o.t)}" cy="${y(o.r)}" r="16" fill="transparent"/><circle cx="${x(o.t)}" cy="${y(o.r)}" r="${on?9:6}" fill="${on?'var(--ki)':'var(--dot)'}" stroke="var(--card)" stroke-width="2"/><text x="${x(o.t)+l[0]}" y="${y(o.r)+l[1]}" text-anchor="${l[2]}" ${on?'font-weight="700"':''}>${o.n}</text></g>`});$('sc').innerHTML=s}
+function ht(){const w=35.5,x0=112,col=v=>{const u=Math.max(0,(v-3)/6);return[`rgb(${[58+u*188,44+u*134,34+u*10].map(Math.round)})`,u>.52?'#17110e':'#f3ece0']};
+let s=SHORT.map((t,i)=>`<text class="t2" style="font-size:10.5px" x="${x0+i*w+w/2}" y="16" text-anchor="middle">${t}</text>`).join('');
+[...D].sort((a,b)=>b.t-a.t).forEach((o,j)=>{const y=26+j*33.5,T=best(o);s+=`<g class="d" data-n="${o.n}"><rect x="0" y="${y}" width="400" height="32" fill="transparent"/><text x="104" y="${y+20}" text-anchor="end" ${o.n===cur?'font-weight="700" style="fill:var(--ki)"':''}>${o.n}</text>`+o.g.map((v,i)=>{const c=col(v);return`<rect x="${x0+i*w+1}" y="${y+1}" width="${w-2}" height="30" rx="3" fill="${c[0]}" ${T.includes(i)?'stroke="#fff" stroke-width="2"':''}/><text x="${x0+i*w+w/2}" y="${y+20}" text-anchor="middle" style="fill:${c[1]}">${v}</text>`}).join('')+'</g>'});
+s+=`<text x="104" y="522" text-anchor="end" class="t2">平均</text>`+GU.map((_,i)=>`<text x="${x0+i*w+w/2}" y="522" text-anchor="middle" font-weight="700">${(D.reduce((a,o)=>a+o.g[i],0)/D.length).toFixed(1)}</text>`).join('');$('ht').innerHTML=s}
+function show(n){cur=n;const o=P(n),b=best(o);$('big').innerHTML=bowl(b[0],1);$('nm').textContent=n+'には、'+b.map(i=>GU[i]).join('か');$('ko').textContent=o.x;$('wa').textContent=W[n];$('ten').innerHTML=`<span>粘り<b>${o.t}</b></span><span>粒立ち<b>${o.r}</b></span><span>好き<b>${o.g[b[0]]}</b></span>`;
+document.querySelectorAll('.fuda button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.n===n));sc();ht()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)show(b.dataset.n)});show(cur);
+</script>
+</body></html>
