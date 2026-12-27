@@ -35,6 +35,9 @@ body.im #marks,body.im #side{opacity:0}
   background:rgba(10,10,30,.5);border:1px solid rgba(243,239,255,.5);border-radius:3px;padding:8px 12px;letter-spacing:.2em}
 #btn{right:12px}
 #rec{right:84px}
+#stay{right:10px;top:12px;text-align:right;font-size:10.5px;line-height:1.6;letter-spacing:.1em;opacity:.9;background:rgba(5,6,13,.58);padding:4px 8px;border-radius:3px}
+#stay i{font-style:normal;opacity:.75;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+body.im #stay{opacity:.3}
 #rec.on{border-color:#ff6b6b;color:#ff9c9c}
 body.im #ttl,body.im #hint,body.im #hud{opacity:0}
 body.im #btn{opacity:.25}
@@ -49,6 +52,7 @@ body.im #rec{opacity:0;pointer-events:none}
 <div class="ui" id="hud"></div>
 <div class="ui" id="marks"></div>
 <canvas class="ui" id="side" width="300" height="200"></canvas>
+<div class="ui" id="stay">二分ほど、眺めていてください<br><i id="clk">0:00</i></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
 <button class="ui" id="btn" type="button">没入</button>
 <div class="ui" id="err"></div>
@@ -405,9 +409,10 @@ void main(){
     }
   }
 
-  var hud=document.getElementById('hud'), hudT=0;
+  var hud=document.getElementById('hud'), clk=document.getElementById('clk'), hudT=0;
   function showHud(Q,t){
     if(t-hudT<.2) return; hudT=t;
+    var sc=Math.floor(seen); clk.textContent=Math.floor(sc/60)+':'+('0'+sc%60).slice(-2);   // 見ている時間（手がかり）
     if(!touched){ hud.textContent=''; return; }
     var V=0; for(var i=0;i<N;i++) V+=holes[i].V;
     var s='<i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s　<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
