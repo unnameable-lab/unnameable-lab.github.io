@@ -52,6 +52,11 @@ body.im #ans{opacity:.35}
 #rev .list b{color:#ffe9a8;display:inline-block;width:1.1em}
 #rev .list i{font-style:normal;opacity:.65;font-size:11px}
 #rev .ba{font-size:13px;letter-spacing:.3em;background:rgba(5,6,13,.78);padding:5px 12px;border-radius:14px;color:#fff}
+#hiniku{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,4,10,.86);opacity:0;transition:opacity 1.6s;z-index:5;pointer-events:none}
+#hiniku.on{opacity:1;pointer-events:auto}
+#hiniku p{margin:0;padding:0 20px;font-size:16px;line-height:2.1;letter-spacing:.08em;opacity:0;transition:opacity 1.8s}
+#hiniku p+p{margin-top:26px;font-size:13px;color:#ffe9a8}
+#hiniku.on p{opacity:1;transition-delay:.9s} #hiniku.on p+p{transition-delay:4s}
 #rec.on{border-color:#ff6b6b;color:#ff9c9c}
 body.im #ttl,body.im #hint,body.im #hud{opacity:0}
 body.im #btn{opacity:.25}
@@ -89,6 +94,7 @@ body.im #rec{opacity:0;pointer-events:none}
 
 <button class="ui" id="ans" type="button" hidden>答え合わせ</button>
 <div class="ui" id="rev" hidden></div>
+<div class="ui" id="hiniku"><p></p><p>街でも、だいたいそうです。</p></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
 <button class="ui" id="btn" type="button">没入</button>
 <div class="ui" id="err"></div>
@@ -354,6 +360,7 @@ void main(){
   // 確認用：手元（localhost）でだけ、?skip=90 で90秒後から始める。公開先のURLに付く ?t=… などは読まない
   var TOFF=(location.hostname==='localhost')?+((location.search.match(/[?&]skip=(\d+)/)||[0,0])[1]):0;
   function now(){ return (performance.now()-t0)/1000; }
+  var leaked=0;    // 漏れた量の累計（皮肉のせりふに使う）
   var seen=TOFF;   // 実際に描いた時間だけ進む時計。裏で開いたまま待っていた時間は数えない
 
   function onPillar(ix,iy){   // 絵のピクセル
@@ -404,7 +411,7 @@ void main(){
       var head=level-h.Y;
       if(head<=.005){ h.on=false; continue; }   // 水位が穴まで下がったら、穴はふさがる
       var v=Math.sqrt(2*G*head), q=CD*AH*v, dV=Math.min(q*dt,head*AT);
-      level-=dV/AT; h.v=v; Q+=q; flowing=true;
+      level-=dV/AT; leaked+=dV; h.v=v; Q+=q; flowing=true;
       var sl=flight(v,h.Y), lx=h.X+v*CA*h.sn*sl, lz=Math.max(4.9,Z0-v*CA*h.cs*sl);
       var Vn=h.V+dV;
       h.cx=(h.cx*h.V+lx*dV)/Vn; h.cz=(h.cz*h.V+lz*dV)/Vn; h.V=Vn;
@@ -537,8 +544,19 @@ void main(){
     ans.style.top=revOn?(cv.getBoundingClientRect().top+cv.getBoundingClientRect().height*.64)+'px':'6px'; ans.style.left=revOn?toScreen(.366,.5)[0]+'px':'auto'; ans.style.right=revOn?'':'10px'; ans.style.transform=revOn?'':'none';
     ans.style.fontSize=revOn?'':'11px'; ans.style.padding=revOn?'':'2px 9px'; ans.style.letterSpacing=revOn?'':'.04em';
     marks.style.display=hud.style.display=hintEl.style.display=revOn?'none':'';
-    if(revOn) placeRev();
+    if(revOn) placeRev(); else hiniku();
   });
+  // 答え合わせを閉じたあと、一度だけ皮肉を言う。押すか、しばらくたつと消える
+  var hin=document.getElementById('hiniku'), hinDone=false;
+  function hiniku(){
+    if(hinDone) return; hinDone=true;
+    var L=Math.round(leaked*1000), b=shown()[1]?'建物が一棟なくなったこと':'蓮が一輪なくなったこと';
+    hin.firstChild.innerHTML=L>0?'漏れた水は、'+L+'リットルまで量った。<br>'+b+'は、<br>だれも量っていない。'
+                               :'水は、一滴も漏れなかった。<br>漏れたのは、<br>'+b+'のほうだった。';
+    hin.classList.add('on'); setTimeout(hinOff,14000);
+  }
+  function hinOff(){ hin.classList.remove('on'); }
+  hin.addEventListener('click',hinOff);
   window.addEventListener('resize',function(){ if(revOn) placeRev(); });
   // 答え合わせの間：はじめ(0)といま(1)を1.8秒ずつ、なめらかに行き来する
   function revMix(t){
