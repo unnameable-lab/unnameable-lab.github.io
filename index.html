@@ -221,7 +221,7 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
 
 <nav><div class="in">
   <a class="logo" href="#top">Unnameable Lab</a>
-  <a class="lk" href="#list" data-k="tool">道具</a>
+  <a class="lk" href="#list" data-k="tool">ツール</a>
   <a class="lk" href="#list" data-k="survey">考証</a>
   <a class="lk" href="#list" data-k="study">研究</a>
   <a class="lk opt" href="#list" data-k="all">積もった順</a>
@@ -235,7 +235,7 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
   <div>
     <p class="pill"><i></i>自由研究ノート ── 水と土のかたわらで</p>
     <h1>調べたものが、<br><span class="g">積もっていく。</span></h1>
-    <p class="sub">MAPS ・ ART ・ INQUIRY ・ STUDY ・ TOOLS</p>
+    <p class="sub">ART ・ GAMES ・ INQUIRY ・ STUDY ・ TOOLS</p>
     <p class="lede">水と土の仕事のかたわら、気になったことを調べて、地図や絵や読み物にしています。できたものから順に、ここに一層ずつ積もっていきます。</p>
     <div class="aim">
       <h2>このノートの目的</h2>
@@ -250,9 +250,9 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
   </div>
   <figure class="heroimg">
     <div class="frame"><img src="hero-2.jpg" width="1000" height="1000" alt="夜の海の下に地層の断面が光りながら重なる絵。下から、小石と虹色の膜とわさび、苔むした鉄管と石積、方眼紙と鋼材の断面、真空管とチップと水車と棒グラフの石板、砂の波とハエと地形模型、水面の近くに障子の切れ端と白い花と芽を出した種"></div>
-    <span class="float" style="--c:var(--k-map);top:12%;left:-6%">地図</span>
-    <span class="float" style="--c:var(--k-art);top:40%;right:-5%">作品</span>
-    <span class="float" style="--c:var(--k-tool);top:-3%;right:14%">道具</span>
+    <span class="float" style="--c:var(--k-gesaku);top:12%;left:-6%">ゲーム</span>
+    <span class="float" style="--c:var(--k-art);top:40%;right:-5%">アート</span>
+    <span class="float" style="--c:var(--k-tool);top:-3%;right:14%">ツール</span>
     <span class="float" style="--c:var(--k-survey);bottom:16%;left:-4%">考証</span>
     <span class="float" style="--c:var(--k-study);bottom:-3%;right:16%">研究</span>
   </figure>
@@ -289,19 +289,19 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
 (function(){const t=document.createElement("script");t.src="works.js?t="+Date.now();t.onload=render;document.body.appendChild(t)})();
 function render(){
 const KINDS = {
-  map:   {label:"地図", color:"var(--k-map)"},
   art:   {label:"アート", color:"var(--k-art)"},
-  gesaku:{label:"戯作", yomi:"げさく", html:"<ruby>戯作<rt>げさく</rt></ruby>", color:"var(--k-gesaku)"},
+  gesaku:{label:"ゲーム", yomi:"戯作 げさく", color:"var(--k-gesaku)"},
   manga: {label:"読み物", color:"var(--k-manga)"},
   survey:{label:"考証", yomi:"こうしょう", html:"<ruby>考証<rt>こうしょう</rt></ruby>", color:"var(--k-survey)"},
   study: {label:"研究", color:"var(--k-study)"},
-  tool:  {label:"道具", color:"var(--k-tool)"},
+  tool:  {label:"ツール", yomi:"道具 どうぐ", color:"var(--k-tool)"},
   life:  {label:"生活", color:"var(--k-life)"},
   about: {label:"経歴", color:"var(--k-about)"},
   muen:  {label:"無縁塚", color:"var(--k-muen)"}
 };
 /* 考証の小分け（works.js の div）。円グラフは大きな枠（KINDS）だけ、小分けは隣の「考証の中身」と、考証を押したときの札で出す */
 const DIVS = {
+  chizu: {label:"地図", color:"var(--k-map)"},
   tochi: {label:"土地", color:"#8f5a35"},
   utsuri:{label:"移り変わり", color:"#e2b98c"},
   yu:    {label:"温泉", color:"#a8552f"},

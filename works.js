@@ -3,8 +3,8 @@
 
   {
     date:  "2026-12-08",          // できた日（年-月-日）
-    kind:  "map",                 // map 地図 / art アート / gesaku 戯作（げさく、遊びの作品） / manga 読み物（漫画・文章） / survey 考証（調査・分析：公開データで問いに答えたもの） / study 研究（研究材料：モデル・シミュレーション・模型の素材） / tool 道具 / life 生活 / muen 無縁塚
-    div:   "tochi",               // 考証だけに付ける小分け。machi 湯のまわり / yu 温泉 / utsuri 移り変わり（数十年の数字の変化） / tochi 土地（地名・地形・水の答え合わせ）
+    kind:  "survey",              // art アート / gesaku ゲーム（遊びの作品） / manga 読み物（漫画・文章） / survey 考証（調査・分析：公開データで問いに答えたもの） / study 研究（研究材料：モデル・シミュレーション・模型の素材） / tool ツール / life 生活 / muen 無縁塚
+    div:   "tochi",               // 考証だけに付ける小分け。chizu 地図 / machi 湯のまわり / yu 温泉 / utsuri 移り変わり（数十年の数字の変化） / tochi 土地（地名・地形・水の答え合わせ）
     era:   "name",                // 読んでいる時代（「時代の順」の層）。future これから / now いま / eighty この80年 / name 人が名を付けた時代 / land 地形ができた時代 / rock 岩ができた時代。
                                   // 書かなければ「地下水」（式・道具・流れの作品など、時代を持たないもの）に入る。children にも書ける（断面図でその層にも名前が出る）
     title: "題名",
@@ -340,7 +340,7 @@ window.ITEMS = [
     tags: ["水力", "事業性", "ブラウザで動く"], note: "概略比較用の簡易計算です。借入・物価上昇・市場価格の変動は含めていません"
   },
   {
-    date: "2026-12-08", kind: "map", era: "name",
+    date: "2026-12-08", kind: "survey", div: "chizu", era: "name",
     title: "地図の澱", sub: "ちずのおり",
     text: "地名、土、川、発電所。地図の底にたまった土地の記憶を、データで一層ずつ掬いあげて確かめる物知りページ。地図シリーズの入口です。",
     url: "https://unnameable-lab.github.io/chizu/", repo: "chizu", thumb: "img/chizu-cover.jpg",
