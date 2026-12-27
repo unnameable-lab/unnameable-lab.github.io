@@ -91,22 +91,26 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .order{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--glass);padding:4px;margin:0 0 22px}
 .order button{font:inherit;font-size:14px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 20px;cursor:pointer}
 .order button[aria-pressed=true]{color:#fff;background:#3567e6}
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);margin:0 0 26px;border-radius:22px;overflow:hidden;color:#f3efe6;font-size:14px}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);margin:0 0 26px;border:1px solid var(--line);border-radius:22px;overflow:hidden;color:#d9d6ce;font-size:14px}
 .sec[hidden]{display:none}
 .sec a{color:inherit;text-decoration:none}
-.sec .ly{grid-column:1;background:var(--b);padding:14px 20px 26px;position:relative;margin-top:-12px;clip-path:polygon(0 8px,12% 3px,27% 0,43% 5px,58% 12px,74% 9px,88% 3px,100% 6px,100% 100%,0 100%)}
-.sec .ly:first-child{margin-top:0;clip-path:none}
+/* 暗い地層で、境目の線だけが光る（トップの絵と同じ見え方） */
+.sec .ly{grid-column:1;background:var(--b);padding:16px 20px 28px;position:relative;isolation:isolate;margin-top:-12px;clip-path:polygon(0 8px,12% 3px,27% 0,43% 5px,58% 12px,74% 9px,88% 3px,100% 6px,100% 100%,0 100%)}
+.sec .ly::before{content:"";position:absolute;inset:2px 0 0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--b) 26%,#0d1117),color-mix(in srgb,var(--b) 9%,#0d1117) 75%);clip-path:polygon(0 8px,12% 3px,27% 0,43% 5px,58% 12px,74% 9px,88% 3px,100% 6px,100% 100%,0 100%)}
+.sec .ly:first-child{margin-top:0;clip-path:none}.sec .ly:first-child::before{inset:0;clip-path:none}
+.sec .ly h3{color:color-mix(in srgb,var(--b) 62%,#fff)}
 .sec h3{font-family:"Zen Old Mincho",serif;font-size:19px;font-weight:900;margin:0 0 4px}
 .sec h3 a:hover,.sec li a:hover{text-decoration:underline}
 .sec ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px;line-height:1.75}
 .sec li.off{opacity:.3}
-.sec .gw{grid-column:2;grid-row:1/span 6;background:linear-gradient(180deg,#2f8fb8,#1f6d9a 45%,#164f7a);padding:14px 18px 20px}
+.sec .gw{grid-column:2;grid-row:1/span 6;background:linear-gradient(180deg,#0f3a4c,#0c2a45 50%,#0b1c33);border-left:2px solid #4fc3d9;padding:16px 18px 20px}
+.sec .gw h3{color:#a5e4ee}
 .sec .gw ul{display:block}
-.era{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:14px 0 0;border-top:4px solid var(--b);scroll-margin-top:90px}
+.era{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:14px 0 0;border-top:2px solid var(--b);scroll-margin-top:90px}
 .era[hidden]{display:none}
 .era h3{font-family:"Zen Old Mincho",serif;font-size:26px;margin:0}
 .era p{margin:0;font-size:14px;color:var(--mute)}
-@media(max-width:620px){.sec{grid-template-columns:minmax(0,1fr) 84px;font-size:13px}.sec .ly{padding:14px 14px 24px}.sec .gw{padding:14px 10px}.sec .gw ul{display:none}.sec .gw h3{font-size:16px}.sec .gw h3 a{display:block}}
+@media(max-width:620px){.sec{grid-template-columns:minmax(0,1fr) 84px;font-size:13px}.sec .ly{padding:16px 14px 26px}.sec .gw{padding:16px 10px}.sec .gw ul{display:none}.sec .gw h3{font-size:16px}.sec .gw h3 a{display:block}}
 
 /* 検索 */
 .find{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}
@@ -396,13 +400,13 @@ const q=document.getElementById("q"),hit=document.getElementById("hit"),none=doc
 let kindNow="all";
 /* 時代の順：作品が読んでいる時間で層に分ける。era のないものは「地下水」 */
 const ERAS=[
-  ["future","これから","まだ来ていない時間","#46688a"],
-  ["now","いま","今日も動いているもの","#2f7467"],
-  ["eighty","この80年","数字の記録が残る時代","#7a6428"],
-  ["name","人が名を付けた時代","土地と湯に、ことばが付いたころ","#8f4f2c"],
-  ["land","地形ができた時代","山と谷と盆地","#5d4636"],
-  ["rock","岩ができた時代","いちばん下","#38333a"],
-  ["water","地下水","時代を持たないもの。式・道具・流れの作品は、どの層も通っている","#1f6d9a"]
+  ["future","これから","まだ来ていない時間","#6f8fe0"],
+  ["now","いま","今日も動いているもの","#3fc4b4"],
+  ["eighty","この80年","数字の記録が残る時代","#c9793f"],
+  ["name","人が名を付けた時代","土地と湯に、ことばが付いたころ","#e3a21a"],
+  ["land","地形ができた時代","山と谷と盆地","#93a552"],
+  ["rock","岩ができた時代","いちばん下","#a08bd0"],
+  ["water","地下水","時代を持たないもの。式・道具・流れの作品は、どの層も通っている","#4fc3d9"]
 ];
 const eraOf=x=>ERAS.some(e=>e[0]===x.era)?x.era:"water";
 let order="made";const heads={};
