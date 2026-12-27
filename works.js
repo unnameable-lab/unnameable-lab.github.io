@@ -284,12 +284,29 @@ window.ITEMS = [
     tags: ["地形", "標高", "3D", "山形"], note: "紺の線は、同じ範囲を21枚に分けて3Dプリントする地形模型の区画です"
   },
   {
-    date: "2026-12-21", kind: "survey", div: "tochi", era: "now",
-    title: "効く場所は、もう空いていない。空いている場所には、入れる理由がない", sub: "浸透型の雨水施設が使える地形を数える",
-    text: "雨水を地面に染みこませる施設は、水害で困る低地では使えず、効くのは上流の台地と扇状地だけ。都市の8流域ではその8割がもう宅地で、地方では半分空いているのに入れる理由がない。色分け地図と表つき。",
-    url: "https://unnameable-lab.github.io/shintou/", repo: "",
-    thumb: "img/shintou-3.jpg",
-    tags: ["水", "地形", "雨水", "集計"], note: "地形だけで見た上限です。浸水の危険はハザードマップで確かめてください"
+    date: "2026-12-21", kind: "manga", era: "name",
+    title: "土地の答え合わせ", sub: "地名と地形を、データで確かめる",
+    text: "水の名を持つ町はいまも低いのか、岩の色の地名はその色の岩の上にあるのか、川の力はどれだけ電気になっているのか。土地について思っていたことを、全国のデータで一つずつ確かめた5話。",
+    url: "https://unnameable-lab.github.io/mizu-chimei/kotae/", repo: "",
+    thumb: "img/mizu-kotae-art.jpg",
+    tags: ["地名", "地形", "地質", "標高", "土地利用", "宅地化", "水力", "流域", "包蔵水力", "水", "雨水", "集計", "地図の澱"], note: "地名や地図から危険を判断しないでください。浸水の危険はハザードマップで確かめてください",
+    children: [
+      { no: "壱", date: "2026-12-08", title: "水の地名は今も低いか", thumb: "img/mizu-kotae-art.jpg",
+        text: "水の字を持つ全国24,569の町を標高と1976年の土地利用で。沼・潟・江・溝は低地の田と水辺に、沢・滝は山の谷底に寄っていた",
+        url: "https://unnameable-lab.github.io/mizu-chimei/kotae/" },
+      { no: "弐", date: "2026-12-08", title: "沼と池の田には、50年たっても家が建たなかった", era: "eighty", thumb: "img/mizu-takuchi-art.jpg?v=2",
+        text: "1976年に田や水辺だった町の、2021年までの宅地化。沼・潟・池の町は県内の町の半分から3分の2、台の町は1.4倍",
+        url: "https://unnameable-lab.github.io/mizu-chimei/takuchi/" },
+      { no: "参", date: "2026-12-08", title: "黒は黒い片岩、赤は火山岩、白は花崗岩の上に", era: "rock", thumb: "img/iro-chishitsu-art.jpg",
+        text: "黒岩・赤岩・白石のような色の地名を全国の地質図で。黒1.9倍、赤1.6倍、白1.4倍。青だけはどの岩にも寄らなかった",
+        url: "https://unnameable-lab.github.io/iro-chimei/maps/11-chishitsu/" },
+      { no: "肆", date: "2026-12-08", title: "雨が山から海へ落ちる力の、2割を電気にしている", era: "land", thumb: "img/suiryoku-torishiro-art.jpg",
+        text: "川の理論上の力は年に約4,100億kWh。使えると数える包蔵水力は33%、もう取っているのは22%",
+        url: "https://unnameable-lab.github.io/suiryoku/torishiro/" },
+      { no: "伍", date: "2026-12-21", title: "効く場所は、もう空いていない。空いている場所には、入れる理由がない", era: "now", thumb: "img/shintou-3.jpg",
+        text: "浸透型の雨水施設が使える地形を、都市の8流域と地方で数えた。地形だけで見た上限",
+        url: "https://unnameable-lab.github.io/shintou/" }
+    ]
   },
   {
     date: "2026-12-19", kind: "muen",
@@ -409,30 +426,6 @@ window.ITEMS = [
     tags: ["ライフゲーム", "地層", "阿蘇"], note: ""
   },
   {
-    date: "2026-12-08", kind: "survey", div: "tochi", era: "rock",
-    title: "黒は黒い片岩、赤は火山岩、白は花崗岩の上に", sub: "色地名の答え合わせ（地質）",
-    text: "黒岩・赤岩・白石のように岩の色を呼んだ地名が、本当にその色の岩の上にあるかを全国の地質図で確かめた。黒は結晶片岩に1.9倍、赤は玄武岩・安山岩に1.6倍、白は花崗岩に1.4倍。青だけはどの岩にも寄らなかった。",
-    url: "https://unnameable-lab.github.io/iro-chimei/maps/11-chishitsu/", repo: "iro-chimei",
-    thumb: "img/iro-chishitsu-art.jpg",
-    tags: ["地名", "地質"], note: "地図の澱 壱「色地名」の11枚目"
-  },
-  {
-    date: "2026-12-08", kind: "survey", div: "tochi", era: "land",
-    title: "雨が山から海へ落ちる力の、2割を電気にしている", sub: "川の理論上の力と、包蔵水力・既開発の比較",
-    text: "全国の標高と雨量から、川が海へ落ちるまでに持っている理論上の力を計算した。年に約4,100億kWh。資源エネルギー庁が使えると数える包蔵水力は33%、もう取っているのは22%。富山は61%を取り、香川や大阪はほぼ0%。",
-    url: "https://unnameable-lab.github.io/suiryoku/torishiro/", repo: "suiryoku",
-    thumb: "img/suiryoku-torishiro-art.jpg",
-    tags: ["水力", "流域", "包蔵水力"], note: "地図の澱 弐「水力」の答え合わせ"
-  },
-  {
-    date: "2026-12-08", kind: "survey", div: "tochi", era: "eighty",
-    title: "沼と池の田には、50年たっても家が建たなかった", sub: "水の地名の答え合わせ②（1976→2021年の土地利用）",
-    text: "1976年に田や水辺だった町が、2021年までに宅地になったかを比べた。沼・潟・池の町は同じ県の町の半分から3分の2しか家が建たず、台の町は1.4倍建っていた。同じ市町村の中で比べても変わらない。",
-    url: "https://unnameable-lab.github.io/mizu-chimei/takuchi/", repo: "mizu-chimei",
-    thumb: "img/mizu-takuchi-art.jpg?v=2",
-    tags: ["地名", "土地利用", "宅地化"], note: "地図の澱 肆「水の地名」の答え合わせ②"
-  },
-  {
     date: "2026-12-08", kind: "tool",
     title: "自立式土留めの簡易計算", sub: "Changの方法（鋼矢板・親杭）",
     text: "掘削深さと地層を入れると、自立式の土留め壁の根入れ長・最大曲げモーメント・頭部変位を出す。側圧・曲げモーメント・変位を深さ方向に並べて描き、表はExcelに貼れる。",
@@ -447,14 +440,6 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/futouryu/",
     thumb: "img/futouryu-art.jpg",
     tags: ["河川", "水理", "ブラウザで動く"]
-  },
-  {
-    date: "2026-12-08", kind: "survey", div: "tochi", era: "name",
-    title: "水の地名は今も低いか", sub: "沼と潟の町は田の上に、沢と滝の町は谷の底にある",
-    text: "水の字を持つ全国24,569の町を、標高と1976年の土地利用で答え合わせ。ひとまとめにすると何も言えないが、字ごとに分けると、沼・潟・江・溝は平らな低地の田と水辺に、沢・滝は山の谷底に、はっきり寄っていた。",
-    url: "https://unnameable-lab.github.io/mizu-chimei/kotae/", repo: "mizu-chimei",
-    thumb: "img/mizu-kotae-art.jpg",
-    tags: ["地名", "標高", "土地利用"], note: "地図の澱 肆「水の地名」の答え合わせ①"
   },
   {
     date: "2026-12-08", kind: "tool",
