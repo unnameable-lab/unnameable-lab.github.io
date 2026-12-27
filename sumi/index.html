@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://unnameable-lab.github.io/img/sumi-art.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Yuji+Mai&display=swap" rel="stylesheet">
 <style>
 /* 展示室の見立て: 壁(wall)に紙(canvas)を一枚掛け、横に作品札(card)。道具は紙の下に並べる */
 :root{--wall:#e4e6e9;--card:#f8f9f9;--ink:#15181c;--mute:#59616b;--line:#c3c8cf;--accent:#2a3fc2;
@@ -37,8 +37,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{padding-top:12px}
 .plate{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .plate h1{font-family:var(--display);font-weight:700;font-size:20px;margin:0;line-height:1.3;letter-spacing:.06em}
-.plate p{margin:0;font-size:12px;color:var(--mute);flex:1 1 0;min-width:0}
-#sumi-done{background:#b0241e;border-color:#b0241e;color:#fff;font-family:var(--display);letter-spacing:.2em;padding:6px 10px 6px 14px;align-self:center}
+.plate p{margin:0;font-size:12px;color:var(--mute)}
+#sumi-done{background:#b0241e;border-color:#b0241e;color:#fff;font-family:var(--display);font-weight:700;font-size:15px;padding:8px 0;border-radius:2px 2px 0 0}
 .work{position:relative;border:1px solid var(--line);background:#f2eddf;line-height:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);width:min(100%,calc(54vh*300/380));width:min(100%,calc(54svh*300/380));margin:0 auto}
 .work canvas{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .work.jiku{padding:30px 14px 36px;background:#39443f;border-color:#2b332f}
@@ -67,7 +67,8 @@ button{padding:7px 10px;font-size:14px}
 .guide p{margin:0;font-size:13px;line-height:1.5;min-height:4.5em}
 .sensei{position:absolute;right:-6px;bottom:-2px;width:128px;height:auto;pointer-events:none;z-index:2;transition:opacity .25s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 body.drawing .sensei{opacity:.22} /* 書いている間は透けて、紙の邪魔をしない */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
+.tabbar{display:grid;grid-template-columns:4fr 1.15fr;gap:6px;margin-top:8px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs button{border-radius:0;padding:8px 0;font-family:var(--display);font-weight:700;font-size:15px}
 .tabs button+button{border-left:0}
 .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--wall)}
@@ -77,13 +78,16 @@ body.drawing .sensei{opacity:.22} /* 書いている間は透けて、紙の邪�
 #sumi-ins button{padding:3px;border:2px solid transparent;background:#f4efe0;line-height:0;flex:0 1 44px;min-width:0}
 #sumi-ins button[aria-pressed="true"]{border-color:var(--ink)}
 #sumi-ins canvas{width:100%;height:auto;display:block}
-#sumi-inji{width:3.2em;font:inherit;text-align:center;padding:5px 2px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:0}
+#sumi-ins button.kara{border:2px dashed var(--line);background:transparent}
+body.arm #sumi-cv{cursor:crosshair;box-shadow:0 0 0 3px #b0241e}
+#sumi-inji{width:6em;min-width:0;font:inherit;text-align:center;padding:5px 2px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:0}
 #pic{position:fixed;inset:0;z-index:20;background:rgba(18,20,22,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px}
 #pic[hidden]{display:none}
 #pic h2{font-family:var(--display);color:#eee;font-size:16px;letter-spacing:.2em;margin:0 0 6px;font-weight:700}
 #pic #pic-say{color:#ddd;font-size:13px;line-height:1.6;max-width:34em;margin:8px 0 2px}
-#pic img{max-width:100%;max-height:calc(100svh - 250px);box-shadow:0 6px 28px rgba(0,0,0,.5)}
+#pic img{max-width:100%;max-height:calc(100svh - 300px);box-shadow:0 6px 28px rgba(0,0,0,.5)}
 #pic .row{justify-content:center}
+#pic [hidden]{display:none}
 #pic button,#pic a.btn{color:#eee;border:1px solid #777;background:transparent;padding:7px 14px;font:inherit;text-decoration:none}
 #pic p{color:#aaa;font-size:12px;margin:4px 0 0}
 .waza{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
@@ -98,7 +102,6 @@ details.how p{margin:4px 0 0}
 <header class="plate">
   <h1>にじむ墨</h1>
   <p>指で書くと墨がにじみます。書いたものは消せません。</p>
-  <button id="sumi-done">完成</button>
 </header>
 
 <div class="work" id="sumi-work"><canvas id="sumi-cv" aria-label="墨を書く紙"></canvas></div>
@@ -116,12 +119,12 @@ details.how p{margin:4px 0 0}
   <img class="sensei" id="sensei" src="sensei-ki.webp" alt="案内役" width="432" height="660">
 </div>
 
-<div class="tabs" role="tablist" aria-label="道具の種類">
+<div class="tabbar"><div class="tabs" role="tablist" aria-label="道具の種類">
   <button role="tab" data-p="fude" aria-selected="true">筆</button>
   <button role="tab" data-p="kami" aria-selected="false">紙</button>
   <button role="tab" data-p="waza" aria-selected="false">技法</button>
   <button role="tab" data-p="shiage" aria-selected="false">仕上げ</button>
-</div>
+</div><button id="sumi-done">完成</button></div>
 <div class="panel" id="p-fude">
   <div class="row"><span class="lab">墨</span>
     <div class="seg" id="sumi-tone"><button data-v="1.8" aria-pressed="true">濃墨</button><button data-v="0.4" aria-pressed="false">薄墨</button><button data-v="0" aria-pressed="false">水</button></div></div>
@@ -146,11 +149,9 @@ details.how p{margin:4px 0 0}
   <div class="row"><button id="sumi-odai">お手本を出す</button><button id="sumi-review">講評を聞く</button></div>
 </div>
 <div class="panel" id="p-shiage" hidden>
-  <div class="row"><button id="sumi-seal">落款を押す</button><div class="seg" id="sumi-in"><button data-v="0" aria-pressed="true">白文</button><button data-v="1" aria-pressed="false">朱文</button></div>
-</div>
-  <div class="row" id="sumi-ins" role="group" aria-label="印を選ぶ"></div>
-  <div class="row"><label class="lab" for="sumi-inji">自分の字で作る</label><input id="sumi-inji" maxlength="2" placeholder="2字" autocomplete="off"><button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button></div>
-  <div class="row"><button id="sumi-replay">同じ筆跡でもう一度</button><button id="sumi-sound" class="tog" aria-pressed="false">筆の音</button></div>
+  <div class="row"><label class="lab" for="sumi-inji">あなたの名前</label><input id="sumi-inji" placeholder="4字まで" autocomplete="off" enterkeyhint="done"><div class="seg" id="sumi-in"><button data-v="0" aria-pressed="true">白文</button><button data-v="1" aria-pressed="false">朱文</button></div></div>
+  <div class="row" id="sumi-ins" role="group" aria-label="押す印を選ぶ"></div>
+  <div class="row"><button id="sumi-jiku" class="tog" aria-pressed="false">軸に仕立てる</button><button id="sumi-replay">同じ筆跡でもう一度</button><button id="sumi-sound" class="tog" aria-pressed="false">筆の音</button></div>
 </div>
 <p class="note" id="sumi-msg" aria-live="polite"></p>
 
@@ -159,7 +160,7 @@ details.how p{margin:4px 0 0}
   <p>ゆっくり書くとにじみ、速く書くと穂先が割れてかすれ、止めると溜まります。勢いよく離すと払い、止めてから離すと止めになります。ペンなら筆圧で太さが変わります。</p>
   <p>紙は、画仙紙がよくにじみ、鳥の子はにじまずかすれます。紙の種類を変えると新しい紙になります。先に水を引いてから墨を置くと大きく流れ、霧を吹くと乾きかけの墨がもう一度動きます。</p>
   <p>紙を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。</p>
-  <p>落款は、並んだ印から選んで、紙の押したいところに触れます。白文は字が白く、朱文は字が赤くなります。自分の字を2字まで入れて印にもできます。押すたびに朱のむらと傾きが少し変わります。書き終えたら右上の「完成」を押すと、講評つきで作品だけの画面になり、画像で残せます。</p>
+  <p>落款は、「仕上げ」で名前を入れるとあなたの印になります。雅や波など、並んだ印も選べます。印を選んでから、紙の押したいところに触れます。白文は字が白く、朱文は字が赤くなります。名前はこの端末にだけ残ります。書き終えたら朱色の「完成」を押すと、講評つきで作品だけの画面になり、画像で残せます。</p>
 </details>
 
 <p class="note" style="margin-top:16px"><a href="../" style="color:inherit">Unnameable Lab</a>　絵は画像生成、墨と紙はコードで描いています。</p>
@@ -167,7 +168,7 @@ details.how p{margin:4px 0 0}
 </main>
 <div id="pic" hidden><h2 id="pic-h">書き上げました</h2><img id="pic-img" alt="書いた作品">
   <p id="pic-say"></p>
-  <div class="row"><a id="pic-save" class="btn">画像を保存</a><button id="pic-share" hidden>共有</button><button id="pic-next">次の紙へ</button><button id="pic-close">まだ書く</button></div>
+  <div class="row"><a id="pic-save" class="btn">画像を保存</a><button id="pic-share" hidden>共有</button><button id="pic-seal">落款を押す</button><button id="pic-next">次の紙へ</button><button id="pic-close">まだ書く</button></div>
   <p>絵を長押ししても保存できます。</p></div>
 <script>
 (()=>{
@@ -189,8 +190,9 @@ const odai=['永','一','水','花','山','無'];let oi=-1;
 let w,p,d,perm,grain,P=PAPERS[1],hue=0;const dw=new Float32Array(N),dp=new Float32Array(N);
 let bx0=W,bx1=-1,by0=H,by1=-1,ix0=W,ix1=-1,iy0=H,iy1=-1,wet=0,dirty=true,dryUntil=0,frame=0;
 const B=16,boff=new Float32Array(B),bink=new Float32Array(B),brate=new Float32Array(B),bcon=new Float32Array(B);
-let inType=0,inJi='墨',arm=false,picUrl=null,sealed=false,doneThis=false,saku=0;try{const o=JSON.parse(localStorage.getItem('sumi.rakkan'));if(o){inType=o.t?1:0;if(o.v===2&&o.j)inJi=String(o.j).slice(0,8)}}catch(e){}
-const keepSeal=()=>{try{localStorage.setItem('sumi.rakkan',JSON.stringify({v:2,t:inType,j:inJi}))}catch(e){}};
+let inType=0,inJi='',inNa='',arm=false,picUrl=null,sealed=false,doneThis=false,saku=0; // inJi=選んだ印（''は自分の名前） inNa=名前
+try{const o=JSON.parse(localStorage.getItem('sumi.rakkan'));if(o){inType=o.t?1:0;if(o.v===3){inNa=String(o.n||'');inJi=String(o.j||'')}else if(o.v===2&&o.j&&o.j[0]!=='@'&&!['墨','遊','無名','済'].includes(o.j))inNa=String(o.j)}}catch(e){}
+const keepSeal=()=>{try{localStorage.setItem('sumi.rakkan',JSON.stringify({v:3,t:inType,j:inJi,n:inNa}))}catch(e){}};
 let conc=1.8,size=1,down=false,lx=0,ly=0,lt=0,press=-1,gmask=null,gcount=0;
 const hit=new Uint8Array(N),dk=new Float32Array(N);let st=null,vmin=9,vmax=0; // 筆が直接触れた所、かすれで乗った墨、一画ごとの記録、速さの幅
 let rs=0,vs=0,trav=0,dux=1,duy=0,kas=0,strokes=0,tape={init:null,ops:[],t0:0},saved=null,play=null; // 筆の勢いと、書いた手順の記録
@@ -295,8 +297,9 @@ function render(){
   ctx.drawImage(off,0,0,W*SC,H*SC);ctx.drawImage(sealCv,0,0);dirty=false;
   $('sumi-bar').style.width=(load()*100).toFixed(0)+'%';
 }
-// 選べる印。字のほかに、絵の印が3つ
-const INS=['墨','遊','無名','済','@nami','@yama','@tsuki'],INNAME={'@nami':'波','@yama':'山','@tsuki':'月'};
+// 選べる印。先頭の '' は自分の名前
+const INS=['','雅','夢','寿','和','@nami','@yama','@tsuki'],INNAME={'':'自分の名前','@nami':'波','@yama':'山','@tsuki':'月'};
+const INFONT='"Yuji Mai",'+FONT;
 const PICT={
   nami(c){c.lineWidth=4;for(let r=0;r<3;r++)for(let q=0;q<(r%2?3:2);q++){const x=(r%2?10:20)+q*20,y=26+r*11;for(const a of[9,3.6]){c.beginPath();c.lineWidth=a>5?3.2:2.6;c.arc(x,y,a,Math.PI,0);c.stroke()}}},
   yama(c){c.beginPath();c.moveTo(9,46);c.lineTo(26,17);c.lineTo(34,30);c.lineTo(39,24);c.lineTo(51,46);c.closePath();c.fill();c.beginPath();c.arc(44,15,4.5,0,7);c.fill()},
@@ -306,28 +309,31 @@ function sealArt(c,s,ji,ty,al){ // 印影そのもの（むらや欠けはまだ
   c.fillStyle=c.strokeStyle='rgba(176,36,30,'+al+')';c.lineJoin=c.lineCap='round';
   if(ty){c.lineWidth=4.5;c.lineJoin='miter';c.strokeRect(2.25,2.25,s-4.5,s-4.5);c.lineJoin='round'}else{c.fillRect(0,0,s,s);c.globalCompositeOperation='destination-out';c.fillStyle=c.strokeStyle='#000'}
   if(ji[0]==='@'&&PICT[ji.slice(1)]){c.save();if(ty){c.translate(s*.07,s*.07);c.scale(.86,.86)}PICT[ji.slice(1)](c);c.restore()}
-  else{const ch=[...ji].slice(0,2);c.textAlign='center';c.textBaseline='middle';c.lineWidth=ty?1.8:1.2;
-    ch.forEach((g,i)=>{c.save();
-      if(ch.length>1){c.translate(s/2,s*(.29+.44*i)+1);c.scale(1.4,.9);c.font='700 '+(ty?25:27)+'px '+FONT}
-      else{c.translate(s/2,s/2+3);c.font='700 '+(ty?37:42)+'px '+FONT}
-      c.fillText(g,0,0);c.strokeText(g,0,0);c.restore()})}
+  else{ // 字は枠いっぱいに引きのばす。3字と4字は右の列から読む
+    const g=[...ji].slice(0,4),n=g.length,q=s*(ty?.125:.1),L=s-2*q,h=L/2;
+    const cell=n<2?[[q,q,L,L]]:n<3?[[q,q,L,h],[q,q+h,L,h]]:n<4?[[q+h,q,h,L],[q,q,h,h],[q,q+h,h,h]]:[[q+h,q,h,h],[q+h,q+h,h,h],[q,q,h,h],[q,q+h,h,h]];
+    c.textAlign='left';c.textBaseline='alphabetic';c.font='100px '+INFONT;c.lineWidth=n<2?2:n<3?3:4;
+    cell.forEach(([x,y,w,hh],i)=>{const m=c.measureText(g[i]),l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight,a=m.actualBoundingBoxAscent,b=m.actualBoundingBoxDescent;
+      let sx=(w-s*.04)/Math.max(l+r,55),sy=(hh-s*.04)/Math.max(a+b,55);sx=Math.min(sx,sy*1.9);sy=Math.min(sy,sx*1.9);
+      c.save();c.translate(x+w/2,y+hh/2);c.scale(sx,sy);c.fillText(g[i],(l-r)/2,(a-b)/2);c.strokeText(g[i],(l-r)/2,(a-b)/2);c.restore()})}
   c.globalCompositeOperation='source-over';
 }
 function drawIns(){ // 選ぶ欄の見本
-  [...$('sumi-ins').children].forEach(b=>{const c=b.firstChild.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,80,80);c.scale(80/60,80/60);sealArt(c,60,b.dataset.j,inType,1);b.setAttribute('aria-pressed',b.dataset.j===inJi)});
+  [...$('sumi-ins').children].forEach(b=>{const c=b.firstChild.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,80,80);c.scale(80/60,80/60);const j=b.dataset.j||inNa;b.classList.toggle('kara',!j);if(j)sealArt(c,60,j,inType,1);else{c.fillStyle='#8a8f96';c.font='500 17px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('名前',30,31)}b.setAttribute('aria-pressed',b.dataset.j===inJi)});
 }
 function seal(gx,gy){ // 押すたびに、朱のむら・欠け・傾きが変わる
-  const ji=inJi||'墨',s=60,m=8,z=ji[0]!=='@'&&[...ji].length>1?1.2:1.05,t=mk((s+m*2)*z,(s+m*2)*z),c=t.getContext('2d');c.scale(z,z);
+  const ji=inJi||inNa||'雅',s=60,m=8,nn=ji[0]==='@'?1:[...ji].length,z=[0,1.15,1.35,1.5,1.5][nn],t=mk((s+m*2)*z,(s+m*2)*z),c=t.getContext('2d');c.scale(z,z);
   c.translate(m,m);sealArt(c,s,ji,inType,.8+Math.random()*.14);
   c.globalCompositeOperation='destination-out';
-  for(let k=0,n=120+Math.random()*260;k<n;k++){c.beginPath();c.arc(Math.random()*s,Math.random()*s,Math.random()*1.4,0,7);c.fill()}
+  for(let k=0,n=(120+Math.random()*260)*(nn>2?.45:1);k<n;k++){c.beginPath();c.arc(Math.random()*s,Math.random()*s,Math.random()*1.4,0,7);c.fill()}
   const a=Math.random()*6.28,g=c.createLinearGradient(s/2+Math.cos(a)*s*.62,s/2+Math.sin(a)*s*.62,s/2,s/2); // 朱肉の薄い側
   g.addColorStop(0,'rgba(0,0,0,'+(.25+Math.random()*.4)+')');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-m,-m,s+m*2,s+m*2);
   c.fillStyle='#000';for(let k=0,n=1+Math.random()*3|0;k<n;k++){const e=Math.random()*4|0,u=Math.random()*s,r=2+Math.random()*3.5;c.beginPath();c.arc(e==0?0:e==1?s:u,e==2?0:e==3?s:u,r,0,7);c.fill()} // 縁の欠け
   const sc=sealCv.getContext('2d'),h=s*z/2+6;sc.save();sc.translate(clamp(gx*SC,h,W*SC-h),clamp(gy*SC,h,H*SC-h));sc.rotate((Math.random()-.5)*.11);sc.drawImage(t,-t.width/2,-t.height/2);sc.restore();
   sealed=true;dirty=true;say('落款が入ると、急に作品らしくなりますね。見ているこちらが照れます。','haji');
 }
-function armSeal(on){arm=on;$('sumi-seal').textContent=on?'押すのをやめる':'落款を押す';$('sumi-msg').textContent=on?'紙の、押したいところに触れてください。':''}
+function armSeal(on){arm=on;document.body.classList.toggle('arm',on);if(on)cv.scrollIntoView({block:'nearest'});if(on)say('どこに押しましょう。紙の、押したいところに触れてください。')}
+const inLoad=()=>{if(document.fonts&&document.fonts.load)document.fonts.load('100px "Yuji Mai"',(inNa||'')+'雅夢寿和').then(drawIns).catch(()=>{})};
 function picture(){ // 作品だけを1枚の絵にする
   const jiku=$('sumi-work').classList.contains('jiku'),k=1.5,pw=W*SC,ph=H*SC,mx=jiku?54:0,mt=jiku?120:0,mb=jiku?160:0;
   const o=mk((pw+mx*2)*k,(ph+mt+mb)*k),c=o.getContext('2d');c.scale(k,k);
@@ -346,7 +352,7 @@ function finish(){ // 書き上げ: 講評を聞いて、作品だけの画面�
   if(!doneThis){doneThis=true;try{saku=(+localStorage.getItem('sumi.saku')||0)+1;localStorage.setItem('sumi.saku',saku)}catch(e){saku=0}}
   const KN=['','一','二','三','四','五','六','七','八','九','十'],kn=saku<=10?KN[saku]:saku<20?'十'+KN[saku-10]:String(saku);
   $('pic-h').textContent=saku?'書き上げました　'+kn+'枚目':'書き上げました';
-  $('pic-say').textContent=$('say').textContent+(sealed?'':'　落款はまだ押していません。「まだ書く」で戻れば押せます。');
+  $('pic-say').textContent=$('say').textContent;$('pic-seal').hidden=sealed;
   showPic();
 }
 function showPic(){
@@ -460,11 +466,17 @@ $('sumi-load').onclick=dipRec;
 const setTone=seg('sumi-tone',(v,q)=>{conc=v;if(!q)rec({k:'tone',v})}),setSize=seg('sumi-size',(v,q)=>{size=v;if(!q)rec({k:'size',v})});
 seg('sumi-paper',v=>{play=null;P=PAPERS[v];paper();dip()});
 seg('sumi-hue',v=>{hue=v;dirty=true});
-$('sumi-seal').onclick=()=>armSeal(!arm);
-INS.forEach(j=>{const b=document.createElement('button'),v=mk(80,80);b.dataset.j=j;b.setAttribute('aria-label',(INNAME[j]||j)+'の印');b.appendChild(v);b.onclick=()=>{inJi=j;$('sumi-inji').value='';keepSeal();drawIns();armSeal(true)};$('sumi-ins').appendChild(b)});
-const setIn=seg('sumi-in',v=>{inType=v;keepSeal();drawIns()});if(!INS.includes(inJi)){if(inJi[0]==='@')inJi='墨';else $('sumi-inji').value=inJi}setIn(inType);
-$('sumi-inji').oninput=e=>{inJi=[...e.target.value.trim().replace(/^@+/,'')].slice(0,2).join('')||'墨';keepSeal();drawIns()};
-$('sumi-done').onclick=finish;$('pic-close').onclick=()=>{$('pic').hidden=true};$('pic-next').onclick=()=>{$('pic').hidden=true;play=null;paper();dip();say('新しい紙です。どうぞ。')};
+INS.forEach(j=>{const b=document.createElement('button'),v=mk(80,80);b.dataset.j=j;b.setAttribute('aria-label',(INNAME[j]||j)+'の印');b.appendChild(v);b.onclick=()=>{
+  if(!j&&!inNa){$('sumi-inji').focus();say('お名前を入れると、あなたの印になります。');return}
+  if(arm&&inJi===j){armSeal(false);say('では、やめておきましょう。');return}
+  inJi=j;keepSeal();drawIns();armSeal(true)};$('sumi-ins').appendChild(b)});
+if(!INS.includes(inJi))inJi='';$('sumi-inji').value=inNa;const setIn=seg('sumi-in',v=>{inType=v;keepSeal();drawIns()});setIn(inType);inLoad();
+$('sumi-inji').oninput=e=>{inNa=[...e.target.value.replace(/[\s@]/g,'')].slice(0,4).join('');inJi='';keepSeal();drawIns();inLoad()};
+$('sumi-inji').onchange=e=>{e.target.value=inNa;if(inNa)armSeal(true)};
+$('sumi-inji').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()};
+let asked=false;const openTab=k=>document.querySelector('.tabs button[data-p="'+k+'"]').click();
+document.querySelector('.tabs button[data-p="shiage"]').addEventListener('click',()=>{if(!inNa&&!asked){asked=true;say('お名前を入れると、あなたの印になります。')}});
+$('sumi-done').onclick=finish;$('pic-close').onclick=()=>{$('pic').hidden=true};$('pic-seal').onclick=()=>{$('pic').hidden=true;openTab('shiage');if(inNa){inJi='';drawIns();armSeal(true)}};$('pic-next').onclick=()=>{$('pic').hidden=true;play=null;paper();dip();say('新しい紙です。どうぞ。')};
 $('sumi-mist').onclick=()=>{if(!play)mist()};
 $('sumi-fan').onclick=()=>{if(!play)fan()};
 $('sumi-new').onclick=()=>{play=null;paper();dip()};
