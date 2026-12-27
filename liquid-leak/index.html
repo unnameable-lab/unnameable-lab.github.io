@@ -56,6 +56,25 @@ body.im #ans{opacity:.35}
 body.im #ttl,body.im #hint,body.im #hud{opacity:0}
 body.im #btn{opacity:.25}
 body.im #rec{opacity:0;pointer-events:none}
+#hud .sp{display:none}
+/* スマホの縦画面：絵は全体を見せ、文字は絵の上と下の余白へ出す（没入のときは画面いっぱい） */
+@media (max-aspect-ratio:7/10){
+  body{--t:78px;--h:min(133.33vw,calc(100vh - 176px))}
+  body:not(.im) #c{top:var(--t);height:var(--h);width:calc(var(--h)*.75)}
+  #ttl{left:12px;right:12px;top:8px}
+  #ttl b{font-size:18px} #ttl span{display:inline;margin-left:8px;font-size:10.5px;letter-spacing:.08em}
+  #ttl small{font-size:9px;line-height:1.45;margin-top:3px;letter-spacing:0} #ttl small br{display:none}
+  #stay{right:12px;top:10px;padding:0;background:none;font-size:10px;letter-spacing:.02em}
+  #hint{top:calc(var(--t) + var(--h)*.5)}
+  #side{left:8px;top:calc(var(--t) + var(--h) + 8px);bottom:auto;width:102px;height:68px}
+  #hud{left:118px;top:calc(var(--t) + var(--h) + 8px);padding:0;background:none;font-size:11px;line-height:1.55;letter-spacing:0}
+  #hud .pc{display:none} #hud .sp{display:inline}
+  #btn,#rec{right:8px;bottom:auto;font-size:11px;padding:5px 9px;letter-spacing:.1em}
+  #btn{top:calc(var(--t) + var(--h) + 8px)} #rec{top:calc(var(--t) + var(--h) + 44px)}
+  body.im #btn{top:auto;bottom:14px}
+  #marks span{font-size:9.5px} #marks .land{font-size:10.5px}
+  #rev .num{font-size:10px;width:15px;height:15px;line-height:15px} #rev .list{font-size:11px;line-height:1.7} #rev .list i{display:none}
+}
 #err{left:16px;right:16px;top:45%;text-align:center;font-size:13px}
 </style>
 </head>
@@ -421,6 +440,9 @@ void main(){
       var sl=flight(h.v,h.Y), R=h.v*CA*sl, z=Z0-h.v*CA*h.cs*sl;
       if(z<4.9){ el.style.display='none'; continue; }
       var q2=ground(h.X+h.v*CA*h.sn*sl+.30, z);
+      q2[0]=Math.min(q2[0],Math.min(window.innerWidth,cv.getBoundingClientRect().right)-28);
+      var dup=false; for(var jj=0;jj<j;jj++){ var o=lands[jj]; if(o.style.display!=='none'&&Math.abs(parseFloat(o.style.left)-q2[0])<54&&Math.abs(parseFloat(o.style.top)-q2[1])<19) dup=true; }
+      if(dup){ el.style.display='none'; continue; }
       el.style.display=''; el.textContent=R.toFixed(2)+' m';
       el.style.left=q2[0]+'px'; el.style.top=q2[1]+'px';
     }
@@ -457,13 +479,13 @@ void main(){
     var sc=Math.floor(seen), tm='<i>時間</i> '+Math.floor(sc/60)+':'+('0'+sc%60).slice(-2)+' / 1:00<br>';
     if(!touched){ hud.innerHTML=tm.slice(0,-4); return; }
     var V=0; for(var i=0;i<N;i++) V+=holes[i].V;
-    var s=tm+'<i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s　<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
+    var nOpen=0; for(var j=0;j<N;j++) if(holes[j].on) nOpen++;
+    var br='<br class="sp">', gap='<span class="pc">　</span>'+br;       // sp＝スマホの縦画面だけの改行
+    var s=tm.slice(0,-4)+'　<i>穴</i> '+nOpen+' / '+MAXOPEN+'<br><i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s'+gap+'<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
     if(last && last.on){
       var head=Math.max(0,level-last.Y), v1=Math.sqrt(2*G*head), rng=v1*CA*flight(v1,last.Y);
-      s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m';
+      s+='<br class="pc"><span class="pc"><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+v1.toFixed(1)+' m/s</span>　<i>飛距離</i> '+rng.toFixed(2)+' m';
     }
-    var nOpen=0; for(var j=0;j<N;j++) if(holes[j].on) nOpen++;
-    s+='<br><i>あいている穴</i> '+nOpen+' / '+MAXOPEN;
     hud.innerHTML=s;
   }
 
@@ -507,13 +529,13 @@ void main(){
     });
     gl.uniform3fv(uRg,RR);
     var m=toScreen(.366,.5)[0];
-    revBA.style.left=m+'px'; revBA.style.top=(r.top+r.height*.30)+'px';
-    revLs.innerHTML=ls; revLs.style.left=m+'px'; revLs.style.top=(r.top+r.height*.43)+'px';
+    revBA.style.left=m+'px'; revBA.style.top=(r.top+r.height*.19)+'px';
+    revLs.innerHTML=ls; revLs.style.left=m+'px'; revLs.style.top=(r.top+r.height*.39)+'px';
   }
   ans.addEventListener('click',function(){
     revOn=!revOn; revT=now(); rev.hidden=!revOn; ans.innerHTML=revOn?'閉じる':'もう一度 答え合わせ';
-    ans.style.top=revOn?'60%':'12px'; ans.style.left=revOn?toScreen(.366,.5)[0]+'px':'auto'; ans.style.right=revOn?'':'10px'; ans.style.transform=revOn?'':'none';
-    ans.style.fontSize=revOn?'':'12px'; ans.style.padding=revOn?'':'6px 12px';
+    ans.style.top=revOn?(cv.getBoundingClientRect().top+cv.getBoundingClientRect().height*.64)+'px':'6px'; ans.style.left=revOn?toScreen(.366,.5)[0]+'px':'auto'; ans.style.right=revOn?'':'10px'; ans.style.transform=revOn?'':'none';
+    ans.style.fontSize=revOn?'':'11px'; ans.style.padding=revOn?'':'2px 9px'; ans.style.letterSpacing=revOn?'':'.04em';
     marks.style.display=hud.style.display=hintEl.style.display=revOn?'none':'';
     if(revOn) placeRev();
   });
@@ -529,7 +551,7 @@ void main(){
   var btn=document.getElementById('btn');
   btn.addEventListener('click',function(){
     var on=document.body.classList.toggle('im');
-    btn.textContent=on?'戻る':'没入';
+    btn.textContent=on?'戻る':'没入'; if(revOn) placeRev();
     try{
       if(on && document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
       else if(!on && document.fullscreenElement){ document.exitFullscreen().catch(function(){}); }
