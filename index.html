@@ -42,7 +42,7 @@ nav .in{pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,2.4vw
 nav .logo{font-family:"Zen Old Mincho",serif;font-weight:900;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
 nav .lk{text-decoration:none;color:var(--mute);white-space:nowrap}nav .lk:hover{color:var(--ink)}
 nav .gh{text-decoration:none;color:#fff;background:var(--grad);padding:7px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
-@media(max-width:760px){nav .lk.opt{display:none}}@media(max-width:560px){nav .in{padding-left:16px;gap:12px}}
+@media(max-width:760px){nav .lk.opt{display:none}}@media(max-width:560px){nav .in{padding:6px 14px 6px 18px;gap:14px}nav .gh{display:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,8vw,100px) clamp(40px,6vw,80px)}
@@ -86,6 +86,19 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .kc b{font-family:"Zen Old Mincho",serif;font-size:30px;line-height:1.1;color:var(--c)}
 .kc span{font-size:12px;color:var(--mute)}
 
+
+/* 検索 */
+.find{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}
+.find label{flex:0 1 460px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--mute)}
+.find label:focus-within{border-color:#5b86f0;box-shadow:0 0 0 3px rgb(53 103 230/.3)}
+.find svg,nav .sr svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.find input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;outline:0;padding:11px 0}
+.find input::placeholder{color:var(--mute);opacity:1}
+.find output{font-size:14px;color:var(--mute)}
+.none{color:var(--mute);margin:0 0 60px}
+.none button{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.kids li[hidden]{display:none!important}
+nav .sr{display:flex;align-items:center;color:var(--mute);padding:8px 4px}nav .sr:hover{color:var(--ink)}
 
 /* フィルタ */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
@@ -181,6 +194,7 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
   <a class="lk" href="#list" data-k="study">研究</a>
   <a class="lk opt" href="#list" data-k="all">積もった順</a>
   <a class="lk opt" href="https://unnameable-lab.github.io/chizu/">地図の澱</a>
+  <a class="sr" href="#list" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a>
   <a class="gh" href="https://github.com/unnameable-lab">GitHub</a>
 </div></nav>
 
@@ -221,7 +235,12 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
     </div>
   </div>
   <div class="bal" id="bal"></div>
+  <div class="find" role="search">
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" placeholder="ことばで探す（例：温泉、砂、水力）" aria-label="ことばで探す" autocomplete="off" enterkeyhint="search"></label>
+    <output id="hit" for="q"></output>
+  </div>
   <div class="chips" id="chips"></div>
+  <p class="none" id="none" hidden>見つかりませんでした。<button type="button" id="clr">検索を消して全部見る</button></p>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -238,9 +257,9 @@ function render(){
 const KINDS = {
   map:   {label:"地図", color:"var(--k-map)"},
   art:   {label:"純アート", color:"var(--k-art)"},
-  gesaku:{label:"戯作", svg:"戯作（げさく）", html:"<ruby>戯作<rt>げさく</rt></ruby>", color:"var(--k-gesaku)"},
+  gesaku:{label:"戯作", yomi:"げさく", html:"<ruby>戯作<rt>げさく</rt></ruby>", color:"var(--k-gesaku)"},
   manga: {label:"読み物", color:"var(--k-manga)"},
-  survey:{label:"考証", svg:"考証（こうしょう）", html:"<ruby>考証<rt>こうしょう</rt></ruby>", color:"var(--k-survey)"},
+  survey:{label:"考証", yomi:"こうしょう", html:"<ruby>考証<rt>こうしょう</rt></ruby>", color:"var(--k-survey)"},
   study: {label:"研究", color:"var(--k-study)"},
   tool:  {label:"道具", color:"var(--k-tool)"},
   life:  {label:"生活", color:"var(--k-life)"},
@@ -331,7 +350,7 @@ grid.innerHTML = items.map((it,i)=>{
     for(let i=L.length-2;i>=0;i--)if(L[i+1].y-L[i].y<34)L[i].y=L[i+1].y-34}
   const svg=`<svg class="donut" viewBox="0 0 540 300" role="img" aria-label="種類のバランス">${sl.map(s=>`<path d="${arc(s)}" fill="${KINDS[s.k].color}" data-k="${s.k}" stroke="#0b1020" stroke-width="2"><title>${KINDS[s.k].label} ${n(s.k)}</title></path>`).join("")}
     <text x="${CX}" y="${CY-4}" text-anchor="middle" class="dn">${tot}</text><text x="${CX}" y="${CY+18}" text-anchor="middle" class="dl">層</text>
-    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${KINDS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${KINDS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${(KINDS[l.k].svg||KINDS[l.k].label)} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
+    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${KINDS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${KINDS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${KINDS[l.k].label} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
   const mo = [...new Set(flat.map(f=>String(f.date).slice(0,4)))].sort();
   const mmax = Math.max(...mo.map(m=>flat.filter(f=>String(f.date).startsWith(m)).length));
   const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${KINDS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
@@ -344,12 +363,41 @@ const chips=document.getElementById("chips");
 const used=[...new Set(items.map(i=>i.kind))];
 chips.innerHTML = `<button data-k="all" aria-pressed="true">すべて ${items.length}</button>` +
   Object.entries(KINDS).filter(([k])=>used.includes(k)).map(([k,v])=>`<button data-k="${k}" aria-pressed="false"><i style="background:${v.color}"></i>${v.html||v.label} ${items.filter(i=>i.kind===k).length}</button>`).join("");
+/* 検索：全角半角・大文字小文字・ひらがなカタカナの違いは無視。空白で区切ると全部を含むものだけ。
+   シリーズは、当たった話だけを残す（札の説明だけに当たったときは全話を出す） */
+const norm=t=>String(t??"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const cards=items.map((it,i)=>{const k=KINDS[it.kind]||{},el=document.getElementById("w"+i);
+  return {el,kind:it.kind,own:norm([it.title,it.sub,it.text,it.note,k.label,k.yomi,...(it.tags||[])].join(" ")),
+    kids:(it.children||[]).map((c,j)=>({li:el.querySelectorAll(".kids>li")[j],t:norm([c.no,c.title,c.text].join(" "))}))}});
+const q=document.getElementById("q"),hit=document.getElementById("hit"),none=document.getElementById("none");
+let kindNow="all";
+function apply(){
+  const ws=norm(q.value).split(/\s+/).filter(Boolean);let n=0,m=0;
+  cards.forEach(c=>{
+    const own=ws.every(w=>c.own.includes(w));
+    const hits=ws.length?c.kids.filter(x=>ws.some(w=>x.t.includes(w))&&ws.every(w=>x.t.includes(w)||c.own.includes(w))):[];
+    c.kids.forEach(x=>x.li.hidden=hits.length>0&&!hits.includes(x));
+    const show=(kindNow==="all"||c.kind===kindNow)&&(own||hits.length>0);
+    c.el.hidden=!show;if(show){n++;m+=hits.length||c.kids.length}
+  });
+  hit.textContent=ws.length&&n?`${n}枚${m?`、その中の話 ${m}本`:""}`:"";
+  none.hidden=n>0;
+  const u=new URL(location.href);q.value.trim()?u.searchParams.set("q",q.value.trim()):u.searchParams.delete("q");
+  if(u.href!==location.href)history.replaceState(null,"",u);
+}
 function setFilter(k){
+  kindNow=k;
   chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
-  grid.querySelectorAll(".card").forEach(c=>c.hidden = !(k==="all"||c.dataset.kind===k));
+  apply();
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFilter(b.dataset.k)});
-document.querySelectorAll("nav [data-k]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.k)));
+document.querySelectorAll("nav [data-k]").forEach(a=>a.addEventListener("click",()=>{q.value="";setFilter(a.dataset.k)}));
+q.addEventListener("input",apply);
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)q.blur()});
+document.getElementById("clr").addEventListener("click",()=>{q.value="";setFilter("all");q.focus()});
+document.querySelector("nav .sr").addEventListener("click",e=>{e.preventDefault();q.scrollIntoView({block:"center",behavior:"instant"});q.focus({preventScroll:true})});
+q.value=new URLSearchParams(location.search).get("q")||"";
+if(q.value){apply();history.scrollRestoration="manual";q.scrollIntoView({block:"center",behavior:"instant"});addEventListener("load",()=>q.scrollIntoView({block:"center",behavior:"instant"}))}
 }
 </script>
 </body>
