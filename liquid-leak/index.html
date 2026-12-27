@@ -56,9 +56,10 @@ body.im #ans{opacity:.35}
 #rev .ba{font-size:13px;letter-spacing:.3em;background:rgba(5,6,13,.78);padding:5px 12px;border-radius:14px;color:#fff}
 #hiniku{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(3,4,10,.86);opacity:0;transition:opacity 1.6s;z-index:5;pointer-events:none}
 #hiniku.on{opacity:1;pointer-events:auto}
-#hiniku p{margin:0;padding:0 18px;font-size:16px;line-height:2;letter-spacing:.06em;opacity:0;transition:opacity 1.6s}
-#hiniku p+p{margin-top:22px;color:#ffe9a8}
-#hiniku.on p{opacity:1;transition-delay:.8s} #hiniku.on p+p{transition-delay:3.2s}
+#hiniku p{margin:0;padding:0 14px;font-size:15px;line-height:2;letter-spacing:.03em;opacity:0;transition:opacity 1.6s}
+#hiniku p+p{margin-top:22px}
+#hiniku p+p+p{margin-top:44px;color:#b9b4ff}
+#hiniku.on p{opacity:1;transition-delay:.8s} #hiniku.on p+p{transition-delay:3.2s} #hiniku.on p+p+p{transition-delay:7s}
 #rec.on{border-color:#ff6b6b;color:#ff9c9c}
 body.im #ttl,body.im #hint,body.im #hud{opacity:0}
 body.im #btn{opacity:.25}
@@ -96,7 +97,7 @@ body.im #rec{opacity:0;pointer-events:none}
 
 <button class="ui" id="ans" type="button" hidden>答え合わせ</button>
 <div class="ui" id="rev" hidden></div>
-<div class="ui" id="hiniku"><p></p><p></p></div>
+<div class="ui" id="hiniku"><p></p><p></p><p></p></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
 <button class="ui" id="btn" type="button">没入</button>
 <div class="ui" id="err"></div>
@@ -562,13 +563,14 @@ void main(){
   var hin=document.getElementById('hiniku'), hinDone=false;
   function hiniku(){
     if(hinDone) return; hinDone=true;
-    var sh=shown(), all=sh.filter(Boolean).length, k=REV.filter(function(q,i){ return q.hit&&sh[i]; }).length;
-    var say=k>0?[(k>=all?'ぜんぶ':k+'つ')+'、気づいていましたね。','なぜ、黙っていたんですか。']
-           :leaked>0?['穴をあけたのは、あなたです。','公園は、その隙に変えました。']
-           :['あなたは、見ていただけです。','公園は、その目の前で変えました。'];
-    hin.firstChild.textContent=say[0]; hin.lastChild.textContent=say[1];
+    var hits=REV.filter(function(q){ return q.hit; }).length;
+    var say=REV[1].hit?['建物が消えるのを、見ていましたね。','窓には、まだ灯りがついていました。']
+           :hits>0?['花が変わったのには、気づきましたね。','灯りのついた建物が消えたのには、気づかずに。']
+           :[leaked>0?'水遊びは、楽しかったですか。':'静かな一分でしたね。','あの建物には、まだ灯りがついていました。'];
+    say.push('今年は、アジサイがよく咲きます。');
+    for(var i=0;i<3;i++) hin.children[i].textContent=say[i];
     hintEl.style.opacity=0;
-    hin.classList.add('on'); setTimeout(hinOff,12000);
+    hin.classList.add('on'); setTimeout(hinOff,17000);
   }
   function hinOff(){ hin.classList.remove('on'); }
   hin.addEventListener('click',hinOff);
