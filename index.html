@@ -187,7 +187,7 @@ a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px
 
 .card[hidden]{display:none}
 /* バランス：種類ごとの割合の帯と、月ごとの積もり方 */
-.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 36px;align-items:center;margin:4px 0 26px;padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:var(--glass)}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 210px auto;gap:18px 36px;align-items:center;margin:4px 0 26px;padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:var(--glass)}
 .donut{width:100%;max-width:560px;height:auto;display:block}.donut path,.donut .lb{cursor:pointer}.donut path:hover{opacity:.85}.donut .dn{font:700 34px var(--mono,monospace);fill:var(--ink,#fff)}.donut .dl{font-size:12px;fill:var(--mute,#9ab)}.donut .ln{font-size:14px;font-weight:700;fill:var(--ink,#fff)}.donut .lv{font-family:var(--mono,monospace)}.donut .lp{font-size:12px;fill:var(--mute,#9ab)}
 .bal h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--mute)}
 .band{display:flex;height:40px;border-radius:12px;overflow:hidden;gap:2px}
@@ -204,7 +204,12 @@ a.card:hover,.card:has(.main):hover{transform:translateY(-4px);box-shadow:0 24px
 .months .col div{background:var(--c)}
 .months small{font-size:11px;color:var(--mute)}
 .months b{font-size:12px}
+@media(max-width:900px){.bal{grid-template-columns:minmax(0,1fr) auto}.bal>:first-child{grid-column:1/-1}}
 @media(max-width:700px){.bal{grid-template-columns:minmax(0,1fr)}}
+.inn{border-left:2px solid var(--k-survey);padding-left:18px}
+.inn button{display:grid;grid-template-columns:1fr auto;gap:4px 10px;width:100%;font:inherit;font-size:14px;color:var(--ink);background:none;border:0;padding:6px 0;text-align:left;cursor:pointer}
+.inn b{font-family:var(--mono,monospace)}.inn i{grid-column:1/-1;height:7px;min-width:4px;border-radius:4px;display:block}
+.inn button:hover span{text-decoration:underline;text-underline-offset:4px}
 
 footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
@@ -295,15 +300,13 @@ const KINDS = {
   about: {label:"経歴", color:"var(--k-about)"},
   muen:  {label:"無縁塚", color:"var(--k-muen)"}
 };
-/* 考証の小分け（works.js の div）。円グラフと絞り込みは、この単位で分けて出す */
+/* 考証の小分け（works.js の div）。円グラフは大きな枠（KINDS）だけ、小分けは隣の「考証の中身」と、考証を押したときの札で出す */
 const DIVS = {
   tochi: {label:"土地", color:"#8f5a35"},
   utsuri:{label:"移り変わり", color:"#e2b98c"},
   yu:    {label:"温泉", color:"#a8552f"},
   machi: {label:"湯のまわり", color:"#c08552"}
 };
-const CATS = {};
-Object.entries(KINDS).forEach(([k,v])=>{if(k==="survey")Object.entries(DIVS).forEach(([d,w])=>CATS["survey-"+d]=w);CATS[k]=v});
 const catOf = i => i.kind==="survey"&&DIVS[i.div] ? "survey-"+i.div : i.kind;
 const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -372,8 +375,8 @@ grid.innerHTML = items.map((it,i)=>{
 
 /* バランスのグラフ */
 (function(){
-  const flat = items.flatMap(i=>[{kind:catOf(i),date:i.date},...(i.children||[]).flatMap(many).map(c=>({kind:catOf(i),date:c.date||i.date}))]);
-  const ks = Object.keys(CATS).filter(k=>flat.some(f=>f.kind===k));
+  const flat = items.flatMap(i=>[{kind:i.kind,cat:catOf(i),date:i.date},...(i.children||[]).flatMap(many).map(c=>({kind:i.kind,cat:catOf(i),date:c.date||i.date}))]);
+  const ks = Object.keys(KINDS).filter(k=>flat.some(f=>f.kind===k));
   const n = k=>flat.filter(f=>f.kind===k).length, tot=flat.length, mx=Math.max(...ks.map(n));
   /* 引き出し線つきのドーナツ */
   const CX=270,CY=150,R1=96,R0=60;let a0=-Math.PI/2;
@@ -387,13 +390,16 @@ grid.innerHTML = items.map((it,i)=>{
     for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<34)L[i].y=L[i-1].y+34;
     const over=L.length?L.at(-1).y-282:0;if(over>0)L.forEach(l=>l.y-=over);
     for(let i=L.length-2;i>=0;i--)if(L[i+1].y-L[i].y<34)L[i].y=L[i+1].y-34}
-  const svg=`<svg class="donut" viewBox="0 0 540 300" role="img" aria-label="種類のバランス">${sl.map(s=>`<path d="${arc(s)}" fill="${CATS[s.k].color}" data-k="${s.k}" stroke="#0b1020" stroke-width="2"><title>${CATS[s.k].label} ${n(s.k)}</title></path>`).join("")}
+  const svg=`<svg class="donut" viewBox="0 0 540 300" role="img" aria-label="種類のバランス">${sl.map(s=>`<path d="${arc(s)}" fill="${KINDS[s.k].color}" data-k="${s.k}" stroke="#0b1020" stroke-width="2"><title>${KINDS[s.k].label} ${n(s.k)}</title></path>`).join("")}
     <text x="${CX}" y="${CY-4}" text-anchor="middle" class="dn">${tot}</text><text x="${CX}" y="${CY+18}" text-anchor="middle" class="dl">層</text>
-    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${CATS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${CATS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${CATS[l.k].label} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
+    ${lab.map(l=>{const [sx,sy]=P(R1+2,l.mid),tx=l.right?CX+R1+70:CX-R1-70;return `<polyline points="${sx},${sy} ${l.ex},${l.y} ${tx},${l.y}" fill="none" stroke="${KINDS[l.k].color}" stroke-width="1.5"/><circle cx="${sx}" cy="${sy}" r="2.5" fill="${KINDS[l.k].color}"/><g data-k="${l.k}" class="lb"><text x="${tx+(l.right?6:-6)}" y="${l.y-2}" text-anchor="${l.right?'start':'end'}" class="ln">${KINDS[l.k].label} <tspan class="lv">${n(l.k)}</tspan></text><text x="${tx+(l.right?6:-6)}" y="${l.y+14}" text-anchor="${l.right?'start':'end'}" class="lp">${Math.round(n(l.k)/tot*100)}%</text></g>`}).join("")}</svg>`;
   const mo = [...new Set(flat.map(f=>String(f.date).slice(0,4)))].sort();
   const mmax = Math.max(...mo.map(m=>flat.filter(f=>String(f.date).startsWith(m)).length));
-  const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${CATS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
-  document.getElementById("bal").innerHTML = `<div><h4>種類のバランス（全${tot}層）</h4>${svg}</div><div><h4>年ごとの積もり方</h4><div class="months">${cols}</div></div>`;
+  const cols = mo.map(m=>{const fm=flat.filter(f=>String(f.date).startsWith(m));return `<div class="m"><b>${fm.length}</b><div class="col" style="height:${Math.round(fm.length/mmax*80)}px">${ks.map(k=>{const c=fm.filter(f=>f.kind===k).length;return c?`<div style="--c:${KINDS[k].color};flex:${c}"></div>`:""}).join("")}</div><small>${m}</small></div>`}).join("");
+  /* 大きな枠（円グラフ）とは別に、考証の中身を小さな枠で並べる */
+  const nd=d=>flat.filter(f=>f.cat==="survey-"+d).length,ds=Object.keys(DIVS).filter(nd).sort((x,y)=>nd(y)-nd(x)),dm=Math.max(...ds.map(nd));
+  const inner=ds.length?`<div class="inn"><h4>考証の中身（${n("survey")}層）</h4>${ds.map(d=>`<button data-k="survey-${d}"><span>${DIVS[d].label}</span><b>${nd(d)}</b><i style="width:${nd(d)/dm*100}%;background:${DIVS[d].color}"></i></button>`).join("")}</div>`:"";
+  document.getElementById("bal").innerHTML = `<div><h4>種類のバランス（全${tot}層）</h4>${svg}</div>${inner}<div><h4>年ごとの積もり方</h4><div class="months">${cols}</div></div>`;
   document.getElementById("bal").addEventListener("click",e=>{const d=e.target.closest("[data-k]");if(d)setFilter(d.dataset.k)});
 })();
 
