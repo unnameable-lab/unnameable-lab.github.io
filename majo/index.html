@@ -9,7 +9,8 @@
 <meta property="og:title" content="薬も毒も魔法も、もとは同じ一語だった。三つに分かれるのに、二千年あまりかかった">
 <meta property="og:description" content="魔女と薬と毒の歴史を、ことばと法律と植物から追う。言い伝え7つの答え合わせつき。">
 <meta property="og:url" content="https://unnameable-lab.github.io/majo/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/majo.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +30,13 @@ figure{margin:22px 0;padding:16px 14px;background:var(--card);border-radius:6px}
 figure svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 svg text{font-family:var(--go);fill:var(--ink);font-size:12.5px}svg .t2{fill:var(--sub);font-size:11.5px}svg .big{font-family:var(--min);font-weight:700;font-size:19px}
 figcaption{color:var(--sub);font-size:13px;line-height:1.7;margin-top:10px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.nav b{font-weight:700}
+.annai{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:8px;padding:14px;margin:22px 0}
+.annai img{width:100%;height:auto;border-radius:5px;display:block}.annai b{font-size:13.5px;color:var(--ma)}.annai p{margin:4px 0 4px;font-size:15px;line-height:1.7;min-height:5.1em}
+.annai .go{font-size:13.5px}.annai .n{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}.annai .n span{font-size:12px;color:var(--sub);white-space:nowrap}
+.annai button{font:inherit;font-size:13.5px;min-height:40px;padding:0 12px;white-space:nowrap;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.annai .nx{background:var(--ma);color:var(--bg);border-color:var(--ma);font-weight:700}.annai button:disabled{opacity:.35}
+@media(max-width:480px){.annai{grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px}.annai p{font-size:14.5px;min-height:6.9em}.annai button{padding:0 9px;font-size:13px}}
+h2{scroll-margin-top:16px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .fil button{font:inherit;font-size:14px;min-height:40px;padding:4px 14px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -59,17 +67,19 @@ ul.p{padding-left:1.2em;margin:0}ul.p li{margin-bottom:8px}
 </style>
 </head>
 <body><main>
-<a href="../" style="font-size:14px">← Unnameable Lab</a>
+<nav class="nav"><a href="../">← Unnameable Lab</a><b>壱　ことばと人</b><a href="doku/">弐　毒と体</a></nav>
 <h1><span class="ku">薬</span>も<span class="do">毒</span>も<span class="ma">魔法</span>も、<wbr>もとは<wbr>同じ一語だった。<wbr>三つに分かれるのに、<wbr><span style="white-space:nowrap">二千年あまりかかった</span></h1>
 <p>古代ギリシャ語の「ファルマコン」は、薬草であり、毒であり、まじないの品でもありました。英語の pharmacy（薬局）はこの語の子孫です。それを扱う女は「ファルマキス」と呼ばれ、いまの本では「魔女」と訳されたり「薬を扱う女」と訳されたりします。</p>
 <p>つまり魔女と薬と毒は、あとから結びついたのではなく、<b>はじめに一つだったものが、あとから分かれた</b>。そう見ると、ばらばらの話が一本につながります。</p>
+
+<div id="annai" data-kao="../onsen/kao2/"></div>
 
 <figure>
 <svg id="river" viewBox="0 0 360 560" role="img" aria-label="薬・毒・魔法の三本の線が、古代から近世まで一本によじれて流れ、16世紀から19世紀にかけて三つに分かれる図"></svg>
 <figcaption>三本の線が分かれるまで。上が古く、下が新しい。縦の間隔は年数に比例していません。</figcaption>
 </figure>
 
-<h2>分けたのは、<wbr>量と、法律と、<wbr>検査だった</h2>
+<h2 id="wake">分けたのは、<wbr>量と、法律と、<wbr>検査だった</h2>
 <ul class="p">
 <li><b class="ku">薬</b>は「量」で分かれました。パラケルススは1538年、毒でないものはなく、毒でなくするのは量だけだと書きます。同じ物が、量しだいで薬にも毒にもなるという考え方です。</li>
 <li><b class="ma">魔法</b>は「嘘」のほうへ分けられました。1682年、フランスの勅令は占い師や魔術師を、それを<b>名乗る者</b>として罰します。魔法を信じること自体も、咎める側に回りました。</li>
@@ -77,11 +87,18 @@ ul.p{padding-left:1.2em;margin:0}ul.p li{margin-bottom:8px}
 </ul>
 <p style="margin-top:14px">魔法と毒が、同じ一枚の紙の上で別々の扱いになった。その意味で、1682年がいちばんはっきりした分かれ目に見えます（これはこのページの読み方で、定説ではありません）。</p>
 
+<h2 id="menkyo">女性は、<wbr>魔女として<wbr>殺されるより先に、<wbr>免許で<wbr>締め出された</h2>
+<p>「医学を体系にしようとした男たちが、邪魔な女の治療者を魔女にして殺した」。この話は半分が史料で裏づき、半分は裏づきません。</p>
+<p><b>裏づく半分：締め出し。</b>12世紀のサレルノには、トロータという女性の医療者がいて、教える立場でもありました。その後、医学は大学のラテン語の学問になります。パリの医学部は1271年、許しのない医療を禁じました。女性は大学に入れないので、免許も取れません。</p>
+<p>1322年、ヤコバ・フェリシエが訴えられます。患者たちは治してもらったと証言し、パリのどの医師より腕がよいと言う人までいました。それでも罰金と破門です。問われたのは治せたかどうかではなく、<b>免許があるかどうか</b>でした。史家モニカ・グリーンは、女性の体を診る医学の権威までが、しだいに男性へ移った過程を追っています。</p>
+<p><b>裏づかない半分：そのために殺した、という筋。</b>魔女裁判の訴えの多くは近所の人から出ていて、産婆や治療師は少数です。ヤコバと同じ日に罰された5人にも、男性が2人いました。また、日々の手当てを多くの女性が担っていたのは確かでも、「もとは女性が医学の上に立っていた」とまで言える史料は、今回は見つかっていません。</p>
+<p>残るのは、別々に進んだ二つの流れです。医学は女性を<b class="ku">知る側</b>から外し、裁判は女性を<b class="ma">疑われる側</b>に置いた。薬の知識を持つ女性は、その両方の真ん中に立っていたことになります。</p>
+
 <h2>年表：<wbr>一語が三つになるまで</h2>
 <div class="fil" role="group" aria-label="年表の絞り込み"><button data-f="" aria-pressed="true">ぜんぶ</button><button data-f="ku" aria-pressed="false">薬</button><button data-f="do" aria-pressed="false">毒</button><button data-f="ma" aria-pressed="false">魔法</button></div>
 <ol class="tl" id="tl"></ol>
 
-<h2>同じ草が、<wbr>三つの顔を持っている</h2>
+<h2 id="kusa">同じ草が、<wbr>三つの顔を持っている</h2>
 <p>魔女の話に出てくる草の多くは、いまの薬の棚にもつながっています。草は変わらず、人の側の呼び方が変わりました。</p>
 <div class="kusa">
 <div><h3>ヒヨス・ベラドンナ・<wbr>マンドレイク</h3><dl><dt class="ma">魔法</dt><dd>「空を飛ぶ軟膏」の材料とされた、ナス科の三つ</dd><dt class="do">毒</dt><dd>アトロピン、ヒヨスチアミン、スコポラミン。幻覚やせん妄を起こし、命にかかわる</dd><dt class="ku">薬</dt><dd>スコポラミンは、耳のうしろに貼る乗り物酔いの薬になった（米国で1979年承認）</dd></dl></div>
@@ -92,7 +109,7 @@ ul.p{padding-left:1.2em;margin:0}ul.p li{margin-bottom:8px}
 <p>おもしろいのは貼り薬です。「草の成分を皮膚から吸わせる」という軟膏の言い伝えと、同じ系統の成分を皮膚から少しずつ入れる現代の薬は、通り道が同じです。違うのは、量が決まっていること。</p>
 <p class="warn"><b>試さないでください。</b>ここに出てくる草は、どれも命にかかわる中毒を起こします。このページには作り方も量も載せていません。口にしてしまったときは、症状がなくてもすぐ医療機関へ。</p>
 
-<h2>有名な話を<wbr>7つ確かめると、<wbr>そのまま通るものは<wbr>なかった</h2>
+<h2 id="kotae">有名な話を<wbr>7つ確かめると、<wbr>そのまま通るものは<wbr>なかった</h2>
 <ol class="kotae">
 <li><div class="q">魔女狩りで900万人が殺された</div><span class="a">桁が違う</span><p>いまの研究では、処刑はおよそ4万〜6万人。それでも、近所の告発から始まる裁判で何万人も殺されたことに変わりはありません。</p>
 <figure><div class="grid" id="grid" role="img" aria-label="180個のマス。1マスが5万人。1マスだけが色つき"></div><figcaption>1マスが5万人。色のついた1マスがいまの推定、全部の180マスが「900万人」。</figcaption></figure></li>
@@ -111,9 +128,11 @@ ul.p{padding-left:1.2em;margin:0}ul.p li{margin-bottom:8px}
 <p>772年には、光仁天皇の皇后だった井上内親王が「巫蠱（ふこ）」、つまり呪いの罪で皇后の位を失いました。皇位争いの中での策略だったという見方があります。訴えられたのが薬草の女ではなく、皇后だったところがヨーロッパの村の裁判と違います。</p>
 <p>そして1804年、華岡青洲の麻酔。ヨーロッパで魔女の草とされた仲間が、紀州では手術の薬になりました。</p>
 
-<h2>最後の「魔女」は、<wbr>毒の罪で裁かれた</h2>
+<h2 id="saigo">最後の「魔女」は、<wbr>毒の罪で裁かれた</h2>
 <p>1782年、スイスのグラールスでアンナ・ゲルディが処刑されました。ヨーロッパの魔女裁判の最後の例とされる人です。ところが判決の名目は、魔術ではなく<b class="do">毒を盛った罪</b>でした。</p>
 <p>紀元前4世紀のアテナイで、ファルマキスのテオリスが処刑されたときも、罪に挙がったのは呪文と「害のあるファルマカ」です。二千年あまりをへだてて、<b>最後の魔女は、最初の呼び名に戻された</b>ように見えます。</p>
+
+<p>では、毒を持つ生き物のほうは、自分の毒をどうしているのか。続きは<a href="doku/">「弐　毒と体」</a>へ。</p>
 
 <h2>割り引いて見る点</h2>
 <ul class="p s">
@@ -138,6 +157,7 @@ ul.p{padding-left:1.2em;margin:0}ul.p li{margin-bottom:8px}
 <li>ローマ：<a href="https://penelope.uchicago.edu/Thayer/E/Journals/CP/27/2/Poisoning*.html">Classical Philology 27-2</a>、<a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Veneficium.html">Smith「Veneficium」</a></li>
 <li>出エジプト記の訳：<a href="https://blueletterbible.org/verse/lxx/exo/22/18">Blue Letter Bible（七十人訳）</a>、<a href="https://edwardworthlibrary.ie/exhibitions-at-the-worth/smaller-exhibitions/witchcraft-and-scepticism-at-the-edward-worth-library/">Edward Worth Library</a></li>
 <li>魔女裁判：<a href="https://en.wikipedia.org/wiki/Witch_trials_in_the_early_modern_period">Wikipedia</a>、<a href="https://theconversation.com/five-witchcraft-myths-debunked-by-an-expert-216028">Durrant（The Conversation）</a>、<a href="https://stories.uq.edu.au/art-museum/2019/witchcraft-fact-or-fiction/index.html">University of Queensland</a>。産婆説：Harley「Historians as Demonologists」（1990）の<a href="https://folklorethursday.com/folklife/the-witch-files-the-midwife-myth/">紹介記事</a></li>
+<li>医学と女性：<a href="https://hekint.org/2020/06/16/women-in-the-medical-profession-the-trial-of-jacoba-felicie-de-almania/">Hektoen International（ヤコバの裁判）</a>、<a href="https://core.ac.uk/download/481661415.pdf">Green「Getting to the Source」</a>、<a href="https://en.wikipedia.org/wiki/Jacqueline_Felice_de_Almania">1271年の規則</a>、Green『Making Women’s Medicine Masculine』（2008）の<a href="https://core.ac.uk/download/481662247.pdf">書評</a></li>
 <li>軟膏：<a href="https://www.smithsonianmag.com/science-nature/how-witches-brews-helped-bring-modern-drugs-market-180953202/">Smithsonian</a>、<a href="https://openjournals.library.sydney.edu.au/SSR/article/view/210/189">Sydney Studies in Religion</a>、<a href="https://en.wikipedia.org/wiki/Flying_ointment">Wikipedia</a></li>
 <li>パラケルスス：<a href="https://blogs.bmj.com/bmj/2019/08/09/jeffrey-aronson-when-i-use-a-word-nothing-is-not-a-poison/">Aronson（BMJ）</a>。ヴァイヤー：<a href="https://resolve.cambridge.org/core/books/abs/johann-wier/inside-the-labyrinth-of-spells-the-origin-and-development-of-the-de-praestigiis-daemonum-15571568/D1F207C57D51A6E13431C34D07BDB44F">『Johann Wier』第3章の要旨</a></li>
 <li>トファーナ：<a href="https://www.folger.edu/blogs/shakespeare-and-beyond/women-and-early-modern-poison/">Folger Shakespeare Library</a>、<a href="https://www.nationalgeographic.com/history/article/giulia-tofana-aqua-tofana-history">National Geographic</a></li>
@@ -149,7 +169,16 @@ ul.p{padding-left:1.2em;margin:0}ul.p li{margin-bottom:8px}
 </ul>
 <p class="s" style="margin-top:28px">Unnameable Lab　2026年12月27日</p>
 </main>
+<script src="annai.js"></script>
 <script>
+ANNAI(document.getElementById('annai'),[
+{t:'匙といいます。薬棚の番をしています。さじ加減ひとつで、薬は毒になる。今日はその境目の話です。'},
+{t:'昔は境目がありませんでした。薬も毒もまじないも、同じ一語。分けたのは、量と、法律と、検査です。',h:'wake',l:'三つに分かれた所'},
+{t:'薬を知る女たちは、どこへ行ったのか。先に来たのは火あぶりではなく、免許でした。',h:'menkyo',l:'締め出しの話'},
+{t:'棚の草は、昔と同じ顔ぶれです。変わったのは、びんに貼る札のほう。',h:'kusa',l:'草の三つの顔'},
+{t:'魔女の有名な話を7つ、確かめておきました。そのまま通ったものは、ありません。',h:'kotae',l:'答え合わせ'},
+{t:'最後の魔女は、魔術ではなく毒の罪で裁かれました。では、毒を持つ生き物のほうは、どうしているのでしょう。',h:'saigo',l:'最後の魔女'}],['弐へ','doku/']);
+
 const N={ku:'薬',do:'毒',ma:'魔法'};
 const T=[
 ['前8世紀ごろ','キルケの薬','『オデュッセイア』の女神キルケは、薬草を混ぜた飲み物で男たちを豚に変える。薬と魔法に、まだ境目がない。','ku ma'],
@@ -157,6 +186,8 @@ const T=[
 ['前4世紀','ファルマキス、テオリスの処刑','アテナイで、呪文と害のある薬を使ったとして、家族ごと処刑された。古代ギリシャで記録がいちばん残る「魔女裁判」。','do ma'],
 ['前81年','毒と魔術を、一つの法で裁く','ローマの独裁官スッラの法。ラテン語の「ウェネフィキウム」は、毒殺と魔術の両方を指した。','do ma'],
 ['前3世紀〜','聖書の「魔女」も薬の語で訳された','「女呪術師を生かしておいてはならない」という一節。ギリシャ語訳は、ファルマコンと同じ仲間の語を当てた。英語の聖書では witch（魔女）になる。','do ma'],
+['12世紀','サレルノのトロータ','女性の医療者で、教える立場でもあった。のちに名前だけが『トロトゥーラ』という本の題になって広まる。','ku'],
+['1322年','ヤコバ・フェリシエの裁判','患者は腕を認めたが、大学の免許がないとして罰金と破門。女性は大学に入れなかった。','ku'],
 ['1538年','毒でなくするのは、量だけ','医師パラケルススの弁明の書。いまも毒性学の出発点として引かれる。','ku do'],
 ['1563年','魔女とされた人は、病んでいる','医師ヴァイヤーが魔女裁判を批判。自白の多くは、憂うつ症の気質から出たものだと論じた。','ku ma'],
 ['1560〜1630年','魔女狩りの山','処刑が最も多かった時期。全体で4万〜6万人のうち、大半がここに入る。','ma'],
