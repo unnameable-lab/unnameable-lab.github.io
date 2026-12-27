@@ -48,6 +48,8 @@ body.im #ans{opacity:.35}
 #rev span{position:fixed;transform:translate(-50%,-50%);pointer-events:none}
 #rev .ring{width:104px;height:104px;border:2px solid #ffe9a8;border-radius:50%;box-shadow:0 0 12px rgba(255,233,168,.5)}
 #rev .num{font-size:12px;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#ffe9a8;color:#1a1420;font-weight:700}
+#rev .ring.known{border-color:#9ff5c0;box-shadow:0 0 14px rgba(159,245,192,.7)}
+#rev .hit{font-size:10.5px;line-height:1;padding:3px 6px;border-radius:8px;background:#9ff5c0;color:#0c1a14;white-space:nowrap}
 #rev .list{font-size:12px;line-height:2;letter-spacing:.02em;white-space:nowrap;text-align:left;color:#fff}
 #rev .list b{color:#ffe9a8;display:inline-block;width:1.1em}
 #rev .list i{font-style:normal;opacity:.65;font-size:11px}
@@ -78,7 +80,7 @@ body.im #rec{opacity:0;pointer-events:none}
   #btn{top:calc(var(--t) + var(--h) + 8px)} #rec{top:calc(var(--t) + var(--h) + 44px)}
   body.im #btn{top:auto;bottom:14px}
   #marks span{font-size:9.5px} #marks .land{font-size:10.5px}
-  #rev .num{font-size:10px;width:15px;height:15px;line-height:15px} #rev .list{font-size:11px;line-height:1.7} #rev .list i{display:none}
+  #rev .hit{font-size:9px;padding:2px 5px} #rev .num{font-size:10px;width:15px;height:15px;line-height:15px} #rev .list{font-size:11px;line-height:1.7} #rev .list i{display:none}
 }
 #err{left:16px;right:16px;top:45%;text-align:center;font-size:13px}
 </style>
@@ -378,6 +380,7 @@ void main(){
     hintEl.firstChild.textContent=txt; hintEl.style.opacity=.95;
     clearTimeout(noteT); noteT=setTimeout(function(){ hintEl.style.opacity=0; },1400);
   }
+  var offTold=false;
   // 押した場所に輪を出す（白＝あいた、赤＝あかない）
   function tapMark(e,ok){
     var d=document.createElement('span'); d.className='tap'+(ok?'':' no'); d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px';
@@ -386,7 +389,12 @@ void main(){
   cv.addEventListener('pointerdown',function(e){
     if(revOn) return;
     var u=pos(e);
-    if(!onPillar(u[0]*1086,u[1]*1448)){ tapMark(e,false); note('穴があくのは、光る柱だけ'); return; }
+    if(!onPillar(u[0]*1086,u[1]*1448)){
+      // どこを押しても反応は同じ。変わり始めた場所を押していたら、黙って覚えておく
+      tapMark(e,true); if(!offTold){ offTold=true; note('穴があくのは、光る柱だけ'); }
+      REV.forEach(function(q){ var dx=u[0]*1086-q.r[0], dy=u[1]*1448-q.r[1]; if(seen>q.s+1&&Math.sqrt(dx*dx+dy*dy)<q.r[2]*1.15) q.hit=true; });
+      return;
+    }
     var X=(u[0]*IA-XC)*Z0/F, Y=HC+((1-u[1])-YH)*Z0/F;
     Y=Math.max(.05,Math.min(HMAX-.05,Y));
     var th=Math.max(-.22,Math.min(.22,(X-X0)/.4*.22));   // 柱の左を押すと左へ、右を押すと右へ振れる
@@ -513,7 +521,8 @@ void main(){
   REV.forEach(function(q){
     var r=document.createElement('span'); r.className='ring'; rev.appendChild(r);
     var l=document.createElement('span'); l.className='num'; rev.appendChild(l);
-    revEl.push([r,l]);
+    var h=document.createElement('span'); h.className='hit'; h.textContent='気づいていた'; rev.appendChild(h);
+    revEl.push([r,l,h]);
   });
   var revLs=document.createElement('span'); revLs.className='list'; rev.appendChild(revLs);
   var revBA=document.createElement('span'); revBA.className='ba'; rev.appendChild(revBA);
@@ -526,11 +535,14 @@ void main(){
     var W=window.innerWidth, r=cv.getBoundingClientRect(), asp=r.width/r.height, k=0, ls='', sh=shown();
     REV.forEach(function(q,i){
       var a=revEl[i][0], n=revEl[i][1];
-      RR[i*3+2]=0; a.style.display=n.style.display=sh[i]?'':'none'; if(!sh[i]) return;
+      RR[i*3+2]=0; a.style.display=n.style.display=sh[i]?'':'none';
+      var h=revEl[i][2]; h.style.display=(sh[i]&&q.hit)?'':'none'; a.classList.toggle('known',!!q.hit); if(!sh[i]) return;
       k++;
       var R=q.r[2]/1448*r.height, c=toScreen(q.r[0]/1448,1-q.r[1]/1448), x=Math.max(Math.max(4,r.left)+R,Math.min(Math.min(W-4,r.right)-R,c[0]));
       a.style.width=a.style.height=2*R+'px'; a.style.left=x+'px'; a.style.top=c[1]+'px';
       n.style.left=(x-R*.72)+'px'; n.style.top=(c[1]-R*.72)+'px'; n.textContent=k;
+      var hw=i===0?h.offsetWidth/2+R*.9:0;   // ①は下の③と近いので、札を左へ
+      h.style.left=(x-hw)+'px'; h.style.top=(c[1]+(i===0?R*.35:R))+'px';
       RR[i*3]=(((x-r.left)/r.width-.5)*asp/IA+.5)*IA; RR[i*3+1]=1-(c[1]-r.top)/r.height; RR[i*3+2]=R/r.height;
       ls+='<b>'+k+'</b> '+q.t+'　<i>0:'+('0'+q.s).slice(-2)+'〜</i><br>';
     });
@@ -550,8 +562,11 @@ void main(){
   var hin=document.getElementById('hiniku'), hinDone=false;
   function hiniku(){
     if(hinDone) return; hinDone=true;
-    hin.firstChild.textContent=leaked>0?'穴をあけたのは、あなたです。':'あなたは、見ていただけです。';
-    hin.lastChild.textContent=leaked>0?'公園は、その隙に変えました。':'公園は、その目の前で変えました。';
+    var sh=shown(), all=sh.filter(Boolean).length, k=REV.filter(function(q,i){ return q.hit&&sh[i]; }).length;
+    var say=k>0?[(k>=all?'ぜんぶ':k+'つ')+'、気づいていましたね。','なぜ、黙っていたんですか。']
+           :leaked>0?['穴をあけたのは、あなたです。','公園は、その隙に変えました。']
+           :['あなたは、見ていただけです。','公園は、その目の前で変えました。'];
+    hin.firstChild.textContent=say[0]; hin.lastChild.textContent=say[1];
     hintEl.style.opacity=0;
     hin.classList.add('on'); setTimeout(hinOff,12000);
   }
