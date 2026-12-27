@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Liquid Leak — 柱から漏れる</title>
+<meta name="description" content="夜の公園に立つ光る柱に穴をあけると、トリチェリの式どおりの速さで液体が噴き出し、地面に薄い緑の水たまりが広がる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liquid Leak — 柱から漏れる">
+<meta property="og:description" content="光る柱に穴をあける。いちばん遠くへ飛ぶ高さはどこか。">
+<meta property="og:url" content="https://unnameable-lab.github.io/liquid-leak/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/liquid-leak.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#05060d;overflow:hidden;color:#f3efff;
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;top:0;left:50%;transform:translateX(-50%);height:100%;width:min(100vw,75vh);display:block;touch-action:none}
+.ui{position:fixed;transition:opacity .8s;text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:none}
+#ttl{left:16px;top:14px}
+#ttl b{font-style:italic;font-weight:400;font-size:20px;letter-spacing:.04em}
+#ttl span{display:block;font-size:11px;opacity:.85;margin-top:2px;letter-spacing:.2em}
+#hint{left:0;right:0;top:46%;text-align:center;font-size:13px;letter-spacing:.4em;opacity:.95}
+#hud{left:12px;top:64px;font-size:11.5px;line-height:1.75;letter-spacing:.04em;font-variant-numeric:tabular-nums;background:rgba(5,6,13,.58);padding:5px 9px;border-radius:3px}
+#hud:empty{display:none}
+#hud i{font-style:normal;opacity:.7}
+#btn,#rec{bottom:14px;pointer-events:auto;font:inherit;font-size:12px;color:#f3efff;
+  background:rgba(10,10,30,.5);border:1px solid rgba(243,239,255,.5);border-radius:3px;padding:8px 12px;letter-spacing:.2em}
+#btn{right:12px}
+#rec{right:84px}
+#rec.on{border-color:#ff6b6b;color:#ff9c9c}
+body.im #ttl,body.im #hint,body.im #hud{opacity:0}
+body.im #btn{opacity:.25}
+body.im #rec{opacity:0;pointer-events:none}
+#err{left:16px;right:16px;top:45%;text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui" id="ttl"><b>Liquid Leak</b><span>柱から漏れる</span></div>
+<div class="ui" id="hint">光る柱に穴をあける</div>
+<div class="ui" id="hud"></div>
+<button class="ui" id="rec" type="button" hidden>録画</button>
+<button class="ui" id="btn" type="button">没入</button>
+<div class="ui" id="err"></div>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes;
+uniform float uT;
+uniform float uIA;      // 絵の縦横比
+uniform float uLv;      // 柱の水位（m）
+uniform vec4 uH[6];     // 穴：X, Y（m）, 流速（m/s）, あけた時刻
+uniform vec4 uHb[6];    // 穴：sinθ, cosθ, 生きているか, 0
+uniform vec4 uPl[6];    // 水たまり：中心X, 中心Z（m）, 半径（m）, 0
+uniform sampler2D uTex;
+uniform sampler2D uMask;
+
+// 絵に合わせたカメラ：水平線の高さ、焦点距離、目の高さ（m）、柱までの距離（m）、画面の中心
+const float YH=.50, F=1.106, HC=1.067, Z0=5., XC=.375, G=9.8;
+
+float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float vn(vec2 p){
+  vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);
+}
+float fbm(vec2 p){
+  float a=.5,s=0.;
+  for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+7.1; a*=.5; }
+  return s;
+}
+vec3 hue(vec3 c,float a){
+  vec3 k=vec3(.57735);
+  float ca=cos(a),sa=sin(a);
+  return c*ca+cross(k,c)*sa+k*dot(k,c)*(1.-ca);
+}
+// 外へ出た液体の色：青紫 → 薄い緑
+vec3 pale(vec3 c,float a){
+  c=clamp(hue(c,-1.80+a),0.,1.);
+  float l=dot(c,vec3(.3,.59,.11));
+  c=mix(vec3(l),c,.55);
+  return mix(c,vec3(.84,.95,.87),.38);
+}
+// 3次元の点（m）を画面へ
+vec2 proj(vec3 P){
+  float z=max(P.z,.45);
+  return vec2(XC+F*P.x/z,YH+F*(P.y-HC)/z);
+}
+float seg(vec2 p,vec2 a,vec2 b){
+  vec2 pa=p-a,ba=b-a;
+  float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);
+  return length(pa-ba*h);
+}
+
+void main(){
+  vec2 su=gl_FragCoord.xy/uRes;
+  float asp=uRes.x/uRes.y;
+  vec2 iu=vec2((su.x-.5)*asp/uIA+.5,su.y);
+  vec2 p=vec2(iu.x*uIA,iu.y);
+  vec3 mk=texture2D(uMask,iu).rgb;
+  float m=mk.r, side=mk.g;
+
+  // 柱の中：絵そのものを波で揺らす
+  vec2 wob=vec2(sin(p.y*42.+uT*1.7)+sin(length(p-vec2(.34,.72))*60.-uT*3.),
+                cos(p.x*39.-uT*1.3)+sin(length(p-vec2(.36,.45))*55.-uT*2.6))*.0028;
+  vec3 col=texture2D(uTex,iu+wob*m).rgb;
+  col+=m*.05*sin(p.y*90.-uT*2.);
+  // 水位より上は空（黒い画面）
+  float lvl=YH+F*(uLv-HC)/Z0+.004*sin(p.x*70.+uT*2.2)+.002*sin(p.x*170.-uT*3.1);
+  float empty=m*smoothstep(lvl-.003,lvl+.003,p.y);
+  col=mix(col,vec3(.015,.015,.04),empty*.94);
+  col+=m*vec3(.7,.8,1.)*.5*smoothstep(.006,0.,abs(p.y-lvl))*(1.-step(3.19,uLv));
+
+  // 地面の水たまり：画面の点を地面の座標（m）へ戻す。奥は薄く、手前は大きく見える
+  if(p.y<YH-.012){
+    float Z=F*HC/(YH-p.y);
+    vec2 g=vec2((p.x-XC)*Z/F,Z);
+    float n=fbm(g*1.3)+.5*fbm(g*4.2);
+    float pool=0.,deep=0.,rip=0.;
+    for(int i=0;i<6;i++){
+      vec4 q=uPl[i];
+      if(q.z<=.02) continue;
+      float r=length(g-q.xy);
+      float e=q.z-r-(n-.75)*.55*min(q.z,1.2);
+      pool=max(pool,smoothstep(0.,.05,e));
+      deep=max(deep,e);
+      rip+=sin(r*16.-uT*5.)*exp(-r*1.1)*uHb[i].z;
+    }
+    pool*=(1.-m)*(1.-side);
+    if(pool>.001){
+      // 柱の中の絵が、地面に寝て流れ出る（遠近で潰れる）
+      vec2 fw=vec2(fbm(g*.8+vec2(0.,uT*.05)),fbm(g*.8+vec2(7.,-uT*.04)))-.5;
+      vec2 gq=g+fw*.9+rip*.02;
+      float tx=abs(fract(gq.x/1.6+.25)*2.-1.);
+      float ty=abs(fract(gq.y/6.4+.10)*2.-1.);
+      vec3 frag=texture2D(uTex,vec2((.262+.158*tx)/uIA,.30+.63*ty)).rgb;
+      vec3 spc=pale(frag,fw.x*.9);
+      spc+=rip*.07;
+      // 浅いところは地面が透ける。縁は光る
+      vec3 under=texture2D(uTex,iu+fw*.006).rgb;
+      spc=mix(mix(under,spc,.5),spc,smoothstep(0.,.45,deep));
+      col=mix(col,spc,pool);
+      col+=vec3(.80,1.,.86)*.5*pool*(1.-smoothstep(.0,.12,deep));
+    }
+  }
+
+  // 穴と噴流：トリチェリの流速で水平に出て、放物線で手前へ落ちる
+  float jet=0.,js=0.;
+  for(int i=0;i<6;i++){
+    vec4 h=uH[i],hb=uHb[i];
+    if(hb.z<.5) continue;
+    vec2 a=proj(vec3(h.x,h.y,Z0));
+    float dh=length(p-a);
+    col=mix(col,vec3(0.),smoothstep(.0085,.0055,dh));
+    col+=vec3(.8,.9,1.)*.6*smoothstep(.003,0.,abs(dh-.0085));
+    if(h.z<.05) continue;
+    float sl=sqrt(2.*h.y/G);
+    float fly=min(sl,uT-h.w);
+    for(int k=0;k<10;k++){
+      float s0=sl*float(k)/10.;
+      if(s0>fly) break;
+      float s1=min(sl*float(k+1)/10.,fly);
+      vec3 P1=vec3(h.x+h.z*hb.x*s1,h.y-.5*G*s1*s1,Z0-h.z*hb.y*s1);
+      if(P1.z<.5) break;
+      vec2 b=proj(P1);
+      float w=F*(.04+.05*s1)/P1.z*(.85+.3*vn(vec2(s1*9.-uT*6.,float(i)*3.)));
+      float c=smoothstep(w,w*.3,seg(p,a,b));
+      if(c>jet){ jet=c; js=s1/sl; }
+      a=b;
+    }
+  }
+  vec3 jc=mix(vec3(.50,.45,1.),vec3(.80,.97,.86),smoothstep(.03,.40,js));
+  jc+=.25*smoothstep(.6,1.,jet);
+  col=mix(col,jc,jet*.93);
+
+  gl_FragColor=vec4(col,1.);
+}
+</script>
+
+<script>
+(function(){
+  var IA=1086/1448;
+  // シェーダーと同じカメラ
+  var YH=.50,F=1.106,HC=1.067,Z0=5,XC=.375,G=9.8;
+  // 柱を水槽として見る：幅0.8m×厚さ0.1m×高さ3.2m、穴は0.004m²、流量係数0.62
+  var HMAX=3.2, AT=0.8*0.1, AH=0.004, CD=0.62, FILM=0.012, X0=-0.149;
+
+  var cv=document.getElementById('c'), err=document.getElementById('err');
+  var gl=cv.getContext('webgl',{antialias:false});
+  if(!gl){ err.textContent='この端末ではWebGLが使えないため表示できません'; return; }
+  function sh(type,src){
+    var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){ err.textContent=gl.getShaderInfoLog(s); }
+    return s;
+  }
+  var pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,document.getElementById('fs').textContent));
+  gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ if(!err.textContent) err.textContent='描画の準備に失敗しました'; return; }
+  gl.useProgram(pr);
+  var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var la=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+  function U(n){ return gl.getUniformLocation(pr,n); }
+  var uRes=U('uRes'),uT=U('uT'),uLv=U('uLv'),uH=U('uH'),uHb=U('uHb'),uPl=U('uPl');
+  gl.uniform1f(U('uIA'),IA);
+  gl.uniform1i(U('uTex'),0); gl.uniform1i(U('uMask'),1);
+
+  var loaded=0;
+  function tex(unit,src){
+    var t=gl.createTexture(), im=new Image();
+    im.onload=function(){
+      gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      loaded++;
+    };
+    im.onerror=function(){ err.textContent='絵を読み込めませんでした'; };
+    im.src=src;
+  }
+  tex(0,'e.jpg'); tex(1,'m.png');
+
+  var N=6, holes=[], next=0;
+  for(var i=0;i<N;i++) holes.push({on:false,X:0,Y:0,v:0,t0:0,sn:0,cs:1,V:0,cx:0,cz:0});
+  var aH=new Float32Array(N*4), aHb=new Float32Array(N*4), aPl=new Float32Array(N*4);
+  var level=HMAX, t0=performance.now(), prev=0, lastFlow=0, lastTouch=-99, touched=false, last=null;
+  function now(){ return (performance.now()-t0)/1000; }
+
+  function onPillar(ix,iy){   // 絵のピクセル
+    if(ix<364||ix>628) return false;
+    var k=(ix-364)/(628-364);
+    return iy>60+(18-60)*k && iy<1050+(1082-1050)*k;
+  }
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    var sx=(e.clientX-r.left)/r.width, sy=(e.clientY-r.top)/r.height;
+    return [ (sx-.5)*(r.width/r.height)/IA+.5, sy ];
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var u=pos(e);
+    if(!onPillar(u[0]*1086,u[1]*1448)) return;
+    var X=(u[0]*IA-XC)*Z0/F, Y=HC+((1-u[1])-YH)*Z0/F;
+    Y=Math.max(.05,Math.min(HMAX-.05,Y));
+    var th=Math.max(-.5,Math.min(.5,(X-X0)/.4*.45));
+    var h=holes[next]; next=(next+1)%N;
+    // 入れ替わる穴の水たまりは、いちばん大きい水たまりに足しておく（体積を消さない）
+    if(h.V>0){ var big=null; for(var i=0;i<N;i++){ if(holes[i]!==h && (!big||holes[i].V>big.V)) big=holes[i]; } if(big){ big.V+=h.V; } }
+    h.on=true; h.X=X; h.Y=Y; h.v=0; h.t0=now(); h.sn=Math.sin(th); h.cs=Math.cos(th); h.V=0; h.cx=X; h.cz=Z0;
+    last=h; lastTouch=now(); lastFlow=now();
+    if(!touched){ touched=true; document.getElementById('hint').style.opacity=0; }
+  });
+
+  function step(dt,t){
+    var flowing=false, Q=0;
+    for(var i=0;i<N;i++){
+      var h=holes[i]; h.v=0;
+      if(!h.on) continue;
+      var head=level-h.Y;
+      if(head<=0) continue;
+      var v=Math.sqrt(2*G*head), q=CD*AH*v, dV=Math.min(q*dt,head*AT);
+      level-=dV/AT; h.v=v; Q+=q; flowing=true;
+      var sl=Math.sqrt(2*h.Y/G), lx=h.X+v*h.sn*sl, lz=Math.max(1.2,Z0-v*h.cs*sl);
+      var Vn=h.V+dV;
+      h.cx=(h.cx*h.V+lx*dV)/Vn; h.cz=(h.cz*h.V+lz*dV)/Vn; h.V=Vn;
+    }
+    if(flowing) lastFlow=t;
+    // 流れが止まってしばらくすると、穴がふさがり、水たまりは柱へ戻る
+    if(!flowing && t-lastFlow>6 && t-lastTouch>6){
+      for(var j=0;j<N;j++){
+        var g=holes[j]; g.on=false;
+        if(g.V>0){ var back=Math.min(g.V,g.V*dt/2.5+1e-5); g.V-=back; level=Math.min(HMAX,level+back/AT); }
+      }
+    }
+    return Q;
+  }
+
+  var hud=document.getElementById('hud'), hudT=0;
+  function showHud(Q,t){
+    if(t-hudT<.2) return; hudT=t;
+    if(!touched){ hud.textContent=''; return; }
+    var V=0; for(var i=0;i<N;i++) V+=holes[i].V;
+    var s='<i>水位</i> '+level.toFixed(2)+' m　<i>流量</i> '+(Q*1000).toFixed(1)+' L/s　<i>漏れた量</i> '+(V*1000).toFixed(0)+' L';
+    if(last && last.on){
+      var head=Math.max(0,level-last.Y), rng=2*Math.sqrt(head*last.Y);
+      s+='<br><i>いまの穴</i> 高さ '+last.Y.toFixed(2)+' m　<i>流速</i> '+Math.sqrt(2*G*head).toFixed(1)+' m/s　<i>飛距離</i> '+rng.toFixed(2)+' m';
+    }
+    hud.innerHTML=s;
+  }
+
+  var btn=document.getElementById('btn');
+  btn.addEventListener('click',function(){
+    var on=document.body.classList.toggle('im');
+    btn.textContent=on?'戻る':'没入';
+    try{
+      if(on && document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+      else if(!on && document.fullscreenElement){ document.exitFullscreen().catch(function(){}); }
+    }catch(_){}
+  });
+
+  // 録画：GitHub Pages 上でだけ出す（保存ができる場所）。最長30秒
+  var rec=document.getElementById('rec'), mr=null, chunks=[], recTimer=0;
+  if(/github\.io$/.test(location.hostname) && window.MediaRecorder && cv.captureStream){
+    rec.hidden=false;
+    rec.addEventListener('click',function(){
+      if(mr){ mr.stop(); return; }
+      var types=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm'], type='';
+      for(var i=0;i<types.length;i++){ if(MediaRecorder.isTypeSupported(types[i])){ type=types[i]; break; } }
+      try{ mr=new MediaRecorder(cv.captureStream(30),type?{mimeType:type,videoBitsPerSecond:8000000}:undefined); }
+      catch(_){ mr=null; return; }
+      chunks=[];
+      mr.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      mr.onstop=function(){
+        clearTimeout(recTimer);
+        var blob=new Blob(chunks,{type:mr.mimeType||'video/webm'});
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);
+        a.download='liquid-leak.'+(/mp4/.test(blob.type)?'mp4':'webm');
+        document.body.appendChild(a); a.click(); a.remove();
+        mr=null; rec.textContent='録画'; rec.classList.remove('on');
+      };
+      mr.start(); rec.textContent='停止'; rec.classList.add('on');
+      recTimer=setTimeout(function(){ if(mr) mr.stop(); },30000);
+    });
+  }
+
+  function resize(){
+    var d=Math.min(window.devicePixelRatio||1,1.5);
+    var w=Math.floor(cv.clientWidth*d), h=Math.floor(cv.clientHeight*d);
+    if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); }
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(loaded<2) return;
+    resize();
+    var t=now(), dt=Math.min(.1,t-prev); prev=t;
+    var Q=0, n=Math.max(1,Math.ceil(dt/.02));
+    for(var k=0;k<n;k++) Q=step(dt/n,t);
+    for(var i=0;i<N;i++){
+      var h=holes[i], o=i*4;
+      aH[o]=h.X; aH[o+1]=h.Y; aH[o+2]=h.v; aH[o+3]=h.t0;
+      aHb[o]=h.sn; aHb[o+1]=h.cs; aHb[o+2]=h.on?1:0; aHb[o+3]=0;
+      aPl[o]=h.cx; aPl[o+1]=h.cz; aPl[o+2]=Math.sqrt(h.V/(Math.PI*FILM)); aPl[o+3]=0;
+    }
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform1f(uT,t);
+    gl.uniform1f(uLv,level);
+    gl.uniform4fv(uH,aH); gl.uniform4fv(uHb,aHb); gl.uniform4fv(uPl,aPl);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    showHud(Q,t);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
