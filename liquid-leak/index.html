@@ -38,6 +38,12 @@ body.im #marks,body.im #side{opacity:0}
 #stay{right:10px;top:12px;text-align:right;font-size:10.5px;line-height:1.6;letter-spacing:.1em;opacity:.9;background:rgba(5,6,13,.58);padding:4px 8px;border-radius:3px}
 #stay i{font-style:normal;opacity:.75;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 body.im #stay{opacity:.3}
+body.im #ans{opacity:.35}
+#ans{right:10px;top:60px;pointer-events:auto;font:inherit;font-size:12px;color:#f3efff;background:rgba(10,10,30,.6);border:1px solid rgba(243,239,255,.6);border-radius:3px;padding:7px 11px;letter-spacing:.2em}
+#rev span{position:fixed;transform:translate(-50%,-50%);pointer-events:none}
+#rev .ring{width:74px;height:74px;border:1.5px dashed #ffe9a8;border-radius:50%;box-shadow:0 0 12px rgba(255,233,168,.5)}
+#rev .lab{font-size:11px;line-height:1.5;letter-spacing:.04em;background:rgba(5,6,13,.78);padding:4px 8px;border-radius:3px;white-space:nowrap;color:#fff3cf;text-align:center}
+#rev .ba{font-size:13px;letter-spacing:.3em;background:rgba(5,6,13,.78);padding:5px 12px;border-radius:14px;color:#fff}
 #rec.on{border-color:#ff6b6b;color:#ff9c9c}
 body.im #ttl,body.im #hint,body.im #hud{opacity:0}
 body.im #btn{opacity:.25}
@@ -53,6 +59,8 @@ body.im #rec{opacity:0;pointer-events:none}
 <div class="ui" id="marks"></div>
 <canvas class="ui" id="side" width="300" height="200"></canvas>
 <div class="ui" id="stay">二分ほど、眺めていてください<br><i id="clk">0:00</i></div>
+<button class="ui" id="ans" type="button" hidden>答え合わせ</button>
+<div class="ui" id="rev" hidden></div>
 <button class="ui" id="rec" type="button" hidden>録画</button>
 <button class="ui" id="btn" type="button">没入</button>
 <div class="ui" id="err"></div>
@@ -425,6 +433,40 @@ void main(){
     hud.innerHTML=s;
   }
 
+  // 答え合わせ：二分たつとボタンが出る。押すと、変わった場所に印が付き、はじめの姿といまの姿が交互に出る
+  var ans=document.getElementById('ans'), rev=document.getElementById('rev'), stay=document.getElementById('stay');
+  var revOn=false, revT=0, revReady=false, revEl=[];
+  var REV=[ {x:930/1448, y:1-360/1448, t:'① 建物が消えた<br>0:08〜0:38'},
+            {x:170/1448, y:1-640/1448, t:'② アジサイが色づいた<br>0:55〜1:55'},
+            {x:890/1448, y:1-690/1448, t:'② こちらも'} ];
+  REV.forEach(function(q){
+    var r=document.createElement('span'); r.className='ring'; rev.appendChild(r);
+    var l=document.createElement('span'); l.className='lab'; l.innerHTML=q.t; rev.appendChild(l);
+    revEl.push([r,l]);
+  });
+  var revBA=document.createElement('span'); revBA.className='ba'; rev.appendChild(revBA);
+  function placeRev(){
+    var W=window.innerWidth;
+    REV.forEach(function(q,i){
+      var c=toScreen(q.x,q.y), x=Math.max(44,Math.min(W-44,c[0]));
+      revEl[i][0].style.left=x+'px'; revEl[i][0].style.top=c[1]+'px';
+      revEl[i][1].style.left=Math.max(74,Math.min(W-74,x))+'px'; revEl[i][1].style.top=(c[1]+58)+'px';
+    });
+    var m=toScreen(XC,.5); revBA.style.left=(W/2)+'px'; revBA.style.top=(m[1]-window.innerHeight*.22)+'px';
+  }
+  ans.addEventListener('click',function(){
+    revOn=!revOn; revT=now(); rev.hidden=!revOn; ans.textContent=revOn?'閉じる':'答え合わせ';
+    if(revOn) placeRev();
+  });
+  window.addEventListener('resize',function(){ if(revOn) placeRev(); });
+  // 答え合わせの間：はじめ(0)といま(1)を1.8秒ずつ、なめらかに行き来する
+  function revMix(t){
+    var ph=((t-revT)%3.6)/3.6, a=ph<.5?0:1, e=.08;
+    if(ph<e) a=1-ph/e; else if(ph>.5&&ph<.5+e) a=(ph-.5)/e;
+    revBA.textContent=(ph>=e*.5&&ph<.5+e*.5)?'はじめ':'いま';
+    return a;
+  }
+
   var btn=document.getElementById('btn');
   btn.addEventListener('click',function(){
     var on=document.body.classList.toggle('im');
@@ -483,8 +525,10 @@ void main(){
     gl.uniform1f(uT,t);
     gl.uniform1f(uLv,level);
     // 触っていなくても進む（見えている時間で数える）：8〜38秒で右奥の建物が消え、55〜115秒で奥のアジサイの色がはっきりする
-    gl.uniform1f(uFade,ease((seen-8)/30));
-    gl.uniform1f(uNew,ease((seen-55)/60));
+    if(!revReady && seen>=120){ revReady=true; ans.hidden=false; stay.firstChild.nodeValue='二分たちました'; }
+    var rm=revOn?revMix(t):1;
+    gl.uniform1f(uFade,ease((seen-8)/30)*rm);
+    gl.uniform1f(uNew,ease((seen-55)/60)*rm);
     gl.uniform4fv(uH,aH); gl.uniform4fv(uHb,aHb); gl.uniform4fv(uPl,aPl);
     gl.drawArrays(gl.TRIANGLES,0,3);
     showHud(Q,t);
