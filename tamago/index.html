@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>つや姫の卵かけご飯には、醤油を半分にして、かつお節を1g ── Opusにご飯を食べさせる</title>
+<meta name="description" content="舌のないAI（Claude Opus）に、つや姫と普通の卵で卵かけご飯を8膳食べさせ、味の感想を図に打った実験。食べた人の点を重ねて答え合わせができる。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="つや姫の卵かけご飯には、醤油を半分にして、かつお節を1g">
+<meta property="og:description" content="舌のないAIに卵かけご飯を8膳食べさせ、味の感想を図に打った。答え合わせは、舌のある人が。">
+<meta property="og:url" content="https://unnameable-lab.github.io/tamago/">
+<meta property="og:image" content="https://unnameable-lab.github.io/img/tamago.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17110e;--card:#221a15;--ink:#f3ece0;--sub:#b9ab9b;--line:#43362d;--ki:#f6b22c;--dot:#a59687;--you:#6db7e8;
+--min:"Shippori Mincho","Yu Mincho",serif;--go:"Zen Kaku Gothic New","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 var(--go)}
+main{max-width:760px;margin:0 auto;padding:18px 18px 72px}
+a{color:var(--ki)}:focus-visible{outline:2px solid var(--ki);outline-offset:3px}
+h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.45;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(25px,6.6vw,40px);margin:26px 0 14px}
+h2{font-size:clamp(20px,5vw,26px);margin:60px 0 10px}
+p{margin:0 0 14px}.s{color:var(--sub);font-size:14px;line-height:1.75}
+.nav{font-size:14px}
+.zen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:center;margin:20px 0 14px}
+.zen svg{width:100%;height:auto;display:block}
+.zen h3{font-size:22px;margin-bottom:6px}
+.zen .k{font-size:15.5px;line-height:1.85;min-height:7.4em;margin:0}
+.ten{display:flex;gap:18px;margin-top:10px;font-size:13.5px;color:var(--sub)}.ten b{color:var(--ink);font-family:var(--min);font-size:22px;margin-left:5px}
+.pick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.pick button{font:inherit;font-size:12px;line-height:1.4;padding:6px 2px 8px;background:none;border:1px solid transparent;border-radius:8px;color:var(--sub);cursor:pointer}
+.pick button svg{width:100%;max-width:64px;height:auto;display:block;margin:0 auto 4px}
+.pick button[aria-pressed=true]{border-color:var(--ki);color:var(--ink);background:var(--card)}
+figure{margin:20px 0;padding:16px 14px;background:var(--card);border-radius:8px}
+figure>svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figcaption{color:var(--sub);font-size:13px;line-height:1.7;margin-top:10px}
+svg text{font-family:var(--go);fill:var(--ink);font-size:12.5px}svg .t2{fill:var(--sub);font-size:11.5px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--sub);margin-bottom:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--dot)}.key .y{background:none;border:2.5px solid var(--you)}
+.d{cursor:pointer}
+form{background:var(--card);border-radius:8px;padding:16px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-size:14.5px}label span{display:flex;justify-content:space-between;color:var(--sub);font-size:12.5px}
+select,form button{font:inherit;font-size:15px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+input[type=range]{width:100%;height:32px;accent-color:var(--you);margin:0}
+.bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}form .go{background:var(--ki);color:#17110e;border-color:var(--ki);font-weight:700}
+#zure{margin:14px 0 0;min-height:3.6em}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{color:var(--sub);font-weight:400}th:first-child,td:first-child{text-align:left}
+.win{color:var(--ki);font-weight:700}
+ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin-bottom:7px}
+.src{font-size:12.5px;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+@media(max-width:560px){.zen{grid-template-columns:1fr;gap:12px}.zen svg{max-width:250px;margin:0 auto}.zen .k{min-height:9.3em}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.bt{grid-template-columns:1fr 1fr}.bt .go{grid-column:1/-1}}
+</style>
+</head>
+<body><main>
+<nav class="nav"><a href="../">← Unnameable Lab</a></nav>
+<h1>つや姫の<wbr>卵かけご飯には、<wbr>醤油を半分にして、<wbr>かつお節を1g</h1>
+<p>Claude Opus に、つや姫と普通の卵で卵かけご飯を8膳出した。Opusに舌はない。材料の数字と、人が味について書いてきた言葉だけで食べ、感想を図に打った。当たっているかどうかは、舌のある人にしか分からない。</p>
+
+<div class="zen"><svg id="big" viewBox="-110 -110 220 220" role="img" aria-label="選んだ一膳を上から見た絵"></svg>
+<div aria-live="polite"><h3 id="nm"></h3><p class="k" id="kan"></p><div class="ten" id="ten"></div></div></div>
+<div class="pick" id="pick"></div>
+
+<h2>いちばん濃く感じたのは醤油1杯、<wbr>いちばん好きなのは別の膳</h2>
+<figure>
+<div class="key"><span><i></i>Opusの感想（丸が大きいほど好き）</span><span><i class="y"></i>食べた人の点</span></div>
+<svg id="map" viewBox="0 0 400 400" role="group" aria-label="味の感想の散布図。横はまるいから立つ、縦は淡いから濃い"></svg>
+<figcaption>丸を押すと、上の一膳が替わる。点はOpusがつけた0〜10の印象で、測った値ではない。</figcaption></figure>
+
+<h2>ひと口の15秒</h2>
+<figure><svg id="cur" viewBox="0 0 400 330" role="img" aria-label="ひと口のあいだの味の強さの移り変わり"></svg>
+<figcaption>口に入れてから飲み込んだあとまで、何がいつ来るかの想像。山が選んだ一膳、点線が「卵だけ」。</figcaption></figure>
+
+<h2>ここだけは計算：<wbr>醤油が半分でも、<wbr>うま味は1杯のときの<wbr>2.3倍</h2>
+<p>醤油のグルタミン酸と、かつお節のイノシン酸は、いっしょになると足し算より強く感じられる。山口静子らの式（y＝u＋1218uv）に入れると、醤油小さじ半分＋かつお節1gは、醤油小さじ1杯の<b id="r1"></b>倍になる。塩は<b id="r2"></b>％から<b id="r3"></b>％へ下がる。</p>
+<figure><svg id="bar" viewBox="0 0 400 344" role="img" aria-label="8膳の塩分とうま味の計算値の横棒。値は下の表にもある"></svg>
+<figcaption>一膳をまるごと混ぜたときの濃さ。うま味は「グルタミン酸だけならどのくらいの濃さに当たるか」に直した値。米と卵のうま味は数えていないので、醤油も具もない膳は0になる。</figcaption></figure>
+
+<h2>作り方</h2>
+<ol>
+<li>炊きたてのつや姫150gに、かつお節1g（ふたつまみほど）と醤油小さじ半分を先にまぶす。</li>
+<li>卵は別の器で、白身を切るように軽く溶く。</li>
+<li>食べる直前にかけて、混ぜるのは3回くらいで止める。</li>
+</ol>
+<p>山形の生産者は、つや姫には水気の少ないものが合うと言う。卵かけご飯はその逆なので、醤油の水気を減らし、かつお節に吸わせる。混ぜきらないのは、米の甘みだけの場所を残すため。</p>
+<p class="s">生の卵は、賞味期限内で、冷蔵してあり、ひびのないものを割ってすぐに。お年寄り、2歳以下の子、妊娠中の人、体の抵抗力が落ちている人は、生卵を避けるのが無難とされている。</p>
+
+<h2>答え合わせ</h2>
+<p>食べた人が点を打つと、上の図に青い輪で重なり、Opusの感想とのずれが出る。</p>
+<form id="f">
+<label>食べた一膳<select id="fz"></select></label>
+<label>濃さ<input type="range" id="fk" min="0" max="10" step="0.5" value="5"><span><i>淡い</i><i>濃い</i></span></label>
+<label>輪郭<input type="range" id="ft" min="0" max="10" step="0.5" value="5"><span><i>まるい</i><i>立つ</i></span></label>
+<label>好き<input type="range" id="fs" min="0" max="10" step="0.5" value="5"><span><i>もういい</i><i>おかわり</i></span></label>
+<div class="bt"><button class="go">点を打つ</button><button type="button" id="cp">写す</button><button type="button" id="cl">消す</button></div>
+</form>
+<p id="zure" aria-live="polite"></p>
+<p class="s">点は、この端末の中にだけ残る。</p>
+
+<h2>8膳の数字</h2>
+<div class="tb"><table id="tb"></table></div>
+
+<h2>割り引いて見る点</h2>
+<ul>
+<li>Opusは食べていない。感想は、書かれてきた言葉から組み立てた予想で、点をつけたのは1回だけ。計算した値を知ったうえでつけているので、うま味の強い膳を高くつける癖が入っているはず。</li>
+<li>うま味の計算は、かつお節のイノシン酸が全部溶け出したとした上限に近い値。半分しか出ないなら、2.3倍は<b id="r4"></b>倍に縮む。</li>
+<li>成分は、公表値の幅のまんなかを使った（醤油のグルタミン酸 412〜1,264mg/100g、かつお節のイノシン酸 470〜700mg/100g など）。米と卵がもともと持つうま味、銘柄の差は入れていない。ナトリウム塩への換算も省いた。</li>
+<li>もとの式は水に溶かしたもので調べた関係。ご飯の上で同じ倍率になる保証はない。</li>
+</ul>
+
+<h2>出典</h2>
+<ul class="src">
+<li>うま味の成分：Umami Information Center「Umami Rich Ingredients」（かつお節・海苔）／Umami in Foods White Paper（醤油の遊離グルタミン酸）</li>
+<li>相乗効果の式：Yamaguchi ほか（1971）Journal of Food Science 36(6), 846–849。係数1218は解説記事「Equivalent Umami Concentration」から。グアニル酸はイノシン酸の2.3倍として計算（日本農芸化学会誌 42(6), 378）</li>
+<li>つや姫に合うもの：三菱電機「お米塾」山形の生産者の話</li>
+<li>塩分：こいくち醤油14.5％、卵0.4％、卵の中身50g、小さじ1杯6gとした（食品成分表などでよく使われる値。原表とは未照合）</li>
+<li>感想・点・文章・絵：Claude Opus（2026-12-28）</li>
+</ul>
+</main>
+<script>
+// s:醤油g e:塩g ka:かつお節g no:海苔g ／ k濃さ t輪郭 l好き ／ c:[強さ,山の秒,立ち上がり,消えかた]×(甘み,塩気,うま味,こく)
+const Z=[
+{n:'卵だけ',s:0,e:0,ka:0,no:0,k:1.5,t:1,l:4,a:'米の甘みが先に来て、すぐ黄身の膜に包まれる。やさしいまま終わる。終わったことに気づかないくらい、やさしい。',c:[[6,4,2,4],[1,2,1,2],[1.5,5,2,3],[5,6,3,5]]},
+{n:'塩',m:'0.4g',s:0,e:.4,ka:0,no:0,k:3,t:5.5,l:6.5,a:'つや姫の甘みがいちばんよく見える。塩が輪郭だけ引いて、色は塗らない。卵より米を食べた気がする。',c:[[8,4.5,2,4],[5,1.5,.8,2],[1.5,5,2,3],[4.5,6,3,5]]},
+{n:'醤油1杯',m:'小さじ1',s:6,e:0,ka:0,no:0,k:7.5,t:7,l:6,a:'いつもの味。最初の2秒で全部言い終わり、米の番が来るころには舌が塩を向いている。おいしいけれど、つや姫でなくてもいい。',c:[[3.5,6,2,3.5],[8.5,1.5,.8,3.5],[5,3.5,1.5,3],[5,6,3,4.5]]},
+{n:'醤油半分',m:'小さじ½',s:3,e:0,ka:0,no:0,k:5,t:4.5,l:7.5,a:'醤油が香りの係に回り、米の甘みが戻ってくる。物足りないのは最初のひと口だけ。',c:[[6.5,5,2,4],[5,1.5,.8,2.5],[3.5,3.5,1.5,3],[5,6,3,5]]},
+{n:'かつお節',m:'醤油小さじ½＋かつお節1g',s:3,e:0,ka:1,no:0,k:7,t:3,l:9,a:'塩は半分なのに、濃い。山が前ではなく真ん中に来て、黄身のこくとつながったまま長く残る。最後に米の甘みがもう一度出る。八膳でこれがいちばん好き。',c:[[6.5,7,3,4.5],[5,1.5,.8,2.5],[9,5,2,6],[6.5,6,3,6]]},
+{n:'海苔',m:'醤油小さじ½＋海苔1.5g',s:3,e:0,ka:0,no:1.5,k:6,t:5.6,l:8,a:'噛むたびに磯の香りが開く。うま味は二番手でも、香りの出入りがあって飽きない。湿る前の30秒が勝負。',c:[[6,5.5,2,4],[5,1.5,.8,2.5],[6.5,5,2,4],[5,6,3,5]]},
+{n:'ごま油',m:'塩0.4g＋ごま油小さじ½',s:0,e:.4,ka:0,no:0,oil:2,k:5.7,t:1.8,l:7,a:'角がひとつもない。黄身と油が手を組んで、米を滑らせていく。二膳目には重く、つや姫の甘みは少し隠れる。',c:[[4.5,5.5,2,4],[4.5,2,1,2.5],[1.5,5,2,3],[9,5,2.5,7]]},
+{n:'わさび',m:'醤油小さじ½＋わさび2g',s:3,e:0,ka:0,no:0,w:2,k:5.2,t:8.8,l:7,a:'鼻に抜けて、いちど全部消える。そのあとの米がやけに甘い。毎口やり直しになるので、卵のまるさはあまり残らない。',c:[[7.5,8,2.5,4],[5,1.5,.8,2],[3.5,3.5,1.5,2.5],[3.5,7,3,4]]}];
+const GO=150,TA=50,f=(o,h=1)=>{const g=GO+TA+o.s+o.e+o.ka+o.no+(o.oil||0)+(o.w||0),
+ u=(o.s*8.38+o.ka*.35+o.no*7.6)/1000/g*100, v=h*(o.ka*5.85+o.no*(.205+.415*2.3))/1000/g*100;
+ return{salt:(o.s*.145+o.e+TA*.004)/g*100,um:(u+1218*u*v)*1000}}; // うま味 mg/100g
+Z.forEach(o=>Object.assign(o,f(o)));
+const $=i=>document.getElementById(i),X=n=>40+n*34,Y=n=>366-n*34;let cur=4,you=[];
+const KEY='tamago-v1';try{you=(JSON.parse(localStorage.getItem(KEY))||[]).filter(p=>Z[p.z]&&[p.k,p.t,p.l].every(n=>n>=0&&n<=10))}catch(e){you=[]}
+$('r1').textContent=(Z[4].um/Z[2].um).toFixed(1);$('r2').textContent=Z[2].salt.toFixed(2);$('r3').textContent=Z[4].salt.toFixed(2);$('r4').textContent=(f(Z[4],.5).um/Z[2].um).toFixed(1);
+function bowl(i,fine){const o=Z[i];let q=i*97+13;const r=()=>(q=(q*16807+11)%2147483647)/2147483647,N=fine?230:70;let s='<circle r="104" fill="#5d1f17"/><circle r="97" fill="#2b0f0c"/><circle r="86" fill="#e2d8c4"/>';
+for(let k=0;k<N;k++){const a=r()*6.283,d=Math.sqrt(r())*80,w=fine?6.6:10;s+=`<ellipse cx="${(d*Math.cos(a)).toFixed(1)}" cy="${(d*Math.sin(a)).toFixed(1)}" rx="${w}" ry="${w*.44}" transform="rotate(${(r()*180).toFixed(0)} ${(d*Math.cos(a)).toFixed(1)} ${(d*Math.sin(a)).toFixed(1)})" fill="${['#fffdf6','#f7f1e2','#efe6d2'][k%3]}" stroke="#d3c6ac" stroke-width=".5"/>`}
+s+='<path d="M-52 -8C-56 -44 -18 -58 12 -52C46 -50 60 -22 52 8C50 42 18 54 -10 50C-44 50 -50 22 -52 -8Z" fill="#fff6d8" opacity=".62"/>';
+const at=(n,a0,a1,d0,d1,g)=>{for(let k=0;k<n;k++){const a=a0+r()*(a1-a0),d=d0+r()*(d1-d0);s+=g(d*Math.cos(a),d*Math.sin(a),r()*180,r())}};
+if(o.s)at(o.s>4?15:7,0,6.283,38,74,(x,y,t,z)=>`<ellipse cx="${x}" cy="${y}" rx="${7+z*8}" ry="${4+z*4}" transform="rotate(${t} ${x} ${y})" fill="#4a1c0a" opacity=".72"/>`);
+if(o.e)at(26,0,6.283,30,74,(x,y,t)=>`<rect x="${x}" y="${y}" width="3" height="3" transform="rotate(${t} ${x} ${y})" fill="#fff" stroke="#8d8373" stroke-width=".7"/>`);
+if(o.oil)at(13,0,6.283,36,76,(x,y,t,z)=>`<circle cx="${x}" cy="${y}" r="${3+z*7}" fill="#d08a1e" opacity=".5" stroke="#ffe0a0" stroke-width=".8"/>`);
+s+='<circle r="30" cx="2" cy="-2" fill="#d9860f"/><circle r="28" cx="1" cy="-3" fill="#f6a81c"/><ellipse cx="-8" cy="-13" rx="9" ry="5" transform="rotate(-32 -8 -13)" fill="#ffe7a6" opacity=".9"/>';
+if(o.ka)at(fine?46:26,.2,3.1,24,76,(x,y,t,z)=>`<path d="M${x-11} ${y}q6 ${-7-z*5} 12 -1t11 -2q-5 9 -12 5t-11 -2z" transform="rotate(${t} ${x} ${y})" fill="${z>.5?'#c98a68':'#a8674b'}" stroke="#7c422e" stroke-width=".5"/>`);
+if(o.no)at(15,.2,3.1,34,72,(x,y,t)=>`<rect x="${x-10}" y="${y-5}" width="20" height="10" transform="rotate(${t} ${x} ${y})" fill="#14251c" stroke="#365544" stroke-width=".8"/>`);
+if(o.w)s+='<path d="M36 22q8 -12 20 -5q14 6 7 18q-8 12 -21 6q-13 -6 -6 -19z" fill="#93b55a"/><path d="M42 26q8 -6 16 0" stroke="#c3d98e" stroke-width="3" fill="none" stroke-linecap="round"/>';
+return s}
+$('pick').innerHTML=Z.map((o,i)=>`<button type="button" data-i="${i}"><svg viewBox="-106 -106 212 212" aria-hidden="true">${bowl(i)}</svg>${o.n}</button>`).join('');
+$('fz').innerHTML=Z.map((o,i)=>`<option value="${i}">${o.n}${o.m?'（'+o.m+'）':''}</option>`).join('');
+const LB=[[0,1],[0,1],[0,-1],[0,1],[0,-1],[0,-1],[0,-1],[0,1]]; // 名前の位置 上下
+function map(){let s='';for(let n=0;n<=10;n+=5)s+=`<path d="M${X(n)} ${Y(0)}V${Y(10)}M${X(0)} ${Y(n)}H${X(10)}" stroke="var(--line)"/>`;
+s+=`<text class="t2" x="${X(0)}" y="390">← まるい</text><text class="t2" x="${X(10)}" y="390" text-anchor="end">立つ →</text><text class="t2" transform="translate(28 ${Y(0)}) rotate(-90)">← 淡い</text><text class="t2" transform="translate(28 ${Y(10)}) rotate(-90)" text-anchor="end">濃い →</text>`;
+you.forEach(p=>{const o=Z[p.z];s+=`<path d="M${X(o.t)} ${Y(o.k)}L${X(p.t)} ${Y(p.k)}" stroke="var(--you)" stroke-dasharray="3 4"/>`});
+Z.forEach((o,i)=>{const r=4+o.l*1.35,on=i===cur;s+=`<g class="d" data-i="${i}" tabindex="0" role="button" aria-label="${o.n} 濃さ${o.k} 輪郭${o.t} 好き${o.l}"><title>${o.n}　濃さ${o.k}・輪郭${o.t}・好き${o.l}</title><circle cx="${X(o.t)}" cy="${Y(o.k)}" r="24" fill="transparent"/><circle cx="${X(o.t)}" cy="${Y(o.k)}" r="${r}" fill="${on?'var(--ki)':'var(--dot)'}" stroke="var(--card)" stroke-width="2"/><text x="${X(o.t)}" y="${Y(o.k)+(LB[i][1]>0?r+15:-r-6)}" text-anchor="middle" ${on?'font-weight="700"':''}>${o.n}</text></g>`});
+you.forEach(p=>{s+=`<circle cx="${X(p.t)}" cy="${Y(p.k)}" r="${4+p.l*1.35}" fill="none" stroke="var(--you)" stroke-width="2.5" pointer-events="none"/>`});$('map').innerHTML=s}
+const g=(p,t)=>{const d=t-p[1],w=d<0?p[2]:p[3];return p[0]*Math.exp(-d*d/(2*w*w))};
+function curv(){const x=t=>62+t*21.5,H=['甘み','塩気','うま味','こく'];let s='';for(let t=0;t<=15;t+=5)s+=`<path d="M${x(t)} 14V300" stroke="var(--line)"/><text class="t2" x="${x(t)}" y="318" text-anchor="${t==15?'end':'middle'}">${t}秒</text>`;
+H.forEach((h,j)=>{const b=76+j*74,ln=o=>{let d='';for(let t=0;t<=15.01;t+=.25)d+=(d?'L':'M')+x(t).toFixed(1)+' '+(b-g(o.c[j],t)*6.4).toFixed(1);return d},p=ln(Z[cur]);
+s+=`<path d="${p}L${x(15)} ${b}L${x(0)} ${b}Z" fill="var(--ki)" opacity=".22"/><path d="${p}" fill="none" stroke="var(--ki)" stroke-width="2"/><path d="M${x(0)} ${b}H${x(15)}" stroke="var(--line)"/>`;
+if(cur)s+=`<path d="${ln(Z[0])}" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-dasharray="2 4"/>`;s+=`<text x="50" y="${b-4}" text-anchor="end">${h}</text>`});$('cur').innerHTML=s}
+function bars(){let s='<text class="t2" x="78" y="14">塩分（％）</text><text class="t2" x="236" y="14">うま味（mg/100g）</text>';
+Z.forEach((o,i)=>{const y=28+i*39,c=i===cur?'var(--ki)':'var(--dot)',a=o.salt/.52*100,b=o.um/60*112;const br=(x,w)=>w<1?`<path d="M${x} ${y}v18" stroke="${c}" stroke-width="2"/>`:`<path d="M${x} ${y}h${w-4}q4 0 4 4v10q0 4 -4 4h${4-w}z" fill="${c}"/>`;
+s+=`<g class="d" data-i="${i}"><rect x="0" y="${y-9}" width="400" height="37" fill="transparent"/><text x="68" y="${y+14}" text-anchor="end" ${i===cur?'font-weight="700"':''}>${o.n}</text>${br(78,a)}<text x="${84+a}" y="${y+14}">${o.salt.toFixed(2)}</text>${br(236,b)}<text x="${242+b}" y="${y+14}">${Math.round(o.um)}</text></g>`});$('bar').innerHTML=s}
+function show(i){cur=i;const o=Z[i];$('big').innerHTML=bowl(i,1);$('nm').textContent=o.m?(o.m.includes('＋')?o.m:o.n+' '+o.m):o.n;$('kan').textContent=o.a;$('ten').innerHTML=`<span>濃さ<b>${o.k}</b></span><span>輪郭<b>${o.t}</b></span><span>好き<b>${o.l}</b></span>`;
+document.querySelectorAll('.pick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));map();curv();bars()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+$('map').addEventListener('keydown',e=>{const b=e.target.closest('[data-i]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=b.dataset.i;show(+i);$('map').querySelector(`[data-i="${i}"]`).focus()}});
+$('tb').innerHTML='<tr><th>一膳<th>濃さ<th>輪郭<th>好き<th>塩分％<th>うま味</tr>'+Z.map((o,i)=>`<tr${i==4?' class="win"':''}><td>${o.n}<td>${o.k}<td>${o.t}<td>${o.l}<td>${o.salt.toFixed(2)}<td>${Math.round(o.um)}</tr>`).join('');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(you))}catch(e){}};
+function zure(){if(!you.length){$('zure').textContent='まだ誰も食べていない。';return}
+const p=you[you.length-1],o=Z[p.z],d=Math.hypot(p.k-o.k,p.t-o.t),L=p.l-o.l,w=[];if(Math.abs(p.k-o.k)>=1)w.push(p.k>o.k?'思ったより濃かった':'思ったより淡かった');if(Math.abs(p.t-o.t)>=1)w.push(p.t>o.t?'もっと立っていた':'もっとまるかった');
+$('zure').textContent=`${o.n}：味のずれは ${d.toFixed(1)}（最大でおよそ14）。${w.length?w.join('、')+'。':'味は、ほぼ当たり。'}好きの差は ${L>0?'+':''}${L.toFixed(1)}。`+(you.length>1?`　${you.length}膳の平均のずれは ${(you.reduce((a,q)=>a+Math.hypot(q.k-Z[q.z].k,q.t-Z[q.z].t),0)/you.length).toFixed(1)}。`:'')}
+$('f').onsubmit=e=>{e.preventDefault();const p={z:+$('fz').value,k:+$('fk').value,t:+$('ft').value,l:+$('fs').value};you=you.filter(q=>q.z!==p.z);you.push(p);save();show(p.z);zure()};
+$('cl').onclick=()=>{you=[];save();map();zure()};
+$('cp').onclick=async()=>{const t=you.map(p=>`${Z[p.z].n}　濃さ${p.k} 輪郭${p.t} 好き${p.l}（Opus ${Z[p.z].k}・${Z[p.z].t}・${Z[p.z].l}）`).join('\n');if(!t)return zure();try{await navigator.clipboard.writeText(t);$('cp').textContent='写した'}catch(e){$('zure').innerText=t}setTimeout(()=>$('cp').textContent='写す',1600)};
+$('fz').value=4;show(4);zure();
+</script>
+</body></html>
