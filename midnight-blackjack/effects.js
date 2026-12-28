@@ -3,10 +3,10 @@ const tableAudio = (() => {
  const toggle = document.getElementById('sound');
  const key = 'midnight-club.sound';
  const masterLevel=0.62;
- let enabled = true, context, volume, paper, cardBus, outputBus;
- try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
+ let enabled = true, tune = true, context, volume, paper, cardBus, outputBus;
+ try { const saved = localStorage.getItem(key); enabled = saved !== 'off'; tune = saved !== 'sfx'; } catch {}
  function label() {
-  toggle.textContent = enabled ? '音 ON' : '音 OFF';
+  toggle.textContent = !enabled ? '音 OFF' : tune ? '音 ON' : '曲 なし';
   toggle.setAttribute('aria-pressed',String(enabled));
  }
  function unlock() {
@@ -28,13 +28,15 @@ const tableAudio = (() => {
     for (let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
    }
    if (context.state !== 'running') context.resume().catch(()=>{});
+   band.refresh();
   } catch {}
  }
  document.addEventListener('click', unlock, true);
  toggle.onclick = () => {
-  enabled = !enabled;
-  try { localStorage.setItem(key,enabled?'on':'off'); } catch {}
-  unlock();
+  // 音 ON → 曲 なし（効果音だけ）→ 音 OFF
+  if(!enabled){enabled=true;tune=true}else if(tune)tune=false;else enabled=false;
+  try { localStorage.setItem(key,!enabled?'off':tune?'on':'sfx'); } catch {}
+  unlock();band.refresh();
   if(volume) volume.gain.value = enabled ? masterLevel : 0;
   label();
   if(enabled) play('chip');
@@ -181,6 +183,8 @@ const tableAudio = (() => {
     for(let i=0;i<5;i++)metal(t+0.10+i*0.052,770+i*188,0.16,0.11);
     impact(t+0.47,1.25);metal(t+0.48,1420,0.39,0.65);break;
    case 'trick': ring(t,1950,0.14,0.23,380,'triangle');metal(t+0.14,1600,0.22,0.24);break;
+   case 'raise': for(let i=0;i<6;i++){impact(t+i*0.055,0.5+i*0.07);metal(t+i*0.055,900+i*170,0.16,0.12)} break;
+   case 'door': ring(t,92,1.5,0.4,61);rustle(t+0.1,420,0.17,0.4);rustle(t+0.42,360,0.17,0.34);metal(t+0.95,330,0.3,1.3);break;
    case 'chip': for(const offset of [0,0.078,0.14]){ring(t+offset,1450+offset*2300,0.09,0.18);ring(t+offset,3100,0.043,0.06)} break;
    case 'streak': streakUp(t,amount);break;
    case 'after': afterHours(t);break;
@@ -192,5 +196,38 @@ const tableAudio = (() => {
   }
  }
  label();
- return {play,rain};
+ /* 店の曲（music.mp3）。勝っていないうちは壁越しにこもって聞こえ、連勝するほど扉が開く。
+    負けた瞬間に止まり、次の相手の前で、止まったところから続きが鳴る。 */
+ const band=(()=>{
+  const cut=[380,850,2100,5600,19000],loud=[0.34,0.34,0.36,0.40,0.46];
+  let song,door,gain,level=0,playing=false,stop=0;
+  function build(){
+   song=new Audio('music.mp3');song.loop=true;song.preload='auto';
+   door=context.createBiquadFilter();door.type='lowpass';door.Q.value=0.5;door.frequency.value=cut[0];
+   gain=context.createGain();gain.gain.value=0.0001;
+   context.createMediaElementSource(song).connect(door);door.connect(gain);gain.connect(volume);
+  }
+  function refresh(){
+   if(!context)return;
+   const now=context.currentTime;
+   if(!enabled||!tune||level<0||document.hidden){
+    if(!playing)return;
+    playing=false;
+    gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0.0001,now,level<0?0.025:0.08);
+    stop=setTimeout(()=>song.pause(),350);
+    return;
+   }
+   if(!song)build();
+   if(!playing){
+    playing=true;clearTimeout(stop);
+    door.frequency.cancelScheduledValues(now);door.frequency.setValueAtTime(cut[level],now);
+    song.play().catch(()=>{playing=false});
+   }
+   door.frequency.setTargetAtTime(cut[level],now,0.5);
+   gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(loud[level],now,0.45);
+  }
+  return{refresh,set(n){level=n<0?-1:Math.min(4,n);refresh()}};
+ })();
+ document.addEventListener('visibilitychange',()=>band.refresh());
+ return {play,rain,music:n=>band.set(n)};
 })();

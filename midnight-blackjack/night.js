@@ -77,22 +77,24 @@ const mood=(()=>{
   })(t0);
  }
  return{
-  open(streak){counter++;clearTimeout(later);body.dataset.mood='';swing.className=call.className='';heat(streak)},
-  settle(change,streak,bank,{name,line,big}){
+  raise(){body.dataset.stake='double';fx.burst((add,W,H)=>{for(let i=0;i<20;i++)add({kind:'chip',x:W*(.3+Math.random()*.4),y:H*.95,r:11+Math.random()*5,vx:(Math.random()-.5)*60,vy:-H*(.5+Math.random()*.3),ay:H*.95,va:8,life:1.5,wait:i*.02,c:pick(gold)})})},
+  open(streak){tableAudio.music(streak);delete body.dataset.stake;counter++;clearTimeout(later);body.dataset.mood='';swing.className=call.className='';heat(streak)},
+  settle(change,streak,bank,{name,line,big,badge}){
+   delete body.dataset.stake;if(change>0)tableAudio.music(streak);else if(change<=-5)tableAudio.music(-1);
    heat(streak);count(bank-change,bank);
    if(change===0){body.dataset.mood='push';return}
    const win=change>0;
-   body.dataset.mood=win?'win':change<=-10?'loss':'slip';
+   body.dataset.mood=win?'win':change<=-5?'loss':'slip';
    if(!win){
     fx.clear();
     const n=-change;
-    fx.burst((add,W,H)=>{for(let i=0;i<n;i++)add({kind:'chip',x:W*.5+(i%2?9:-9),y:H*.93,r:15,a:1.05,vx:(i%2?-1:1)*5,vy:-H*.36,ay:H*.10,shrink:.72,life:1.5,wait:.25+i*.13,c:'#6d737b',alpha:.85})});
+    fx.burst((add,W,H)=>{for(let i=0;i<Math.min(n,24);i++)add({kind:'chip',x:W*.5+(i%2?9:-9),y:H*.93,r:15,a:1.05,vx:(i%2?-1:1)*5,vy:-H*.36,ay:H*.10,shrink:.72,life:1.5,wait:.25+i*.13,c:'#6d737b',alpha:.85})});
     return;
    }
-   swing.innerHTML='<b>＋'+change+'</b>'+(streak>=2?'<small>'+streak+'連勝</small>':'');
+   swing.innerHTML='<b>＋'+change+'</b>'+(streak>=2?'<small>'+streak+'連勝</small>':'')+(badge?'<small class="tag">名札 '+badge+'／10</small>':'');
    void swing.offsetWidth;swing.className='on';
    fx.burst((add,W,H)=>{
-    const n=Math.min(70,18+change*1.2+streak*5);
+    const n=Math.min(90,16+change*1.3+streak*5);
     for(let i=0;i<n;i++)add({kind:'chip',x:Math.random()*W,y:-20,r:9+Math.random()*9,vx:(Math.random()-.5)*50,vy:60+Math.random()*120,ay:H*.9,va:5+Math.random()*9,life:3,wait:Math.random()*.9,c:pick(gold)});
     for(let i=0;i<24;i++)sparks((p)=>add(Object.assign(p,{wait:Math.random()*.6})),W,H);
    });
@@ -104,6 +106,7 @@ const mood=(()=>{
 
 /* 4連勝から先、次のディーラーの最初の一言 */
 const rattled={
+ owner:'……本当に、全部見えている顔ね。',
  street:'まだ勝つの？　……終電、もう一本遅らせるから。',
  crystal:'水晶が曇ってるの。あなたのせいよ、たぶん。',
  blade:'……間合いが読めない。こんな客は初めてだ。',
@@ -117,7 +120,7 @@ const rattled={
 
 /* ---- その夜の結末 ---- */
 const endings=[
- {id:'after',name:'閉店後',min:140},
+ {id:'after',name:'閉店後',min:160},
  {id:'sendoff',name:'お見送り',min:101},
  {id:'rain',name:'雨の帰り道',min:61},
  {id:'dishes',name:'皿洗い',min:-Infinity}
@@ -125,6 +128,7 @@ const endings=[
 const endingOf=bank=>endings.find(e=>bank>=e.min);
 /* 閉店後に一人だけ残った人の台詞 */
 const secret={
+ owner:['名前？　聞かれたのは、何年ぶりかしら。','次に来た夜に、教えてあげる。'],
  bar:['みんな帰ったわね。……この一本、売り物じゃないの。','あなたが勝つ夜まで、開けないって決めてた。'],
  street:['終電？　とっくに出たよ。知ってて座ってた。','ねえ、始発までに、あと何局できる？'],
  crystal:['今夜のこと、ひとつだけ見えなかったの。','あなたが帰る時間。……聞いてもいい？'],
@@ -137,6 +141,7 @@ const secret={
  pilot:['次の目的地、まだ決めてないの。','あなたが言って。どこへでも飛ぶから。']
 };
 const farewell={
+ owner:'次は、表の扉から入ってきて。',
  bar:'次は、私が飲む番にして。',
  street:'ほら、始発。送ってくれるんでしょ？',
  crystal:'来週のあなたも見えてるわ。ここに座ってる。',
@@ -149,6 +154,7 @@ const farewell={
  pilot:'またこの時刻に着陸して。滑走路、空けておく。'
 };
 const note={
+ owner:'負けたのに、いい顔で帰るのね。',
  bar:'今夜の一杯は、つけておきます。返しに来て。',
  street:'傘、入口に一本あります。返すのは今度で。',
  crystal:'次は勝つ、と出ています。たぶん。',
@@ -170,6 +176,17 @@ const album=(()=>{
  };
 })();
 
+/* 勝ったことのある相手の名札。この端末にだけ残る */
+const badges=(()=>{
+ const key='midnight-club.badges',all=['bar','street','crystal','blade','key','lab','nun','cafe','scout','pilot'];
+ let data={};
+ try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ return{
+  has:r=>!!data[r],count:()=>all.filter(r=>data[r]).length,complete:()=>all.every(r=>data[r]),
+  add(r){if(data[r])return false;data[r]=1;try{localStorage.setItem(key,JSON.stringify(data))}catch{}return r!=='owner'}
+ };
+})();
+
 const finale=(()=>{
  const dialog=document.getElementById('finale'),film=document.getElementById('film'),
   who=document.getElementById('film-who'),words=document.getElementById('film-words'),
@@ -184,6 +201,7 @@ const finale=(()=>{
  dialog.addEventListener('cancel',e=>{e.preventDefault();if(done.hidden)skip();else done.click()});
  /* 同じ絵を、ぼかした奥と、人物のまわりだけの手前に分け、別々の速さで寄せる */
  function shot(img,look='',ms=4000){
+  img=artOf(img);
   const el=document.createElement('div');el.className='shot '+look;el.style.setProperty('--ms',ms+'ms');
   el.innerHTML='<img class="far" alt="" src="img/'+img+'.webp"><img class="mid" alt="" src="img/'+img+'.webp"><img class="near" alt="" src="img/'+img+'.webp">';
   film.append(el);
@@ -198,7 +216,7 @@ const finale=(()=>{
   const pace=beaten.length>5?1150:1500;
   for(const [role,name] of beaten){if(role===stay[0]||cut)continue;tableAudio.play('chip');await scene(role,'pass',name,'',pace)}
   if(!cut){fx.clear();await scene('closed','','','……ひとり、帰らない。',2900)}
-  if(!cut){fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)});tableAudio.play('after')}
+  if(!cut){fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)});tableAudio.music(4)}
   await scene(stay[0],'glow',stay[1],'「'+secret[stay[0]][0]+'」',5200);
   if(cut){film.replaceChildren();shot(stay[0],'glow',9000);fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)})}
   say(stay[1],secret[stay[0]][1],'blow');tableAudio.play('blade',.2);
@@ -250,7 +268,7 @@ const finale=(()=>{
  const play={after,sendoff,rain,dishes};
  let running=false;
  return async function(info){
-  if(running)return;running=true;
+  if(running)return;running=true;tableAudio.music(-1);
   const end=endingOf(info.bank);
   cut=false;tap=null;done.hidden=true;document.getElementById('film-skip').hidden=false;
   film.replaceChildren();extra.replaceChildren();say('','');fx.clear();
@@ -261,7 +279,7 @@ const finale=(()=>{
   dialog.classList.add('finished');done.hidden=false;document.getElementById('film-skip').hidden=true;done.focus({preventScroll:true});
   await new Promise(r=>{done.onclick=r});
   dialog.classList.remove('finished');document.getElementById('film-title').textContent='';
-  tableAudio.rain(false);fx.clear();dialog.close();film.replaceChildren();running=false;
+  tableAudio.rain(false);tableAudio.music(-1);fx.clear();dialog.close();film.replaceChildren();running=false;
  };
 })();
 /* 結末の絵は、遊んでいるあいだに読んでおく */

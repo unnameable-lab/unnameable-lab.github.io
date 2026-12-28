@@ -11,6 +11,10 @@ const cast = [
 ['scout','探偵・冴','顔に出るタイプ？　私、よく見てるから。','その顔は覚えた。次は見逃さない。','容疑は晴れたわ。運を隠し持ってはいない。'],
 ['pilot','航海士・リオ','目的地は21。通過しても折り返せないよ。','着陸、お上手。隣の席、空いてる？','揺れたね。チップだけ降りてもらうよ。']
 ];
+/* 十人の名札がそろった夜にだけ、最後に出てくる */
+const owner=['owner','オーナー','全員に勝った人は、久しぶり。……手札は隠さないわ。','この店、あなたに売ろうかしら。','看板はまだ、私のものね。'];
+/* 負けて悔しがる顔。img/<役>-lost.webp を置いたら、ここに役の名前を足す */
+const lostFaces=new Set([]);
 const $ = id => document.getElementById(id);
 function shuffled(items){
  const list=items.slice();
@@ -30,20 +34,41 @@ let remaining=nightlyLimit,peeked=false,activeTrick='';
 const roundEffects=new Set();
 function updateTrickCount(){
  const label='いかさま 残り'+remaining+'回';
- $('cheat').textContent=label;$('cheat').setAttribute('aria-label',label);
- $('allowance').textContent='残り'+remaining+'回。使う技をタップ。';
+ $('cheat').textContent='いかさま ×'+remaining;$('cheat').setAttribute('aria-label',label);
+ $('allowance').textContent='残り'+remaining+'回。'+(order&&rule().trickCost?'冴の前では2回ぶん減ります。':'使う技をタップ。');
 }
 let knownCard=null, highlight=null, daringFrom=0;
 let streak=0, greeting='';
-function reset(){streak=0;highlight=null;remaining=nightlyLimit;ledger=[];order=[cast[0],...shuffled(cast.slice(1))];round=0;bank=100;start()}
+let doubles=nightlyDoubles,doubled=false,confessed=false,confessing=false,tricked=false,fixedStake=0,lie={},newBadge=false;
+const roleNow=()=>order[round][0];
+const rule=()=>quirks[roleNow()];
+const shortName=name=>name.split(/[・の]/).pop();
+/* 相手の癖で見えるものを、手番の一言にする */
+function tell(){
+ const q=rule();
+ if(q.color)return '次の札の色は '+('♥♦'.includes(deck.at(-1).suit)?'赤':'黒');
+ if(q.lock&&!peeked)return (points([dealer[1]])===10?'伏せ札は 施錠中 ── 10点の札':'伏せ札は 開いてる ── 10点ではない');
+ if(q.odds){
+  const n=player.length;
+  if(!(n in lie)){
+   const real=Math.round(100*deck.filter(c=>points([...player,c])>21).length/deck.length);
+   lie[n]=Math.random()<.2?(real>=50?real-25-Math.floor(Math.random()*25):real+25+Math.floor(Math.random()*25)):real;
+  }
+  return '翠の見立て　バースト率 '+lie[n]+'％';
+ }
+ return 'もう1枚引く？　ここで止める？';
+}
+function reset(){streak=0;doubles=nightlyDoubles;fixedStake=0;highlight=null;remaining=nightlyLimit;ledger=[];order=[cast[0],...shuffled(cast.slice(1))];round=0;bank=100;start()}
 function start(){
  knownCard=null;daringFrom=0;activeTrick='';peeked=false;daringHit=false;roundEffects.clear();
+ doubled=confessed=confessing=tricked=false;lie={};
  $('dc').replaceChildren();$('pc').replaceChildren();
  deck=newDeck();player=[deck.pop()];dealer=[deck.pop()];player.push(deck.pop());dealer.push(deck.pop());finished=false;
- mood.open(streak);greeting=(streak>=4&&rattled[order[round][0]])||order[round][2];
- line=greeting;status='もう1枚引く？　ここで止める？';
+ mood.open(streak);if(roleNow()==='owner')tableAudio.music(4);
+ greeting=(streak>=4&&rattled[order[round][0]])||order[round][2];
+ line=greeting;status=tell();
  const p=points(player)===21,d=points(dealer)===21;
- if(p||d){settle(p&&d?0:p?15:-10,p&&d?'両者ブラックジャック':p?'ブラックジャック！':'相手がブラックジャック')}else render();
+ if(p||d)finish(p&&d?'push':p?'win':'lose',p&&d?'両者ブラックジャック':p?'ブラックジャック！':'相手がブラックジャック',p);else render();
 }
 // Each row holds a peek win/loss, a daring hit win/loss, and a retreat.
 const replies={
@@ -58,6 +83,7 @@ const replies={
  scout:['証拠を見てから勝負した。筋が通ってる。','証拠は揃ってたのよ。推理を聞かせて。','あそこで引くとは。調書にどう書こう。','現場に残ってたのは、余計な一枚ね。','三枚だけ残して姿を消す。特徴は覚えたわ。'],
  pilot:['計器を読んで着陸。いい腕ね。','計器は正常。航路を見直そうか。','あの高度からもう一段？　よく着地したね。','ちょっと飛びすぎ。着陸料、いただくよ。','途中下船ね。忘れ物、ない？']
 };
+replies.owner=['見えていて、なお勝つのね。','見えていたのに？　いい夜ね。','その一枚を引ける人、待ってたの。','欲張りは嫌いじゃないわ。払えるなら。','帰るの？　扉は開けておくわ。'];
 let daringHit=false;
 function closingLine(change){
  const row=replies[order[round][0]];
@@ -67,25 +93,66 @@ function closingLine(change){
  if(daringHit)return row[change>0?2:3];
  return order[round][change>0?3:4];
 }
+function finish(outcome,reason,natural=false){
+ if(outcome==='push'&&rule().tieLoses){outcome='lose';reason='引き分けは'+shortName(order[round][1])+'の勝ち'}
+ const bonus=roundEffects.has('bonus'),cover=roundEffects.has('cover');
+ if(doubled)reason='倍賭け・'+reason;
+ if(bonus&&outcome==='win')reason+='・裏配当';
+ if(cover&&outcome==='lose')reason+='・損失補填';
+ settle(payout({role:roleNow(),outcome,natural,doubled,tricked,bonus,cover,fixed:fixedStake}),reason);
+}
 function settle(change,reason){
- if(roundEffects.has('bonus')&&change>0){change+=10;reason+='・裏配当'}
- if(roundEffects.has('cover')&&change===-10){change=-2;reason+='・損失補填'}
+ newBadge=change>0&&badges.add(roleNow());
  if(change>0)streak++;else if(change<0)streak=0;
  finished=true;bank+=change;ledger.push(change);line=closingLine(change);
  status=reason+'　'+(change>0?'＋'+change:change<0?'−'+Math.abs(change):'±0')+' チップ';
- if(round===9)status+=' ｜ 最終 '+bank+' 枚';
+ if(round===order.length-1&&!ownerWaits())status+=' ｜ 最終 '+bank+' 枚';
  const priority=daringHit&&change>0?4:peeked?3:activeTrick?2:1;
  if(!highlight||priority>=highlight.priority){
   const action=daringHit&&change>0?daringFrom+'点から引いて '+points(player)+'点で勝利':peeked?'伏せ札をのぞいて '+reason:reason;
-  highlight={priority,text:'第'+(round+1)+'局　'+order[round][1]+'戦。'+action+'。'};
+  highlight={priority,text:(roleNow()==='owner'?'最後の一局':'第'+(round+1)+'局')+'　'+order[round][1]+'戦。'+action+'。'};
  }
  render();
 }
-function hit(){if(finished)return;if(points(player)>=18){daringHit=true;daringFrom=points(player)}player.push(deck.pop());let p=points(player);if(p>21)settle(-10,'バースト');else if(p===21)stand();else render()}
+function hit(){if(finished)return;if(points(player)>=18){daringHit=true;daringFrom=points(player)}player.push(deck.pop());
+ const p=points(player),q=rule();
+ if(p>21){
+  if(q.mercy&&!confessed){confessed=confessing=true;daringHit=false;status=p+'点。……いまの一枚は、見なかったことに。';render();return}
+  finish('lose','バースト');
+ }else if(q.five&&player.length===5)finish('win','5枚で着陸成功');
+ else if(p===21)stand();
+ else{status=tell();render()}
+}
+/* 倍賭け。最初の2枚のうちだけ、一晩に3回 */
+const canDouble=()=>!finished&&!busy&&!doubled&&!confessed&&doubles>0&&player.length===2&&!rule().open;
+function doubleDown(){
+ if(!canDouble())return;
+ doubled=true;doubles--;mood.raise();tableAudio.play('raise');showStake();showDouble();
+}
+function showStake(){
+ const n=stakeOf(roleNow(),doubled,fixedStake),s=document.createElement('small');
+ s.className='stake';s.textContent='賭け '+n;
+ $('round').textContent=roleNow()==='owner'?'最後の一局':'第 '+(round+1)+' 局 / 10';
+ $('round').append(s);
+}
+function showDouble(){
+ $('double').hidden=finished||rule().open||doubled||player.length!==2||confessed||!doubles;
+ $('double').textContent='倍賭け';$('double').dataset.left='あと'+doubles;
+}
+/* 名札が十人ぶんそろっていれば、10局目のあとに扉が開く */
+const ownerWaits=()=>round===9&&order.length===10&&badges.complete()&&bank>=20;
+function invite(){
+ $('invite-stake').textContent='賭けは持ち点の半分、'+Math.floor(bank/2)+'枚。';
+ tableAudio.play('door');$('invite').showModal();
+}
+$('accept').onclick=()=>{$('invite').close();order.push(owner);fixedStake=Math.floor(bank/2);round++;start()};
+$('decline').onclick=()=>{$('invite').close();goHome()};
+$('invite').oncancel=e=>e.preventDefault();
+$('double').onclick=doubleDown;
 function stand(){
- if(finished)return;while(points(dealer)<17)dealer.push(deck.pop());
+ if(finished)return;while(points(dealer)<(rule().stop||17))dealer.push(deck.pop());
  const d=points(dealer),p=points(player);
- if(d>21)settle(10,'相手がバースト');else if(p===d)settle(0,'引き分け');else settle(p>d?10:-10,p>d?'あなたの勝ち':'ディーラーの勝ち');
+ if(d>21)finish('win','相手がバースト');else if(p===d)finish('push','引き分け');else finish(p>d?'win':'lose',p>d?'あなたの勝ち':'ディーラーの勝ち');
 }
 const courtArt={J:['scout','pilot','blade','lab'],Q:['bar','key','crystal','nun'],K:['street','blade','cafe','pilot']};
 function cards(target,hand,hidden){
@@ -155,23 +222,30 @@ function showForecast(){
 }
 function render(){
  showForecast();
- const [role,name]=order[round];$('photo').src='img/'+role+'.webp';$('photo').alt=name;$('inspect').style.setProperty('--scene','url("img/'+role+'.webp")');$('name').textContent=name;$('tag').textContent='TONIGHT’S DEALER';
+ const [role,name]=order[round];$('photo').src='img/'+artOf(role)+'.webp';$('photo').alt=name;$('inspect').style.setProperty('--scene','url("img/'+artOf(role)+'.webp")');$('quirk').textContent=rule().text;$('name').textContent=name;$('tag').textContent='TONIGHT’S DEALER';
  const opening=$('pc').children.length===0;
  if(opening){$('ps').textContent='…';$('ds').textContent='…';$('quote').textContent='「'+greeting+'」'}
- $('round').textContent='第 '+(round+1)+' 局 / 10';
+ showStake();showDouble();$('double').disabled=true;
  $('bank').textContent='持ち点 '+(finished?bank-ledger.at(-1):bank)+' 枚';
  $('message').textContent=finished?'勝負判定中…':status;
- $('cheat').hidden=finished;updateTrickCount();$('cheat').disabled=true;
- const revealTime=Math.max(cards('dc',dealer,!finished&&!peeked),cards('pc',player,false));
+ $('cheat').hidden=finished||!!rule().open;updateTrickCount();$('cheat').disabled=true;
+ const revealTime=Math.max(cards('dc',dealer,!finished&&!peeked&&!rule().open),cards('pc',player,false));
  const natural=finished&&((player.length===2&&points(player)===21)||(dealer.length===2&&points(dealer)===21));
  const last=finished&&round===order.length-1;
- $('hit').hidden=$('stand').hidden=finished;$('next').hidden=!finished;$('next').textContent=last?'今夜の伝票を見る':'次のディーラーへ';
+ $('hit').hidden=$('stand').hidden=finished;$('next').hidden=!finished;$('next').textContent=last?(ownerWaits()?'店の奥の扉が、開いている':'今夜の伝票を見る'):'次のディーラーへ';
  busy=true;
  for(const id of ['hit','stand','next'])$(id).disabled=true;
  const pause=matchMedia('(prefers-reduced-motion: reduce)').matches?0:revealTime;
  setTimeout(async()=>{
   $('ps').textContent=points(player)+' 点';
-  $('ds').textContent=(finished||peeked)?points(dealer)+' 点':points([dealer[0]])+' ＋ ？';
+  $('ds').textContent=(finished||peeked||rule().open)?points(dealer)+' 点':points([dealer[0]])+' ＋ ？';
+  if(confessing){
+   $('message').textContent=status;tableAudio.play('push');
+   await new Promise(r=>setTimeout(r,1300));
+   deck.unshift(player.pop());$('pc').lastElementChild.remove();
+   confessing=false;knownCard=null;showForecast();
+   $('ps').textContent=points(player)+' 点';status='取り消しは一度きり。引く？　止める？';$('message').textContent=status;
+  }
   if(natural){
    const p=player.length===2&&points(player)===21,d=dealer.length===2&&points(dealer)===21;
    await showBlackjack(p,d,p?player:dealer);
@@ -179,22 +253,30 @@ function render(){
   if(finished){
    $('message').textContent=status;
    const change=ledger[ledger.length-1];
-   mood.settle(change,streak,bank,{name:order[round][1],line,big:natural||daringHit||streak>=3||roundEffects.has('bonus')});
+   mood.settle(change,streak,bank,{name:order[round][1],line,big:natural||daringHit||doubled||streak>=3||roundEffects.has('bonus')||role==='owner',badge:newBadge?badges.count():0});
+   if(change>0&&lostFaces.has(role))$('photo').src='img/'+role+'-lost.webp';
    tableAudio.play(change>0?'win':change<0?'loss':'push');
    await new Promise(resolve=>setTimeout(resolve,220));
    $('quote').textContent='「'+line+'」';
 
   }
-  busy=false;$('cheat').disabled=remaining===0||finished;for(const id of ['hit','stand','next'])$(id).disabled=false;
+  busy=false;$('cheat').disabled=remaining===0||finished;for(const id of ['hit','stand','next','double'])$(id).disabled=false;
  },pause);
 }
 function closeNight(){
  const beaten=order.filter((_,i)=>ledger[i]>0),lost=order.filter((_,i)=>ledger[i]<0);
- const stay=beaten[Math.floor(Math.random()*beaten.length)]||order[0];
+ const stay=beaten.find(d=>d[0]==='owner')||beaten[Math.floor(Math.random()*beaten.length)]||order[0];
  return finale({bank,beaten,stay,last:lost.at(-1)||order[0]});
 }
+function goHome(){$('next').disabled=true;closeNight().then(()=>{showReceipt();$('next').disabled=false})}
 function showReceipt(){
-   $('roster').replaceChildren(...order.map(([role,name])=>{const img=new Image();img.src='img/'+role+'.webp';img.alt=name;return img}));
+   const shown=badges.has('owner')||order.length>10?[...cast,owner]:cast;
+   $('roster').replaceChildren(...shown.map(([role,name])=>{
+    const tag=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption'),got=badges.has(role);
+    img.src='img/'+artOf(role)+'.webp';img.alt=name+(got?'（勝ったことがある）':'（まだ勝っていない）');
+    cap.textContent=got?shortName(name):'──';tag.className=got?'got':'';tag.append(img,cap);return tag;
+   }));
+   $('badge-count').textContent=badges.complete()?(badges.has('owner')?'名札は、オーナーのぶんまでそろった。':'名札 10／10。店の奥の扉が開いている。'):'名札 '+badges.count()+'／10　勝った相手の名札が残ります';
    $('total').textContent=bank+' チップ';
    $('record').textContent=ledger.filter(n=>n>0).length+'勝　'+ledger.filter(n=>n<0).length+'敗　'+ledger.filter(n=>n===0).length+'分';
    $('memory').textContent=highlight.text;
@@ -203,7 +285,7 @@ function showReceipt(){
    $('ending').showModal();
   }
 $('hit').onclick=()=>{if(!busy&&!finished){tableAudio.play('hit');hit()}};$('stand').onclick=()=>{if(!busy&&!finished){tableAudio.play('stand');stand()}};
-$('next').onclick=()=>{if(busy||!finished)return;if(round===order.length-1){$('next').disabled=true;closeNight().then(()=>{showReceipt();$('next').disabled=false});return}round++;start()};
+$('next').onclick=()=>{if(busy||!finished)return;if(ownerWaits()){invite();return}if(round===order.length-1){goHome();return}round++;start()};
 $('next').textContent='次のディーラーへ';
 $('ending').oncancel=e=>e.preventDefault();
 $('again').onclick=()=>{$('ending').close();reset()};
@@ -271,14 +353,15 @@ tricks.forEach(([key,title,description,quote],i)=>{
  button.innerHTML='<img alt="" src="'+art+'"><span><b>'+title+'</b><small>'+description+'</small></span>';
  button.onclick=()=>{
   if(busy||finished||!remaining||roundEffects.has(key))return;
-  remaining--;activeTrick=key;cueSkill(key,title,remaining===0);
+  remaining=Math.max(0,remaining-(rule().trickCost||1));tricked=true;activeTrick=key;cueSkill(key,title,remaining===0);
   if(['peek','cover','bonus'].includes(key))roundEffects.add(key);
   $('cheat').disabled=!remaining;updateTrickCount();
   $('peek-title').textContent=title;$('trick-art').src=art;$('trick-art').alt=title+'のカットイン';
   $('trick-line').textContent='「'+quote+'」';$('secret').textContent=applyTrick(key);
   if(['next','swap','bottom'].includes(key)){
-   knownCard=deck.at(-1);showForecast();
+   knownCard=deck.at(-1);showForecast();lie={};
   }
+  status=tell();$('message').textContent=status;
   $('tricks').close();$('peek').showModal();
  };
  $('choices').append(button);

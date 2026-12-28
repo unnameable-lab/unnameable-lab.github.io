@@ -103,3 +103,27 @@
 }
 @media(prefers-reduced-motion:reduce){#callout.on{opacity:1}#swing.on{opacity:0}}
 .ph{display:inline-block;font-style:normal}
+
+/* 癖・倍賭け・名札・オーナー */
+#quirk{margin:4px 0 0!important;color:#f3cd84;font-size:13px!important;font-weight:600;line-height:1.35}
+#quirk::before{content:"癖";display:inline-block;margin-right:6px;padding:0 6px;border:1px solid #c79c57;border-radius:4px;font-size:11px}
+.stake{margin-left:8px;padding:1px 7px;border:1px solid #bfa16b88;border-radius:9px;font-size:12px;white-space:nowrap}
+#round{white-space:nowrap}
+.buttons #double{flex:.72;background:linear-gradient(130deg,#6d1c34,#46142a);color:#ffe0a0;border-color:#d58a5c;line-height:1.15}
+#double::after{content:attr(data-left);display:block;font-size:11px;font-weight:500;opacity:.85}
+[data-stake=double] .table,[data-stake=double] .caption{border-color:#e5486a;box-shadow:0 0 22px #c4284d88}
+[data-stake=double] .stake{background:#8d1f38;border-color:#ffb58a;color:#fff0c8;font-weight:700}
+#swing small+small{margin-left:6px}#swing .tag{background:#20483fee;letter-spacing:.06em}
+#roster figure{margin:0}#roster figcaption{font-size:11px;line-height:1.5;color:#8f9690}#roster img{display:block;filter:grayscale(1) brightness(.42)}
+#roster .got img{filter:none;border-color:#f0c878}#roster .got figcaption{color:#ffe0a0}#badge-count{font-size:14px;color:#e8d3a6}
+#invite{width:min(94vw,430px);max-height:94dvh;padding:0;border:2px solid #d8af6c;background:#101624;text-align:center;overflow:auto}
+#invite img{display:block;width:100%;height:min(52dvh,460px);object-fit:cover;object-position:50% 18%}
+#invite section{padding:10px 16px 18px;background:linear-gradient(130deg,#28202b,#182a35);border-top:1px solid #bf914e}
+#invite h2{margin:4px 0;color:#f8cf77;font:900 30px serif;letter-spacing:.08em}#invite p{margin:6px 0}#invite b{color:#ffe28f}
+#accept{background:#f0cb87;color:#1d2422;font-weight:700;padding:10px 26px}
+@media(max-width:700px){.buttons #double{padding-inline:2px;font-size:14px}.buttons #hit,.buttons #stand{white-space:nowrap}.stats{gap:4px}.stats #round,.stats #bank{font-size:13px}}
+@media(max-width:380px){.buttons button{font-size:13px}.stake{margin-left:4px;padding-inline:5px;font-size:11px}#cheat{padding-inline:8px;font-size:12px}.stats #round,.stats #bank{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#invite[open]{animation:shotIn .9s both}[data-stake=double] .stake{animation:blow .4s both}}
+#cheat,#bank{white-space:nowrap}
+@media(max-width:380px){.stats{gap:2px}#cheat{padding-inline:6px}}
+@media(min-width:701px) and (max-width:960px){.stats{gap:4px;font-size:12px}.stake{margin-left:4px}#cheat{font-size:12px;padding-inline:7px}.buttons button{font-size:14px;padding-inline:3px}}
