@@ -102,12 +102,31 @@ const tableAudio = (() => {
   for(let i=0;i<4;i++)metal(start+i*spacing,1300+i*200,0.17,0.19);
  }
  function disappointment(t){
-  const base=[510,488,524][lossIndex++%3];
-  ring(t,base,0.18,0.50,base*0.88,'triangle');
-  ring(t+0.23,base*0.78,0.22,0.46,base*0.68,'triangle');
-  const sigh=t+0.51;
-  ring(sigh,base*0.60,0.57,0.46,base*0.33,'triangle');
-  ring(sigh,base*1.20,0.34,0.10,base*0.72);
+  // 負けは静かに。低い音がひとつ沈み、チップが卓をすべっていく。
+  const base=[196,185,208][lossIndex++%3];
+  ring(t,base,1.25,0.34,base*0.74);
+  ring(t,base*1.5,0.7,0.09,base*1.1);
+  for(let i=0;i<7;i++)rustle(t+0.30+i*0.13,1500-i*110,0.11,0.17-i*0.017);
+ }
+ function streakUp(t,n){
+  const root=523*Math.pow(1.0595,Math.min(n,8)*2-4);
+  [1,1.26,1.5,2,2.52].slice(0,Math.min(5,n+1)).forEach((f,i)=>metal(t+i*0.085,root*f,0.55,0.26));
+ }
+ function afterHours(t){
+  [392,494,587,740,659,587,494,587,440,554,659,880].forEach((f,i)=>{ring(t+i*0.62,f,2.2,0.16);ring(t+i*0.62,f*2,0.9,0.035)});
+  [196,165,220].forEach((f,i)=>ring(t+i*2.48,f,2.5,0.17));
+ }
+ let drops=null;
+ function rain(on){
+  if(!on){if(drops){const d=drops;drops=null;try{d.level.gain.setTargetAtTime(0.0001,context.currentTime,0.25);d.src.stop(context.currentTime+1.5)}catch{}}return}
+  if(!context||!volume||drops)return;
+  const buf=context.createBuffer(1,context.sampleRate*3,context.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const src=context.createBufferSource(),low=context.createBiquadFilter(),level=context.createGain();
+  src.buffer=buf;src.loop=true;low.type='lowpass';low.frequency.value=1500;
+  level.gain.setValueAtTime(0.0001,context.currentTime);level.gain.setTargetAtTime(0.16,context.currentTime,0.6);
+  src.connect(low);low.connect(level);level.connect(volume);src.start();drops={src,level};
+  src.onended=()=>{src.disconnect();low.disconnect();level.disconnect()};
  }
  function softenCards(t,duration){
   const g=cardBus.gain;
@@ -141,7 +160,7 @@ const tableAudio = (() => {
    ring(t+0.71,880,0.54,0.24,170,'triangle');metal(t+0.72,660,0.14,0.3);
   }
  }
- function play(kind,delay=0) {
+ function play(kind,delay=0,amount=1) {
   if(!enabled || !volume || document.hidden) return;
   const t=context.currentTime+delay;
   outputBus=(kind==='deal'||kind==='flip')?cardBus:volume;
@@ -163,6 +182,9 @@ const tableAudio = (() => {
     impact(t+0.47,1.25);metal(t+0.48,1420,0.39,0.65);break;
    case 'trick': ring(t,1950,0.14,0.23,380,'triangle');metal(t+0.14,1600,0.22,0.24);break;
    case 'chip': for(const offset of [0,0.078,0.14]){ring(t+offset,1450+offset*2300,0.09,0.18);ring(t+offset,3100,0.043,0.06)} break;
+   case 'streak': streakUp(t,amount);break;
+   case 'after': afterHours(t);break;
+   case 'wash': rustle(t,5200,0.12,0.5);rustle(t+0.09,6400,0.10,0.42);metal(t+0.20,1900,0.35,0.16);break;
    case 'win': payout(t);break;
    case 'loss': disappointment(t);break;
    case 'push': ring(t,510,0.10,0.14);ring(t+0.13,510,0.12,0.11);break;
@@ -170,5 +192,5 @@ const tableAudio = (() => {
   }
  }
  label();
- return {play};
+ return {play,rain};
 })();

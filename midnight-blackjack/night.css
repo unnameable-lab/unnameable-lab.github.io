@@ -1,0 +1,105 @@
+/* 勝ち負けの明暗 */
+.art img{transform-origin:50% 26%;transition:transform .9s cubic-bezier(.2,.8,.25,1),filter .6s}
+.art::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 100%,#ffb63e,#d3761a77 38%,transparent 72%),radial-gradient(ellipse at 50% 0,#ffdf8d88,transparent 55%)}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#swing{position:absolute;z-index:3;left:50%;top:66%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;display:block}
+#swing b{display:block;font:italic 900 clamp(76px,24vw,128px)/.95 Georgia,serif;letter-spacing:-.05em;padding:0 .1em;background:linear-gradient(171deg,#fffcd5 13%,#f0bb49 36%,#a5660f 48%,#fff7b9 55%,#ffc656 68%,#b56e17 88%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #794719) drop-shadow(0 4px 14px #0a0814)}
+#swing small{display:inline-block;margin-top:6px;padding:3px 18px;border-radius:20px;background:#8d1f38ee;color:#ffe9b8;font:700 20px serif;letter-spacing:.18em;box-shadow:0 0 0 1px #ffd98a}
+.table,.caption,header{transition:border-color .6s,box-shadow .6s,filter .9s}
+[data-mood=win] .art img{transform:scale(1.09);filter:brightness(1.1) saturate(1.18)}
+[data-mood=win] .art::after{opacity:.75}
+[data-mood=win] .table,[data-mood=win] .caption{border-color:#ffd77f;box-shadow:0 0 26px #f0b24a77}
+[data-mood=win] .result{color:#ffe28f}
+[data-mood=loss] .art img{transform:scale(.985);filter:grayscale(.92) brightness(.46) contrast(1.05);transition-duration:1.8s,1.5s}
+[data-mood=loss] .art::before{filter:blur(22px) brightness(.16) grayscale(1)}
+[data-mood=loss] .table{filter:saturate(.35) brightness(.86)}
+[data-mood=loss] header{filter:saturate(.3) brightness(.75)}
+[data-mood=loss] .result{color:#b9bfc2}
+[data-mood=slip] .art img{filter:grayscale(.4) brightness(.72);transition-duration:.9s,1s}
+/* 連勝の熱 */
+[data-heat="2"] .art::after{opacity:.34}[data-heat="3"] .art::after{opacity:.46}[data-heat="4"] .art::after{opacity:.56}
+[data-mood=win][data-heat="3"] .art::after,[data-mood=win][data-heat="4"] .art::after{opacity:.9}
+[data-heat="2"] .table,[data-heat="3"] .table,[data-heat="4"] .table{border-color:#f3c566;box-shadow:0 0 18px #dc9a3a55}
+[data-heat="3"] header,[data-heat="4"] header{border-color:#f3c566;box-shadow:0 1px 18px #dc9a3a66}
+#name[data-streak]:not([data-streak=""])::after{content:attr(data-streak);margin-left:10px;padding:1px 9px;border-radius:12px;background:#8d1f38;color:#ffe3a6;font:700 12px/1.6 system-ui,sans-serif;vertical-align:middle;letter-spacing:.06em}
+@media(min-width:701px){.art img{transform-origin:27% 24%}#swing{left:29%;top:60%}#swing b{font-size:clamp(90px,11vw,150px)}}
+@media(prefers-reduced-motion:no-preference){
+ #swing.on{animation:swing 1.25s cubic-bezier(.2,.9,.3,1) both}
+ @keyframes swing{0%{opacity:0;transform:translate(-50%,-30%) scale(2.1) rotate(-7deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(.94) rotate(-3deg)}22%,72%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-78%) scale(1.04) rotate(-3deg)}}
+ [data-heat="4"]:not([data-mood=loss]):not([data-mood=win]) .art img{animation:rattle 3.4s ease-in-out infinite}
+ @keyframes rattle{0%,62%,100%{transform:none}66%{transform:translateX(-3px) rotate(-.3deg)}70%{transform:translateX(3px) rotate(.3deg)}74%{transform:translateX(-2px)}78%{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.art img{transition:none}#swing.on{opacity:1}}
+
+/* その夜の結末 */
+#finale{inset:0;margin:0;width:100%;height:100dvh;max-width:100%;max-height:100dvh;padding:0;border:0;border-radius:0;background:#05080b;overflow:hidden;color:#fff4dc}
+#film,#film-fx,.shot,.shot img{position:absolute;inset:0;width:100%;height:100%}
+#film-fx{pointer-events:none;z-index:2}
+.shot{overflow:hidden;animation:shotIn .65s both}
+.shot .far{object-fit:cover;filter:blur(20px) brightness(.5);transform:scale(1.15)}
+.shot .mid,.shot .near{inset:0 0 auto;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:88%;transform-origin:50% 28%}
+.shot .mid{-webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%)}
+.shot .near{-webkit-mask-image:radial-gradient(ellipse 34% 46% at 50% 42%,#000 60%,transparent);mask-image:radial-gradient(ellipse 34% 46% at 50% 42%,#000 60%,transparent)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#05080be0 80%,#05080b)}
+.dim .mid,.dim .near{filter:brightness(.4) saturate(.7)}
+.glow .mid{filter:brightness(.85) saturate(1.1)}.glow .near{filter:brightness(1.1) saturate(1.15)}
+.glow::before,.warm::before,.dawn::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 80%,#ff9d3a88,transparent 65%)}
+.dawn::before{background:linear-gradient(#ffb27a66,#ff7e6b33 50%,transparent)}
+.wet .mid,.wet .near,.wet .far{filter:grayscale(.75) brightness(.42) hue-rotate(160deg)}
+.far-away .mid,.far-away .near{filter:blur(5px) grayscale(.8) brightness(.3)}
+.kitchen .mid,.kitchen .near{filter:brightness(.92)}
+#film-cap{position:absolute;z-index:3;inset:auto 0 0;padding:0 22px calc(26px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:27dvh;justify-content:flex-start}
+#film-who{color:#f0c982;font-size:14px;letter-spacing:.14em;min-height:1.4em}
+#film-words{margin:0;font:500 clamp(19px,5.2vw,27px)/1.65 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;text-shadow:0 1px 8px #000;max-width:28em;word-break:auto-phrase;text-wrap:balance}
+#film-title{color:#f3cf85;letter-spacing:.2em;font-size:13px;margin:4px 0 0}
+#film-title:empty{display:none}
+#finale button{background:#111c2bd9;border:1px solid #c9a66a;color:#ffe9bd;border-radius:22px;padding:9px 20px}
+#finale #film-done{background:#f0cb87;color:#1d2422;font-weight:700;padding:12px 28px}
+#finale #film-skip{position:absolute;z-index:4;right:12px;top:calc(12px + env(safe-area-inset-top));font-size:14px;padding:7px 15px;background:#0b1218b0}
+#finale [hidden]{display:none}
+#film-extra:empty{display:none}
+.slip{background:#f3ead2;color:#2a2b35;padding:20px 26px 16px;transform:rotate(-2.2deg);box-shadow:0 10px 34px #000a;width:min(320px,82vw);text-align:left;margin-bottom:12px;background-image:repeating-linear-gradient(transparent 0 31px,#b9a98455 31px 32px)}
+.slip small{color:#8b7a58;font-size:12px}.slip p{margin:10px 0 8px;font:23px/1.6 "Klee One","Klee","YuKyokasho",cursive;word-break:auto-phrase}.slip span{display:block;text-align:right;font:17px "Klee One","Klee",cursive;color:#5a4a4a}
+[data-end=dishes] #film-extra{text-align:center}[data-end=dishes] #film-extra p{margin:6px 0 4px;font-size:14px;color:#ffe9bd}
+#finale .plate{width:min(132px,20dvh);aspect-ratio:1;border-radius:50%;padding:0;border:1px solid #cfd6d8;touch-action:manipulation;box-shadow:0 8px 20px #0008;background:radial-gradient(circle at 38% 60%,#8d5526 0 9%,transparent 10%),radial-gradient(circle at 62% 44%,#a8682e 0 12%,transparent 13%),radial-gradient(circle at 55% 68%,#6f3f1d 0 6%,transparent 7%),radial-gradient(circle,#eef2f2 0 55%,#c5cdd0 57% 59%,#f8fbfb 61%)}
+#finale .plate.clean{background:radial-gradient(circle at 34% 30%,#fff 0 10%,transparent 26%),radial-gradient(circle,#f6fbfc 0 55%,#cbd6da 57% 59%,#fff 61%);box-shadow:0 0 30px #c4f0ff;transform:rotate(16deg) scale(1.05);transition:transform .25s}
+.pile{display:flex;justify-content:center;gap:4px;height:8px}.pile i{width:20px;height:6px;border-radius:50%;background:#eef6f8;box-shadow:0 1px 3px #000}
+@keyframes shotIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .shot .mid{animation:midIn var(--ms) linear both}.shot .near{animation:nearIn var(--ms) linear both}
+ @keyframes midIn{from{transform:scale(1.01)}to{transform:scale(1.045)}}
+ @keyframes nearIn{from{transform:scale(1.01)}to{transform:scale(1.10) translateY(.4%)}}
+ .lightsout img{animation:lights 3.2s both!important}
+ @keyframes lights{0%,24%{filter:brightness(.8)}27%{filter:brightness(.15)}32%,46%{filter:brightness(.7)}49%{filter:brightness(.1)}53%{filter:brightness(.4)}60%,100%{filter:brightness(.05)}}
+ #film-words.in{animation:wordsIn .8s .15s both}
+ @keyframes wordsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ .slip{animation:slipIn .8s cubic-bezier(.2,.8,.3,1) both}@keyframes slipIn{from{opacity:0;transform:translateY(60px) rotate(5deg)}}
+}
+@media(prefers-reduced-motion:reduce){.lightsout img{filter:brightness(.12)}}
+/* 伝票の結末欄 */
+#album{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 14px;font-size:12px;line-height:1.35}
+#album span{border:1px solid #7d765f;border-radius:7px;padding:7px 2px;color:#8f9690}#album .seen{border-color:#d2ae74;color:#ffe0a0}#album .now{background:#d2ae74;color:#1b2426;font-weight:700}
+
+/* 決め台詞の斬り込み */
+#callout{position:absolute;z-index:4;left:-8%;right:-8%;top:62%;display:block;opacity:0;pointer-events:none;text-align:center;padding:12px 13% 16px;transform:translateY(-50%) rotate(-5deg);background:linear-gradient(100deg,transparent,#0d1322ee 16% 84%,transparent)}
+#callout::before,#callout::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#f3c566 25%,#fff6cf 50%,#f3c566 75%,transparent)}#callout::before{top:0}#callout::after{bottom:0}
+#callout small{display:block;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.32em;color:#f1cf92;margin-bottom:4px}
+#callout b,#film-words.blow{font:900 clamp(25px,7vw,36px)/1.32 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance;background:linear-gradient(174deg,#fffde2 12%,#ffd76d 45%,#c98322 60%,#fff0ae 78%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #5d3210) drop-shadow(0 0 12px #bd8e3399)}
+#callout b{display:block}
+#callout i{position:absolute;left:0;right:0;top:50%;height:4px;opacity:0;background:linear-gradient(90deg,transparent,#8aedff,#fffbe0,#f8b251,transparent);box-shadow:0 0 16px 5px #83deff}
+#callout.big{background:linear-gradient(100deg,transparent,#5c0f28f2 14%,#1b0b1bf5 50%,#5c0f28f2 86%,transparent);padding-block:16px 20px}
+#callout.big b{font-size:clamp(29px,8.2vw,44px)}
+#film-words.blow{font-size:clamp(27px,7.6vw,44px);max-width:20em}
+#peek[data-rank=ultimate] #trick-line{font:900 clamp(21px,5.8vw,27px)/1.4 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#ffdf8a;text-shadow:0 2px #64300a,0 0 14px #bd8e33;word-break:auto-phrase;text-wrap:balance}
+@media(min-width:701px){#callout{left:-4%;right:44%;top:58%;padding-inline:8%}#callout b{font-size:clamp(26px,2.9vw,40px)}#callout.big b{font-size:clamp(30px,3.4vw,48px)}}
+@media(prefers-reduced-motion:no-preference){
+ #callout.on{animation:callIn 2.9s cubic-bezier(.16,.85,.25,1) both}#callout.on.big{animation-duration:3.5s}
+ #callout.on i{animation:callCut .42s ease-out both}
+ @keyframes callIn{0%{opacity:0;transform:translate(-70%,-50%) rotate(-5deg)}9%{opacity:1;transform:translate(2%,-50%) rotate(-5deg)}13%,84%{opacity:1;transform:translate(0,-50%) rotate(-5deg)}100%{opacity:0;transform:translate(26%,-50%) rotate(-5deg)}}
+ @keyframes callCut{0%{opacity:0;transform:scaleX(.05)}40%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.1)}}
+ #film-words.blow{animation:blow .6s .2s cubic-bezier(.15,.75,.24,1.08) both}
+ @keyframes blow{from{opacity:0;transform:scale(1.7) rotate(-3deg)}60%{opacity:1;transform:scale(.97)}to{transform:none}}
+ #peek[open][data-rank=ultimate] #trick-line{animation:blow .5s 1.05s both}
+}
+@media(prefers-reduced-motion:reduce){#callout.on{opacity:1}#swing.on{opacity:0}}
+.ph{display:inline-block;font-style:normal}

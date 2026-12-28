@@ -34,12 +34,14 @@ function updateTrickCount(){
  $('allowance').textContent='残り'+remaining+'回。使う技をタップ。';
 }
 let knownCard=null, highlight=null, daringFrom=0;
-function reset(){highlight=null;remaining=nightlyLimit;ledger=[];order=[cast[0],...shuffled(cast.slice(1))];round=0;bank=100;start()}
+let streak=0, greeting='';
+function reset(){streak=0;highlight=null;remaining=nightlyLimit;ledger=[];order=[cast[0],...shuffled(cast.slice(1))];round=0;bank=100;start()}
 function start(){
  knownCard=null;daringFrom=0;activeTrick='';peeked=false;daringHit=false;roundEffects.clear();
  $('dc').replaceChildren();$('pc').replaceChildren();
  deck=newDeck();player=[deck.pop()];dealer=[deck.pop()];player.push(deck.pop());dealer.push(deck.pop());finished=false;
- line=order[round][2];status='もう1枚引く？　ここで止める？';
+ mood.open(streak);greeting=(streak>=4&&rattled[order[round][0]])||order[round][2];
+ line=greeting;status='もう1枚引く？　ここで止める？';
  const p=points(player)===21,d=points(dealer)===21;
  if(p||d){settle(p&&d?0:p?15:-10,p&&d?'両者ブラックジャック':p?'ブラックジャック！':'相手がブラックジャック')}else render();
 }
@@ -68,6 +70,7 @@ function closingLine(change){
 function settle(change,reason){
  if(roundEffects.has('bonus')&&change>0){change+=10;reason+='・裏配当'}
  if(roundEffects.has('cover')&&change===-10){change=-2;reason+='・損失補填'}
+ if(change>0)streak++;else if(change<0)streak=0;
  finished=true;bank+=change;ledger.push(change);line=closingLine(change);
  status=reason+'　'+(change>0?'＋'+change:change<0?'−'+Math.abs(change):'±0')+' チップ';
  if(round===9)status+=' ｜ 最終 '+bank+' 枚';
@@ -154,7 +157,7 @@ function render(){
  showForecast();
  const [role,name]=order[round];$('photo').src='img/'+role+'.webp';$('photo').alt=name;$('inspect').style.setProperty('--scene','url("img/'+role+'.webp")');$('name').textContent=name;$('tag').textContent='TONIGHT’S DEALER';
  const opening=$('pc').children.length===0;
- if(opening){$('ps').textContent='…';$('ds').textContent='…';$('quote').textContent='「'+order[round][2]+'」'}
+ if(opening){$('ps').textContent='…';$('ds').textContent='…';$('quote').textContent='「'+greeting+'」'}
  $('round').textContent='第 '+(round+1)+' 局 / 10';
  $('bank').textContent='持ち点 '+(finished?bank-ledger.at(-1):bank)+' 枚';
  $('message').textContent=finished?'勝負判定中…':status;
@@ -174,8 +177,9 @@ function render(){
    await showBlackjack(p,d,p?player:dealer);
   }
   if(finished){
-   $('message').textContent=status;$('bank').textContent='持ち点 '+bank+' 枚';
+   $('message').textContent=status;
    const change=ledger[ledger.length-1];
+   mood.settle(change,streak,bank,{name:order[round][1],line,big:natural||daringHit||streak>=3||roundEffects.has('bonus')});
    tableAudio.play(change>0?'win':change<0?'loss':'push');
    await new Promise(resolve=>setTimeout(resolve,220));
    $('quote').textContent='「'+line+'」';
@@ -184,15 +188,22 @@ function render(){
   busy=false;$('cheat').disabled=remaining===0||finished;for(const id of ['hit','stand','next'])$(id).disabled=false;
  },pause);
 }
+function closeNight(){
+ const beaten=order.filter((_,i)=>ledger[i]>0),lost=order.filter((_,i)=>ledger[i]<0);
+ const stay=beaten[Math.floor(Math.random()*beaten.length)]||order[0];
+ return finale({bank,beaten,stay,last:lost.at(-1)||order[0]});
+}
 function showReceipt(){
    $('roster').replaceChildren(...order.map(([role,name])=>{const img=new Image();img.src='img/'+role+'.webp';img.alt=name;return img}));
    $('total').textContent=bank+' チップ';
    $('record').textContent=ledger.filter(n=>n>0).length+'勝　'+ledger.filter(n=>n<0).length+'敗　'+ledger.filter(n=>n===0).length+'分';
    $('memory').textContent=highlight.text;
+   const now=endingOf(bank);
+   $('album').replaceChildren(...endings.map(e=>{const s=document.createElement('span'),seen=album.has(e.id);s.textContent=seen?e.name:'？？？';s.className=(seen?'seen':'')+(e===now?' now':'');return s}));
    $('ending').showModal();
   }
 $('hit').onclick=()=>{if(!busy&&!finished){tableAudio.play('hit');hit()}};$('stand').onclick=()=>{if(!busy&&!finished){tableAudio.play('stand');stand()}};
-$('next').onclick=()=>{if(busy||!finished)return;if(round===order.length-1){showReceipt();return}round++;start()};
+$('next').onclick=()=>{if(busy||!finished)return;if(round===order.length-1){$('next').disabled=true;closeNight().then(()=>{showReceipt();$('next').disabled=false});return}round++;start()};
 $('next').textContent='次のディーラーへ';
 $('ending').oncancel=e=>e.preventDefault();
 $('again').onclick=()=>{$('ending').close();reset()};
