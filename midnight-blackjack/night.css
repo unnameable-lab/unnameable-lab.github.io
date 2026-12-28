@@ -172,3 +172,9 @@
 @media(prefers-reduced-motion:no-preference){.slip dl div{animation:shotIn .3s calc(.5s + var(--i)*.45s) both}}
 #total small{display:block;font:13px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;color:#e58c86}
 #album .odd{border-color:#a8434a;color:#f2a49c}#album .odd.now{background:#a8323c;color:#fff}
+/* 禁じ手。秘奥義の絵から色を抜き、赤だけを残す */
+#choices .lv3{border:2px solid #f4f0e6;background:linear-gradient(140deg,#000,#2a0008);box-shadow:0 0 22px #ff1f3f88}#choices .lv3 img{filter:grayscale(1) contrast(1.35)}#choices .lv3 b{color:#fff}#choices .lv3 i,#choices .lv3 em{color:#ff4b62;font-weight:700}
+#peek.taboo{border:3px double #f4f0e6;background:#050304;box-shadow:0 0 60px #ff1f3f99}
+#peek.taboo .tech-stage img,#peek.taboo #tech-eyes{filter:grayscale(1) contrast(1.4) brightness(.9)!important}
+#choices .sure em{color:#ff8f9f;font-weight:700}#choices .sure img{filter:brightness(.55) saturate(.5)}
+#peek.taboo[data-rank][data-key] .tech-stage::after{mix-blend-mode:multiply;background:radial-gradient(ellipse at 50% 30%,transparent 22%,#c4001ecc 85%)}

@@ -79,9 +79,9 @@ const mood=(()=>{
  return{
   raise(){body.dataset.stake='double';fx.burst((add,W,H)=>{for(let i=0;i<20;i++)add({kind:'chip',x:W*(.3+Math.random()*.4),y:H*.95,r:11+Math.random()*5,vx:(Math.random()-.5)*60,vy:-H*(.5+Math.random()*.3),ay:H*.95,va:8,life:1.5,wait:i*.02,c:pick(gold)})})},
   open(streak){tableAudio.music(streak);delete body.dataset.stake;counter++;clearTimeout(later);body.dataset.mood='';swing.className=call.className='';heat(streak)},
-  settle(change,streak,bank,{name,line,big,badge}){
+  settle(change,streak,bank,{name,line,big,badge,mark}){
    delete body.dataset.stake;if(change>0)tableAudio.music(streak);else if(change<=-5)tableAudio.music(-1);
-   heat(streak);count(bank-change,bank);
+   heat(streak);if(!mark)count(bank-change,bank);
    if(change===0){body.dataset.mood='push';return}
    const win=change>0;
    body.dataset.mood=win?'win':change<=-5?'loss':'slip';
@@ -91,7 +91,7 @@ const mood=(()=>{
     fx.burst((add,W,H)=>{for(let i=0;i<Math.min(n,24);i++)add({kind:'chip',x:W*.5+(i%2?9:-9),y:H*.93,r:15,a:1.05,vx:(i%2?-1:1)*5,vy:-H*.36,ay:H*.10,shrink:.72,life:1.5,wait:.25+i*.13,c:'#6d737b',alpha:.85})});
     return;
    }
-   swing.innerHTML='<b>＋'+change+'</b>'+(streak>=2?'<small>'+streak+'連勝</small>':'')+(badge?'<small class="tag">名札 '+badge+'／10</small>':'');
+   swing.innerHTML='<b>'+(mark||'＋'+change)+'</b>'+(streak>=2&&!mark?'<small>'+streak+'連勝</small>':'')+(badge?'<small class="tag">名札 '+badge+'／10</small>':'');
    void swing.offsetWidth;swing.className='on';
    fx.burst((add,W,H)=>{
     const n=Math.min(90,16+change*1.3+streak*5);

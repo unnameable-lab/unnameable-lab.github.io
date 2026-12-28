@@ -11,29 +11,34 @@ const quirks={
  cafe:   {text:'濃いめの卓。1局15枚の勝負',base:15},
  scout:  {text:'いかさまを見破りやすい。使わず勝てば ＋15',watch:.25,cleanPlus:5},
  pilot:  {text:'5枚引いて21以内なら、着陸成功で勝ち',five:true},
- owner:  {text:'手札は二枚とも表。引き分けはオーナーの勝ち',open:true,tieLoses:true,flat:true}
+ owner:  {text:'次の札が見えていて、悪い札は二枚まで底へ戻す。引き分けも負け',open:true,read:2,allSeeing:true,tieLoses:true,flat:true}
 };
 /* いかさま。使うたびに一段育つ（一晩かぎり）。1局に1回、一晩に4回。育つほど見破られやすい */
 const cheats={
  peek:[
   {name:'のぞき見',text:'伏せ札と、次の1枚を見る'},
   {name:'三枚読み',text:'伏せ札を見て、次の札を3枚から選ぶ'},
-  {name:'千里眼',text:'伏せ札を見て、次の札を好きな数字にする'}],
+  {name:'千里眼',text:'伏せ札を見て、次の札を好きな数字にする'},
+  {name:'夜の書き下ろし',text:'あなたは21点。相手がめくる札は、もう無い'}],
  swap:[
   {name:'捨て札',text:'自分の1枚をこっそり捨て、引き直す'},
   {name:'すり替え',text:'自分の1枚と、相手の表の札を入れ替える'},
-  {name:'総取り替え',text:'相手の手を全部見て、手札を丸ごと交換できる'}],
+  {name:'総取り替え',text:'相手の手を全部見て、手札を丸ごと交換できる'},
+  {name:'店主交代',text:'あなたは21点、相手はあなたの手札。引き分けもあなたの勝ち'}],
  force:[
   {name:'もう一枚どうぞ',text:'相手は止まったあと、もう1枚引かされる'},
   {name:'遠慮なさらず',text:'相手は止まったあと、さらに2枚引かされる'},
-  {name:'止まらない手',text:'相手は21を超えるまで、引くのをやめられない'}],
+  {name:'止まらない手',text:'相手は21を超えるまで、引くのをやめられない'},
+  {name:'終わらない夜',text:'相手は21を超えるまで止まれない。次の局も'}],
  ledger:[
   {name:'二重帳簿',text:'この局は、負けても −2'},
   {name:'水増し',text:'この局は、勝てば2倍。負けても −2'},
-  {name:'書き換え',text:'今夜いちばん大きい負けを、勝ちだったことにする'}]
+  {name:'書き換え',text:'今夜いちばん大きい負けを、勝ちだったことにする'},
+  {name:'なかった夜',text:'今夜の負けを、全部勝ちに。オーナー相手なら、この一本を勝ちに'}]
 };
-const nightlyCheats=4,cheatRisk=[0,.15,.33];
-const riskOf=(role,stage)=>Math.min(.9,cheatRisk[stage]+(quirks[role].watch||0));
+const nightlyCheats=4,cheatRisk=[0,.15,.33,.5];
+/* オーナーには秘奥義まで全部見える。その上の「禁じ手」だけが、五分で通る */
+const riskOf=(role,stage)=>quirks[role].allSeeing&&stage<3?1:Math.min(.9,cheatRisk[stage]+(quirks[role].watch||0));
 /* 見破られたら、その局は賭けの2倍を取られて終わり */
 const penalty=(role,doubled)=>-2*stakeOf(role,doubled,0);
 const nightlyDoubles=3;
