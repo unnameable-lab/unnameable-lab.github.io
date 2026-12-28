@@ -193,11 +193,11 @@ const finale=(()=>{
  async function scene(img,look,name,text,ms){if(cut)return;if(img)shot(img,look,ms+800);say(name,text);await wait(ms)}
 
  async function after({beaten,stay}){
-  await scene('bar','dim','','午前三時。看板の灯りが落ちた。',3000);
+  await scene('closed','','','午前三時。看板の灯りが落ちた。',3200);
   await scene(null,'','','今夜、あなたに負けた人たちが帰っていく。',2600);
   const pace=beaten.length>5?1150:1500;
   for(const [role,name] of beaten){if(role===stay[0]||cut)continue;tableAudio.play('chip');await scene(role,'pass',name,'',pace)}
-  if(!cut){film.replaceChildren();fx.clear();await scene(null,'','','……ひとり、帰らない。',2300)}
+  if(!cut){fx.clear();await scene('closed','','','……ひとり、帰らない。',2900)}
   if(!cut){fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)});tableAudio.play('after')}
   await scene(stay[0],'glow',stay[1],'「'+secret[stay[0]][0]+'」',5200);
   if(cut){film.replaceChildren();shot(stay[0],'glow',9000);fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)})}
@@ -214,7 +214,7 @@ const finale=(()=>{
   tableAudio.rain(true);
   fx.stream(130,(add,W,H)=>add({kind:'rain',x:Math.random()*(W+40),y:-30,len:16+Math.random()*16,r:.9,vx:-70,vy:720+Math.random()*260,life:2,alpha:.45,c:'#c9dcec'}));
   await scene('street','wet','','外は、雨だった。',3000);
-  await scene('bar','lightsout','',bank===100?'勝ってもいない。負けてもいない。灯りだけが消えた。':'ふり返ると、店の灯りが消えた。',3600);
+  await scene('closed','lightsout','',bank===100?'勝ってもいない。負けてもいない。灯りだけが消えた。':'ふり返ると、店の灯りが消えた。',3600);
   film.replaceChildren();shot('street','wet far-away',9000);
   who.textContent='';words.textContent='';
   const slip=document.createElement('div');slip.className='slip';
@@ -227,7 +227,7 @@ const finale=(()=>{
   const total=Math.max(4,Math.ceil((100-bank)/10));
   await scene('bar','dim','','足りない分は、どうするの？',2800);
   if(!cut){
-   shot('trick-3','kitchen',30000);
+   shot('dishes','kitchen',30000);
    say('厨房の人','「はい、これ。割ったら増えるからね」');
    fx.stream(5,(add,W,H)=>add({kind:'bubble',x:Math.random()*W,y:H*.98,r:4+Math.random()*12,vx:(Math.random()-.5)*24,vy:-40-Math.random()*50,life:5,alpha:.45}));
    const plate=document.createElement('button'),left=document.createElement('p'),pile=document.createElement('div');
@@ -244,7 +244,7 @@ const finale=(()=>{
    await wait(0);
   }
   delete dialog.dataset.hold;extra.replaceChildren();
-  if(cut){film.replaceChildren();shot('trick-3','kitchen',9000)}
+  if(cut){film.replaceChildren();shot('dishes','kitchen',9000)}
   say('厨房の人','「これで貸し借りなし。まかない、食べてく？」');
  }
  const play={after,sendoff,rain,dishes};
@@ -264,3 +264,5 @@ const finale=(()=>{
   tableAudio.rain(false);fx.clear();dialog.close();film.replaceChildren();running=false;
  };
 })();
+/* 結末の絵は、遊んでいるあいだに読んでおく */
+addEventListener('load',()=>setTimeout(()=>['closed','dishes'].forEach(n=>{new Image().src='img/'+n+'.webp'}),2500));
