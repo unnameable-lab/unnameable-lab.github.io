@@ -269,8 +269,8 @@ function closeNight(){
  const stay=beaten.find(d=>d[0]==='owner')||beaten[Math.floor(Math.random()*beaten.length)]||order[0];
  return finale({bank,beaten,stay,last:lost.at(-1)||order[0]});
 }
-function goHome(){$('next').disabled=true;closeNight().then(()=>{showReceipt();$('next').disabled=false})}
-function showReceipt(){
+function goHome(){$('next').disabled=true;closeNight().then(fate=>{showReceipt(fate);$('next').disabled=false})}
+function showReceipt(fate){
    const shown=badges.has('owner')||order.length>10?[...cast,owner]:cast;
    $('roster').replaceChildren(...shown.map(([role,name])=>{
     const tag=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption'),got=badges.has(role);
@@ -278,11 +278,12 @@ function showReceipt(){
     cap.textContent=got?shortName(name):'──';tag.className=got?'got':'';tag.append(img,cap);return tag;
    }));
    $('badge-count').textContent=badges.complete()?(badges.has('owner')?'名札は、オーナーのぶんまでそろった。':'名札 10／10。店の奥の扉が開いている。'):'名札 '+badges.count()+'／10　勝った相手の名札が残ります';
-   $('total').textContent=bank+' チップ';
+   $('total').textContent=(fate?0:bank)+' チップ';
+   if(fate){const s=document.createElement('small');s.textContent=(bank>0?bank+' 枚は、':'')+fate.took;$('total').append(s)}
    $('record').textContent=ledger.filter(n=>n>0).length+'勝　'+ledger.filter(n=>n<0).length+'敗　'+ledger.filter(n=>n===0).length+'分';
    $('memory').textContent=highlight.text;
-   const now=endingOf(bank);
-   $('album').replaceChildren(...endings.map(e=>{const s=document.createElement('span'),seen=album.has(e.id);s.textContent=seen?e.name:'？？？';s.className=(seen?'seen':'')+(e===now?' now':'');return s}));
+   const now=fate||endingOf(bank),odd=absurds.filter(a=>album.has(a.id));
+   $('album').replaceChildren(...[...endings,...odd].map(e=>{const s=document.createElement('span'),seen=album.has(e.id);s.textContent=seen?e.name:'？？？';s.className=(seen?'seen':'')+(odd.includes(e)?' odd':'')+(e===now?' now':'');return s}));
    $('ending').showModal();
   }
 $('hit').onclick=()=>{if(!busy&&!finished){tableAudio.play('hit');hit()}};$('stand').onclick=()=>{if(!busy&&!finished){tableAudio.play('stand');stand()}};

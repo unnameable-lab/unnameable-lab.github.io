@@ -126,6 +126,22 @@ const endings=[
  {id:'dishes',name:'皿洗い',min:-Infinity}
 ];
 const endingOf=bank=>endings.find(e=>bank>=e.min);
+/* 理不尽な末路。持ち点に関係なく10夜に1回ほど、ふつうの結末の出だしを断ち切って入る。持ち点は0になる。
+   画面のどこにも予告しない（遊び方にも書かない）。一度でも結末を見た人にだけ起きる。
+   確かめるときは URL の末尾に #rifujin（名前で選ぶなら #rifujin=sail など） */
+const absurds=[
+ {id:'hired',name:'採用',took:'制服代'},
+ {id:'bill',name:'明朗会計',took:'お会計'},
+ {id:'sail',name:'出航',took:'燃料代'},
+ {id:'wrong',name:'人違い',took:'証拠品として押収'}
+];
+const absurdOdds=.1;
+function drawAbsurd(bank){
+ const ask=/^#rifujin(?:=(\w+))?$/.exec(location.hash);
+ if(!ask&&(!endings.some(e=>album.has(e.id))||Math.random()>=absurdOdds))return null;
+ const can=absurds.filter(a=>a.id!=='bill'||bank>=30),fresh=can.filter(a=>!album.has(a.id));
+ return ask&&absurds.find(a=>a.id===ask[1])||pick(fresh.length?fresh:can);
+}
 /* 閉店後に一人だけ残った人の台詞 */
 const secret={
  owner:['名前？　聞かれたのは、何年ぶりかしら。','次に来た夜に、教えてあげる。'],
@@ -265,21 +281,71 @@ const finale=(()=>{
   if(cut){film.replaceChildren();shot('dishes','kitchen',9000)}
   say('厨房の人','「これで貸し借りなし。まかない、食べてく？」');
  }
+ /* ---- 理不尽な末路 ---- */
+ function paper(head,rows,sign){
+  const slip=document.createElement('div');slip.className='slip';
+  const h=document.createElement('small');h.textContent=head;slip.append(h);
+  if(typeof rows==='string'){const p=document.createElement('p');p.replaceChildren(...phrases(rows));slip.append(p)}
+  else{
+   const dl=document.createElement('dl');
+   rows.forEach(([k,v],i)=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.style.setProperty('--i',i);d.append(a,b);dl.append(d)});slip.append(dl);
+  }
+  if(sign){const s=document.createElement('span');s.textContent=sign;slip.append(s)}
+  extra.replaceChildren(slip);
+ }
+ const last=(img,look,name,text)=>{if(cut)film.replaceChildren();shot(img,look,9000);say(name,text,'blow');tableAudio.play('blade',.2)};
+ const absurd={
+  async hired(){
+   await scene('owner','glow','オーナー','「待って。伝票の裏、読んだ？」',3200);
+   if(!cut){paper('伝票の裏、いちばん下に小さく','この紙に触れた方は、当店の従業員とします。');tableAudio.play('flip');await wait(4200);extra.replaceChildren()}
+   await scene('bar','dim','バーテンダー・澪','「やっと交代ね。私も、客だったのよ」',4200);
+   last('closed','','オーナー','「明日の午前零時から。遅刻は罰金ね」');
+  },
+  async bill({bank}){
+   await scene('cafe','warm','夜喫茶の凪','「お帰りですか？　こちら、お会計です」',3200);
+   const a=[.16,.09,.12,.2].map(k=>Math.max(1,Math.floor(bank*k))),rest=bank-a.reduce((x,y)=>x+y,0);
+   paper('お会計',[['椅子代（背もたれ別）',a[0]],['背もたれ',a[1]],['お水（見ただけ）',a[2]],['微笑み　一回',a[3]],['この伝票の紙代',rest],['合計',bank]]);
+   if(!cut){tableAudio.play('win',.9,20);say('夜喫茶の凪','「'+bank+'枚、ちょうどですね」');await wait(6500)}
+   if(cut){film.replaceChildren();shot('cafe','warm',9000)}
+   say('夜喫茶の凪','「いまの笑顔は、次回につけておきます」','blow');tableAudio.play('blade',.2);
+  },
+  async sail(){
+   await scene('street','far-away','','外に出ようとして、足もとが揺れた。',3000);
+   await scene('pilot','warm','航海士・リオ','「言ってなかった？　この店、船なの」',3600);
+   await scene(null,'','航海士・リオ','「三分前に、岸を離れたよ」',3000);
+   last('pilot','glow','航海士・リオ','「次の寄港は、六十年後。もう一局やる？」');
+  },
+  async wrong(){
+   await scene('scout','warm','探偵・冴','「動かないで。手配中のいかさま師ね」',3200);
+   await scene(null,'','探偵・冴','「背格好、年齢、指の癖。全部一致してる」',3400);
+   await scene('street','dim','','翌朝、本物が捕まった。似ても似つかない。',3800);
+   last('scout','glow','探偵・冴','「人違いだった。でも、書類はもう出したから」');
+  }
+ };
+ const opening={after:['closed','','午前三時。看板の灯りが落ちた。'],sendoff:['street','dim','店を出ると、まだ少し暗い。'],rain:['street','wet','外は、雨だった。'],dishes:['bar','dim','足りない分は、どうするの？']};
+ async function derail(kind,end,info){
+  const [img,look,text]=opening[end];
+  await scene(img,look,'',text,2600);
+  if(!cut){tableAudio.play('caught');dialog.classList.add('snap');await scene(null,'','','……の、はずだった。',2000)}
+  dialog.classList.remove('snap');
+  await absurd[kind.id](info);
+ }
  const play={after,sendoff,rain,dishes};
  let running=false;
  return async function(info){
   if(running)return;running=true;tableAudio.music(-1);
-  const end=endingOf(info.bank);
+  const end=endingOf(info.bank),fate=drawAbsurd(info.bank);
   cut=false;tap=null;done.hidden=true;document.getElementById('film-skip').hidden=false;
   film.replaceChildren();extra.replaceChildren();say('','');fx.clear();
-  dialog.dataset.end=end.id;dialog.showModal();
-  await play[end.id](info);
-  album.add(end.id);
-  document.getElementById('film-title').textContent='結末　'+end.name;
+  dialog.dataset.end=fate?'absurd':end.id;dialog.showModal();
+  if(fate)await derail(fate,end.id,info);else await play[end.id](info);
+  album.add((fate||end).id);
+  document.getElementById('film-title').textContent=fate?'理不尽な末路　'+fate.name:'結末　'+end.name;
   dialog.classList.add('finished');done.hidden=false;document.getElementById('film-skip').hidden=true;done.focus({preventScroll:true});
   await new Promise(r=>{done.onclick=r});
   dialog.classList.remove('finished');document.getElementById('film-title').textContent='';
   tableAudio.rain(false);tableAudio.music(-1);fx.clear();dialog.close();film.replaceChildren();running=false;
+  return fate;
  };
 })();
 /* 結末の絵は、遊んでいるあいだに読んでおく */

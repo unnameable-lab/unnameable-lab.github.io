@@ -166,3 +166,9 @@
  @keyframes eyesRun{0%{opacity:0;transform:translateX(-46%)}16%{opacity:1;transform:translateX(0)}78%{opacity:1;transform:translateX(3%)}100%{opacity:0;transform:translateX(40%)}}
  @keyframes ougiIn{0%{opacity:0;transform:scale(1.35);filter:brightness(2.4)}45%{opacity:1;filter:brightness(1.15)}100%{opacity:1;transform:none;filter:none}}
 }
+/* 理不尽な末路 */
+#finale.snap #film{filter:grayscale(1) brightness(.35)}
+.slip dl{margin:8px 0 0;font:18px/32px "Klee One","Klee","YuKyokasho",cursive}.slip dl div{display:flex;justify-content:space-between}.slip dd{margin:0}.slip dl div:last-child{font-weight:700;color:#a32a35;border-top:2px solid #a32a35}
+@media(prefers-reduced-motion:no-preference){.slip dl div{animation:shotIn .3s calc(.5s + var(--i)*.45s) both}}
+#total small{display:block;font:13px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;color:#e58c86}
+#album .odd{border-color:#a8434a;color:#f2a49c}#album .odd.now{background:#a8323c;color:#fff}
