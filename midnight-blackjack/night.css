@@ -127,3 +127,29 @@
 #cheat,#bank{white-space:nowrap}
 @media(max-width:380px){.stats{gap:2px}#cheat{padding-inline:6px}}
 @media(min-width:701px) and (max-width:960px){.stats{gap:4px;font-size:12px}.stake{margin-left:4px}#cheat{font-size:12px;padding-inline:7px}.buttons button{font-size:14px;padding-inline:3px}}
+
+/* 育ついかさま */
+#choices button{flex-direction:row;align-items:stretch;border:1px solid #7f8f8a;position:relative}
+#choices img{width:34%;height:clamp(118px,21dvh,170px)}
+#choices span{padding:8px 6px 6px 0;flex:1;display:flex;flex-direction:column;gap:2px}
+#choices i{font-style:normal;font-size:11px;letter-spacing:.14em;color:#f0c878}#choices small{margin:2px 0 0;line-height:1.4}
+#choices em{margin-top:auto;font-style:normal;font-size:12px;color:#9fd6b4}
+#choices .lv1{border-color:#e0a24a;background:linear-gradient(140deg,#33270f,#182028)}#choices .lv1 em{color:#ffc46b}
+#choices .lv2{border:2px solid #ff5a74;background:linear-gradient(140deg,#4b0f22,#1a1220);box-shadow:0 0 16px #c4284d77}#choices .lv2 b{color:#ffdf8a}#choices .lv2 em{color:#ff8f9f;font-weight:700}
+#pick{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:6px 0}#pick:empty{display:none}
+#pick button{min-width:88px;border-radius:9px;background:#fff3d4;color:#1c2636;border:2px double #b98d3f;font:700 19px Georgia,serif;padding:7px 9px;line-height:1.25}
+#pick .scarlet{color:#a22e48}#pick small{display:block;font:500 11px system-ui,sans-serif;color:#5c5240}#pick button:disabled{opacity:.38}
+#pick.ranks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#pick.ranks button{min-width:0;padding:5px 1px;font-size:17px}#pick.ranks small{font-size:9.5px;line-height:1.2}
+#grown{color:#f3b8c4;font-size:13px}#grown:empty{display:none}#peek [hidden]{display:none}
+#peek[data-rank=wait]{border-color:#59616b}#peek[data-rank=wait] img{filter:brightness(.34) saturate(.4)}
+#peek[data-rank=caught]{border:3px solid #e2314f;box-shadow:0 0 46px #c4122fcc}#peek[data-rank=caught] #peek-title,#peek[data-rank=caught] #secret{color:#ff8092}
+#peek[data-rank=caught] .tech-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,#8c0a22b0)}
+#peek[data-rank=caught] .tech-banner{z-index:2;background:linear-gradient(100deg,transparent,#6d0a1df0 25% 75%,transparent)}#peek[data-rank=caught] .tech-banner b{color:#fff}
+#peek[data-rank=ultimate][data-key] .tech-stage::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 100%,#ff3d5e88,transparent 60%)}
+@media(prefers-reduced-motion:no-preference){
+ #peek[open][data-rank=wait]{animation:none}#peek[open][data-rank=wait] .tech-stage img{animation:heart 1.5s both}#peek[open][data-rank=wait] :is(.tech-banner,.tech-ring,i,#secret){animation:none}
+ @keyframes heart{0%,12%,41%,53%,75%,86%,100%{transform:scale(1)}4%,45%,78%{transform:scale(1.045)}}
+ #peek[open][data-rank=caught]{animation:shake .5s both}#peek[open][data-rank=caught] .tech-banner{animation:blow .4s .1s both}#peek[open][data-rank=caught] .tech-ring{animation:none}
+ @keyframes shake{0%{transform:scale(1.08)}15%{transform:translate(-12px,5px)}30%{transform:translate(11px,-5px)}45%{transform:translate(-8px,3px)}60%{transform:translate(6px,-2px)}80%{transform:translate(-3px,1px)}100%{transform:none}}
+}
+@media(max-width:480px){#choices{gap:7px}#choices button{flex-direction:column}#choices img{width:100%;height:clamp(84px,15dvh,130px);object-position:center 18%}#choices span{padding:2px 9px 8px;gap:1px}#tricks{padding:11px}}

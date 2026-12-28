@@ -120,7 +120,7 @@ const rattled={
 
 /* ---- その夜の結末 ---- */
 const endings=[
- {id:'after',name:'閉店後',min:160},
+ {id:'after',name:'閉店後',min:170},
  {id:'sendoff',name:'お見送り',min:101},
  {id:'rain',name:'雨の帰り道',min:61},
  {id:'dishes',name:'皿洗い',min:-Infinity}

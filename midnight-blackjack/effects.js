@@ -164,8 +164,29 @@ const tableAudio = (() => {
    if(i%9===0)impact(at,0.34*level);
   }
  }
+ /* チャキーン：刃を抜くこすれ音と、澄んで長く残る高い響き。近い音を2つずつ重ねてうならせる */
+ function chakin(t,power=1){
+  rustle(t,3200,0.045,0.8*power);rustle(t+0.055,7200,0.06,0.95*power);
+  ring(t+0.05,2100,0.09,0.36*power,5200,'triangle');
+  [[3520,.24],[3547,.20],[5290,.17],[5336,.14],[7060,.11],[8920,.08],[10650,.05]].forEach(([f,v],i)=>ring(t+0.085+i*0.002,f,2.1-i*0.2,v*power));
+ }
+ /* ガシャーン：重い一撃と、金物とガラスがなだれ落ちる破片 */
+ function smash(t,power=1){
+  impact(t,1.4*power);ring(t,165,0.4,0.5*power,38,'triangle');
+  wash(t,0.42,0.85*power,650);
+  for(let i=0;i<34;i++){
+   const at=t+Math.pow(Math.random(),1.7)*0.75,f=380+Math.random()*1500;
+   ring(at,f,0.10+Math.random()*0.16,0.17*power,f*0.97,'square');ring(at,f*2.76,0.09,0.13*power);
+   if(i%2)rustle(at,2400+Math.random()*5200,0.07,0.42*power);
+  }
+ }
+ function heartbeat(t){for(const at of [0,0.62,1.12])for(const [d,v] of [[0,0.7],[0.17,0.5]])ring(t+at+d,74,0.16,v,41)}
+ function caught(t){
+  smash(t,0.8);ring(t,196,0.9,0.34,92,'sawtooth');ring(t,208,0.9,0.30,96,'sawtooth');
+  [0.42,0.60].forEach(d=>{ring(t+d,155,0.15,0.4,150,'square')});
+ }
  function jackpot(t,kind){
-  band.duck(kind==='jackpot'?3.4:1.8);
+  band.duck(kind==='jackpot'?3.7:1.8);
   if(kind!=='jackpot'){
    // 引き分けと相手のブラックジャックは、短い溜めと一発だけ。
    for(let i=0;i<9;i++)rustle(t+i*(0.11-i*0.004),1500+i*190,0.06,0.3);
@@ -175,15 +196,16 @@ const tableAudio = (() => {
   }
   // 溜め：リールがガシャガシャと加速しながら、サイレンが昇る。
   let at=0;
-  for(let i=0;at<1.12;i++){
-   const k=at/1.12;
+  for(let i=0;at<0.98;i++){
+   const k=at/0.98;
    impact(t+at,0.55+k*0.5);rustle(t+at,2600+k*3800,0.05,0.42+k*0.3);metal(t+at,980+k*1900,0.12+k*0.08,0.07);
-   at+=0.105-k*0.062;
+   at+=0.105-k*0.066;
   }
-  ring(t+0.05,420,1.1,0.13,3100,'sawtooth');ring(t+0.05,633,1.1,0.08,4650,'triangle');
-  // 金文字が出る瞬間に、カシャーン。
-  const hit=t+1.27;
-  crash(hit,1.15);ring(hit,118,0.5,0.62,42);
+  ring(t+0.05,420,0.95,0.13,3100,'sawtooth');ring(t+0.05,633,0.95,0.08,4650,'triangle');
+  // 抜き放つチャキーン、一拍おいて、崩れ落ちるガシャーン。
+  chakin(t+1.13);
+  const hit=t+1.44;
+  smash(hit);  crash(hit,1.15);ring(hit,118,0.5,0.62,42);
   coins(hit+0.12,96,2.8,1.35);
   // 払い出しのベル。半音ずつ上がって4周。
   for(let n=0;n<4;n++)[1,1.26,1.498,2,1.498,2,2.52,2.996].forEach((r,i)=>{
@@ -192,7 +214,7 @@ const tableAudio = (() => {
   });
   crash(hit+2.12,0.75,1.12);
   [1568,1976,2349,3136].forEach((f,i)=>metal(hit+2.12+i*0.02,f,0.17,1.1));
-  try{navigator.vibrate&&navigator.vibrate([40,60,40,50,40,40,40,30,40,30,40,330,260,60,60,40,50,40,40,40,40,40,40,40,40,40,40,500,220])}catch{}
+  try{navigator.vibrate&&navigator.vibrate([40,60,40,50,40,40,40,30,40,30,40,130,60,220,320,60,60,40,50,40,40,40,40,40,40,40,40,40,40,500,220])}catch{}
  }
  function play(kind,delay=0,amount=1) {
   if(!enabled || !volume || document.hidden) return;
@@ -215,6 +237,8 @@ const tableAudio = (() => {
     for(let i=0;i<5;i++)metal(t+0.10+i*0.052,770+i*188,0.16,0.11);
     impact(t+0.47,1.25);metal(t+0.48,1420,0.39,0.65);break;
    case 'trick': ring(t,1950,0.14,0.23,380,'triangle');metal(t+0.14,1600,0.22,0.24);break;
+   case 'heart': band.duck(1.6);heartbeat(t);break;
+   case 'caught': band.set(-1);caught(t);break;
    case 'raise': for(let i=0;i<6;i++){impact(t+i*0.055,0.5+i*0.07);metal(t+i*0.055,900+i*170,0.16,0.12)} break;
    case 'door': ring(t,92,1.5,0.4,61);rustle(t+0.1,420,0.17,0.4);rustle(t+0.42,360,0.17,0.34);metal(t+0.95,330,0.3,1.3);break;
    case 'chip': for(const offset of [0,0.078,0.14]){ring(t+offset,1450+offset*2300,0.09,0.18);ring(t+offset,3100,0.043,0.06)} break;
