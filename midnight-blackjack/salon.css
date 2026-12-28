@@ -123,3 +123,9 @@ main{position:relative;isolation:isolate;display:grid;grid-template-columns:minm
 .bj-eyes{background-position:center,center calc(45dvh - max(42vw,315px))}
 @media(orientation:portrait){.bj-eyes{background-position:center,center calc(45dvh - 61vw)}}
 .player-hand .handhead{flex-wrap:wrap}#forecast{padding:2px 5px;border:1px solid #c6a362;border-radius:4px;color:#ffe6ae;font-size:12px}#memory{border-top:1px dashed #bda57a;padding-top:8px}
+
+.home{display:flex;align-items:center;gap:16px;min-width:0}.brand{white-space:nowrap}
+.back-lab{color:#d8c7a4;font-size:14px;text-decoration:none;white-space:nowrap;padding:7px 0}.back-lab:hover{color:#ffe6ae;text-decoration:underline}.back-lab:focus-visible{outline:3px solid #8fe6db;outline-offset:3px}
+.table>.title{container-type:inline-size}.table>.title h1{white-space:nowrap;font-size:min(38px,7.1cqi)}
+@media(max-width:700px){.home{gap:9px}.back-lab{font-size:13px}.back-lab span{display:none}.home .brand{font-size:15px;letter-spacing:.04em}}
+@media(max-width:380px){.home{gap:7px}.home .brand{font-size:13px;letter-spacing:0}}
