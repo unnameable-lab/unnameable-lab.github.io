@@ -22,6 +22,13 @@
 */
 window.ITEMS = [
   {
+    date: "2026-12-28", kind: "gesaku", title: "午前零時のブラックジャック",
+    sub: "十人のディーラーと、一晩だけの勝負",
+    text: "ヒットかスタンドか。一晩に四回だけ、伏せ札をのぞいたり、次の一枚を仕込んだりできる。最後の卓を立つと、今夜の伝票が残る。",
+    url: "https://unnameable-lab.github.io/midnight-blackjack/", repo: "",
+    thumb: "midnight-blackjack/img/bar.webp", tags: ["ブラックジャック", "カードゲーム"], note: ""
+  },
+  {
     date: "2026-12-28", kind: "study", era: "now",
     title: "Opus 5.6にご飯を食べさせる", sub: "舌のないAIの、卵かけご飯",
     text: "AIに固有の、食の好みを探す実験。卵かけご飯を8つの味と14の米で食べさせ、だれも食べたことのない食べものも選ばせました。好きだったのは、混ざりきっていないもの。",
