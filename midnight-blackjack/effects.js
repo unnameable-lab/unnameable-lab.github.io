@@ -95,7 +95,8 @@ const tableAudio = (() => {
   ring(t+0.077,1680,0.32,0.47,1710);
   ring(t+0.084,3380,0.18,0.12,3400);
  }
- function payout(t){
+ function payout(t,amount){
+  if(amount>=20){crash(t,0.6,1.1);coins(t+0.12,Math.min(60,amount*1.4),1.5,0.85)}
   metal(t,940,0.48,0.29);
   metal(t+0.17,1270,0.48,0.30);
   metal(t+0.34,1690,0.52,0.48);
@@ -136,31 +137,62 @@ const tableAudio = (() => {
   g.setValueAtTime(0.19,t+duration);
   g.linearRampToValueAtTime(1,t+duration+0.07);
  }
+ /* ざらついた長い金属音の素。シンバルの尾に使う */
+ let hiss;
+ function wash(t,length,level,cut){
+  if(!hiss){
+   hiss=context.createBuffer(1,context.sampleRate*2,context.sampleRate);
+   const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  const src=context.createBufferSource(),high=context.createBiquadFilter();
+  src.buffer=hiss;src.loop=true;high.type='highpass';high.frequency.setValueAtTime(cut,t);high.frequency.linearRampToValueAtTime(cut*1.5,t+length);
+  src.connect(high);pulse(src,high,t,length,level);
+ }
+ /* カシャーン：割れる頭＋そろわない倍音の長い尾 */
+ function crash(t,power=1,pitch=1){
+  impact(t,1.5*power);
+  wash(t,0.16,0.95*power,2300);
+  wash(t+0.012,1.9*power,0.42*power,4600);
+  [1870,2630,3390,4310,5470,6890,8230].forEach((f,i)=>ring(t+i*0.0035,f*pitch*(0.985+Math.random()*0.03),1.5-i*0.13,(0.20-i*0.018)*power));
+ }
+ /* コインの雪崩。はじめに密で、だんだんまばらに落ちきる */
+ function coins(t,count,span,level=1){
+  for(let i=0;i<count;i++){
+   const at=t+span*Math.pow(i/count,1.55)+Math.random()*0.03,f=2300+Math.random()*3900,v=(0.09+Math.random()*0.11)*level;
+   ring(at,f,0.07+Math.random()*0.12,v,f*0.985);ring(at,f*1.51,0.045,v*0.55);
+   if(i%4===0)rustle(at,5200+Math.random()*2600,0.05,0.26*level);
+   if(i%9===0)impact(at,0.34*level);
+  }
+ }
  function jackpot(t,kind){
-  const win=kind==='jackpot',draw=kind==='doubleNatural';
-  const base=win?590:draw?530:450;
-  // Accelerating reel ticks, a sliding electronic whistle, then the payout bell.
-  let offset=0;
-  for(let i=0;i<12;i++){
-   const f=base*Math.pow(win?1.10:1.064,i);
-   ring(t+offset,f,0.115,0.14,f*(win?1.75:1.4),'triangle');
-   ring(t+offset,f*1.48,0.075,0.075,f*1.65);
-   if(win&&i%2===0)impact(t+offset,0.58);
-   offset+=0.079-i*0.004;
+  band.duck(kind==='jackpot'?3.4:1.8);
+  if(kind!=='jackpot'){
+   // 引き分けと相手のブラックジャックは、短い溜めと一発だけ。
+   for(let i=0;i<9;i++)rustle(t+i*(0.11-i*0.004),1500+i*190,0.06,0.3);
+   if(kind==='doubleNatural')crash(t+1.27,0.72,0.9);
+   else{crash(t+1.27,0.62,0.55);ring(t+1.29,220,1.1,0.32,70,'triangle')}
+   return;
   }
-  ring(t+0.28,base,0.42,0.16,win?3200:1800);
-  if(win)t+=0.19; // Leave a beat of silence before the bell lands.
-  rustle(t+0.70,4100,0.15,0.62);
-  if(win){
-   impact(t+0.71,1.45);
-   ring(t+0.72,480,0.24,0.28,1920,'sawtooth');
-   [870,1380,2120].forEach(f=>metal(t+0.71,f,0.15,0.67));
-   [0.85,0.94,1.05,1.18].forEach((at,i)=>metal(t+at,1250+i*160,0.11,0.30));
-  }else if(draw){
-   metal(t+0.71,1050,0.20,0.36);metal(t+0.99,1050,0.17,0.34);
-  }else{
-   ring(t+0.71,880,0.54,0.24,170,'triangle');metal(t+0.72,660,0.14,0.3);
+  // 溜め：リールがガシャガシャと加速しながら、サイレンが昇る。
+  let at=0;
+  for(let i=0;at<1.12;i++){
+   const k=at/1.12;
+   impact(t+at,0.55+k*0.5);rustle(t+at,2600+k*3800,0.05,0.42+k*0.3);metal(t+at,980+k*1900,0.12+k*0.08,0.07);
+   at+=0.105-k*0.062;
   }
+  ring(t+0.05,420,1.1,0.13,3100,'sawtooth');ring(t+0.05,633,1.1,0.08,4650,'triangle');
+  // 金文字が出る瞬間に、カシャーン。
+  const hit=t+1.27;
+  crash(hit,1.15);ring(hit,118,0.5,0.62,42);
+  coins(hit+0.12,96,2.8,1.35);
+  // 払い出しのベル。半音ずつ上がって4周。
+  for(let n=0;n<4;n++)[1,1.26,1.498,2,1.498,2,2.52,2.996].forEach((r,i)=>{
+   const f=784*Math.pow(1.0595,n)*r,when=hit+0.26+n*0.46+i*0.057;
+   ring(when,f,0.13,0.105,f,'square');ring(when,f*2,0.16,0.10);
+  });
+  crash(hit+2.12,0.75,1.12);
+  [1568,1976,2349,3136].forEach((f,i)=>metal(hit+2.12+i*0.02,f,0.17,1.1));
+  try{navigator.vibrate&&navigator.vibrate([40,60,40,50,40,40,40,30,40,30,40,330,260,60,60,40,50,40,40,40,40,40,40,40,40,40,40,500,220])}catch{}
  }
  function play(kind,delay=0,amount=1) {
   if(!enabled || !volume || document.hidden) return;
@@ -189,7 +221,7 @@ const tableAudio = (() => {
    case 'streak': streakUp(t,amount);break;
    case 'after': afterHours(t);break;
    case 'wash': rustle(t,5200,0.12,0.5);rustle(t+0.09,6400,0.10,0.42);metal(t+0.20,1900,0.35,0.16);break;
-   case 'win': payout(t);break;
+   case 'win': payout(t,amount);break;
    case 'loss': disappointment(t);break;
    case 'push': ring(t,510,0.10,0.14);ring(t+0.13,510,0.12,0.11);break;
    case 'jackpot':case 'dealerNatural':case 'doubleNatural':jackpot(t,kind);break;
@@ -226,7 +258,13 @@ const tableAudio = (() => {
    door.frequency.setTargetAtTime(cut[level],now,0.5);
    gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(loud[level],now,0.45);
   }
-  return{refresh,set(n){level=n<0?-1:Math.min(4,n);refresh()}};
+  /* 大きな音のあいだだけ、曲を下げる */
+  function duck(seconds){
+   if(!playing)return;
+   const now=context.currentTime;
+   gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0.05,now,0.06);gain.gain.setTargetAtTime(loud[level],now+seconds,0.5);
+  }
+  return{refresh,duck,set(n){level=n<0?-1:Math.min(4,n);refresh()}};
  })();
  document.addEventListener('visibilitychange',()=>band.refresh());
  return {play,rain,music:n=>band.set(n)};

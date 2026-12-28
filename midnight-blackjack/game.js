@@ -255,7 +255,7 @@ function render(){
    const change=ledger[ledger.length-1];
    mood.settle(change,streak,bank,{name:order[round][1],line,big:natural||daringHit||doubled||streak>=3||roundEffects.has('bonus')||role==='owner',badge:newBadge?badges.count():0});
    if(change>0&&lostFaces.has(role))$('photo').src='img/'+role+'-lost.webp';
-   tableAudio.play(change>0?'win':change<0?'loss':'push');
+   tableAudio.play(change>0?'win':change<0?'loss':'push',0,change);
    await new Promise(resolve=>setTimeout(resolve,220));
    $('quote').textContent='「'+line+'」';
 
