@@ -297,7 +297,9 @@ $('dismiss').onclick=()=>$('gallery').close();
 
 const cardLabel=c=>c.suit+' '+c.rank;
 /* ---- いかさま。4種だけ。使うたびに育ち、育つほど見破られやすい ---- */
-const cheatArt={peek:['trick-1','trick-7','peek'],swap:['trick-6','trick-2','prism'],force:['trick-3','trick-3','trick-3'],ledger:['trick-5','trick-5','trick-5']};
+const cheatArt={peek:['trick-1','trick-7','ougi-peek'],swap:['trick-6','trick-2','ougi-swap'],force:['trick-3','trick-3','ougi-force'],ledger:['peek','trick-5','ougi-ledger']};
+/* 秘奥義の絵で、目の高さ（上から何割か）。目元の帯に使う */
+const eyeLine={peek:.303,swap:.305,force:.205,ledger:.278};
 const cheatLine={
  peek:['見えた？　二人だけの秘密ね。','三枚あるわ。好きなのを選んで。','全部見えてる。欲しい数字を言って。'],
  swap:['落としたのは、あなたじゃないわ。','あら、その札。最初から私のよ。','席を替わりましょう。手札ごと。'],
@@ -316,6 +318,7 @@ function cueSkill(key,title,level){
  const dialog=$('peek'),[symbol,color]=cheatMotif[key],last=level===2;
  dialog.dataset.rank=last?'ultimate':'skill';
  dialog.style.setProperty('--aura',last?'#ffe191':color);
+ $('tech-eyes').style.cssText=last?'--art:url("img/'+cheatArt[key][2]+'.webp");--eye:'+eyeLine[key]:'';
  $('tech-rank').textContent=stageName[level];
  $('tech-name').textContent=title;
  $('tech-particles').replaceChildren(...Array.from({length:[10,16,26][level]},(_,i)=>{
@@ -326,7 +329,7 @@ function cueSkill(key,title,level){
   mote.style.setProperty('--spin',(i%2?90:-120)+'deg');
   return mote;
  }));
- tableAudio.play(last?'ultimate':'trick');
+ tableAudio.play(last?'ultimate':'trick',last?.35:0);
 }
 /* 選ばせる。選ぶまでテーブルには戻れない */
 function choose(options,grid){
@@ -405,7 +408,7 @@ async function useCheat(key){
   $('peek-title').textContent=name;$('trick-line').textContent='「'+cheatLine[key][level]+'」';
   $('return-table').hidden=false;
   $('secret').textContent=cheatDo[key](level);
-  if(level<2){cheatLevel[key]++;$('grown').textContent='次からは「'+cheats[key][level+1].name+'」に育つ'}
+  if(level<2){cheatLevel[key]++;new Image().src='img/'+cheatArt[key][level+1]+'.webp';$('grown').textContent='次からは「'+cheats[key][level+1].name+'」に育つ'}
   else $('grown').textContent='これ以上は、育てないほうがいい';
  }
  if(caught)$('return-table').hidden=false;
