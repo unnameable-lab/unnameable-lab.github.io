@@ -13,6 +13,9 @@ const cast = [
 ];
 /* 十人の名札がそろった夜にだけ、最後に出てくる */
 const owner=['owner','オーナー','全員に勝った人は、久しぶり。……手札は隠さないわ。','この店、あなたに売ろうかしら。','看板はまだ、私のものね。'];
+/* 名前は暁（あき）。一度勝って、次に会った夜に名乗る。それまでは画面のどこにも出さない */
+const nameOwner=()=>{if(badges.has('named')){owner[1]='オーナー・暁';owner[2]='座って。……暁でいいわ、二人の時は。'}};
+nameOwner();
 /* 負けて悔しがる顔。img/<役>-lost.webp を置いたら、ここに役の名前を足す */
 const lostFaces=new Set([]);
 const $ = id => document.getElementById(id);
@@ -159,6 +162,10 @@ function showDouble(){
 /* 名札が十人ぶんそろっていれば、10局目のあとに扉が開く */
 const ownerWaits=()=>round===9&&order.length===10&&badges.complete()&&bank>=20;
 function invite(){
+ const promised=badges.has('owner')&&!badges.has('named'),again=badges.has('named');
+ $('invite-title').textContent=promised?'約束だったわね。':again?'また、来たのね。':'三本、付き合って。';
+ $('invite-line').textContent=promised?'「私の名前。暁と書いて、あき」':again?'「名前を呼ぶ人が、ひとり増えたわ」':'「十人ぶんの名札、そろえたのね」';
+ if(promised){badges.add('named');nameOwner()}
  $('invite-stake').textContent='三本勝負。賭けは持ち点の半分、'+Math.floor(bank/2)+'枚。';
  tableAudio.play('door');$('invite').showModal();
 }

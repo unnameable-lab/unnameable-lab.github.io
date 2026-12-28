@@ -227,15 +227,16 @@ const finale=(()=>{
  async function scene(img,look,name,text,ms){if(cut)return;if(img)shot(img,look,ms+800);say(name,text);await wait(ms)}
 
  async function after({beaten,stay}){
+  const lines=stay[0]==='owner'&&badges.has('named')?['暁はね、夜が終わる時刻のことよ。','だから、あなたが帰るまで、朝にはしないの。']:secret[stay[0]];
   await scene('closed','','','午前三時。看板の灯りが落ちた。',3200);
   await scene(null,'','','今夜、あなたに負けた人たちが帰っていく。',2600);
   const pace=beaten.length>5?1150:1500;
   for(const [role,name] of beaten){if(role===stay[0]||cut)continue;tableAudio.play('chip');await scene(role,'pass',name,'',pace)}
   if(!cut){fx.clear();await scene('closed','','','……ひとり、帰らない。',2900)}
   if(!cut){fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)});tableAudio.music(4)}
-  await scene(stay[0],'glow',stay[1],'「'+secret[stay[0]][0]+'」',5200);
+  await scene(stay[0],'glow',stay[1],'「'+lines[0]+'」',5200);
   if(cut){film.replaceChildren();shot(stay[0],'glow',9000);fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)})}
-  say(stay[1],secret[stay[0]][1],'blow');tableAudio.play('blade',.2);
+  say(stay[1],lines[1],'blow');tableAudio.play('blade',.2);
  }
  async function sendoff({beaten}){
   await scene('street','dim','','店を出ると、まだ少し暗い。',2600);
@@ -296,10 +297,10 @@ const finale=(()=>{
  const last=(img,look,name,text)=>{if(cut)film.replaceChildren();shot(img,look,9000);say(name,text,'blow');tableAudio.play('blade',.2)};
  const absurd={
   async hired(){
-   await scene('owner','glow','オーナー','「待って。伝票の裏、読んだ？」',3200);
+   await scene('owner','glow',owner[1],'「待って。伝票の裏、読んだ？」',3200);
    if(!cut){paper('伝票の裏、いちばん下に小さく','この紙に触れた方は、当店の従業員とします。');tableAudio.play('flip');await wait(4200);extra.replaceChildren()}
    await scene('bar','dim','バーテンダー・澪','「やっと交代ね。私も、客だったのよ」',4200);
-   last('closed','','オーナー','「明日の午前零時から。遅刻は罰金ね」');
+   last('closed','',owner[1],'「明日の午前零時から。遅刻は罰金ね」');
   },
   async bill({bank}){
    await scene('cafe','warm','夜喫茶の凪','「お帰りですか？　こちら、お会計です」',3200);
