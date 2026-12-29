@@ -11,6 +11,7 @@ const quirks={
  cafe:   {text:'濃いめの卓。1局15枚の勝負',base:15},
  scout:  {text:'いかさまを見破りやすい。使わず勝てば ＋15',watch:.25,cleanPlus:5},
  pilot:  {text:'5枚引いて21以内なら、着陸成功で勝ち',five:true},
+ plain:  {text:''},   // 裏の夜は、癖をなくして手口だけにする
  owner:  {text:'次の札が見えていて、悪い札は二枚まで底へ戻す。引き分けも負け',open:true,read:2,allSeeing:true,tieLoses:true,flat:true}
 };
 /* いかさま。使うたびに一段育つ（一晩かぎり）。1局に1回、一晩に4回。育つほど見破られやすい */
@@ -42,17 +43,26 @@ const riskOf=(role,stage,key)=>quirks[role].allSeeing&&stage<3?1:Math.min(.9,che
 /* 見破られたら、その局は賭けの2倍を取られて終わり */
 const penalty=(role,doubled)=>-2*stakeOf(role,doubled,0);
 const nightlyDoubles=3;
+/* 今夜の空。夜ごとに1つ。オーナー戦と裏の夜には効かない */
+const skies={
+ moon:{name:'満月',text:'ブラックジャックは3倍'},
+ rain:{name:'雨',text:'引き分けは、あなたの勝ち'},
+ dark:{name:'停電',text:'相手の札が見えない。勝てば1.3倍'},
+ fog: {name:'霧',text:'いかさまは見破られない。3回まで'}
+};
 const stakeOf=(role,doubled,fixed)=>(fixed||quirks[role].base||10)*(doubled?2:1);
 /* outcome は 'win' 'push' 'lose'。引き分けを負けに読み替えるのは呼ぶ側 */
-function payout({role,outcome,natural=false,doubled=false,tricked=false,padded=false,cover=false,fixed=0}){
+function payout({role,outcome,natural=false,doubled=false,tricked=false,padded=false,cover=false,fixed=0,sky=''}){
  const q=quirks[role],times=doubled?2:1,stake=stakeOf(role,doubled,fixed);
  if(outcome==='push')return 0;
  if(outcome==='lose')return cover?-2:q.onLoss?-q.onLoss*times:-stake;
  let gain=natural&&!q.flat?Math.round(stake*1.5):stake;
  if(q.plus)gain+=q.plus*times;
  if(q.cleanPlus&&!tricked)gain+=q.cleanPlus*times;
+ if(sky==='moon'&&natural)gain=stake*3;
+ if(sky==='dark')gain=Math.round(gain*1.3);
  if(padded)gain*=2;
  return gain;
 }
 const artOf=role=>role==='owner'?'trick-4':role;
-if(typeof module!=='undefined')module.exports={quirks,payout,stakeOf,nightlyDoubles,cheats,nightlyCheats,riskOf,penalty};
+if(typeof module!=='undefined')module.exports={skies,quirks,payout,stakeOf,nightlyDoubles,cheats,nightlyCheats,riskOf,penalty};

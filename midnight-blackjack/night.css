@@ -106,7 +106,7 @@
 
 /* 癖・倍賭け・名札・オーナー */
 #quirk{margin:4px 0 0!important;color:#f3cd84;font-size:13px!important;font-weight:600;line-height:1.35}
-#quirk::before{content:"癖";display:inline-block;margin-right:6px;padding:0 6px;border:1px solid #c79c57;border-radius:4px;font-size:11px}
+#quirk::before{content:attr(data-kind);display:inline-block;margin-right:6px;padding:0 6px;border:1px solid #c79c57;border-radius:4px;font-size:11px}
 .stake{margin-left:8px;padding:1px 7px;border:1px solid #bfa16b88;border-radius:9px;font-size:12px;white-space:nowrap}
 #round{white-space:nowrap}
 .buttons #double{flex:.72;background:linear-gradient(130deg,#6d1c34,#46142a);color:#ffe0a0;border-color:#d58a5c;line-height:1.15}
@@ -189,5 +189,11 @@
 #rules details{border:1px solid #c9a66a66;border-radius:9px;padding:9px 13px;margin:12px 0}#rules summary{color:#f3cf85;font-weight:700;cursor:pointer}
 .slot.sham-slip{animation:shamSlip var(--sham) ease-in-out both!important}
 .slot.sham-glint{animation:shamGlint var(--sham) ease-in-out both!important}
-@keyframes shamSlip{0%,100%{transform:none}45%{transform:translate(9px,-5px) rotate(5deg)}}
+@keyframes shamSlip{0%,100%{transform:none}45%{transform:translate(calc(9px*var(--dx,1)),calc(-5px*var(--dx,1))) rotate(calc(5deg*var(--dx,1)))}}
 @keyframes shamGlint{0%,100%{filter:none}45%{filter:brightness(1.55)}}
+/* 今夜の空 */
+#sky{position:absolute;right:10px;top:10px;z-index:3;font:500 12px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;color:#eaf1ff;background:#0c1826d9;border:1px solid #9fb6d8;border-radius:16px;padding:4px 12px}#sky[hidden]{display:none}#sky b{color:#ffe3a0;margin-right:8px;font-size:13px}
+[data-sky=dark] .art img{filter:brightness(.42) saturate(.6)}[data-sky=dark][data-mood=win] .art img{filter:brightness(1.1)}
+[data-sky=moon] .art{box-shadow:inset 0 0 70px #a9c4ff55}[data-sky=rain] .art{box-shadow:inset 0 0 70px #4a6f9b88}[data-sky=fog] .art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 30%,#cfd8dc55)}
+#keep{background:none;border:0;color:#d9c48f;text-decoration:underline;text-underline-offset:4px;font-size:13px;padding:10px;margin-top:4px}
+@media(max-width:380px){#sky{top:52px}}
