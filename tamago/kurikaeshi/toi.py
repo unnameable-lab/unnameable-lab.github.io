@@ -22,7 +22,7 @@ def form(rid,kind):
     else: s+='\n\n答えは次の形の1行だけ。説明はいりません。\n{"p":"18文字のAとB"}'
     return s,{"id":rid,"kind":kind,"pairs":key,"kome":kk,"aji":ak}
 if __name__=="__main__":
-    ids=[("opus-%02d"%i,"tabe") for i in range(1,21)]+[("sonnet-%02d"%i,"tabe") for i in range(1,11)]+[("haiku-%02d"%i,"tabe") for i in range(1,11)]+[("bun-%02d"%i,"bun") for i in range(1,11)]
+    ids=[("opus-%02d"%i,"tabe") for i in range(1,21)]+[("sonnet-%02d"%i,"tabe") for i in range(1,11)]+[("haiku-%02d"%i,"tabe") for i in range(1,11)]+[("fable-%02d"%i,"tabe") for i in range(1,11)]+[("bun-%02d"%i,"bun") for i in range(1,11)]
     os.makedirs(sys.argv[1],exist_ok=True); K={}
     for i,k in ids:
         s,key=form(i,k); open(f"{sys.argv[1]}/{i}.txt","w").write(s); K[i]=key
