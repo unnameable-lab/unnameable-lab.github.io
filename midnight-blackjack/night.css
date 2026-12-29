@@ -178,3 +178,16 @@
 #peek.taboo .tech-stage img,#peek.taboo #tech-eyes{filter:grayscale(1) contrast(1.4) brightness(.9)!important}
 #choices .sure em{color:#ff8f9f;font-weight:700}#choices .sure img{filter:brightness(.55) saturate(.5)}
 #peek.taboo[data-rank][data-key] .tech-stage::after{mix-blend-mode:multiply;background:radial-gradient(ellipse at 50% 30%,transparent 22%,#c4001ecc 85%)}
+/* 裏の夜 */
+[data-ura="1"] .table{background:radial-gradient(ellipse at top,#451528,#14070e 75%);border-color:#b8505c}
+[data-ura="1"] .portrait{box-shadow:0 0 34px #a8203c66}
+.buttons #call{flex:.8;background:linear-gradient(130deg,#f4efe2,#cbb98f);color:#5a0d1c;border-color:#fff3d0;font-weight:800}
+.buttons [hidden]{display:none}
+#ura{background:linear-gradient(130deg,#6d1c34,#2a0a16);color:#ffd9b0;border:1px solid #d5707c;border-radius:22px;padding:9px 18px;margin-top:8px}#ura[hidden]{display:none}
+#album .heir{border-color:#ffe191;color:#ffe9b0}#album .heir.now{background:linear-gradient(130deg,#ffe9b0,#d2ae74);color:#1b2426}
+#pick.pairs{display:grid;grid-template-columns:1fr 1fr}#pick.pairs button{font-size:17px}
+#rules details{border:1px solid #c9a66a66;border-radius:9px;padding:9px 13px;margin:12px 0}#rules summary{color:#f3cf85;font-weight:700;cursor:pointer}
+.slot.sham-slip{animation:shamSlip var(--sham) ease-in-out both!important}
+.slot.sham-glint{animation:shamGlint var(--sham) ease-in-out both!important}
+@keyframes shamSlip{0%,100%{transform:none}45%{transform:translate(9px,-5px) rotate(5deg)}}
+@keyframes shamGlint{0%,100%{filter:none}45%{filter:brightness(1.55)}}

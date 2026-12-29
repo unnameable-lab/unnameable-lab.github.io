@@ -125,7 +125,9 @@ const endings=[
  {id:'rain',name:'雨の帰り道',min:61},
  {id:'dishes',name:'皿洗い',min:-Infinity}
 ];
-const endingOf=bank=>endings.find(e=>bank>=e.min);
+/* 裏の夜を大きく勝ち越したときだけの結末 */
+const heir={id:'heir',name:'店を継ぐ夜',min:200};
+const endingOf=(bank,ura)=>ura&&bank>=heir.min?heir:endings.find(e=>bank>=e.min);
 /* 理不尽な末路。持ち点に関係なく10夜に1回ほど、ふつうの結末の出だしを断ち切って入る。持ち点は0になる。
    画面のどこにも予告しない（遊び方にも書かない）。一度でも結末を見た人にだけ起きる。
    確かめるときは URL の末尾に #rifujin（名前で選ぶなら #rifujin=sail など） */
@@ -259,7 +261,7 @@ const finale=(()=>{
   slip.append(h,p,s);extra.replaceChildren(slip);
  }
  async function dishes({bank}){
-  const total=Math.max(4,Math.ceil((100-bank)/10));
+  const total=Math.min(14,Math.max(4,Math.ceil((100-bank)/10)));
   await scene('bar','dim','','足りない分は、どうするの？',2800);
   if(!cut){
    shot('dishes','kitchen',30000);
@@ -331,11 +333,20 @@ const finale=(()=>{
   dialog.classList.remove('snap');
   await absurd[kind.id](info);
  }
- const play={after,sendoff,rain,dishes};
+ async function heirNight({beaten}){
+  await scene('closed','','','午前三時。今夜は、誰も帰ろうとしない。',3400);
+  for(const [role,name] of beaten){if(cut)break;tableAudio.play('chip');await scene(role,'pass',name,'',1100)}
+  if(!cut){tableAudio.music(4);fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)})}
+  await scene('owner','glow',owner[1],'「袖の中まで見抜く人に、もう隠すものがないの」',4600);
+  await scene('closed','','','鍵が一本、カウンターを滑ってきた。',3200);
+  if(cut){film.replaceChildren();fx.stream(8,(a,W,H)=>{petals(a,W);sparks(a,W,H)})}
+  shot('owner','glow',9000);say(owner[1],'「看板の灯りは、明日からあなたが点けて」','blow');tableAudio.play('blade',.2);
+ }
+ const play={after,sendoff,rain,dishes,heir:heirNight};
  let running=false;
  return async function(info){
   if(running)return;running=true;tableAudio.music(-1);
-  const end=endingOf(info.bank),fate=drawAbsurd(info.bank);
+  const end=endingOf(info.bank,info.ura),fate=end===heir?null:drawAbsurd(info.bank);
   cut=false;tap=null;done.hidden=true;document.getElementById('film-skip').hidden=false;
   film.replaceChildren();extra.replaceChildren();say('','');fx.clear();
   dialog.dataset.end=fate?'absurd':end.id;dialog.showModal();

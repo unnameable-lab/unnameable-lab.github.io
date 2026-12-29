@@ -61,19 +61,59 @@ function tell(){
  }
  return 'もう1枚引く？　ここで止める？';
 }
-function reset(){streak=0;bout=[0,0];between=endless=false;doubles=nightlyDoubles;fixedStake=0;highlight=null;remaining=nightlyCheats;cheatLevel={peek:0,swap:0,force:0,ledger:0};ledger=[];order=[cast[0],...shuffled(cast.slice(1))];round=0;bank=100;start()}
+function reset(back=false){ura=back===true;document.body.dataset.ura=ura?'1':'';streak=0;bout=[0,0];between=endless=false;doubles=nightlyDoubles;fixedStake=ura?20:0;highlight=null;remaining=nightlyCheats;cheatLevel={peek:0,swap:0,force:0,ledger:0};ledger=[];order=[cast[0],...shuffled(cast.slice(1))];round=0;bank=100;start()}
+/* ---- 裏の夜。暁に勝った人だけ。賭けは20枚で、いかさまをするのは相手のほう ----
+   本物は「伏せ札」がずれる。表の札がずれるのと、伏せ札が光るだけなのは、ひっかけ。局が進むほど速い。
+   動くのを待たずに止めても、すり替えは行われる（見る前に終わるだけ） */
+let ura=false,sham=null,shamTimer=0,called='';
+const exposed={
+ bar:'……見てたの？　グラスのほうを見ててよ。',street:'うわ、最悪。いまの、ネオンのせいにしといて。',crystal:'見破られる未来だけ、見えなかった。',blade:'不覚。……斬るなら、早くしろ。',
+ key:'私の手元を開けたの、あなたが初めて。',lab:'観測された時点で、私の負けね。',nun:'……懺悔します。袖の中に、あと三枚。',cafe:'ばれた。……カップの底に隠せばよかった。',
+ scout:'探偵が現行犯って、笑えないわね。',pilot:'あー、進路変更、見られてた？'
+};
+function planSham(){
+ clearTimeout(shamTimer);sham=null;
+ if(!ura||finished)return;
+ const r=Math.random();
+ sham={kind:r<.45?'real':r<.62?'up':r<.8?'glint':'none',moved:false,card:null};
+ const go=()=>{
+  if(finished||!sham)return;
+  if(busy||document.querySelector('dialog[open]')||document.hidden){shamTimer=setTimeout(go,350);return}
+  if(peeked&&sham.kind==='real')sham.kind='none';
+  if(sham.kind!=='none')moveSham();
+ };
+ shamTimer=setTimeout(go,600+Math.random()*2400);
+}
+function loadSham(){
+ const up=points([dealer[0]]);
+ dealer[1]=sham.card={rank:up===11?'9':up===10?'10':up===9?'A':String(11-up),suit:'♠♥♦♣'[Math.floor(Math.random()*4)]};
+}
+function moveSham(){
+ const real=sham.kind==='real',slot=$('dc').children[sham.kind==='up'?0:1];
+ sham.moved=true;if(real)loadSham();
+ if(calm()){status=real?'伏せ札が、さっきと少し違う':sham.kind==='up'?'表の札が、少しずれた':'伏せ札が、光った';$('message').textContent=status;return}
+ slot.style.setProperty('--sham',(620-32*round)+'ms');slot.classList.add(sham.kind==='glint'?'sham-glint':'sham-slip');
+ setTimeout(()=>slot.classList.remove('sham-glint','sham-slip'),800);
+ tableAudio.play('flip');
+}
+$('call').onclick=()=>{
+ if(!ura||busy||finished||!sham)return;
+ const hit=sham.kind==='real'&&sham.moved;
+ called=hit?'hit':'miss';tableAudio.play(hit?'raise':'caught');
+ settle(hit?20:-20,hit?'見破った。袖から札が落ちた':!sham.moved?'まだ、何も起きていなかった':sham.kind==='up'?'動いたのは、表の札だった':'伏せ札は、光っただけだった');
+};
 function start(){
  knownCard=null;daringFrom=0;activeTrick='';peeked=false;daringHit=false;cheatUsed=caughtNow=cover=padded=between=blank=seat=given=false;force=endless?99:0;
- doubled=confessed=confessing=tricked=false;lie={};
+ doubled=confessed=confessing=tricked=false;lie={};called='';sham=null;clearTimeout(shamTimer);
  $('dc').replaceChildren();$('pc').replaceChildren();
  deck=newDeck();player=[deck.pop()];dealer=[deck.pop()];player.push(deck.pop());dealer.push(deck.pop());finished=false;
  mood.open(streak);if(roleNow()==='owner')tableAudio.music(4);
  greeting=(roleNow()==='owner'&&boutLine.open[bout.join('-')])||(streak>=4&&rattled[order[round][0]])||order[round][2];
- line=greeting;status=tell();
+ line=greeting;status=ura&&round===0?'伏せ札が動いたら、見破る':tell();
  if(endless)status='夜は、まだ終わっていない。相手は止まれない';
  endless=false;
  const p=points(player)===21,d=points(dealer)===21;
- if(p||d)finish(p&&d?'push':p?'win':'lose',p&&d?'両者ブラックジャック':p?'ブラックジャック！':'相手がブラックジャック',p);else render();
+ if(p||d)finish(p&&d?'push':p?'win':'lose',p&&d?'両者ブラックジャック':p?'ブラックジャック！':'相手がブラックジャック',p);else{planSham();render()}
 }
 // Each row holds a peek win/loss, a daring hit win/loss, and a retreat.
 const replies={
@@ -99,6 +139,7 @@ const boutLine={
 };
 function closingLine(change){
  const row=replies[order[round][0]];
+ if(called)return called==='hit'?exposed[roleNow()]:'疑ったのね。傷ついたぶん、いただくわ。';
  if(caughtNow)return caughtLine[roleNow()];
  if(change===0)return 'おあいこね。あなたと私、気が合うのかも。';
  if(activeTrick==='peek')return row[change>0?0:1];
@@ -108,6 +149,7 @@ function closingLine(change){
 function finish(outcome,reason,natural=false){
  if(outcome==='push'&&seat){outcome='win';reason='引き分けは、店主の勝ち'}
  if(outcome==='push'&&rule().tieLoses){outcome='lose';reason=(reason.startsWith('札を')?reason.replace('引き分け',''):'')+'引き分けは'+shortName(order[round][1])+'の勝ち'}
+ if(sham?.card&&dealer[1]===sham.card&&outcome==='lose'&&points(player)<=21)reason='札を、すり替えられていた';
  if(doubled)reason='倍賭け・'+reason;
  if(padded&&outcome==='win')reason+='・水増し';
  if(cover&&outcome==='lose')reason+='・帳消し';
@@ -144,7 +186,7 @@ function hit(){if(finished)return;if(points(player)>=18){daringHit=true;daringFr
  else{status=tell();render()}
 }
 /* 倍賭け。最初の2枚のうちだけ、一晩に3回 */
-const canDouble=()=>!finished&&!busy&&!doubled&&!confessed&&doubles>0&&player.length===2&&!rule().open;
+const canDouble=()=>!finished&&!busy&&!doubled&&!confessed&&doubles>0&&player.length===2&&!rule().open&&!ura;
 function doubleDown(){
  if(!canDouble())return;
  doubled=true;doubles--;mood.raise();tableAudio.play('raise');showStake();showDouble();
@@ -152,15 +194,16 @@ function doubleDown(){
 function showStake(){
  const n=stakeOf(roleNow(),doubled,fixedStake),s=document.createElement('small');
  s.className='stake';s.textContent='賭け '+n;
- $('round').textContent=roleNow()==='owner'?kanji[bout[0]+bout[1]-(finished?1:0)]+'本目　'+scoreText():'第 '+(round+1)+' 局 / 10';
+ $('round').textContent=roleNow()==='owner'?kanji[bout[0]+bout[1]-(finished?1:0)]+'本目　'+scoreText():ura?'裏 '+(round+1)+' 局 / 10':'第 '+(round+1)+' 局 / 10';
  $('round').append(s);
 }
 function showDouble(){
- $('double').hidden=finished||rule().open||doubled||player.length!==2||confessed||!doubles;
+ $('call').hidden=finished||!ura;
+ $('double').hidden=ura||finished||rule().open||doubled||player.length!==2||confessed||!doubles;
  $('double').textContent='倍賭け';$('double').dataset.left='あと'+doubles;
 }
 /* 名札が十人ぶんそろっていれば、10局目のあとに扉が開く */
-const ownerWaits=()=>round===9&&order.length===10&&badges.complete()&&bank>=20;
+const ownerWaits=()=>!ura&&round===9&&order.length===10&&badges.complete()&&bank>=20;
 function invite(){
  const promised=badges.has('owner')&&!badges.has('named'),again=badges.has('named');
  $('invite-title').textContent=promised?'約束だったわね。':again?'また、来たのね。':'三本、付き合って。';
@@ -176,6 +219,8 @@ $('double').onclick=doubleDown;
 function stand(){
  if(finished)return;
  let back=0;
+ if(sham?.kind==='real'&&!sham.moved&&!peeked&&dealer.length===2){sham.moved=true;loadSham()}
+ if(sham?.card&&dealer[1]===sham.card&&points(dealer)===11)deck.push({rank:'10',suit:'♠'});
  if(blank);
  else if(rule().read&&!force){
   // 勝つまで引く。飛ぶ札は底へ戻す。戻しきったら、飛ぶしかない
@@ -261,7 +306,7 @@ function render(){
  const [role,name]=order[round];$('photo').src='img/'+artOf(role)+'.webp';$('photo').alt=name;$('inspect').style.setProperty('--scene','url("img/'+artOf(role)+'.webp")');$('quirk').textContent=rule().text;$('name').textContent=name;$('tag').textContent='TONIGHT’S DEALER';
  const opening=$('pc').children.length===0;
  if(opening){$('ps').textContent='…';$('ds').textContent='…';$('quote').textContent='「'+greeting+'」'}
- showStake();showDouble();$('double').disabled=true;
+ showStake();showDouble();$('double').disabled=$('call').disabled=true;
  $('bank').textContent='持ち点 '+(finished?bank-delta:bank)+' 枚';
  $('message').textContent=finished?'勝負判定中…':status;
  $('cheat').hidden=finished;updateTrickCount();$('cheat').disabled=true;
@@ -289,22 +334,29 @@ function render(){
   if(finished){
    $('message').textContent=status;
    const change=between?(status.includes('一本取った')?12:-12):delta;
-   mood.settle(change,streak,bank,{name:order[round][1],line,big:natural||daringHit||doubled||streak>=3||(activeTrick&&change>0)||role==='owner',badge:newBadge?badges.count():0,mark:between?'一本':''});
+   mood.settle(change,streak,bank,{name:order[round][1],line,big:natural||called==='hit'||daringHit||doubled||streak>=3||(activeTrick&&change>0)||role==='owner',badge:newBadge?badges.count():0,mark:between?'一本':''});
    if(change>0&&lostFaces.has(role))$('photo').src='img/'+role+'-lost.webp';
    tableAudio.play(change>0?'win':change<0?'loss':'push',0,change);
    await new Promise(resolve=>setTimeout(resolve,220));
    $('quote').textContent='「'+line+'」';
 
   }
-  busy=false;$('cheat').disabled=remaining===0||finished||cheatUsed;for(const id of ['hit','stand','next','double'])$(id).disabled=false;
+  busy=false;$('cheat').disabled=remaining===0||finished||cheatUsed;for(const id of ['hit','stand','next','double','call'])$(id).disabled=false;
  },pause);
 }
 function closeNight(){
  const beaten=order.filter((_,i)=>ledger[i]>0),lost=order.filter((_,i)=>ledger[i]<0);
  const stay=beaten.find(d=>d[0]==='owner')||beaten[Math.floor(Math.random()*beaten.length)]||order[0];
- return finale({bank,beaten,stay,last:lost.at(-1)||order[0]});
+ return finale({bank,ura,beaten,stay,last:lost.at(-1)||order[0]});
 }
 function goHome(){$('next').disabled=true;closeNight().then(fate=>{showReceipt(fate);$('next').disabled=false})}
+/* 自己最高。表と裏で別々に、この端末にだけ残る。理不尽な末路の夜は数えない */
+function record(kind,value){
+ const key='midnight-club.best';let data={};
+ try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ if(value!==null&&!(data[kind]>=value)){data[kind]=value;try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
+ return data[kind]??null;
+}
 function showReceipt(fate){
    const shown=badges.has('owner')||order.length>10?[...cast,owner]:cast;
    $('roster').replaceChildren(...shown.map(([role,name])=>{
@@ -316,9 +368,13 @@ function showReceipt(fate){
    $('total').textContent=(fate?0:bank)+' チップ';
    if(fate){const s=document.createElement('small');s.textContent=(bank>0?bank+' 枚は、':'')+fate.took;$('total').append(s)}
    $('record').textContent=ledger.filter(n=>n>0).length+'勝　'+ledger.filter(n=>n<0).length+'敗　'+ledger.filter(n=>n===0).length+'分';
+   const high=record(ura?'ura':'night',fate?null:bank);
+   if(high!==null)$('record').append('　'+(ura?'裏の':'')+'自己最高 '+high);
+   $('ura').hidden=!badges.has('owner');$('ura').textContent=ura?'もう一度、裏の夜へ':'裏の夜へ';
+   if(album.has('heir'))$('badge-count').textContent='店の鍵は、あなたが持っている。';
    $('memory').textContent=highlight.text;
-   const now=fate||endingOf(bank),odd=absurds.filter(a=>album.has(a.id));
-   $('album').replaceChildren(...[...endings,...odd].map(e=>{const s=document.createElement('span'),seen=album.has(e.id);s.textContent=seen?e.name:'？？？';s.className=(seen?'seen':'')+(odd.includes(e)?' odd':'')+(e===now?' now':'');return s}));
+   const now=fate||endingOf(bank,ura),odd=[...absurds,heir].filter(a=>album.has(a.id));
+   $('album').replaceChildren(...[...endings,...odd].map(e=>{const s=document.createElement('span'),seen=album.has(e.id);s.textContent=seen?e.name:'？？？';s.className=(seen?'seen':'')+(e===heir?' heir':odd.includes(e)?' odd':'')+(e===now?' now':'');return s}));
    $('ending').showModal();
   }
 $('hit').onclick=()=>{if(!busy&&!finished){tableAudio.play('hit');hit()}};$('stand').onclick=()=>{if(!busy&&!finished){tableAudio.play('stand');stand()}};
@@ -326,6 +382,7 @@ $('next').onclick=()=>{if(busy||!finished)return;if(between){start();return}if(o
 $('next').textContent='次のディーラーへ';
 $('ending').oncancel=e=>e.preventDefault();
 $('again').onclick=()=>{$('ending').close();reset()};
+$('ura').onclick=()=>{$('ending').close();tableAudio.play('door');reset(true)};
 $('help').onclick=()=>$('rules').showModal();$('close').onclick=()=>$('rules').close();reset();
 
 $('inspect').onclick=()=>{$('original').src=$('photo').src;$('original').alt=$('photo').alt;$('gallery').showModal()};
@@ -408,12 +465,18 @@ const cheatDo={
            ['このままでいい','あなたは '+points(player)+'点',()=>'見ただけ。相手は '+points(dealer)+'点']]);
    return '相手 '+points(dealer)+'点　あなた '+points(player)+'点';
   }
+  if(level===0){
+   choose(player.flatMap((c,i)=>deck.slice(-2).reverse().map(n=>{
+    const p=points(player.map((d,j)=>j===i?n:d));
+    return [cardLabel(c)+' → '+cardLabel(n),p>21?p+'点 飛ぶ':p+'点になる',()=>{player[i]=deck.splice(deck.indexOf(n),1)[0];redraw('pc',player);return cardLabel(c)+' が '+cardLabel(n)+' に。'+points(player)+'点'},p>21];
+   })),'pairs');
+   return 'どれを、どれに替える？';
+  }
   choose(player.map((c,i)=>{
-   if(level===0)return [cardLabel(c),'捨てる',()=>{player[i]=deck.pop();redraw('pc',player);return cardLabel(c)+' が '+cardLabel(player[i])+' に。'+points(player)+'点'}];
    const p=points(player.map((d,j)=>j===i?dealer[0]:d));
    return [cardLabel(c),p>21?p+'点 飛ぶ':'渡すと '+p+'点',()=>{[player[i],dealer[0]]=[dealer[0],player[i]];redraw('pc',player);redraw('dc',dealer);return 'すり替え完了。'+points(player)+'点'},p>21];
   }),'three');
-  return level?'相手の '+cardLabel(dealer[0])+' と、どれを替える？':'どれを捨てる？';
+  return '相手の '+cardLabel(dealer[0])+' と、どれを替える？';
  },
  force(level){force=[1,2,99,99][level];endless=level===3;return ['相手は、あと1枚引かされる','相手は、あと2枚引かされる','相手は、21を超えるまで止まれない','この局も、次の局も、相手は止まれない'][level]},
  ledger(level){
@@ -434,7 +497,7 @@ const cheatDo={
  }
 };
 async function useCheat(key){
- const level=cheatLevel[key],{name}=cheats[key][level],risk=riskOf(roleNow(),level),dialog=$('peek');
+ const level=cheatLevel[key],{name}=cheats[key][level],risk=riskOf(roleNow(),level,key),dialog=$('peek');
  remaining--;tricked=cheatUsed=true;activeTrick=key;updateTrickCount();$('cheat').disabled=true;
  $('tricks').close();$('pick').replaceChildren();$('grown').textContent='';$('return-table').hidden=true;
  $('trick-art').src='img/'+cheatArt[key][level]+'.webp';$('trick-art').alt=name+'のカットイン';dialog.dataset.key=key;
@@ -467,7 +530,7 @@ async function useCheat(key){
 $('cheat').onclick=()=>{
  if(busy||finished||!remaining||cheatUsed)return;
  $('choices').replaceChildren(...Object.keys(cheats).map(key=>{
-  const level=cheatLevel[key],{name,text}=cheats[key][level],risk=Math.round(100*riskOf(roleNow(),level)),b=document.createElement('button');
+  const level=cheatLevel[key],{name,text}=cheats[key][level],risk=Math.round(100*riskOf(roleNow(),level,key)),b=document.createElement('button');
   b.className='lv'+level+(risk>=100?' sure':'');
   b.innerHTML='<img alt="" src="img/'+cheatArt[key][level]+'.webp"><span><i>'+stagePips(level)+'</i><b>'+name+'</b><small>'+text+'</small><em>'+(risk?'見破られる '+risk+'％':'ばれない')+'</em></span>';
   b.onclick=()=>useCheat(key);return b;

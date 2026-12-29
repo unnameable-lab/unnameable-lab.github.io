@@ -21,7 +21,7 @@ const cheats={
   {name:'千里眼',text:'伏せ札を見て、次の札を好きな数字にする'},
   {name:'夜の書き下ろし',text:'あなたは21点。相手がめくる札は、もう無い'}],
  swap:[
-  {name:'捨て札',text:'自分の1枚をこっそり捨て、引き直す'},
+  {name:'捨て札',text:'自分の1枚を捨て、次の2枚から好きなほうを取る'},
   {name:'すり替え',text:'自分の1枚と、相手の表の札を入れ替える'},
   {name:'総取り替え',text:'相手の手を全部見て、手札を丸ごと交換できる'},
   {name:'店主交代',text:'あなたは21点、相手はあなたの手札。引き分けもあなたの勝ち'}],
@@ -36,9 +36,9 @@ const cheats={
   {name:'書き換え',text:'今夜いちばん大きい負けを、勝ちだったことにする'},
   {name:'なかった夜',text:'今夜の負けを、全部勝ちに。オーナー相手なら、この一本を勝ちに'}]
 };
-const nightlyCheats=4,cheatRisk=[0,.15,.33,.5];
+const nightlyCheats=4,cheatRisk={peek:[0,.05,.15,.5],swap:[0,.05,.15,.5],force:[0,.15,.33,.5],ledger:[0,.15,.33,.5]};
 /* オーナーには秘奥義まで全部見える。その上の「禁じ手」だけが、五分で通る */
-const riskOf=(role,stage)=>quirks[role].allSeeing&&stage<3?1:Math.min(.9,cheatRisk[stage]+(quirks[role].watch||0));
+const riskOf=(role,stage,key)=>quirks[role].allSeeing&&stage<3?1:Math.min(.9,cheatRisk[key][stage]+(quirks[role].watch||0));
 /* 見破られたら、その局は賭けの2倍を取られて終わり */
 const penalty=(role,doubled)=>-2*stakeOf(role,doubled,0);
 const nightlyDoubles=3;
