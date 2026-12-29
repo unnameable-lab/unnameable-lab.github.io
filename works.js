@@ -11,6 +11,7 @@
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
     url:   "https://unnameable-lab.github.io/xxx/",   // まだ公開していなければ "" にすると「準備中」
+    yt:    "動画ID",               // YouTube の動画だけ。カードを押すとサイトの中で再生する。なければ書かない
     repo:  "xxx",                 // GitHub のリポジトリ名（unnameable-lab の中）。なければ ""
     thumb: "https://unnameable-lab.github.io/xxx/ogp.jpg",  // サムネ。なければ "" で、表紙を自動で描きます
     tags:  ["水", "地図"],
@@ -24,8 +25,8 @@ window.ITEMS = [
   {
     date: "2026-12-29", kind: "art",
     title: "りんごを半分ずつ", sub: "男女デュエットのMV",
-    text: "鐘が鳴る朝、ここで生きると決めた人と、ここを出ようと決めた人。夜明けの町と汽車を舞台にした、3分5秒のオリジナル曲。YouTube で開きます。",
-    url: "https://youtu.be/QrwDAmVmCyE", repo: "",
+    text: "鐘が鳴る朝、ここで生きると決めた人と、ここを出ようと決めた人。夜明けの町と汽車を舞台にした、3分5秒のオリジナル曲。このページの中で再生できます。",
+    url: "https://youtu.be/QrwDAmVmCyE", yt: "QrwDAmVmCyE", repo: "",
     thumb: "img/ringo-mv.jpg",
     tags: ["音楽", "曲", "歌", "MV", "動画", "デュエット", "りんご", "汽車", "YouTube"], note: "音が出ます"
   },
