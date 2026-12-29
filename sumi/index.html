@@ -85,11 +85,23 @@ body.arm #sumi-cv{cursor:crosshair;box-shadow:0 0 0 3px #b0241e}
 #pic[hidden]{display:none}
 #pic h2{font-family:var(--display);color:#eee;font-size:16px;letter-spacing:.2em;margin:0 0 6px;font-weight:700}
 #pic #pic-say{color:#ddd;font-size:13px;line-height:1.6;max-width:34em;margin:8px 0 2px}
-#pic img{max-width:100%;max-height:calc(100svh - 300px);box-shadow:0 6px 28px rgba(0,0,0,.5)}
+#pic img{max-width:100%;max-height:calc(100svh - 285px);box-shadow:0 6px 28px rgba(0,0,0,.5)}
 #pic .row{justify-content:center}
 #pic [hidden]{display:none}
 #pic button,#pic a.btn{color:#eee;border:1px solid #777;background:transparent;padding:7px 14px;font:inherit;text-decoration:none}
 #pic p{color:#aaa;font-size:12px;margin:4px 0 0}
+#tana{position:fixed;inset:0;z-index:21;background:#2b221b;color:#eadfce;overflow-y:auto;padding:16px 14px 0}
+#tana[hidden],#tana [hidden]{display:none}
+#tana h2{font-family:var(--display);font-size:17px;letter-spacing:.15em;margin:0 0 4px}
+#tana p{font-size:13px;line-height:1.6;margin:0 0 12px;color:#cbbda8}
+#tana-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px 10px;padding:0 2px 12px;max-width:760px}
+#tana-list button{padding:0;border:0;background:none;line-height:0;position:relative;border-radius:0}
+#tana-list img{width:100%;height:auto;aspect-ratio:300/380;box-shadow:0 3px 8px rgba(0,0,0,.5);filter:brightness(.82)}
+#tana-list .fin img{filter:none}
+#tana-list .fin::after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;background:#b0241e}
+#tana-big{text-align:center}#tana-big img{max-width:100%;max-height:calc(100svh - 190px);box-shadow:0 6px 28px rgba(0,0,0,.5)}
+#tana .row{position:sticky;bottom:0;justify-content:center;padding:10px 0 14px;margin:0;background:linear-gradient(transparent,#2b221b 35%)}
+#tana .row button{color:#eadfce;border:1px solid #8d7a63;background:#2b221b;padding:8px 26px}
 .waza{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .waza button{padding:6px 7px;font-family:var(--display);font-weight:700}
 .waza button[aria-pressed="true"]::before{content:"✓";font-family:var(--body);font-weight:400;margin-right:2px}
@@ -135,7 +147,7 @@ details.how p{margin:4px 0 0}
 </div>
 <div class="panel" id="p-kami" hidden>
   <div class="row"><div class="seg" id="sumi-paper"><button data-v="0" aria-pressed="false">画仙紙</button><button data-v="1" aria-pressed="true">半紙</button><button data-v="2" aria-pressed="false">鳥の子</button></div></div>
-  <div class="row"><button id="sumi-mist">霧を吹く</button><button id="sumi-fan">乾かす</button></div>
+  <div class="row"><button id="sumi-mist">霧を吹く</button><button id="sumi-fan">乾かす</button><button id="sumi-tana">棚を見る</button></div>
 </div>
 <div class="panel" id="p-waza" hidden>
   <div class="waza" id="waza">
@@ -160,7 +172,8 @@ details.how p{margin:4px 0 0}
   <p>ゆっくり書くとにじみ、速く書くと穂先が割れてかすれ、止めると溜まります。勢いよく離すと払い、止めてから離すと止めになります。ペンなら筆圧で太さが変わります。</p>
   <p>紙は、画仙紙がよくにじみ、鳥の子はにじまずかすれます。紙の種類を変えると新しい紙になります。先に水を引いてから墨を置くと大きく流れ、霧を吹くと乾きかけの墨がもう一度動きます。</p>
   <p>紙を変えてから「同じ筆跡でもう一度」を押すと、同じ手の動きを別の紙で比べられます。</p>
-  <p>落款は、「仕上げ」で名前を入れるとあなたの印になります。雅や波など、並んだ印も選べます。印を選んでから、紙の押したいところに触れます。白文は字が白く、朱文は字が赤くなります。名前はこの端末にだけ残ります。書き終えたら朱色の「完成」を押すと、講評つきで作品だけの画面になり、画像で残せます。</p>
+  <p>落款は、「仕上げ」で名前を入れるとあなたの印になります。雅や波など、並んだ印も選べます。印を選んでから、紙の押したいところに触れます。白文は字が白く、朱文は字が赤くなります。名前はこの端末にだけ残ります。</p>
+  <p>書いた紙は、書き損じも全部「棚」に残ります。講評は、棚に積もった癖も見て話します。棚もこの端末の中だけです。書き終えたら朱色の「完成」を押すと、講評つきで作品だけの画面になり、画像で残せます。</p>
 </details>
 
 <p class="note" style="margin-top:16px"><a href="../" style="color:inherit">Unnameable Lab</a>　絵は画像生成、墨と紙はコードで描いています。</p>
@@ -168,8 +181,11 @@ details.how p{margin:4px 0 0}
 </main>
 <div id="pic" hidden><h2 id="pic-h">書き上げました</h2><img id="pic-img" alt="書いた作品">
   <p id="pic-say"></p>
-  <div class="row"><a id="pic-save" class="btn">画像を保存</a><button id="pic-share" hidden>共有</button><button id="pic-seal">落款を押す</button><button id="pic-next">次の紙へ</button><button id="pic-close">まだ書く</button></div>
+  <div class="row"><a id="pic-save" class="btn">画像を保存</a><button id="pic-share" hidden>共有</button><button id="pic-seal">落款を押す</button><button id="pic-next">次の紙へ</button><button id="pic-close">まだ書く</button><button id="pic-tana">棚を見る</button></div>
   <p>絵を長押ししても保存できます。</p></div>
+<div id="tana" hidden><h2 id="tana-h"></h2><p id="tana-say"></p><div id="tana-list"></div>
+  <div id="tana-big" hidden><img id="tana-img" alt="棚の一枚"><p id="tana-cap"></p></div>
+  <div class="row"><button id="tana-close">戻る</button></div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -190,7 +206,7 @@ const odai=['永','一','水','花','山','無'];let oi=-1;
 let w,p,d,perm,grain,P=PAPERS[1],hue=0;const dw=new Float32Array(N),dp=new Float32Array(N);
 let bx0=W,bx1=-1,by0=H,by1=-1,ix0=W,ix1=-1,iy0=H,iy1=-1,wet=0,dirty=true,dryUntil=0,frame=0;
 const B=16,boff=new Float32Array(B),bink=new Float32Array(B),brate=new Float32Array(B),bcon=new Float32Array(B);
-let inType=0,inJi='',inNa='',arm=false,picUrl=null,sealed=false,doneThis=false,saku=0; // inJi=選んだ印（''は自分の名前） inNa=名前
+let inType=0,inJi='',inNa='',arm=false,picUrl=null,sealed=false,doneThis=false,saku=0,curKey=0,copy=false; // inJi=選んだ印（''は自分の名前） inNa=名前
 try{const o=JSON.parse(localStorage.getItem('sumi.rakkan'));if(o){inType=o.t?1:0;if(o.v===3){inNa=String(o.n||'');inJi=String(o.j||'')}else if(o.v===2&&o.j&&o.j[0]!=='@'&&!['墨','遊','無名','済'].includes(o.j))inNa=String(o.j)}}catch(e){}
 const keepSeal=()=>{try{localStorage.setItem('sumi.rakkan',JSON.stringify({v:3,t:inType,j:inJi,n:inNa}))}catch(e){}};
 let conc=1.8,size=1,down=false,lx=0,ly=0,lt=0,press=-1,gmask=null,gcount=0;
@@ -202,6 +218,7 @@ const dip=()=>{for(let b=0;b<B;b++){boff[b]=clamp(-1+2*(b+.5)/B+(Math.random()-.
 const load=()=>{let s=0;for(let b=0;b<B;b++)s+=bink[b];return s/B};
 
 function paper(){
+  if(d)shelve(false);curKey=0;copy=false;
   w=new Float32Array(N);p=new Float32Array(N);d=new Float32Array(N);perm=new Float32Array(N);grain=new Float32Array(N);
   for(let i=0;i<N;i++){perm[i]=P.base+P.var*Math.random();grain[i]=Math.random()}
   const pc=paperCv.getContext('2d');pc.fillStyle=`rgb(${P.col})`;pc.fillRect(0,0,W*SC,H*SC);
@@ -248,7 +265,7 @@ function stroke(x0,y0,x1,y1,v,k){ // k: 払いで穂先が抜けていく度合�
       const xx=cx-uy*boff[b]*r,yy=cy+ux*boff[b]*r,xi=xx|0,yi=yy|0;
       if(xi<0||yi<0||xi>=W||yi>=H)continue;
       bcon[b]=clamp(bcon[b]+(Math.random()-.5)*.22,0,1); // 毛一本ごとの当たり。ゆっくり変わるので筋になる
-      const thr=clamp((v-.25)*1.1+(1-ink)*.75-.1+P.kas+(1-k)*.22,0,.92);kas=thr;if(st&&k===1){st.all++;if(thr>.2)st.dry++}
+      const thr=clamp(Math.min(.62,(v-.25)*1.1+Math.max(0,v-.34)*2)+(1-ink)*.75-.1+P.kas+(1-k)*.22,0,.92);kas=thr;if(st&&k===1){st.all++;if(thr>.2)st.dry++}
       if(.65*bcon[b]+.35*grain[yi*W+xi]<thr)continue; // 割れた穂先は紙の谷に届かない
       const dry=1-thr*.75;
       stamp(xx,yy,thr>.2?Math.max(1.05,rb*dry):rb,(.04+.11*ink)*slow*dry,conc,0,thr>.2?.55*thr*ink*conc/1.8:0); // かすれは水を伴わず、墨だけが紙の山に乗る
@@ -350,7 +367,7 @@ function finish(){ // 書き上げ: 講評を聞いて、作品だけの画面�
   let ink=false;for(let i=0;i<N;i++)if(d[i]+p[i]>.12){ink=true;break}
   if(!ink)return;
   if(!doneThis){doneThis=true;try{saku=(+localStorage.getItem('sumi.saku')||0)+1;localStorage.setItem('sumi.saku',saku)}catch(e){saku=0}}
-  const KN=['','一','二','三','四','五','六','七','八','九','十'],kn=saku<=10?KN[saku]:saku<20?'十'+KN[saku-10]:String(saku);
+  shelve(true);const kn=KANSU(saku);
   $('pic-h').textContent=saku?'書き上げました　'+kn+'枚目':'書き上げました';
   $('pic-say').textContent=$('say').textContent;$('pic-seal').hidden=sealed;
   showPic();
@@ -421,7 +438,7 @@ function judge(s,len,dur,gap,vend){
     harai:'はらいです。'+(vend>.4?'先が細く、長く抜けました。':'抜けが短めです。終わりに向かってもう少し速くすると伸びます。'),
     tome:'とめです。'+(s.hold>900?'長く止めたので、にじみが広がっています。':s.hold>100?'しっかり止まっています。':'止めが浅いので、終わりが軽く見えます。'),
     nuke:'とめでもはらいでもない離し方でした。終わりを決めると線が締まります。'}[type];
-  const got=[];if(WAZA[type])got.push(type);if(ks>.35){got.push('kasure');t+='かすれも出ています。'}
+  const got=[];if(WAZA[type])got.push(type);if(ks>.25){got.push('kasure');t+='かすれも出ています。'}
   if(s.hold>600){got.push('nijimi');if(type!=='tome')t+='止めた所がにじんでいます。'}
   const fresh=got.filter(g=>!done[g]);fresh.forEach(g=>done[g]=1);
   if(fresh.length){t+=`　「${fresh.map(g=>WAZA[g][0]).join('」「')}」の札に印をつけました。`;chips();try{localStorage.setItem('sumi.waza',JSON.stringify(done))}catch(e){}
@@ -431,18 +448,72 @@ function judge(s,len,dur,gap,vend){
   say(t,f);
 }
 // 作品の講評: 余白・にじみ・かすれ・重心・緩急を数えて、言葉にする
-function review(){
+const KANSU=n=>{const K=['','一','二','三','四','五','六','七','八','九'];return n<10?K[n]:n<100?(n>19?K[n/10|0]:'')+'十'+K[n%10]:String(n)};
+function measure(){ // いまの紙を数字にする。白紙なら null
   let ink=0,bled=0,sd=0,sk=0,mx=0,my=0;
   for(let i=0;i<N;i++){const q=d[i]+p[i];if(q>.12){ink++;if(!hit[i])bled++;sd+=q;sk+=Math.min(dk[i],q);mx+=q*(i%W);my+=q*((i/W)|0)}}
-  if(!ink){say('まだ白い紙です。最初の一画をどうぞ。');return}
-  const yo=Math.round((1-ink/N)*100),nj=Math.round(bled/ink*100),ks=Math.round(sk/sd*100),cx=mx/sd/W-.5,cy=my/sd/H-.5;
-  const dir=((Math.abs(cx)>.07?(cx<0?'左':'右'):'')+(Math.abs(cy)>.07?(cy<0?'上':'下'):''))||'中央',kk=vmax>0?Math.min(20,vmax/Math.max(vmin,.02)):0;
-  const c=yo>93?'余白がたっぷりあります。その静けさは残しておきたいですね。':yo<55?'紙いっぱいに書かれています。次は余白も一画のつもりでどうぞ。':nj>45?'紙がずいぶん手伝ってくれました。にじみは止めどきで決まります。':ks>35?'かすれが多めです。筆を浸すか、ゆっくり引くと潤いが戻ります。':kk&&kk<1.6?'速さがほぼ一定です。緩急をつけると線に表情が出ます。':dir!=='中央'?`重心が${dir}に寄っています。狙ってのことなら、良い偏りです。`:'整っています。次は一つだけ崩してみてください。';
-  say(`余白${yo}%、にじみ${nj}%、かすれ${ks}%。重心は${dir}${kk?`、緩急は${kk.toFixed(1)}倍`:''}です。${wet>0?'まだ乾いていないので、もう少し動きます。':''}${c}`,yo>93?'raku':yo<55?'do':nj>45?'ai':ks>35?'ai':kk&&kk<1.6?'do':dir!=='中央'?'ki':'raku');
+  return ink?{yo:Math.round((1-ink/N)*100),nj:Math.round(bled/ink*100),ks:Math.round(sk/sd*100),cx:mx/sd/W-.5,cy:my/sd/H-.5,kk:vmax>0?Math.min(20,vmax/Math.max(vmin,.02)):0}:null;
+}
+// 棚: 書いた紙は、書き損じも含めて全部この端末に残る
+let SHELF=[],db=null;
+try{const q=indexedDB.open('sumi',1);q.onupgradeneeded=()=>q.result.createObjectStore('tana',{keyPath:'t'});
+  q.onsuccess=()=>{db=q.result;const g=db.transaction('tana').objectStore('tana').getAll();g.onsuccess=()=>{const have=new Set(SHELF.map(o=>o.t));SHELF.forEach(putTana);SHELF=g.result.filter(o=>!have.has(o.t)).concat(SHELF).sort((a,b)=>a.t-b.t);tanaCount()}};q.onerror=()=>{}}catch(e){}
+function putTana(o){if(db)try{db.transaction('tana','readwrite').objectStore('tana').put(o)}catch(e){}}
+function tanaCount(){$('sumi-tana').textContent=SHELF.length?'棚を見る　'+KANSU(SHELF.length)+'枚':'棚を見る'}
+function shelve(fin){
+  if(play||(copy&&!fin))return;const m=measure();if(!m)return;
+  if(dirty)render();const c=mk(W,H),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,W,H);
+  if(!curKey)curKey=Date.now();const i=SHELF.findIndex(o=>o.t===curKey),o=Object.assign({t:curKey,fin:fin||(i>=0&&SHELF[i].fin),img:c.toDataURL('image/webp',.8)},m);
+  if(i<0)SHELF.push(o);else SHELF[i]=o;putTana(o);tanaCount();
+}
+// 積もった紙に共通する癖。[名前, 当てはまるか, 続いたときの言葉, やめたときの言葉]
+const KUSE=[
+  ['migi',o=>o.cx>.05,n=>`${n}枚続けて、右に寄っています。紙の左側が出番を待っています。`,'ずっと右に寄っていたのに、これは違います。何かありましたか。'],
+  ['hidari',o=>o.cx<-.05,n=>`${n}枚続けて、左に寄っています。右側は、何かのために取ってあるのでしょうか。`,'ずっと左に寄っていたのに、これは違います。何かありましたか。'],
+  ['ue',o=>o.cy<-.06,n=>`${n}枚続けて、上に寄っています。下の余白には、続きが来るはずでしたか。`,'上に寄る癖が、これで途切れました。'],
+  ['shita',o=>o.cy>.06,n=>`${n}枚続けて、下に寄っています。落ち着きがあるとも、沈んでいるとも言えます。`,'下に沈む癖が、これで途切れました。'],
+  ['shiro',o=>o.yo>90,n=>`${n}枚続けて、余白が九割を超えています。紙はまだ、新品の顔をしています。`,'控えめが続いていましたが、これは紙を使いましたね。'],
+  ['kuro',o=>o.yo<70,n=>`${n}枚続けて、紙いっぱいです。余白に恨みでもあるのでしょうか。`,'紙いっぱいが続いていましたが、これは息をしています。'],
+  ['ittei',o=>o.kk&&o.kk<1.8,n=>`${n}枚続けて、速さが一定です。書というより、塗装に近づいています。`,'一定だった速さに、ようやく緩急が出ました。'],
+  ['kami',o=>o.nj>42,n=>`${n}枚続けて、半分近くは紙が書いています。連名にしましょうか。`,'紙に任せきりでしたが、これはご自分で書いています。'],
+  ['uruoi',o=>o.ks<3,n=>`${n}枚続けて、かすれがありません。急ぐ用事がないのは、良いことです。`,'かすれのない紙が続いていましたが、これは急ぎましたね。']];
+function kotoba(m){ // 言うことの候補を強い順に並べ、最近言っていないものを選ぶ
+  const past=SHELF.filter(o=>o.t!==curKey),c=[],all=past.length+1;
+  for(const[k,ok,go,off]of KUSE){let n=0;for(let i=past.length-1;i>=0&&ok(past[i]);i--)n++;
+    if(ok(m)){if(n>=2)c.push([k,go(KANSU(n+1)),'ai',2])}else if(n>=3)c.push(['x'+k,off,'raku',3])}
+  if(past.length>=4){const top=(k,s,t)=>{if(past.every(o=>s*(m[k]-o[k])>0))c.push(['t'+k+s,`いままでの${KANSU(all)}枚で、いちばん${t}`,'raku',2.5])};
+    top('ks',1,'かすれています。急いだ手が、そのまま残りました。');top('kk',1,'緩急があります。');top('nj',1,'にじんでいます。紙の手柄も少しあります。');top('yo',-1,'紙を使いました。');top('yo',1,'余白があります。もう少しで白紙です。')}
+  const f=past.filter(o=>o.fin).length,b=past.length-f;if(b>=5&&b>=f*2)c.push(['hi',`棚には、完成が${f?KANSU(f)+'枚':'まだなく'}、書き損じが${KANSU(b)}枚あります。棚は正直です。`,'do',1.5]);
+  const dir=((Math.abs(m.cx)>.07?(m.cx<0?'左':'右'):'')+(Math.abs(m.cy)>.07?(m.cy<0?'上':'下'):''));
+  const one=(k,ok,t,f)=>{if(ok)c.push([k,t,f,1])};
+  one('a',m.ks>25,'かすれが効いています。筆の行き先が見えます。','raku');one('b',m.kk>=6,'速いところと遅いところの差が、線の表情になっています。','raku');
+  one('c',m.nj>42,'紙がずいぶん手伝ってくれました。にじみは、止めどきで決まります。','ai');one('d',m.yo<70,'紙いっぱいに書かれています。次は、余白も一画のつもりでどうぞ。','do');
+  one('e',m.yo>92,'余白がたっぷりあります。その静けさは残しておきたいですね。','raku');one('f',dir,`重心が${dir}に寄っています。狙ってのことなら、良い偏りです。`,'ki');
+  one('g',m.kk&&m.kk<1.8,'速さがほぼ一定です。緩急をつけると、線に表情が出ます。','do');one('h',m.ks<3,'潤いのある線です。一画だけ速く引くと、かすれが入ります。','ki');
+  one('i',true,'整っています。次は、一つだけ崩してみてください。','raku');one('j',true,'言うことが見つかりません。褒めています。','haji');
+  let itta=[];try{itta=JSON.parse(localStorage.getItem('sumi.itta'))||[]}catch(e){}
+  c.sort((a,b)=>b[3]-a[3]);const r=c.find(q=>!itta.includes(q[0]))||c[0];
+  try{localStorage.setItem('sumi.itta',JSON.stringify([r[0],...itta.filter(k=>k!==r[0])].slice(0,4)))}catch(e){}
+  return r;
+}
+function review(){
+  const m=measure();if(!m){say('まだ白い紙です。最初の一画をどうぞ。');return}
+  const r=kotoba(m);say(`${r[1]}（余白${m.yo}%・にじみ${m.nj}%・かすれ${m.ks}%）`,r[2]);
+}
+function openTana(){
+  shelve(false);const n=SHELF.length,f=SHELF.filter(o=>o.fin).length,L=$('tana-list');L.textContent='';
+  $('tana-h').textContent=n?'棚　'+KANSU(n)+'枚':'棚は、まだ空です';
+  const av=k=>SHELF.reduce((a,o)=>a+o[k],0)/n;let t='';
+  if(n){const x=av('cx'),y=av('cy'),g=(x<-.03?'左':x>.03?'右':'')+(y<-.04?'上':y>.04?'下':'');t=`完成 ${f}枚、書き損じ ${n-f}枚。`+(n>2?`ならすと、余白${Math.round(av('yo'))}%、かすれ${Math.round(av('ks'))}%、重心は${g?g+'寄り':'ほぼ中央'}です。`:'')+'捨てるボタンはありません。'}
+  $('tana-say').textContent=t;
+  [...SHELF].reverse().forEach((o,i)=>{const b=document.createElement('button'),g=new Image(),D=new Date(o.t),w=(D.getMonth()+1)+'月'+D.getDate()+'日　'+(o.fin?'完成':'書き損じ');
+    g.src=o.img;g.alt=w;b.style.transform=`rotate(${((o.t%7)-3)*.7}deg)`;b.className=o.fin?'fin':'';b.appendChild(g);
+    b.onclick=()=>{$('tana-img').src=o.img;$('tana-cap').textContent=w+`　余白${o.yo}%・にじみ${o.nj}%・かすれ${o.ks}%`;L.hidden=true;$('tana-big').hidden=false};L.appendChild(b)});
+  L.hidden=false;$('tana-big').hidden=true;$('pic').hidden=true;$('tana').hidden=false;$('tana').scrollTop=0;
 }
 $('sumi-review').onclick=review;
 const pr=e=>e.pointerType==='pen'&&e.pressure>0?e.pressure:-1;
-cv.addEventListener('pointerdown',e=>{if(play)return;if(arm){const[x,y]=gpos(e);armSeal(false);seal(x,y);e.preventDefault();return}document.body.classList.add('drawing');cv.setPointerCapture(e.pointerId);const[x,y]=gpos(e);penDown(x,y,pr(e),e.timeStamp);e.preventDefault()});
+cv.addEventListener('pointerdown',e=>{if(play)return;if(arm){const[x,y]=gpos(e);armSeal(false);seal(x,y);e.preventDefault();return}copy=false;document.body.classList.add('drawing');cv.setPointerCapture(e.pointerId);const[x,y]=gpos(e);penDown(x,y,pr(e),e.timeStamp);e.preventDefault()});
 cv.addEventListener('pointermove',e=>{if(play||!down)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of(evs.length?evs:[e])){const[x,y]=gpos(q);penMove(x,y,pr(q),q.timeStamp||e.timeStamp)}});
 const up=e=>{document.body.classList.remove('drawing');if(!play&&down)penUp(e.timeStamp)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 const mist=()=>{rec({k:'mist'});for(let k=0;k<70;k++)stamp(Math.random()*W,Math.random()*H,2+Math.random()*6,.22+Math.random()*.3,0,0,0)};
@@ -479,14 +550,16 @@ document.querySelector('.tabs button[data-p="shiage"]').addEventListener('click'
 $('sumi-done').onclick=finish;$('pic-close').onclick=()=>{$('pic').hidden=true};$('pic-seal').onclick=()=>{$('pic').hidden=true;openTab('shiage');if(inNa){inJi='';drawIns();armSeal(true)}};$('pic-next').onclick=()=>{$('pic').hidden=true;play=null;paper();dip();say('新しい紙です。どうぞ。')};
 $('sumi-mist').onclick=()=>{if(!play)mist()};
 $('sumi-fan').onclick=()=>{if(!play)fan()};
-$('sumi-new').onclick=()=>{play=null;paper();dip()};
+$('sumi-new').onclick=()=>{const m=!doneThis&&!copy&&measure();play=null;paper();dip();if(m)say('いまの紙は、書き損じとして棚に入れておきました。')};
+$('sumi-tana').onclick=$('pic-tana').onclick=openTana;$('tana-close').onclick=()=>{if($('tana-big').hidden)$('tana').hidden=true;else $('tana-big').hidden=!($('tana-list').hidden=false)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)shelve(false)});
 $('sumi-jiku').onclick=e=>{const on=$('sumi-work').classList.toggle('jiku');e.currentTarget.setAttribute('aria-pressed',on)};
 
 $('sumi-odai').onclick=e=>{oi++;if(oi>=odai.length){oi=-1;guide(null);e.currentTarget.textContent='お手本を出す';return}guide(odai[oi]);e.currentTarget.textContent=oi===odai.length-1?'お手本をしまう':'お手本を替える';$('sumi-kaku').textContent=kakuText()};
 $('sumi-replay').onclick=e=>{
   if(play){play=null;penUp(performance.now());e.currentTarget.textContent='同じ筆跡でもう一度';$('sumi-msg').textContent='';return}
   const src=tape.ops.length?tape:saved;if(!src||!src.ops.length){$('sumi-msg').textContent='まだ筆跡がありません。何か書いてから押してください。';return}
-  paper();dip();setTone(src.init.conc,true);setSize(src.init.size,true);play={ops:src.ops,i:0,t0:performance.now()};
+  paper();dip();setTone(src.init.conc,true);setSize(src.init.size,true);play={ops:src.ops,i:0,t0:performance.now()};copy=true;
   e.currentTarget.textContent='書き直しを止める';$('sumi-msg').textContent='同じ手の動きを、同じ速さで書き直しています。';
 };
 if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "Shippori Mincho"','永一水花山無墨遊名済').then(()=>{drawIns();if(oi>=0)guide(odai[oi])}).catch(()=>{});
