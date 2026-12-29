@@ -70,3 +70,15 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 .gs .fcs,.gs .hys,.gs .tls{display:none}[data-w=n] .tls,[data-w=p] .fcs{display:grid}[data-w=a] .hys{display:block}
 @media (max-width:520px){.hy summary{grid-template-columns:1fr 14px;gap:0 10px}.hy summary b{grid-column:1}.hy summary span{grid-column:1}.hy summary::after{grid-column:2;grid-row:1}}
 h1{word-break:auto-phrase}.hy summary span{text-wrap:pretty}
+/* 図を先に（2026-12-29）：見出し→図→答え→つまみ→説明 の順に見せる */
+.q:not(.note)>*{order:1}.q:not(.note)>:is(.no,h2){order:-3}
+.q:not(.note)>:nth-child(1 of .zu,div[id]:not(.chips)){order:-2}.q:not(.note)>:nth-child(1 of .zu,div[id]:not(.chips))+.lg{order:-2}
+.q:not(.note)>:nth-child(1 of .ans){order:-1}.q:not(.note)>:is(.sl,.chips,.sel){order:0}
+main:has(.sum+.q,.sum+.part+.q)>*{order:2}main:has(.sum+.q,.sum+.part+.q)>:is(.head,.guide:has(+.sum),.sum+.q,.sum+.part,.sum+.part+.q){order:0}main:has(.sum+.q,.sum+.part+.q)>.sum{order:1}
+.q.ms:not(.note)>:nth-child(n){order:0!important}
+/* 次に読む3つ */
+.rel{display:grid;gap:8px}.rel h2{font-size:17px;margin-bottom:2px}.nav.rel .rl{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--ink)}
+.rl img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 9%}.rl span{font-size:13.5px;line-height:1.5;color:var(--sub)}.rl b{display:block;font-family:var(--num);font-size:21px;line-height:1.2;color:var(--ink)}.rl i{font-style:normal;font-family:var(--body);font-size:13.5px;margin-left:8px}
+.bk{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}@media (min-width:760px){.rel{grid-template-columns:repeat(3,1fr)}.rel h2,.bk{grid-column:1/-1}}
+/* 測ってみる */
+.ms{border:2px solid var(--s2)}.how{margin:0;padding-left:1.4em;font-size:14px;color:var(--sub);line-height:1.65}.mi{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.mi label{font-size:13px;color:var(--sub);display:grid;gap:3px}.mi input{font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 10px;width:100%}.mi .go{grid-column:1/-1;justify-self:start}.chips[hidden]{display:none}
