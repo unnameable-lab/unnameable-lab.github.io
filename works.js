@@ -27,8 +27,8 @@ window.ITEMS = [
     title: "世界の無縁塚", sub: "役を失った土木、14件",
     text: "川が引っ越した橋、列車が来なかった地下鉄、海に置いていかれた港。14件のうち、本体が壊れて役を失ったのは4つだけだった。何に裏切られ、そのあと何になったかを、写真と根拠つきで並べた塚。",
     url: "https://unnameable-lab.github.io/sekai-muenzuka/", repo: "",
-    thumb: "img/sekai-muenzuka.jpg",
-    tags: ["土木", "失敗", "世界", "橋", "ダム", "運河", "無縁塚"], note: "サムネの写真：Arian Zwegers（CC BY 2.0、切り抜き）"
+    thumb: "img/sekai-muenzuka-art.jpg",
+    tags: ["土木", "失敗", "世界", "橋", "ダム", "運河", "無縁塚"], note: ""
   },
   {
     date: "2026-12-30", kind: "life", era: "now",
