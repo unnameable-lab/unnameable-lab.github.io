@@ -249,7 +249,7 @@ function view(){
  $('bars').innerHTML=r.map(([c,v])=>`<button data-c="${esc(c)}" aria-pressed="${c===filt}"><span>${esc(c)}</span><i style="width:${v/mx*100}%"></i><span>${yen(v)}</span></button>`).join('');
  const g={};it.filter(x=>!filt||x.cat===filt).forEach(x=>(g[x.date]||=[]).push(x));
  $('list').innerHTML=Object.keys(g).sort().reverse().map(d=>{const t=new Date(d+'T00:00');return`<h3>${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）</h3>`+g[d].slice().reverse().map(x=>`<button data-id="${esc(x.id)}"><span class="t">${esc(x.label||x.cat)}<small>${esc(x.cat)}</small></span><b>${x.cat===INC?'+':''}${yen(x.amount)}</b></button>`).join('')}).join('')||'<p class="none">この月の記録はまだありません。</p>';
- const old=S.items.length>=10&&Date.now()-S.backup>30*864e5;$('bk').hidden=!old&&!mem;$('bk').innerHTML=mem?'この画面では保存が効きません。閉じると記録が消えます。':'控えを1か月以上保存していません。<button class="go" id="bkgo" style="display:block;margin-top:8px">いま控えを保存</button>'}
+ const old=S.items.length>=10&&Date.now()-S.backup>30*864e5;$('bk').hidden=!old&&!mem;$('bk').innerHTML=mem?'この画面では保存が効きません。閉じると記録が消えます。':(S.backup?'控えを1か月以上保存していません。':'記録がたまってきました。控えはまだありません。')+'<button class="go" id="bkgo" style="display:block;margin-top:8px">いま控えを保存</button>'}
 const move=n=>{const[y,m]=ym.split('-');ym=iso(new Date(y,m-1+n,1)).slice(0,7);filt='';view()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('bars').onclick=e=>{const b=e.target.closest('button');if(b){filt=filt===b.dataset.c?'':b.dataset.c;view()}};
