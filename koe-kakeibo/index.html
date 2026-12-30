@@ -220,10 +220,10 @@ let dl=null;const inC=!!window.claude?.use;if(inC)window.claude.use('downloads')
 async function out(name,data,type){
  if(!inC){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);return true}
  try{if(dl){await dl.save({filename:name,data});return true}await navigator.clipboard.writeText(data);$('set').close();toast('ここではファイルにできないため、中身をコピーしました');return true}catch{$('set').close();toast('保存できませんでした');return false}}
-$('save').onclick=async()=>{const t=S.backup;S.backup=Date.now();if(await out(`声の家計簿_控え_${iso(new Date())}.json`,JSON.stringify(S),'application/json'))store();else S.backup=t;view()};
+$('save').onclick=async()=>{const t=S.backup;S.backup=Date.now();if(await out(`koe-kakeibo-${iso(new Date())}.json`,JSON.stringify(S),'application/json'))store();else S.backup=t;view()};
 const csv=a=>'\ufeff'+[['日付','種別','金額','費目','内容'],...a.slice().sort((p,q)=>p.date<q.date?-1:1).map(x=>[x.date,x.cat===INC?'収入':'支出',x.amount,x.cat,x.label])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
-$('csv').onclick=()=>out(`家計簿_${ym}.csv`,csv(S.items.filter(x=>x.date.startsWith(ym))),'text/csv');
-$('csvall').onclick=()=>out('家計簿_全部.csv',csv(S.items),'text/csv');
+$('csv').onclick=()=>out(`kakeibo-${ym}.csv`,csv(S.items.filter(x=>x.date.startsWith(ym))),'text/csv');
+$('csvall').onclick=()=>out('kakeibo-all.csv',csv(S.items),'text/csv');
 $('load').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.items))throw 0;
  const has=new Set(S.items.map(x=>x.id)),add=j.items.filter(x=>x&&typeof x.id==='string'&&!has.has(x.id)&&isoOk(x.date)&&Number.isFinite(x.amount)&&x.amount>0).map(x=>({id:x.id,date:x.date,amount:x.amount,label:String(x.label??''),cat:String(x.cat??ETC)}));
