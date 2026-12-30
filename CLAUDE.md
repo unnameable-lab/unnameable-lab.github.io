@@ -67,6 +67,7 @@ git -c push.negotiate=true push
 | suiryoku | 弐：水力発電所マップ＋答え合わせ「川の理論上の力」 | /suiryoku/ ・ /suiryoku/torishiro/ |
 | dengen | 参：日本の発電所マップ（全電源） | /dengen/ |
 | mizu-chimei | 肆：水の地名＋答え合わせ①（標高・1976年土地利用）②（宅地化） | /mizu-chimei/ ・ /kotae/ ・ /takuchi/ |
+| mizu-no-machiisha | 生活：水の町医者（内水氾濫のしくみと情報）。トップのカードは 2026-12-30 に追加。カードに会社名・人の名前・料金は書かない | /mizu-no-machiisha/ |
 | unnameable-lab-semi | 作品 Semi | /unnameable-lab-semi/ |
 | unnameable-lab-suzushiro | 作品 すずしろの花（障子・曲つき。絵は Nano Banana、影と障子は Canvas 2D） | /unnameable-lab-suzushiro/ |
 
