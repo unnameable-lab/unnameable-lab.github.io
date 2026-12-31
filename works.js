@@ -11,7 +11,7 @@
     sub:   "ひとことの副題",       // なくてもよい
     text:  "どんなものか。1〜2文",
     url:   "https://unnameable-lab.github.io/xxx/",   // まだ公開していなければ "" にすると「準備中」
-    yt:    "動画ID",               // YouTube の動画だけ。カードを押すとサイトの中で再生する。なければ書かない
+    yt:    "動画ID",               // YouTube の動画だけ。カードを押すとサイトの中で再生する。children の中にも書ける。なければ書かない
     repo:  "xxx",                 // GitHub のリポジトリ名（unnameable-lab の中）。なければ ""
     thumb: "https://unnameable-lab.github.io/xxx/ogp.jpg",  // サムネ。なければ "" で、表紙を自動で描きます
     tags:  ["水", "地図"],
@@ -23,20 +23,34 @@
 */
 window.ITEMS = [
   {
+    /* 曲を足すときは children の先頭に1つ足すだけ。大きな絵・日付・リンクは、先頭の曲から自動で入る */
     date: "2026-12-31", kind: "art",
-    title: "ゆっくり落ちる いなずま", sub: "最上川を歌った、和風エレクトロ・ロックのMV",
-    text: "山を砕き、空を映しながら、百万年かけて海へ落ちる最上川を、ゆっくり落ちる稲妻に見立てた曲。吾妻山の源流から酒田の河口まで、4人の歌声で下っていく。琴・三味線・シンセ・バンドの、3分22秒のオリジナル曲。このページの中で再生できます。",
-    url: "https://youtu.be/Qt7zjMG6hF8", yt: "Qt7zjMG6hF8", repo: "",
-    thumb: "img/inazuma-mv.jpg",
-    tags: ["音楽", "曲", "歌", "MV", "動画", "ロック", "和風ロック", "エレクトロ", "琴", "箏", "三味線", "シンセ", "バンド", "最上川", "山形", "川", "稲妻", "雷", "YouTube"], note: "音が出ます"
-  },
-  {
-    date: "2026-12-30", kind: "art",
-    title: "丸をひとつ", sub: "アコースティック・フォークポップのMV",
-    text: "雪と雨と春をくり返す日々の空を、天気の帳面に丸ひとつで綴っていく。勝ちもせず負けもせず、水の行く道を空けておく暮らしの歌。アコースティックギター・ピアノ・ストリングスの、3分57秒のオリジナル曲。このページの中で再生できます。",
-    url: "https://youtu.be/rvdUGfOfH3Y", yt: "rvdUGfOfH3Y", repo: "",
-    thumb: "img/maru-hitotsu-mv.jpg",
-    tags: ["音楽", "曲", "歌", "MV", "動画", "アコースティック", "フォーク", "フォークポップ", "ギター", "ピアノ", "ストリングス", "ダリヤ", "ダリア", "天気", "雪", "雨", "春", "水", "YouTube"], note: "音が出ます"
+    title: "音楽", sub: "オリジナル曲のミュージックビデオ",
+    text: "川、天気、石と水、月、りんご。作詞作曲から絵と映像まで、Unnameable Lab で作った曲。押すと、このページの中で再生します。",
+    url: "", repo: "", thumb: "",
+    tags: ["音楽", "曲", "歌", "MV", "動画", "YouTube"], note: "音が出ます",
+    children: [
+      { no: "", date: "2026-12-31", title: "ゆっくり落ちる いなずま", thumb: "img/inazuma-mv.jpg",
+        text: "3分22秒。百万年かけて海へ落ちる最上川を、ゆっくり落ちる稲妻に見立てた。琴・三味線・シンセ・バンドの和風エレクトロ・ロック",
+        url: "https://youtu.be/Qt7zjMG6hF8", yt: "Qt7zjMG6hF8",
+        tags: ["ロック", "和風ロック", "エレクトロ", "箏", "最上川", "山形", "吾妻山", "酒田", "川", "雷"] },
+      { no: "", date: "2026-12-30", title: "丸をひとつ", thumb: "img/maru-hitotsu-mv.jpg",
+        text: "3分57秒。雪と雨と春をくり返す空を、天気の帳面に丸ひとつで綴る。ギター・ピアノ・ストリングスのフォークポップ",
+        url: "https://youtu.be/rvdUGfOfH3Y", yt: "rvdUGfOfH3Y",
+        tags: ["アコースティック", "フォーク", "ダリヤ", "ダリア", "水"] },
+      { no: "", date: "2026-12-30", title: "石と水の夜", thumb: "img/ishi-mizu-mv.jpg",
+        text: "4分31秒。留まる石と、流れる水。相反するふたりが月夜の境内で交差する、男女ツインボーカルの和風ロック",
+        url: "https://youtu.be/xKz7-i9tgGk", yt: "xKz7-i9tgGk",
+        tags: ["ロック", "バンド", "デュエット", "エレキギター", "ベース", "ドラム"] },
+      { no: "", date: "2026-12-30", title: "月はひとつで 糸はたくさん", thumb: "img/tsuki-ito-mv.jpg",
+        text: "5分。ちがう夜から来た6人が、ひとつの月の下で音を合わせる。三味線・バイオリン・チェロ・箏・コントラバス・ハープ",
+        url: "https://youtu.be/N-jNWmVOBRg", yt: "N-jNWmVOBRg",
+        tags: ["和楽器", "弦楽器", "琴", "バンド"] },
+      { no: "", date: "2026-12-29", title: "りんごを半分ずつ", thumb: "img/ringo-mv.jpg",
+        text: "3分5秒。ここで生きると決めた人と、ここを出ようと決めた人。夜明けの町と汽車が舞台の男女デュエット",
+        url: "https://youtu.be/QrwDAmVmCyE", yt: "QrwDAmVmCyE",
+        tags: ["鐘"] }
+    ]
   },
   {
     date: "2026-12-30", kind: "manga", era: "eighty",
@@ -53,30 +67,6 @@ window.ITEMS = [
     url: "https://unnameable-lab.github.io/mizu-no-machiisha/", repo: "mizu-no-machiisha",
     thumb: "https://unnameable-lab.github.io/mizu-no-machiisha/ogp.jpg",
     tags: ["内水", "内水氾濫", "水害", "防災", "浸水", "樋門", "川の水位", "浸水センサー", "キキクル", "雨"], note: "しくみを知るためのページです。避難の判断は、市町村と気象庁の情報で"
-  },
-  {
-    date: "2026-12-30", kind: "art",
-    title: "石と水の夜", sub: "男女ツインボーカルの和風ロックのMV",
-    text: "変わらぬまま留まる石と、流れて形を変え続ける水。相反するふたりが、月夜の境内で交差する。エレキギター・ベース・ドラムの、4分31秒のオリジナル曲。このページの中で再生できます。",
-    url: "https://youtu.be/xKz7-i9tgGk", yt: "xKz7-i9tgGk", repo: "",
-    thumb: "img/ishi-mizu-mv.jpg",
-    tags: ["音楽", "曲", "歌", "MV", "動画", "ロック", "和風ロック", "バンド", "デュエット", "ギター", "ベース", "ドラム", "石", "水", "YouTube"], note: "音が出ます"
-  },
-  {
-    date: "2026-12-30", kind: "art",
-    title: "月はひとつで 糸はたくさん", sub: "和洋弦楽器バンドのMV",
-    text: "ちがう夜から来た6人が、ひとつの月の下で、すこしゆるめて音を合わせる。三味線・バイオリン・チェロ・箏・コントラバス・ハープの、5分のオリジナル曲。このページの中で再生できます。",
-    url: "https://youtu.be/N-jNWmVOBRg", yt: "N-jNWmVOBRg", repo: "",
-    thumb: "img/tsuki-ito-mv.jpg",
-    tags: ["音楽", "曲", "歌", "MV", "動画", "和楽器", "弦楽器", "三味線", "バイオリン", "チェロ", "箏", "琴", "コントラバス", "ハープ", "月", "YouTube"], note: "音が出ます"
-  },
-  {
-    date: "2026-12-29", kind: "art",
-    title: "りんごを半分ずつ", sub: "男女デュエットのMV",
-    text: "鐘が鳴る朝、ここで生きると決めた人と、ここを出ようと決めた人。夜明けの町と汽車を舞台にした、3分5秒のオリジナル曲。このページの中で再生できます。",
-    url: "https://youtu.be/QrwDAmVmCyE", yt: "QrwDAmVmCyE", repo: "",
-    thumb: "img/ringo-mv.jpg",
-    tags: ["音楽", "曲", "歌", "MV", "動画", "デュエット", "りんご", "汽車", "YouTube"], note: "音が出ます"
   },
   {
     date: "2026-12-28", kind: "gesaku", title: "午前零時のブラックジャック",

@@ -215,8 +215,11 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:13px;c
 ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
 .divs{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;padding-left:14px;border-left:2px solid var(--k-survey)}.divs[hidden]{display:none}
 .chips .divs button{font-size:13px;padding:5px 14px}
-.card .pic .play{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:rgb(0 0 0/.55);border:1px solid rgb(255 255 255/.5);display:grid;place-items:center}
-.card .pic .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.card .play{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:rgb(0 0 0/.55);border:1px solid rgb(255 255 255/.5);display:grid;place-items:center}
+.card .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.card.series .kids .kt.mv{aspect-ratio:1200/630}
+.card .kt .play{right:8px;bottom:8px;width:36px;height:36px}
+.card .kt .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}
 #mv{border:0;padding:0;background:transparent;color:#fff;width:min(1100px,94vw,calc((100dvh - 120px)*16/9));max-width:none;max-height:none;overflow:visible}
 #mv::backdrop{background:rgb(0 0 0/.93)}
 #mv .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 2px 10px;font-size:14px}
@@ -317,7 +320,9 @@ const DIVS = {
   machi: {label:"湯のまわり", color:"#c08552"}
 };
 const catOf = i => i.kind==="survey"&&DIVS[i.div] ? "survey-"+i.div : i.kind;
-const items = [...(window.ITEMS||[])].sort((a,b)=>b.date.localeCompare(a.date));
+/* 動画のシリーズ（音楽）：大きな絵・日付・リンクは、先頭（いちばん新しい曲）から入れる */
+const lead = i => {const c=i.children?.[0];return c?.yt&&!i.url?{...i,url:c.url,thumb:c.thumb,date:c.date,lead:c}:i};
+const items = (window.ITEMS||[]).map(lead).sort((a,b)=>b.date.localeCompare(a.date));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = d => String(d).slice(0,4);
 
@@ -367,13 +372,13 @@ grid.innerHTML = items.map((it,i)=>{
   const pic = it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : cover(it);
   const series=kids.length>=2;
   const kidHtml = series
-    ? `<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}">`:"<span>"}<span class="kt">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:""}<b>${esc(c.no||"")}</b></span><span class="kb"><em>${esc(c.title)}${c.url?"":`<i class="wip">準備中</i>`}</em><small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`
+    ? `<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}"${c.yt?` data-yt="${esc(c.yt)}" data-t="${esc(c.title)}"`:""}>`:"<span>"}<span class="kt${c.yt?" mv":""}">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:""}<b>${esc(c.no||"")}</b>${c.yt?'<span class="play"></span>':""}</span><span class="kb"><em>${esc(c.title)}${c.url?"":`<i class="wip">準備中</i>`}</em><small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`
     : "";
-  return `<${tag} class="card${it.url?"":" soon"}${series?" series":""}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url&&!kids.length?`href="${esc(it.url)}"`:""}${it.yt?` data-yt="${esc(it.yt)}"`:""}>
-    ${series?'<div class="left">':''}<div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${pic}${it.yt?'<span class="play"></span>':""}</div>
+  return `<${tag} class="card${it.url?"":" soon"}${series?" series":""}" id="w${i}" data-kind="${esc(it.kind)}" style="--k:${k.color}" ${it.url&&!kids.length?`href="${esc(it.url)}"`:""}${it.yt?` data-yt="${esc(it.yt)}" data-t="${esc(it.title)}"`:""}>
+    ${series?'<div class="left">':''}<div class="pic">${it.url?"":`<span class="badge">準備中</span>`}${it.lead?`<span class="badge">最新：${esc(it.lead.title)}</span>`:""}${pic}${it.yt||it.lead?'<span class="play"></span>':""}</div>
     <div class="body">
       <div class="meta"><span class="k">${k.html||esc(k.label)}${catOf(it)!==it.kind?`・${DIVS[it.div].label}`:""}</span><span class="d">${fmt(it.date)}</span></div>
-      <h3>${kids.length&&it.url?`<a class="main" href="${esc(it.url)}">${esc(it.title)}</a>`:esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
+      <h3>${kids.length&&it.url?`<a class="main" href="${esc(it.url)}"${it.lead?` data-yt="${esc(it.lead.yt)}" data-t="${esc(it.lead.title)}" aria-label="${esc(it.title)}（最新の「${esc(it.lead.title)}」を再生）"`:""}>${esc(it.title)}</a>`:esc(it.title)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</h3>
       <p>${esc(it.text)}</p>
       ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
       ${kids.length&&!series?`<ul class="kids">${kids.map(c=>`<li>${c.url?`<a href="${esc(c.url)}">`:"<span>"}<b>${esc(c.no||"")}</b><span><em>${esc(c.title)}${c.url?"":`<i class="wip">準備中</i>`}</em><small>${esc(c.text||"")}</small></span>${c.url?"</a>":"</span>"}</li>`).join("")}</ul>`:""}
@@ -423,7 +428,7 @@ chips.innerHTML = `<button data-k="all" aria-pressed="true">すべて ${items.le
 const norm=t=>String(t??"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const cards=items.map((it,i)=>{const k=KINDS[it.kind]||{},el=document.getElementById("w"+i);
   return {el,kind:it.kind,cat:catOf(it),own:norm([it.title,it.sub,it.text,it.note,k.label,k.yomi,DIVS[it.div]?.label,...(it.tags||[])].join(" ")),
-    kids:(it.children||[]).map((c,j)=>({li:el.querySelectorAll(".kids>li")[j],t:norm([c.no,c.title,c.text].join(" "))}))}});
+    kids:(it.children||[]).map((c,j)=>({li:el.querySelectorAll(".kids>li")[j],t:norm([c.no,c.title,c.text,...(c.tags||[])].join(" "))}))}});
 const q=document.getElementById("q"),hit=document.getElementById("hit"),none=document.getElementById("none");
 let kindNow="all";
 /* 時代の順：作品が読んでいる時間で層に分ける。era のないものは「地下水」 */
@@ -495,11 +500,11 @@ if(q.value){apply();history.scrollRestoration="manual";q.scrollIntoView({block:"
   const d=document.getElementById("mv"),scr=d.querySelector(".scr"),out=d.querySelector("a");
   if(!d.showModal)return;
   document.addEventListener("click",e=>{
-    const a=e.target.closest("a.card[data-yt]");
+    const a=e.target.closest("a[data-yt]");
     if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     e.preventDefault();
     const f=document.createElement("iframe");
-    f.title=a.querySelector("h3").firstChild.textContent;
+    f.title=a.dataset.t;
     f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
     f.referrerPolicy="strict-origin-when-cross-origin";
     f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(a.dataset.yt)+"?autoplay=1&playsinline=1&rel=0";
