@@ -45,6 +45,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}.w{max-width:640px;margin:auto;
 #hint{text-align:center;font-size:15px;margin-top:10px}
 #eg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#eg button{background:#ffffff26;color:#fff;font-size:15px;padding:6px 12px}
 .card{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;margin-top:14px}
+#kae p{margin-bottom:10px}#kae button{width:100%;min-height:52px;font-size:18px}
 .amt{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--lit)}
 .amt input{border:0;padding:0;font-size:46px;font-weight:900;line-height:1.1;text-align:right;height:62px;background:none;font-variant-numeric:tabular-nums}
 .amt b{font-size:22px}
@@ -187,9 +188,11 @@ const form=(d,k,btn)=>`<div class="card" data-k="${k}"><div class="amt"><input d
 <div class="fix"><button data-m="0.1">1桁減らす</button><button data-m="10">1桁増やす</button></div><p class="warn"${warn(d,d.id)?'':' hidden'}>${warn(d,d.id)}</p>
 <label>内容<input data-f="label" id="l${k}" value="${esc(d.label)}"></label><div class="two"><label>費目<select data-f="cat" id="c${k}">${opts(d.cat)}</select></label><label>日付<input type="date" data-f="date" id="d${k}" value="${d.date}"></label></div>
 ${k==='e'?`<label>話した言葉<textarea data-f="say" id="w${k}" rows="3">${esc(d.say||'')}</textarea></label>`:''}<div class="act">${btn}</div></div>`;
-function drafts(){$('drafts').innerHTML=D.map((d,i)=>form(d,i,`<button data-drop>やめる</button>${D.length===1?'<button class="go" data-all>保存</button>':''}`)).join('')+(D.length>1?`<div class="act" style="margin-top:14px"><button class="go" data-all style="background:#fff;color:#14171a">${D.length}件まとめて保存</button></div>`:'');
+function drafts(){$('drafts').innerHTML=(asked()?`<div class="card" id="kae"><p>雫「${esc(SAY[0])}」</p><button class="go" data-hen>雫への返事にする</button></div>`:'')+D.map((d,i)=>form(d,i,`<button data-drop>やめる</button>${D.length===1?'<button class="go" data-all>保存</button>':''}`)).join('')+(D.length>1?`<div class="act" style="margin-top:14px"><button class="go" data-all style="background:#fff;color:#14171a">${D.length}件まとめて保存</button></div>`:'');
  $('eg').hidden=!!D.length||S.items.length>4;$('cast').hidden=!!D.length;chk()}
-const chk=()=>document.querySelectorAll('#drafts [data-all]').forEach(b=>b.disabled=D.some(d=>!d.amount));
+const chk=()=>{document.querySelectorAll('#drafts [data-all]').forEach(b=>b.disabled=D.some(d=>!d.amount));if($('kae'))$('kae').hidden=!asked()};
+/* 雫に聞かれた直後に、金額のない言葉が来たとき */
+const asked=()=>ASK&&D.length&&D.every(d=>!d.amount)&&/か。$/.test(SAY[0])&&/both|ao/.test(S.cast)&&S.items.some(x=>x.u===ASK);
 function parse(){const o=D;D=read($('say').value,{rules:S.rules,cats:S.cats}).map(d=>({...d,g:{...d}}));if(o.length===D.length)D.forEach((d,i)=>{for(const f of['amount','label','cat','date'])if(d.g[f]===o[i].g[f])d[f]=o[i][f]});drafts()}
 const at=e=>{const c=e.target.closest('[data-k]');return c&&[c,c.dataset.k==='e'?E:D[c.dataset.k]]};
 const rewarn=(c,d)=>{const w=c.querySelector('.warn'),t=warn(d,d.id);w.textContent=t;w.hidden=!t;chk()};
@@ -200,6 +203,7 @@ for(const box of[$('drafts'),$('edin')]){
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[c,d]=at(e)||[];
   if(b.dataset.m){d.amount=Math.floor(d.amount*b.dataset.m+1e-6);c.querySelector('[data-f=amount]').value=d.amount?yen(d.amount):'';rewarn(c,d)}
   else if('drop'in b.dataset){D.splice(c.dataset.k,1);if(!D.length){$('say').value='';$('hint').textContent=rest}drafts()}
+  else if('hen'in b.dataset){const t=$('say').value;D=[];$('say').value='';$('hint').textContent=rest;drafts();reply(ASK,t);b.blur()}
   else if('all'in b.dataset)saveAll();else if('ok'in b.dataset)saveEdit();else if('del'in b.dataset)del()})}
 function learn(l,from,to){if(from===to||!l)return;const k=l.split('で')[0].trim(),key=k.length>1?k:l;if(key.length>1)S.rules[key]=to}
 function saveAll(){if(!D.length||D.some(d=>!d.amount))return;const ids=[];
