@@ -33,7 +33,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}.w{max-width:640px;margin:auto;
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bar h1{font-size:20px;font-weight:700}.bar button{background:#ffffff26;color:#fff}
 #say{display:block;width:100%;min-height:96px;margin-top:14px;border:0;border-radius:14px;background:#0c0f1299;box-shadow:inset 0 0 0 1px #ffffff47;color:#fff;font-size:24px;font-weight:700;line-height:1.4;padding:14px 16px;resize:none}
-#say::placeholder{color:#ffffffb8;font-weight:500}
+#say::placeholder{color:#ffffff99;font-weight:400;font-size:17px}
 #mic{position:relative;display:block;width:136px;height:136px;margin:18px auto 10px;padding:0;border-radius:50%;background:none;perspective:700px;filter:drop-shadow(0 12px 16px #000a);transition:transform .15s;-webkit-tap-highlight-color:transparent}
 #mic:active{transform:scale(.94)}
 #mic .c{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.5,1)}#mic.on .c{transform:rotateY(180deg)}
@@ -43,7 +43,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}.w{max-width:640px;margin:auto;
 #mic .hamon{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:hamon 1.3s ease-out forwards}@keyframes hamon{from{opacity:.75}to{transform:scale(1.95);opacity:0}}
 .ochiru{position:fixed;z-index:5;width:34px;height:34px;pointer-events:none;animation:ochi .8s cubic-bezier(.5,0,.9,.6) forwards}@keyframes ochi{to{transform:translateY(var(--h)) rotate3d(1,.4,0,620deg);opacity:.5}}
 #hint{text-align:center;font-size:15px;margin-top:10px}
-#eg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#eg button{background:#ffffff26;color:#fff;font-size:15px;padding:6px 12px}
+#eg{margin-top:16px;background:#0c0f12b3;border-radius:14px;padding:12px 16px;text-shadow:none}#eg p{font-size:14px;color:var(--lit)}#eg dl{margin:0}#eg dt{margin-top:8px;line-height:1.4}#eg dd{margin:0;padding-left:1em;font-size:14px;color:#c9ced3}
 .card{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;margin-top:14px}
 #kae p{margin-bottom:10px}#kae button{width:100%;min-height:52px;font-size:18px}
 .amt{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--lit)}
@@ -58,9 +58,9 @@ label>*{color:var(--ink);font-size:16px;margin-top:2px}
 </style>
 <header id="top"><div class="w">
  <div class="bar"><h1 id="nm">わたしの家計簿</h1><button id="openset">設定</button></div>
- <textarea id="say" rows="2" aria-label="話した内容" placeholder="スーパーで2480円"></textarea>
+ <textarea id="say" rows="2" aria-label="話した内容" placeholder="話した言葉が、ここに出ます"></textarea>
  <button id="mic" aria-label="話して入力する"><span class="c"><span class="f"><img src="koin-omote-1.webp" alt="" width="136" height="136"></span><span class="f u"><img src="koin-ura-1.webp" alt="" width="136" height="136"></span></span></button>
- <p id="hint" role="status"></p><div id="eg"></div>
+ <p id="hint" role="status"></p><div id="eg"><p>話し方の例</p><dl><dt>「スーパーで2480円」</dt><dd>店と金額だけ</dd><dt>「昨日ランチ950円とコーヒー400円」</dt><dd>日付を付けて、2つまとめて</dd><dt>「子どもが選んだ変な色のアイス300円」</dt><dd>ひとこと付き</dd></dl></div>
  <div id="drafts"></div>
  <div id="cast" role="status"><div class="who" id="ao"><span class="coin"><img src="ao-1.webp" alt="" width="78" height="78"></span><div class="fuki"><p><b>雫</b><span></span></p><button id="kotae" hidden>答える</button><form id="hen" hidden><input id="henin" aria-label="雫への返事" placeholder="返事を入れる"><button class="go">残す</button></form></div></div><div class="who r" id="momo"><span class="coin"><img src="momo-1.webp" alt="" width="78" height="78"></span><p><b>玻璃</b><span></span></p></div></div>
 </div></header>
@@ -359,8 +359,6 @@ function ochiru(n){if(still.matches)return;const b=$('mic').getBoundingClientRec
  for(let i=0;i<Math.min(n,6);i++)setTimeout(()=>{const c=new Image();c.src='koin-omote-1.webp';c.alt='';c.className='ochiru';c.style.cssText=`left:${b.left+b.width/2-17+(i%3-1)*26}px;top:${b.bottom-50}px;--h:${Math.max(60,t.bottom-b.bottom+10)}px`;document.body.append(c);setTimeout(()=>c.remove(),800)},i*110)}
 
 /* ---- 声 ---- */
-$('eg').innerHTML=['スーパーで2480円','昨日ランチ950円とコーヒー400円','子どもが選んだ変な色のアイス300円'].map(t=>`<button>${t}</button>`).join('');
-$('eg').onclick=e=>{if(e.target.tagName==='BUTTON'){$('say').value=e.target.textContent;parse()}};
 $('say').oninput=parse;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KB='銀貨を押して、キーボードのマイクで話してください。',IDLE='銀貨を押して「店といくら」を話す';
 const write=()=>{$('kotae').hidden=true;$('hen').hidden=false;$('henin').focus()};
