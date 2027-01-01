@@ -5,7 +5,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f1a2b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="声の家計簿">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500&display=swap">
 <style>
 :root{color-scheme:dark;--me:#1f4e8c;--bg:#0f1215;--ink:#f0f1f2;--sub:#a9afb5;--line:#30353a;--soft:#1d2125;--lit:color-mix(in srgb,var(--me),white 45%)}
 *{box-sizing:border-box;min-width:0}
@@ -43,7 +43,8 @@ h1,h2,p{margin:0}[hidden]{display:none!important}.w{max-width:640px;margin:auto;
 .fix{display:flex;gap:8px;margin:10px 0}.fix button{flex:1;padding:6px;font-size:15px}
 .warn{background:#4a3800;border-radius:8px;padding:8px 12px;font-size:15px;margin-bottom:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-label{display:block;font-size:14px;color:var(--sub);margin-bottom:10px}label>*{color:var(--ink);font-size:16px;margin-top:2px}
+label{display:block;font-size:14px;color:var(--sub);margin-bottom:10px}label textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;resize:vertical}
+label>*{color:var(--ink);font-size:16px;margin-top:2px}
 .act{display:flex;gap:10px;margin-top:4px}.act .go{flex:1;min-height:52px;font-size:18px}.go:disabled{opacity:.4}
 </style>
 <header id="top"><div class="w">
@@ -65,12 +66,15 @@ main{padding-block:22px 90px}
 #list h3{font-size:15px;font-weight:500;color:var(--sub);margin:18px 0 0}
 #list button{display:flex;gap:12px;align-items:center;width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0;text-align:left}
 #list .t{flex:1;overflow-wrap:anywhere}#list small{display:block;color:var(--sub);font-size:14px}#list b{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tab{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}#tab button{flex:1;background:none}#tab [aria-pressed=true]{background:#fff;color:#14171a;font-weight:700}
+#list .say{display:block;padding:16px 0}#list .say q{display:block;font:500 21px/1.65 "Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;quotes:none;overflow-wrap:anywhere}#list .say small{margin-top:6px}
 .none{color:var(--sub);padding:18px 0}
 </style>
 <main class="w">
  <div class="mon"><button id="prev" aria-label="前の月">‹</button><h2 id="ym"></h2><button id="next" aria-label="次の月">›</button></div>
  <p id="sum"></p><p id="inc"></p><div id="bars"></div>
- <p id="bk" class="warn" hidden></p><div id="list"></div>
+ <p id="bk" class="warn" hidden></p>
+ <div id="tab"><button data-v="list">一覧</button><button data-v="word">ことば</button></div><div id="list"></div>
 </main>
 <style>
 dialog{width:min(600px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);padding:18px 18px 28px}
@@ -85,7 +89,7 @@ dialog .card{padding:0}
 </style>
 <dialog id="ed" aria-label="記録を直す"><div class="bar"><h2>記録を直す</h2><button data-x>閉じる</button></div><div id="edin"></div></dialog>
 <dialog id="set" aria-label="設定"><div class="bar"><h2>設定</h2><button data-x>閉じる</button></div>
- <h2>使い方</h2><ol class="note how"><li><b>話す</b>店と金額を話して、金額を確かめて保存します。</li><li><b>たまる</b>記録はこの端末の、このブラウザの中に残ります。次に開いても出てきます。</li><li><b>残す</b>月に一度「控えを保存」を押すと、記録が全部入ったファイルが「ダウンロード」に入ります。</li><li><b>戻す</b>機種を替えたら、新しい端末でこのページを開き、「控えから戻す」でそのファイルを選びます。</li></ol>
+ <h2>使い方</h2><ol class="note how"><li><b>話す</b>店と金額を話して、金額を確かめて保存します。ひとこと足すと、その言葉も残ります。音は残しません。</li><li><b>たまる</b>記録はこの端末の、このブラウザの中に残ります。次に開いても出てきます。</li><li><b>残す</b>月に一度「控えを保存」を押すと、記録が全部入ったファイルが「ダウンロード」に入ります。</li><li><b>戻す</b>機種を替えたら、新しい端末でこのページを開き、「控えから戻す」でそのファイルを選びます。</li></ol>
  <h2>名前と色</h2><input id="name" maxlength="20" aria-label="家計簿の名前"><div style="height:12px"></div><div id="cols"></div>
  <h2>コメントする人</h2><p class="note">言葉は端末の中で選んでいます。記録はどこにも送りません。</p><div id="casts" class="chips" style="margin-top:8px"></div>
  <h2>費目</h2><p class="note">押すと外せます。記録済みのものは残ります。</p><div id="cats" class="chips" style="margin-top:8px"></div>
@@ -103,7 +107,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const KEY='koe-kakeibo.v1',INC='収入',ETC='その他';
 const COL={藍:'#1f4e8c',朱:'#b93a26',松:'#1d6650',葡萄:'#7a2f5d',墨:'#3a3f45'};
 const CATS=['食費','外食','日用品','交通','医療','服・美容','子ども','趣味・娯楽','交際','住まい・光熱',ETC];
-const DIC={食費:'スーパー コンビニ 八百屋 肉屋 魚屋 パン屋 パン 牛乳 卵 野菜 肉 魚 米 弁当 惣菜 お菓子 おやつ 飲み物 お茶 ジュース ビール 酒 イオン 西友 ライフ マルエツ サミット オーケー 業務スーパー セブン ローソン ファミマ ファミリーマート ミニストップ 自販機 自動販売機 食材',
+const DIC={食費:'アイス スーパー コンビニ 八百屋 肉屋 魚屋 パン屋 パン 牛乳 卵 野菜 肉 魚 米 弁当 惣菜 お菓子 おやつ 飲み物 お茶 ジュース ビール 酒 イオン 西友 ライフ マルエツ サミット オーケー 業務スーパー セブン ローソン ファミマ ファミリーマート ミニストップ 自販機 自動販売機 食材',
 外食:'ランチ 昼ごはん 昼飯 夕飯 晩ごはん 朝食 昼食 夕食 ディナー 外食 ラーメン そば うどん 寿司 焼肉 カレー 定食 牛丼 カフェ コーヒー 喫茶 スタバ スターバックス ドトール マクドナルド マック サイゼリヤ すき家 吉野家 松屋 ファミレス レストラン 居酒屋',
 日用品:'ドラッグストア 洗剤 ティッシュ トイレットペーパー シャンプー 電池 日用品 100円ショップ 百円ショップ 百均 ダイソー セリア ホームセンター ニトリ 無印 おむつ 文房具',
 交通:'電車 バス タクシー 新幹線 切符 定期 Suica スイカのチャージ パスモ PASMO ガソリン 駐車場 高速 飛行機 自転車 交通費',
@@ -136,6 +140,7 @@ function tidy(s,mid){
  for(let p;p!==s;){p=s;s=s.replace(/\s*(買いました|買った|買って|使いました|使った|使って|払いました|払った|払って|支払った|支払い|かかった|食べた|食べて|飲んで|でした|だった|です)$/,'').trim();const t=s.replace(/(で|に|を|が|は|の)$/,'');if(t.length>1)s=t;s=s.replace(/(?<=.)(を|(?<=[^ぁ-ん])と)$/,'')}
  return s}
 function guess(l,rules,cats){
+ l=l.replace(/日本|本当|本日|基本|[\d一二三四五六七八九十]本/g,' ');
  let b='',c=ETC;for(const k in rules)if(l.includes(k)&&k.length>b.length&&(cats.includes(rules[k])||rules[k]===INC)){b=k;c=rules[k]}
  if(b)return c;
  for(const g in DIC)if(g===INC||cats.includes(g))for(const k of[g,...DIC[g].split(' ')])if(l.includes(k)&&k.length>b.length){b=k;c=g}
@@ -145,10 +150,10 @@ function read(text,o={}){
  const s=text.normalize('NFKC').replace(/[¥\\]\s*([\d,]+)/g,'$1円').replace(/([\d万千百])\s+(?=[\d円万千百])/g,'$1').trim();if(!s)return[];
  const re=/((?:\d[\d,.]*|[〇零一二三四五六七八九十百千万])[\d,.〇零一二三四五六七八九十百千万]*)\s*(?:円|えん)(?!ショップ|均|玉|引|カット)/g,ms=[...s.matchAll(re)];
  const out=[];let last=iso(now);
- const push=(l,a,mid)=>{const[r,d]=day(l,now);if(d)last=d;const t=tidy(r,mid);out.push({label:t,amount:a,date:last,cat:guess(r+' '+t,rules,cats)})};
+ const push=(l,a,mid)=>{const[r,d]=day(l,now);if(d)last=d;const t=tidy(r,mid);out.push({label:t,amount:a,date:last,cat:guess(t,rules,cats)})};
  if(!ms.length){let[r]=day(s,now),n=[...r.matchAll(/\d[\d,]*[万千]?\d*/g)].map(m=>[num(m[0]),m[0]]).filter(x=>x[0]>=10).sort((a,b)=>b[0]-a[0])[0];
   push(n?s.replace(n[1],' '):s,n?n[0]:0);return out}
- if(ms.length===1){const m=ms[0];push(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length),num(m[1]));return out}
+ if(ms.length===1){const m=ms[0],a=s.slice(0,m.index),b=s.slice(m.index+m[0].length),[,d1]=day(a,now),[r2,d2]=day(b,now);if(!d1&&d2)last=d2;const own=tidy(day(a,now)[0]);push(own?a:b,num(m[1]));if(own&&out[0].cat===ETC)out[0].cat=guess(tidy(r2),rules,cats);return out}
  const after=!tidy(day(s.slice(0,ms[0].index),now)[0]);
  ms.forEach((m,i)=>{const e=m.index+m[0].length,n=ms[i+1];
   if(after)push((i?'':s.slice(0,m.index))+s.slice(e,n?n.index:undefined),num(m[1]),i);
@@ -163,7 +168,7 @@ const fromStore=()=>{try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Arr
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));mem=false}catch{mem=true}};
 fromStore();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-let D=[],E=null,ym=iso(new Date()).slice(0,7),filt='',undo=null,tt;
+let D=[],E=null,ym=iso(new Date()).slice(0,7),filt='',mode='list',undo=null,tt;
 function toast(t,u){$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.hidden=!u;undo=u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 $('toast').lastElementChild.onclick=()=>{undo?.();$('toast').hidden=true};
 
@@ -173,7 +178,7 @@ const warn=(d,id)=>d.amount>=100000?'10万円以上です。桁は合ってい�
 const form=(d,k,btn)=>`<div class="card" data-k="${k}"><div class="amt"><input data-f="amount" id="a${k}" inputmode="numeric" aria-label="金額" value="${d.amount?yen(d.amount):''}"><b>円</b></div>
 <div class="fix"><button data-m="0.1">1桁減らす</button><button data-m="10">1桁増やす</button></div><p class="warn"${warn(d,d.id)?'':' hidden'}>${warn(d,d.id)}</p>
 <label>内容<input data-f="label" id="l${k}" value="${esc(d.label)}"></label><div class="two"><label>費目<select data-f="cat" id="c${k}">${opts(d.cat)}</select></label><label>日付<input type="date" data-f="date" id="d${k}" value="${d.date}"></label></div>
-<div class="act">${btn}</div></div>`;
+${k==='e'?`<label>話した言葉<textarea data-f="say" id="w${k}" rows="3">${esc(d.say||'')}</textarea></label>`:''}<div class="act">${btn}</div></div>`;
 function drafts(){$('drafts').innerHTML=D.map((d,i)=>form(d,i,`<button data-drop>やめる</button>${D.length===1?'<button class="go" data-all>保存</button>':''}`)).join('')+(D.length>1?`<div class="act" style="margin-top:14px"><button class="go" data-all style="background:#fff;color:#14171a">${D.length}件まとめて保存</button></div>`:'');
  $('eg').hidden=!!D.length||S.items.length>4;$('cast').hidden=!!D.length;chk()}
 const chk=()=>document.querySelectorAll('#drafts [data-all]').forEach(b=>b.disabled=D.some(d=>!d.amount));
@@ -190,11 +195,12 @@ for(const box of[$('drafts'),$('edin')]){
   else if('all'in b.dataset)saveAll();else if('ok'in b.dataset)saveEdit();else if('del'in b.dataset)del()})}
 function learn(l,from,to){if(from===to||!l)return;const k=l.split('で')[0].trim(),key=k.length>1?k:l;if(key.length>1)S.rules[key]=to}
 function saveAll(){if(!D.length||D.some(d=>!d.amount))return;const ids=[];
- for(const d of D){const id=uid();ids.push(id);S.items.push({id,date:d.date,amount:d.amount,label:d.label,cat:d.cat});S.saved++;if(d.amount!==d.g.amount)S.fixed++;learn(d.label,d.g.cat,d.cat)}
- const top=ids.map(i=>S.items.find(x=>x.id===i)).sort((a,b)=>b.amount-a.amount)[0],say=comment(top,S.items,{said:S.said,fixed:D.some(d=>d.g.amount&&d.amount!==d.g.amount)});S.said=[...S.said,...say.filter(Boolean)].slice(-12);
- ym=D[D.length-1].date.slice(0,7);filt='';D=[];$('say').value='';store();navigator.storage?.persist?.().catch(()=>{});drafts();view();speak(say,true);document.activeElement?.blur?.();
+ const say=$('say').value.replace(/\s+/g,' ').trim(),u=uid();
+ for(const d of D){const id=uid();ids.push(id);S.items.push({id,date:d.date,amount:d.amount,label:d.label,cat:d.cat,say,u});S.saved++;if(d.amount!==d.g.amount)S.fixed++;learn(d.label,d.g.cat,d.cat)}
+ const top=ids.map(i=>S.items.find(x=>x.id===i)).sort((a,b)=>b.amount-a.amount)[0],words=comment(top,S.items,{said:S.said,fixed:D.some(d=>d.g.amount&&d.amount!==d.g.amount)});S.said=[...S.said,...words.filter(Boolean)].slice(-12);
+ ym=D[D.length-1].date.slice(0,7);filt='';D=[];$('say').value='';store();navigator.storage?.persist?.().catch(()=>{});drafts();view();speak(words,true);document.activeElement?.blur?.();
  toast(mem?'この画面では保存が効かず、閉じると消えます':'保存しました',()=>{S.items=S.items.filter(x=>!ids.includes(x.id));S.saved-=ids.length;store();view();hello()})}
-function saveEdit(){if(!E.amount)return;const o=S.items.find(x=>x.id===E.id);if(o){learn(E.label,o.cat,E.cat);Object.assign(o,E);store()}$('ed').close();view()}
+function saveEdit(){if(!E.amount)return;const o=S.items.find(x=>x.id===E.id);if(o){learn(E.label,o.cat,E.cat);Object.assign(o,E);if(o.u)S.items.forEach(x=>{if(x.u===o.u)x.say=o.say});store()}$('ed').close();view()}
 function del(){const o=S.items.find(x=>x.id===E.id);S.items=S.items.filter(x=>x!==o);store();$('ed').close();view();toast('消しました',()=>{S.items.push(o);store();view()})}
 
 /* ---- ふたりのコメント（決まった文と、この端末の集計だけ） ---- */
@@ -248,8 +254,12 @@ function view(){
  const by={};out.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);const r=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=r[0]?.[1]||1;if(filt&&filt!==INC&&!by[filt])filt='';
  $('bars').innerHTML=r.map(([c,v])=>`<button data-c="${esc(c)}" aria-pressed="${c===filt}"><span>${esc(c)}</span><i style="width:${v/mx*100}%"></i><span>${yen(v)}</span></button>`).join('');
  const g={};it.filter(x=>!filt||x.cat===filt).forEach(x=>(g[x.date]||=[]).push(x));
- $('list').innerHTML=Object.keys(g).sort().reverse().map(d=>{const t=new Date(d+'T00:00');return`<h3>${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）</h3>`+g[d].slice().reverse().map(x=>`<button data-id="${esc(x.id)}"><span class="t">${esc(x.label||x.cat)}<small>${esc(x.cat)}</small></span><b>${x.cat===INC?'+':''}${yen(x.amount)}</b></button>`).join('')}).join('')||'<p class="none">この月の記録はまだありません。</p>';
+ document.querySelectorAll('#tab button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));
+ $('list').innerHTML=Object.keys(g).sort().reverse().map(d=>{const t=new Date(d+'T00:00');return`<h3>${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）</h3>`+(mode==='word'?words(g[d]):g[d].slice().reverse().map(x=>`<button data-id="${esc(x.id)}"><span class="t">${esc(x.label||x.cat)}<small>${esc(x.cat)}</small></span><b>${x.cat===INC?'+':''}${yen(x.amount)}</b></button>`).join(''))}).join('')||'<p class="none">この月の記録はまだありません。</p>';
  const old=S.items.length>=10&&Date.now()-S.backup>30*864e5;$('bk').hidden=!old&&!mem;$('bk').innerHTML=mem?'この画面では保存が効きません。閉じると記録が消えます。':(S.backup?'控えを1か月以上保存していません。':'記録がたまってきました。控えはまだありません。')+'<button class="go" id="bkgo" style="display:block;margin-top:8px">いま控えを保存</button>'}
+function words(a){const seen=new Set();return a.slice().reverse().filter(x=>!x.u||!seen.has(x.u)&&seen.add(x.u)).map(x=>{const same=x.u?a.filter(y=>y.u===x.u):[x];
+ return`<button class="say" data-id="${esc(x.id)}"><q>${esc(x.say||x.label||x.cat)}</q><small>${same.map(y=>`${esc(y.label||y.cat)} ${yen(y.amount)}円`).join('、')}</small></button>`}).join('')}
+$('tab').onclick=e=>{const v=e.target.dataset.v;if(v){mode=v;view()}};
 const move=n=>{const[y,m]=ym.split('-');ym=iso(new Date(y,m-1+n,1)).slice(0,7);filt='';view()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('bars').onclick=e=>{const b=e.target.closest('button');if(b){filt=filt===b.dataset.c?'':b.dataset.c;view()}};
@@ -278,29 +288,29 @@ async function out(name,data,type){
  try{if(dl){await dl.save({filename:name,data});return true}await navigator.clipboard.writeText(data);$('set').close();toast('ここではファイルにできないため、中身をコピーしました');return true}catch{$('set').close();toast('保存できませんでした');return false}}
 $('bk').onclick=e=>{if(e.target.id==='bkgo')$('save').click()};
 $('save').onclick=async()=>{const t=S.backup;S.backup=Date.now();if(await out(`koe-kakeibo-${iso(new Date())}.json`,JSON.stringify(S),'application/json'))store();else S.backup=t;view()};
-const csv=a=>'\ufeff'+[['日付','種別','金額','費目','内容'],...a.slice().sort((p,q)=>p.date<q.date?-1:1).map(x=>[x.date,x.cat===INC?'収入':'支出',x.amount,x.cat,x.label])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+const csv=a=>'\ufeff'+[['日付','種別','金額','費目','内容','話した言葉'],...a.slice().sort((p,q)=>p.date<q.date?-1:1).map(x=>[x.date,x.cat===INC?'収入':'支出',x.amount,x.cat,x.label,x.say||''])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
 $('csv').onclick=()=>out(`kakeibo-${ym}.csv`,csv(S.items.filter(x=>x.date.startsWith(ym))),'text/csv');
 $('csvall').onclick=()=>out('kakeibo-all.csv',csv(S.items),'text/csv');
 $('load').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.items))throw 0;
- const has=new Set(S.items.map(x=>x.id)),add=j.items.filter(x=>x&&typeof x.id==='string'&&!has.has(x.id)&&isoOk(x.date)&&Number.isFinite(x.amount)&&x.amount>0).map(x=>({id:x.id,date:x.date,amount:x.amount,label:String(x.label??''),cat:String(x.cat??ETC)}));
+ const has=new Set(S.items.map(x=>x.id)),add=j.items.filter(x=>x&&typeof x.id==='string'&&!has.has(x.id)&&isoOk(x.date)&&Number.isFinite(x.amount)&&x.amount>0).map(x=>({id:x.id,date:x.date,amount:x.amount,label:String(x.label??''),cat:String(x.cat??ETC),...(typeof x.say==='string'?{say:x.say}:{}),...(typeof x.u==='string'?{u:x.u}:{})}));
  if(!S.items.length){if(typeof j.name==='string')S.name=j.name;if(COL[j.color])S.color=j.color;if(Array.isArray(j.cats))S.cats=j.cats.map(String);S.saved=+j.saved||0;S.fixed=+j.fixed||0}
  for(const k in j.rules||{})S.rules[k]??=String(j.rules[k]);S.items.push(...add);ch();$('set').close();toast(`${add.length}件を戻しました`)}catch{$('set').close();toast('控えのファイルとして読めませんでした')}};
 addEventListener('storage',e=>{if(e.key===KEY){fromStore();view()}});
 
 /* ---- 声 ---- */
-$('eg').innerHTML=['スーパーで2480円','昨日ランチ950円とコーヒー400円','28日に薬局で1200円'].map(t=>`<button>${t}</button>`).join('');
+$('eg').innerHTML=['スーパーで2480円','昨日ランチ950円とコーヒー400円','子どもが選んだ変な色のアイス300円'].map(t=>`<button>${t}</button>`).join('');
 $('eg').onclick=e=>{if(e.target.tagName==='BUTTON'){$('say').value=e.target.textContent;parse()}};
 $('say').oninput=parse;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KB='上の欄を押して、キーボードのマイクで話してください。',IDLE='マイクを押して「店といくら」を話す';
 const off=()=>{$('mic').hidden=true;$('hint').textContent=KB};
 if(!SR)off();else{$('hint').textContent=IDLE;let R=null;
  $('mic').onclick=()=>{if(R){R.stop();return}
-  let bad='';R=new SR();R.lang='ja-JP';R.interimResults=true;
-  R.onresult=e=>{$('say').value=[...e.results].map(r=>r[0].transcript).join('');parse()};
+  let bad='';const pre=D.length&&D.every(d=>d.amount)?$('say').value.trim().replace(/[。、]?$/,'。'):'';R=new SR();R.lang='ja-JP';R.interimResults=true;
+  R.onresult=e=>{$('say').value=pre+[...e.results].map(r=>r[0].transcript).join('');parse()};
   R.onerror=e=>bad=e.error;
-  R.onend=()=>{R=null;$('mic').classList.remove('on');if(/not-allowed|service|audio-capture|language/.test(bad))off();else $('hint').textContent=bad==='network'?'通信できませんでした。'+KB:bad||!$('say').value?'聞き取れませんでした。もう一度どうぞ。':D.length?'金額を確かめて保存してください。':IDLE};
-  $('say').value='';parse();$('mic').classList.add('on');$('hint').textContent='聞いています';try{R.start()}catch{R=null;$('mic').classList.remove('on');off()}}}
+  R.onend=()=>{R=null;$('mic').classList.remove('on');if(/not-allowed|service|audio-capture|language/.test(bad))off();else $('hint').textContent=bad==='network'?'通信できませんでした。'+KB:bad||!$('say').value?'聞き取れませんでした。もう一度どうぞ。':D.length?'もう一度マイクを押すと、ひとこと足せます。':IDLE};
+  if(!pre){$('say').value='';parse()}$('mic').classList.add('on');$('hint').textContent='聞いています';try{R.start()}catch{R=null;$('mic').classList.remove('on');off()}}}
 const start=d=>{if(d?.t){$('say').value=d.t;parse();d.D&&(D=d.D,drafts())}};
 window.claude?.hot?.snapshot(()=>({t:$('say').value,D}));
 drafts();view();hello();
