@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <title>声の家計簿</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f1a2b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon2-192.png"><link rel="apple-touch-icon" href="icon2-192.png"><meta name="theme-color" content="#0f1a2b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="声の家計簿">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500&display=swap">
@@ -32,8 +32,14 @@ h1,h2,p{margin:0}[hidden]{display:none!important}.w{max-width:640px;margin:auto;
 .bar h1{font-size:20px;font-weight:700}.bar button{background:#ffffff26;color:#fff}
 #say{display:block;width:100%;min-height:96px;margin-top:14px;border:0;border-radius:14px;background:#0c0f1299;box-shadow:inset 0 0 0 1px #ffffff47;color:#fff;font-size:24px;font-weight:700;line-height:1.4;padding:14px 16px;resize:none}
 #say::placeholder{color:#ffffffb8;font-weight:500}
-#mic{display:grid;place-items:center;width:92px;height:92px;margin:18px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#c9cbcc 72%);color:#14171a;padding:0;box-shadow:0 0 0 5px #0c0f12,0 0 0 7px #d5d6d4,0 10px 26px #000c}
-#mic.on{animation:b 1.1s infinite}@keyframes b{50%{box-shadow:0 0 0 5px #0c0f12,0 0 0 7px #fff,0 0 0 24px #ffffff3b}}
+#mic{position:relative;display:block;width:136px;height:136px;margin:18px auto 10px;padding:0;border-radius:50%;background:none;perspective:700px;filter:drop-shadow(0 12px 16px #000a);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+#mic:active{transform:scale(.94)}
+#mic .c{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.5,1)}#mic.on .c{transform:rotateY(180deg)}
+#mic .f{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}#mic .f.u{transform:rotateY(180deg)}
+#mic img{display:block;width:100%;height:100%}
+#mic .f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 42%,#ffffff8c 50%,#fff0 58%);transform:translateX(-110%);animation:hikari 6s 1.5s infinite}@keyframes hikari{0%{transform:translateX(-110%)}22%,100%{transform:translateX(110%)}}
+#mic .hamon{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:hamon 1.3s ease-out forwards}@keyframes hamon{from{opacity:.75}to{transform:scale(1.95);opacity:0}}
+.ochiru{position:fixed;z-index:5;width:34px;height:34px;pointer-events:none;animation:ochi .8s cubic-bezier(.5,0,.9,.6) forwards}@keyframes ochi{to{transform:translateY(var(--h)) rotate3d(1,.4,0,620deg);opacity:.5}}
 #hint{text-align:center;font-size:15px;margin-top:10px}
 #eg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#eg button{background:#ffffff26;color:#fff;font-size:15px;padding:6px 12px}
 .card{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;margin-top:14px}
@@ -50,7 +56,7 @@ label>*{color:var(--ink);font-size:16px;margin-top:2px}
 <header id="top"><div class="w">
  <div class="bar"><h1 id="nm">わたしの家計簿</h1><button id="openset">設定</button></div>
  <textarea id="say" rows="2" aria-label="話した内容" placeholder="スーパーで2480円"></textarea>
- <button id="mic" aria-label="話して入力する"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button>
+ <button id="mic" aria-label="話して入力する"><span class="c"><span class="f"><img src="koin-omote-1.webp" alt="" width="136" height="136"></span><span class="f u"><img src="koin-ura-1.webp" alt="" width="136" height="136"></span></span></button>
  <p id="hint" role="status"></p><div id="eg"></div>
  <div id="drafts"></div>
  <div id="cast" role="status"><div class="who" id="ao"><span class="coin"><img src="ao-1.webp" alt="" width="78" height="78"></span><p><b>雫</b><span></span></p></div><div class="who r" id="momo"><span class="coin"><img src="momo-1.webp" alt="" width="78" height="78"></span><p><b>玻璃</b><span></span></p></div></div>
@@ -168,7 +174,7 @@ const fromStore=()=>{try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Arr
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));mem=false}catch{mem=true}};
 fromStore();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-let D=[],E=null,ym=iso(new Date()).slice(0,7),filt='',mode='list',undo=null,tt;
+let rest='',D=[],E=null,ym=iso(new Date()).slice(0,7),filt='',mode='list',undo=null,tt;
 function toast(t,u){$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.hidden=!u;undo=u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 $('toast').lastElementChild.onclick=()=>{undo?.();$('toast').hidden=true};
 
@@ -182,7 +188,7 @@ ${k==='e'?`<label>話した言葉<textarea data-f="say" id="w${k}" rows="3">${es
 function drafts(){$('drafts').innerHTML=D.map((d,i)=>form(d,i,`<button data-drop>やめる</button>${D.length===1?'<button class="go" data-all>保存</button>':''}`)).join('')+(D.length>1?`<div class="act" style="margin-top:14px"><button class="go" data-all style="background:#fff;color:#14171a">${D.length}件まとめて保存</button></div>`:'');
  $('eg').hidden=!!D.length||S.items.length>4;$('cast').hidden=!!D.length;chk()}
 const chk=()=>document.querySelectorAll('#drafts [data-all]').forEach(b=>b.disabled=D.some(d=>!d.amount));
-function parse(){D=read($('say').value,{rules:S.rules,cats:S.cats}).map(d=>({...d,g:{...d}}));drafts()}
+function parse(){const o=D;D=read($('say').value,{rules:S.rules,cats:S.cats}).map(d=>({...d,g:{...d}}));if(o.length===D.length)D.forEach((d,i)=>{for(const f of['amount','label','cat','date'])if(d.g[f]===o[i].g[f])d[f]=o[i][f]});drafts()}
 const at=e=>{const c=e.target.closest('[data-k]');return c&&[c,c.dataset.k==='e'?E:D[c.dataset.k]]};
 const rewarn=(c,d)=>{const w=c.querySelector('.warn'),t=warn(d,d.id);w.textContent=t;w.hidden=!t;chk()};
 for(const box of[$('drafts'),$('edin')]){
@@ -191,14 +197,14 @@ for(const box of[$('drafts'),$('edin')]){
  box.addEventListener('focusout',e=>{const[,d]=at(e)||[];if(e.target.dataset.f==='amount')e.target.value=d.amount?yen(d.amount):'';if(e.target.dataset.f==='date')e.target.value=d.date});
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[c,d]=at(e)||[];
   if(b.dataset.m){d.amount=Math.floor(d.amount*b.dataset.m+1e-6);c.querySelector('[data-f=amount]').value=d.amount?yen(d.amount):'';rewarn(c,d)}
-  else if('drop'in b.dataset){D.splice(c.dataset.k,1);if(!D.length)$('say').value='';drafts()}
+  else if('drop'in b.dataset){D.splice(c.dataset.k,1);if(!D.length){$('say').value='';$('hint').textContent=rest}drafts()}
   else if('all'in b.dataset)saveAll();else if('ok'in b.dataset)saveEdit();else if('del'in b.dataset)del()})}
 function learn(l,from,to){if(from===to||!l)return;const k=l.split('で')[0].trim(),key=k.length>1?k:l;if(key.length>1)S.rules[key]=to}
 function saveAll(){if(!D.length||D.some(d=>!d.amount))return;const ids=[];
  const say=$('say').value.replace(/\s+/g,' ').trim(),u=uid();
  for(const d of D){const id=uid();ids.push(id);S.items.push({id,date:d.date,amount:d.amount,label:d.label,cat:d.cat,say,u});S.saved++;if(d.amount!==d.g.amount)S.fixed++;learn(d.label,d.g.cat,d.cat)}
  const top=ids.map(i=>S.items.find(x=>x.id===i)).sort((a,b)=>b.amount-a.amount)[0],words=comment(top,S.items,{said:S.said,fixed:D.some(d=>d.g.amount&&d.amount!==d.g.amount)});S.said=[...S.said,...words.filter(Boolean)].slice(-12);
- ym=D[D.length-1].date.slice(0,7);filt='';D=[];$('say').value='';store();navigator.storage?.persist?.().catch(()=>{});drafts();view();speak(words,true);document.activeElement?.blur?.();
+ ym=D[D.length-1].date.slice(0,7);filt='';D=[];$('say').value='';$('hint').textContent=rest;store();navigator.storage?.persist?.().catch(()=>{});drafts();view();speak(words,true);ochiru(ids.length);document.activeElement?.blur?.();
  toast(mem?'この画面では保存が効かず、閉じると消えます':'保存しました',()=>{S.items=S.items.filter(x=>!ids.includes(x.id));S.saved-=ids.length;store();view();hello()})}
 function saveEdit(){if(!E.amount)return;const o=S.items.find(x=>x.id===E.id);if(o){learn(E.label,o.cat,E.cat);Object.assign(o,E);if(o.u)S.items.forEach(x=>{if(x.u===o.u)x.say=o.say});store()}$('ed').close();view()}
 function del(){const o=S.items.find(x=>x.id===E.id);S.items=S.items.filter(x=>x!==o);store();$('ed').close();view();toast('消しました',()=>{S.items.push(o);store();view()})}
@@ -298,19 +304,25 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  for(const k in j.rules||{})S.rules[k]??=String(j.rules[k]);S.items.push(...add);ch();$('set').close();toast(`${add.length}件を戻しました`)}catch{$('set').close();toast('控えのファイルとして読めませんでした')}};
 addEventListener('storage',e=>{if(e.key===KEY){fromStore();view()}});
 
+/* ---- 銀貨の動き ---- */
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function hamon(){if(still.matches)return;const w=document.createElement('i');w.className='hamon';$('mic').append(w);setTimeout(()=>w.remove(),1300)}
+function ochiru(n){if(still.matches)return;const b=$('mic').getBoundingClientRect(),t=$('top').getBoundingClientRect();
+ for(let i=0;i<Math.min(n,6);i++)setTimeout(()=>{const c=new Image();c.src='koin-omote-1.webp';c.alt='';c.className='ochiru';c.style.cssText=`left:${b.left+b.width/2-17+(i%3-1)*26}px;top:${b.bottom-50}px;--h:${Math.max(60,t.bottom-b.bottom+10)}px`;document.body.append(c);setTimeout(()=>c.remove(),800)},i*110)}
+
 /* ---- 声 ---- */
 $('eg').innerHTML=['スーパーで2480円','昨日ランチ950円とコーヒー400円','子どもが選んだ変な色のアイス300円'].map(t=>`<button>${t}</button>`).join('');
 $('eg').onclick=e=>{if(e.target.tagName==='BUTTON'){$('say').value=e.target.textContent;parse()}};
 $('say').oninput=parse;
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KB='上の欄を押して、キーボードのマイクで話してください。',IDLE='マイクを押して「店といくら」を話す';
-const off=()=>{$('mic').hidden=true;$('hint').textContent=KB};
-if(!SR)off();else{$('hint').textContent=IDLE;let R=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KB='銀貨を押して、キーボードのマイクで話してください。',IDLE='銀貨を押して「店といくら」を話す';
+const off=()=>{$('mic').setAttribute('aria-label','入力欄を開く');$('mic').onclick=()=>$('say').focus();$('hint').textContent=rest=KB};
+if(!SR)off();else{$('hint').textContent=rest=IDLE;let R=null;
  $('mic').onclick=()=>{if(R){R.stop();return}
   let bad='';const pre=D.length&&D.every(d=>d.amount)?$('say').value.trim().replace(/[。、]?$/,'。'):'';R=new SR();R.lang='ja-JP';R.interimResults=true;
-  R.onresult=e=>{$('say').value=pre+[...e.results].map(r=>r[0].transcript).join('');parse()};
+  R.onresult=e=>{hamon();$('say').value=pre+[...e.results].map(r=>r[0].transcript).join('')};
   R.onerror=e=>bad=e.error;
-  R.onend=()=>{R=null;$('mic').classList.remove('on');if(/not-allowed|service|audio-capture|language/.test(bad))off();else $('hint').textContent=bad==='network'?'通信できませんでした。'+KB:bad||!$('say').value?'聞き取れませんでした。もう一度どうぞ。':D.length?'もう一度マイクを押すと、ひとこと足せます。':IDLE};
-  if(!pre){$('say').value='';parse()}$('mic').classList.add('on');$('hint').textContent='聞いています';try{R.start()}catch{R=null;$('mic').classList.remove('on');off()}}}
+  R.onend=()=>{R=null;parse();$('mic').classList.remove('on');if(/not-allowed|service|audio-capture|language/.test(bad))off();else $('hint').textContent=bad==='network'?'通信できませんでした。'+KB:bad||!$('say').value?'聞き取れませんでした。もう一度どうぞ。':D.length?'もう一度銀貨を押すと、ひとこと足せます。':IDLE};
+  if(!pre){$('say').value='';parse()}$('mic').classList.add('on');hamon();$('hint').textContent='聞いています';try{R.start()}catch{R=null;$('mic').classList.remove('on');off()}}}
 const start=d=>{if(d?.t){$('say').value=d.t;parse();d.D&&(D=d.D,drafts())}};
 window.claude?.hot?.snapshot(()=>({t:$('say').value,D}));
 drafts();view();hello();
