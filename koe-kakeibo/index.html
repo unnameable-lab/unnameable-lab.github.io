@@ -28,6 +28,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}.w{max-width:640px;margin:auto;
 .who img{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #2a2d30}
 .who p{background:#0c0f12d9;border:1px solid #ffffff3d;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.5;text-shadow:none}
 .who p b{display:block;font-size:13px;font-weight:500;color:var(--lit)}
+#kotae{margin-top:8px;background:#fff;color:#14171a;font-weight:700}#kotae.on{background:var(--me);color:#fff}#hen{display:flex;gap:8px;margin-top:8px}#hen input{flex:1}#hen button{flex:none}
 .who.new .coin{animation:drop .55s cubic-bezier(.3,1.5,.5,1)}.who.r.new .coin{animation-delay:.12s}@keyframes drop{from{transform:translateY(-46px) rotate(-50deg);opacity:0}}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bar h1{font-size:20px;font-weight:700}.bar button{background:#ffffff26;color:#fff}
@@ -60,7 +61,7 @@ label>*{color:var(--ink);font-size:16px;margin-top:2px}
  <button id="mic" aria-label="話して入力する"><span class="c"><span class="f"><img src="koin-omote-1.webp" alt="" width="136" height="136"></span><span class="f u"><img src="koin-ura-1.webp" alt="" width="136" height="136"></span></span></button>
  <p id="hint" role="status"></p><div id="eg"></div>
  <div id="drafts"></div>
- <div id="cast" role="status"><div class="who" id="ao"><span class="coin"><img src="ao-1.webp" alt="" width="78" height="78"></span><p><b>雫</b><span></span></p></div><div class="who r" id="momo"><span class="coin"><img src="momo-1.webp" alt="" width="78" height="78"></span><p><b>玻璃</b><span></span></p></div></div>
+ <div id="cast" role="status"><div class="who" id="ao"><span class="coin"><img src="ao-1.webp" alt="" width="78" height="78"></span><div class="fuki"><p><b>雫</b><span></span></p><button id="kotae" hidden>答える</button><form id="hen" hidden><input id="henin" aria-label="雫への返事" placeholder="返事を入れる"><button class="go">残す</button></form></div></div><div class="who r" id="momo"><span class="coin"><img src="momo-1.webp" alt="" width="78" height="78"></span><p><b>玻璃</b><span></span></p></div></div>
 </div></header>
 <style>
 main{padding-block:22px 90px}
@@ -96,7 +97,7 @@ dialog .card{padding:0}
 </style>
 <dialog id="ed" aria-label="記録を直す"><div class="bar"><h2>記録を直す</h2><button data-x>閉じる</button></div><div id="edin"></div></dialog>
 <dialog id="set" aria-label="設定"><div class="bar"><h2>設定</h2><button data-x>閉じる</button></div>
- <h2>使い方</h2><ol class="note how"><li><b>話す</b>店と金額を話して、金額を確かめて保存します。ひとこと足すと、その言葉も残ります。音は残しません。</li><li><b>たまる</b>記録はこの端末の、このブラウザの中に残ります。次に開いても出てきます。</li><li><b>残す</b>月に一度「控えを保存」を押すと、記録が全部入ったファイルが「ダウンロード」に入ります。</li><li><b>戻す</b>機種を替えたら、新しい端末でこのページを開き、「控えから戻す」でそのファイルを選びます。</li></ol>
+ <h2>使い方</h2><ol class="note how"><li><b>話す</b>店と金額を話して、金額を確かめて保存します。ひとこと足すと、その言葉も残ります。雫が何か聞いたら、「答える」で返事も足せます。音は残しません。</li><li><b>たまる</b>記録はこの端末の、このブラウザの中に残ります。次に開いても出てきます。</li><li><b>残す</b>月に一度「控えを保存」を押すと、記録が全部入ったファイルが「ダウンロード」に入ります。</li><li><b>戻す</b>機種を替えたら、新しい端末でこのページを開き、「控えから戻す」でそのファイルを選びます。</li></ol>
  <h2>名前と色</h2><input id="name" maxlength="20" aria-label="家計簿の名前"><div style="height:12px"></div><div id="cols"></div>
  <h2>コメントする人</h2><p class="note">言葉は端末の中で選んでいます。記録はどこにも送りません。</p><div id="casts" class="chips" style="margin-top:8px"></div>
  <h2>費目</h2><p class="note">押すと外せます。記録済みのものは残ります。</p><div id="cats" class="chips" style="margin-top:8px"></div>
@@ -205,7 +206,7 @@ function saveAll(){if(!D.length||D.some(d=>!d.amount))return;const ids=[];
  const say=$('say').value.replace(/\s+/g,' ').trim(),u=uid();
  for(const d of D){const id=uid();ids.push(id);S.items.push({id,date:d.date,amount:d.amount,label:d.label,cat:d.cat,say,u});S.saved++;if(d.amount!==d.g.amount)S.fixed++;learn(d.label,d.g.cat,d.cat)}
  const top=ids.map(i=>S.items.find(x=>x.id===i)).sort((a,b)=>b.amount-a.amount)[0],words=comment(top,S.items,{said:S.said,fixed:D.some(d=>d.g.amount&&d.amount!==d.g.amount)});S.said=[...S.said,...words.filter(Boolean)].slice(-12);
- ym=D[D.length-1].date.slice(0,7);filt='';D=[];$('say').value='';$('hint').textContent=rest;store();navigator.storage?.persist?.().catch(()=>{});drafts();view();speak(words,true);ochiru(ids.length);document.activeElement?.blur?.();
+ ym=D[D.length-1].date.slice(0,7);filt='';D=[];$('say').value='';$('hint').textContent=rest;store();navigator.storage?.persist?.().catch(()=>{});drafts();view();ASK=u;speak(words,true);ochiru(ids.length);document.activeElement?.blur?.();
  toast(mem?'この画面では保存が効かず、閉じると消えます':'保存しました',()=>{S.items=S.items.filter(x=>!ids.includes(x.id));S.saved-=ids.length;store();view();hello()})}
 function saveEdit(){if(!E.amount)return;const o=S.items.find(x=>x.id===E.id);if(o){learn(E.label,o.cat,E.cat);Object.assign(o,E);if(o.u)S.items.forEach(x=>{if(x.u===o.u)x.say=o.say});store()}$('ed').close();view()}
 function del(){const o=S.items.find(x=>x.id===E.id);S.items=S.items.filter(x=>x!==o);store();$('ed').close();view();toast('消しました',()=>{S.items.push(o);store();view()})}
@@ -274,12 +275,18 @@ function comment(x,items,o={}){
  const kind=t=>t.replace(/[\d,]+/g,'').replace(/「.*?」/g,''),used=said.map(kind);
  return[ao,c.find(t=>!used.includes(kind(t)))||c[0]]}
 window.kakeiComment=comment;
-function hello(){const h=new Date().getHours(),n=S.items.length;
+/* 雫の質問への返事。その記録の「話した言葉」の後ろに足す */
+let ASK=null,HR=null;
+function reply(u,t){t=t.replace(/\s+/g,' ').trim().replace(/[。、]+$/,'');const a=S.items.filter(x=>x.u===u);if(!t||!a.length)return;
+ const old=a.map(x=>x.say),q=SAY,now=ASK===u;a.forEach(x=>x.say=(x.say||'').replace(/[。、]+$/,'')+'。'+t);store();view();
+ if(now){ASK=null;speak([`「${t}」ですね。足しておきました。`,q[1]])}
+ toast('ことばに足しました',()=>{a.forEach((x,i)=>x.say=old[i]);store();view();if(now&&!ASK){ASK=u;speak(q)}})}
+function hello(){ASK=null;const h=new Date().getHours(),n=S.items.length;
  const last=S.items.reduce((a,x)=>x.date>a?x.date:a,''),gap=last?Math.round((new Date(iso(new Date())+'T00:00')-new Date(last+'T00:00'))/864e5):0;
  const ao=!n?'はじめまして、雫です。':gap>2?`${gap}日ぶりですね。思い出せる分だけで大丈夫です。`:h<4?'まだ起きていたんですね。':h<11?'おはようございます。':h<17?'こんにちは。今日は何を買いましたか。':'おつかれさまです。今日の分、聞きますよ。';
  const t=iso(new Date()).slice(0,7),mon=S.items.filter(x=>x.date.startsWith(t)&&x.cat!==INC),tot=mon.reduce((a,x)=>a+x.amount,0);
  speak([ao,!n?'買ったものを話すと、硬貨になって積もります。':mon.length?`今月は${mon.length}枚、${yen(tot)}円です。`:'今月は、まだ記録がありません。'])}
-function speak(t,anew){['ao','momo'].forEach((k,i)=>{const e=$(k);e.hidden=!t[i]||!(S.cast==='both'||S.cast===k);e.querySelector('p span').textContent=t[i];e.classList.remove('new');if(anew){void e.offsetWidth;e.classList.add('new')}});SAY=t}
+function speak(t,anew){['ao','momo'].forEach((k,i)=>{const e=$(k);e.hidden=!t[i]||!(S.cast==='both'||S.cast===k);e.querySelector('p span').textContent=t[i];e.classList.remove('new');if(anew){void e.offsetWidth;e.classList.add('new')}});SAY=t;if(!HR){$('kotae').textContent='答える';$('kotae').hidden=!(ASK&&/か。$/.test(t[0]));$('hen').hidden=true;$('henin').value=''}}
 let SAY=['',''];
 
 /* ---- 月の表示 ---- */
@@ -346,9 +353,16 @@ $('eg').innerHTML=['スーパーで2480円','昨日ランチ950円とコーヒ�
 $('eg').onclick=e=>{if(e.target.tagName==='BUTTON'){$('say').value=e.target.textContent;parse()}};
 $('say').oninput=parse;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KB='銀貨を押して、キーボードのマイクで話してください。',IDLE='銀貨を押して「店といくら」を話す';
+const write=()=>{$('kotae').hidden=true;$('hen').hidden=false;$('henin').focus()};
+$('hen').onsubmit=e=>{e.preventDefault();if(ASK)reply(ASK,$('henin').value)};
+$('kotae').onclick=()=>{if(HR){HR.stop();return}if(!SR){write();return}if($('mic').classList.contains('on'))return;
+ const u=ASK,b=$('kotae');let bad='',t='';HR=new SR();HR.lang='ja-JP';HR.interimResults=true;
+ const end=()=>{HR=null;b.classList.remove('on');$('mic').classList.remove('on');if(ASK!==u){speak(SAY);return}if(t)reply(u,t);else if(/not-allowed|service|audio-capture|language|network/.test(bad))write();else b.textContent='聞き取れませんでした。もう一度'};
+ HR.onresult=e=>{hamon();t=[...e.results].map(r=>r[0].transcript).join('');b.textContent=t};HR.onerror=e=>bad=e.error;HR.onend=end;
+ b.textContent='聞いています';b.classList.add('on');$('mic').classList.add('on');hamon();try{HR.start()}catch{bad='service';end()}};
 const off=()=>{$('mic').setAttribute('aria-label','入力欄を開く');$('mic').onclick=()=>$('say').focus();$('hint').textContent=rest=KB};
 if(!SR)off();else{$('hint').textContent=rest=IDLE;let R=null;
- $('mic').onclick=()=>{if(R){R.stop();return}
+ $('mic').onclick=()=>{if(HR){HR.stop();return}if(R){R.stop();return}
   let bad='';const pre=D.length&&D.every(d=>d.amount)?$('say').value.trim().replace(/[。、]?$/,'。'):'';R=new SR();R.lang='ja-JP';R.interimResults=true;
   R.onresult=e=>{hamon();$('say').value=pre+[...e.results].map(r=>r[0].transcript).join('')};
   R.onerror=e=>bad=e.error;
