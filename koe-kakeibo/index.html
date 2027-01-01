@@ -66,6 +66,7 @@ label>*{color:var(--ink);font-size:16px;margin-top:2px}
 </div></header>
 <style>
 main{padding-block:22px 90px}
+#how{background:var(--soft);border-radius:12px;padding:0 16px;margin-bottom:22px}#how summary{min-height:48px;line-height:48px;font-weight:700;cursor:pointer}#how h3{font-size:16px;margin:14px 0 4px}#how ol{margin:0;padding-left:1.4em}#how li{margin-bottom:4px}#how>:last-child{padding-bottom:16px}
 .mon{display:flex;align-items:center;justify-content:space-between}.mon h2{font-size:18px}.mon button{width:48px;font-size:20px;padding:0}
 #sum{font-size:44px;font-weight:900;line-height:1.15;margin-top:12px;font-variant-numeric:tabular-nums}#sum small{font-size:20px}
 #inc{color:var(--sub)}
@@ -80,6 +81,13 @@ main{padding-block:22px 90px}
 .none{color:var(--sub);padding:18px 0}
 </style>
 <main class="w">
+ <details id="how"><summary>使い方</summary>
+  <h3>買ったものを残す</h3><ol><li>銀貨を押して「アイス200円」と話します。</li><li>金額を確かめて「保存」を押します。</li></ol>
+  <h3>雫に答える（答えなくても大丈夫です）</h3><ol><li>保存すると、雫が「何味でしたか。」のように聞くことがあります。</li><li>「答える」を押して「ラムネ味、はずれだった」と話します。</li><li>「ことば」に「アイス200円。ラムネ味、はずれだった」と残ります。</li></ol>
+  <p>銀貨を押して答えたときは、「雫への返事にする」を押すと同じように残ります。</p>
+  <h3>間違えたとき</h3><p>下の一覧で、その記録を押すと直せます。</p>
+  <h3>記録のある場所</h3><p>この端末の、このブラウザの中だけです。音は残しません。ブラウザのデータを消すと記録も消えるので、月に一度、「設定」の「控えを保存」を押してください。機種を替えたら、新しい端末でこのページを開き、「控えから戻す」でそのファイルを選びます。</p>
+ </details>
  <div class="mon"><button id="prev" aria-label="前の月">‹</button><h2 id="ym"></h2><button id="next" aria-label="次の月">›</button></div>
  <p id="sum"></p><p id="inc"></p><div id="bars"></div>
  <p id="bk" class="warn" hidden></p>
@@ -92,13 +100,11 @@ dialog .card{padding:0}
 #cols{display:flex;gap:10px}#cols button{width:48px;height:48px;border-radius:50%;padding:0}#cols [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;padding:6px 12px}.chips [aria-pressed=true]{background:#fff;color:#14171a;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row input{flex:1}
-.how{padding-left:1.3em;margin:0}.how li{margin-bottom:8px}.how b{color:var(--ink);margin-right:.6em}
 .note{font-size:15px;color:var(--sub)}
 #toast{position:fixed;inset:auto 16px 20px;max-width:560px;margin:auto;background:#16181b;color:#fff;border:1px solid #555;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:10px}#toast button{background:#ffffff2b;color:#fff;flex:none}
 </style>
 <dialog id="ed" aria-label="記録を直す"><div class="bar"><h2>記録を直す</h2><button data-x>閉じる</button></div><div id="edin"></div></dialog>
 <dialog id="set" aria-label="設定"><div class="bar"><h2>設定</h2><button data-x>閉じる</button></div>
- <h2>使い方</h2><ol class="note how"><li><b>話す</b>店と金額を話して、金額を確かめて保存します。ひとこと足すと、その言葉も残ります。雫が何か聞いたら、「答える」で返事も足せます。音は残しません。</li><li><b>たまる</b>記録はこの端末の、このブラウザの中に残ります。次に開いても出てきます。</li><li><b>残す</b>月に一度「控えを保存」を押すと、記録が全部入ったファイルが「ダウンロード」に入ります。</li><li><b>戻す</b>機種を替えたら、新しい端末でこのページを開き、「控えから戻す」でそのファイルを選びます。</li></ol>
  <h2>名前と色</h2><input id="name" maxlength="20" aria-label="家計簿の名前"><div style="height:12px"></div><div id="cols"></div>
  <h2>コメントする人</h2><p class="note">言葉は端末の中で選んでいます。記録はどこにも送りません。</p><div id="casts" class="chips" style="margin-top:8px"></div>
  <h2>費目</h2><p class="note">押すと外せます。記録済みのものは残ります。</p><div id="cats" class="chips" style="margin-top:8px"></div>
@@ -374,7 +380,7 @@ if(!SR)off();else{$('hint').textContent=rest=IDLE;let R=null;
   if(!pre){$('say').value='';parse()}$('mic').classList.add('on');hamon();$('hint').textContent='聞いています';try{R.start()}catch{R=null;$('mic').classList.remove('on');off()}}}
 const start=d=>{if(d?.t){$('say').value=d.t;parse();d.D&&(D=d.D,drafts())}};
 window.claude?.hot?.snapshot(()=>({t:$('say').value,D}));
-drafts();view();hello();
+$('how').open=!S.items.length;drafts();view();hello();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script></body></html>
