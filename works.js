@@ -70,6 +70,14 @@ window.ITEMS = [
   },
   {
     date: "2026-12-30", kind: "life", era: "now",
+    title: "声の家計簿", sub: "話すと、返事がくる",
+    text: "銀貨を押して「昨日ランチ950円とコーヒー400円」と話すと、日付と金額を読み取って、1件ずつ書き留める。青い子の雫が買い物にひとこと返し、桃色の子の玻璃が積もった数字を読む。話した言葉もいっしょに残るので、あとから読み返せる。",
+    url: "https://unnameable-lab.github.io/koe-kakeibo/", repo: "",
+    thumb: "koe-kakeibo/samune-2.jpg",
+    tags: ["お金", "家計簿", "音声入力", "声", "買い物", "ブラウザで動く"], note: "記録は、その端末のブラウザの中だけに残ります"
+  },
+  {
+    date: "2026-12-30", kind: "life", era: "now",
     title: "水の町医者", sub: "川はあふれていないのに、町に水がたまる",
     text: "それが内水氾濫です。雨の強さと川の水位を動かして、町に水がたまるしくみを確かめる。どの画面のどの数字を見るか、浸水センサーの選び方、水のことば、子ども向けの防災ゲームまで。",
     url: "https://unnameable-lab.github.io/mizu-no-machiisha/", repo: "mizu-no-machiisha",
