@@ -90,6 +90,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 /* 並べ方の切り替えと、時代の順の断面図 */
 .order{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--glass);padding:4px;margin:0 0 22px}
 .order button{font:inherit;font-size:14px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 20px;cursor:pointer}
+.order a{font-size:14px;font-weight:700;color:var(--mute);text-decoration:none;border-radius:999px;padding:8px 20px}.order a:hover,.order button:hover{color:var(--ink)}
 .order button[aria-pressed=true]{color:#fff;background:#3567e6}
 .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);margin:0 0 26px;border:1px solid var(--line);border-radius:22px;overflow:hidden;color:#d9d6ce;font-size:14px}
 .sec[hidden]{display:none}
@@ -278,7 +279,7 @@ ruby rt{font-size:.55em;letter-spacing:.05em;font-weight:400;opacity:.8}
       <p id="ordP">新しいものが上。地層と同じ並びです。</p>
     </div>
   </div>
-  <div class="order" id="order" role="group" aria-label="並べ方"><button type="button" data-o="made" aria-pressed="true">作った順</button><button type="button" data-o="era" aria-pressed="false">時代の順</button></div>
+  <div class="order" id="order" role="group" aria-label="並べ方"><button type="button" data-o="made" aria-pressed="true">作った順</button><button type="button" data-o="era" aria-pressed="false">時代の順</button><a href="tsunagari/">つながり</a></div>
   <div class="sec" id="sec" hidden></div>
   <div class="bal" id="bal"></div>
   <div class="find" role="search">

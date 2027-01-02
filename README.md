@@ -19,6 +19,7 @@ https://unnameable-lab.github.io/
 |---|---|
 | `index.html` | ページ本体 |
 | `works.js` | 積もったものの一覧（ここだけ直せばよい） |
+| `tsunagari/` | 作品どうしのつながりを一枚の絵にしたページ（線は `data.js`） |
 | `hero-2.jpg` | トップの絵（前の版は `hero.jpg`） |
 | `ogp-2.jpg` | SNSでリンクを貼ったときの絵（hero-2.jpg と文字を組んだもの。前の版は `ogp.jpg`） |
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>つながり ── Unnameable Lab</title>
+<meta name="description" content="Unnameable Lab の作品が、どの題材でつながっているかを一枚の絵にしたもの。">
+<meta property="og:type" content="website"><meta property="og:title" content="つながり ── Unnameable Lab">
+<meta property="og:description" content="作品どうしが、どの題材でつながっているかを一枚の絵にしたもの。">
+<meta property="og:url" content="https://unnameable-lab.github.io/tsunagari/"><meta property="og:image" content="https://unnameable-lab.github.io/img/tsunagari.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://unnameable-lab.github.io/img/tsunagari.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b11">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#ece7dd;--mute:#a9b0b5;--min:"Zen Old Mincho","Hiragino Mincho ProN",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#070b11}
+body{color:var(--ink);font:15px/1.65 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#st{position:fixed;inset:0;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}
+.n{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .5s;will-change:transform}
+.n.v{opacity:1}.n:not(.v){pointer-events:none}
+.n::before{content:"";position:absolute;width:max(44px,var(--d));height:max(44px,var(--d));left:0;top:0;transform:translate(-50%,-50%);border-radius:50%}
+.n:focus-visible{outline:0}.n:focus-visible::before{outline:2px solid #fff;outline-offset:4px}
+.n span{position:absolute;left:0;top:calc(var(--d)/2 + 7px);width:112px;transform:translateX(-50%);font-size:13px;font-weight:500;line-height:1.35;text-align:center;text-wrap:balance;word-break:auto-phrase;text-shadow:0 0 4px #070b11,0 0 8px #070b11,0 0 2px #070b11;opacity:0;transition:opacity .25s;pointer-events:none}
+.n.l span{opacity:1}.n.l{z-index:3}
+.n.t span{opacity:1;top:0;width:max-content;transform:translate(-50%,-50%);white-space:nowrap;writing-mode:vertical-rl;font:900 21px/1.1 var(--min);letter-spacing:.14em;color:#f4efe4;text-shadow:0 0 14px #2aa9c4,0 0 5px #070b11,0 0 3px #070b11}
+.n.t{z-index:2}.n.t::before{width:60px;height:130px;border-radius:30px}
+.n.t.c span{font-size:36px}.foc .n.t:not(.c) span{writing-mode:horizontal-tb;font-size:15px;letter-spacing:.06em}.foc .n.t:not(.c)::before{width:96px;height:44px}
+.dim .n.t:not(.h) span{opacity:.25}
+h1{position:fixed;left:30px;top:22px;margin:0;font:900 38px/1.2 var(--min);letter-spacing:.08em;pointer-events:none;text-shadow:0 0 18px #070b11}
+h1 small{display:block;font:400 14px/1.6 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;color:var(--mute);margin-top:6px}
+#lg{position:fixed;left:30px;bottom:20px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute);pointer-events:none}
+#lg u{display:inline-block;width:30px;height:0;border-top:2px solid #cfe9ee;box-shadow:0 0 8px #4fc3d9;vertical-align:middle;margin-right:7px}#lg u.g{border-top:3px dotted #cfe9ee;box-shadow:none}
+#back,#top{position:fixed;left:24px;top:22px;min-height:44px;padding:0 20px;border:1px solid #ffffff33;border-radius:99px;background:#0b1118cc;z-index:6}
+#top{left:auto;right:24px;color:var(--ink);display:flex;align-items:center;text-decoration:none}.foc h1,.foc #top{display:none}
+#mv{border:0;padding:0;background:none;color:#fff;width:min(1100px,94vw,calc((100dvh - 120px)*16/9));max-width:none;max-height:none}#mv::backdrop{background:rgb(0 0 0/.93)}#mv div{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;font-size:14px}#mv a{color:#fff}#mv button{min-height:44px;padding:0 20px;border:1px solid #ffffff66;border-radius:99px;background:#ffffff24}#mv p{margin:0;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}#mv iframe{width:100%;height:100%;border:0;display:block}
+#pa{position:fixed;right:0;top:0;bottom:0;width:370px;padding:30px 30px 30px 26px;overflow:auto;background:linear-gradient(90deg,transparent,#070b11d9 14%);z-index:5;animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+#pa h2{font:900 27px/1.4 var(--min);margin:2px 0 8px;text-wrap:balance;word-break:auto-phrase}#pa p{margin:0 0 16px;color:var(--mute)}
+#pa .k{font-size:13px;font-weight:700;color:var(--c)}
+#pa .go{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:99px;background:var(--ink);color:#10151b;font-weight:700;text-decoration:none;margin-bottom:20px}
+#pa ul{list-style:none;margin:0;padding:0}#pa li button{display:block;width:100%;text-align:left;padding:11px 0;border-top:1px solid #ffffff1c}
+#pa li b{display:block;font-weight:700}#pa li small{display:block;font-size:13.5px;line-height:1.6;color:var(--mute)}#pa li button:hover b{text-decoration:underline;text-underline-offset:4px}
+#pa :focus-visible,#back:focus-visible,#top:focus-visible{outline:2px solid #8fd8e6;outline-offset:3px}
+@media(max-width:760px){h1{left:18px;top:14px;font-size:28px}h1 small{font-size:13px;margin-top:2px}#lg{left:18px;bottom:12px;right:18px;font-size:12px}
+.n span{width:84px;font-size:12px}.n.t span{font-size:15px}.n.t::before{width:46px;height:96px}.n.t.c span{font-size:28px}.foc .n.t:not(.c) span{font-size:13px}
+#back{left:12px;top:10px}#top{right:12px;top:10px;padding:0 16px}h1 small{max-width:220px}.foc #lg{display:none}
+#pa{left:0;top:56%;width:auto;padding:22px 20px 30px;background:linear-gradient(transparent,#070b11ee 22px)}@keyframes in{from{opacity:0;transform:translateY(18px)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="st"><canvas></canvas></div>
+<h1>つながり<small id="sm"></small></h1>
+<button id="back" hidden>全体へ</button><a id="top" href="../">トップへ</a>
+<section id="pa" aria-live="polite" hidden></section>
+<div id="lg"><span><u></u>ページに書いてあること</span><span><u class="g"></u>見立て</span></div>
+<dialog id="mv" aria-label="動画"><div><a target="_blank" rel="noopener">YouTube で開く</a><button>閉じる</button></div><p></p></dialog>
+<script src="data.js?v=1"></script>
+<script>document.write('<script src="../works.js?t='+Date.now()+'"><\/script>')</script>
+<script>
+/* 作品の一覧（works.js）に、線と題材（data.js）を重ねる。曲は1曲ずつ点にする */
+const W={};(()=>{const root=new URL("../",location.href),abs=u=>u?new URL(u,root).href:"",
+  all=(window.ITEMS||[]).flatMap(x=>x.children?.some(c=>c.yt)?x.children.map(c=>({...c,kind:x.kind})):[x]),left=new Set(all),
+  add=(k,x,i)=>{left.delete(x);W[k]={t:x.title,s:SHORT[k]||x.title,k:x.kind,d:x.yt?x.text:x.sub||x.text||"",u:abs(x.url),i:abs(x.thumb),yt:x.yt,n:i,p:PX[k]??.5}};
+ Object.entries(N).forEach(([k,q],i)=>{const x=all.find(x=>left.has(x)&&(q[0]=="="?x.title==q.slice(1):x.title.startsWith(q)));if(x)add(k,x,i);else console.warn("data.js の題が works.js に見つからない: "+q)});
+ [...left].forEach((x,i)=>add("x"+i,x,-1));
+ T.forEach((t,i)=>T[i]={id:t[0],n:t[1],m:t[2].split(" ").filter(k=>W[k])});for(let i=E.length;i--;)if(!W[E[i][0]]||!W[E[i][1]])E.splice(i,1)})();
+const KN={art:"アート",gesaku:"ゲーム",manga:"読み物",survey:"考証",study:"研究",tool:"ツール",life:"生活",muen:"無縁塚"},
+ KC={art:[92,140,255],gesaku:[255,112,160],manga:[172,116,255],survey:[226,154,98],study:[34,206,174],tool:[255,190,54],life:[134,220,92],muen:[176,186,196]},SEA=[72,190,214];
+const $=s=>document.querySelector(s),st=$("#st"),cv=$("canvas"),g=cv.getContext("2d"),pa=$("#pa"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),rgb=(c,a=1)=>`rgb(${c[0]} ${c[1]} ${c[2]}/${a})`;
+const keys=Object.keys(W),deg={};E.forEach(e=>{deg[e[0]]=(deg[e[0]]||0)+1;deg[e[1]]=(deg[e[1]]||0)+1});
+$("#sm").textContent=`${keys.length}の作品と、${E.length}本の線。点を押すと組み変わる。`;
+/* 節 */
+const ND={},go=h=>{if(h)location.hash=h;else history.pushState(null,"",location.pathname+location.search),route()};
+function mk(id,label,t,c){const b=document.createElement("button");b.className="n"+(t?" t":"");b.innerHTML="<span></span>";b.firstChild.textContent=label;st.append(b);
+ const n=ND[id]={id,b,t,c,x:0,y:0,r:0,a:0,tx:0,ty:0,tr:0,ta:0,s:Math.random()*9,dl:0};b.onclick=e=>{e.stopPropagation();hot=null;go(id)};
+ b.onpointerenter=e=>{if(e.pointerType=="mouse")setHot(id)};b.onpointerleave=()=>setHot(null);b.onfocus=()=>{if(b.matches(":focus-visible"))setHot(id)};b.onblur=()=>setHot(null)}
+T.forEach(t=>mk("t="+t.id,t.n,1,SEA));keys.forEach(k=>mk("w="+k,W[k].s,0,KC[W[k].k]||SEA));
+const L=[];T.forEach(t=>t.m.forEach((k,i)=>L.push({a:ND["t="+t.id],b:ND["w="+k],ty:0,bend:(i%2?1:-1)*(.1+i%3*.05),al:0,s:i*1.7+t.m.length})));
+E.forEach((e,i)=>L.push({a:ND["w="+e[0]],b:ND["w="+e[1]],ty:e[2]?2:1,bend:(i%2?1:-1)*(.12+i%4*.035),al:0,s:i*2.3}));
+/* 絵：1枚にまとめた小さな札を、丸く切っておく。大きく見せるときだけ元の絵を読む */
+const SP=new Image(),tile={},big={};SP.onload=()=>keys.forEach(k=>{const i=W[k].n;if(i>=0)tile["w="+k]=disc(160,c=>c.drawImage(SP,i%8*160,(i>>3)*160,160,160,0,0,160,160))});SP.src="fuda-1.jpg";
+function disc(s,f){const c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d");x.beginPath();x.arc(s/2,s/2,s/2-1,0,7);x.clip();f(x);
+ const v=x.createRadialGradient(s/2,s/2,s*.3,s/2,s/2,s/2);v.addColorStop(0,"#0000");v.addColorStop(1,"#03060acc");x.fillStyle=v;x.fillRect(0,0,s,s);return c}
+function loadBig(id){const u=W[id.slice(2)].i;if(big[id]||!u)return;big[id]=1;const m=new Image();m.onload=()=>big[id]=disc(480,c=>{const s=Math.min(m.width,m.height);c.drawImage(m,(m.width-s)*W[id.slice(2)].p,(m.height-s)/2,s,s,0,0,480,480)});m.src=u}
+/* 札の絵にまだ入っていない新しい作品は、元の絵を読む */
+keys.forEach(k=>{if(W[k].n<0)loadBig("w="+k)});
+const gl={};function glow(c){const k=c+"";if(gl[k])return gl[k];const e=document.createElement("canvas");e.width=e.height=128;const x=e.getContext("2d"),r=x.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,rgb(c,.9));r.addColorStop(.18,rgb(c,.42));r.addColorStop(.5,rgb(c,.1));r.addColorStop(1,rgb(c,0));x.fillStyle=r;x.fillRect(0,0,128,128);return gl[k]=e}
+/* 置き場所 */
+let w=0,h=0,m=false,all={};
+function layout(){w=innerWidth;h=innerHeight;m=w<=760;const d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);
+ const x0=m?30:70,x1=w-x0,y0=m?104:70,y1=h-(m?74:78),I=[],ix={};
+ T.forEach((t,i)=>{const a=-Math.PI/2+(i+.35)/T.length*2*Math.PI;ix["t="+t.id]=I.length;I.push({id:"t="+t.id,x:w/2+w*.34*Math.cos(a),y:h/2+h*.34*Math.sin(a),r:m?34:56})});
+ keys.forEach((k,q)=>{const ms=T.filter(t=>t.m.includes(k)).map(t=>I[ix["t="+t.id]]),av=c=>ms.length?ms.reduce((s,o)=>s+o[c],0)/ms.length:c=="x"?w/2:h/2;ix["w="+k]=I.length;I.push({id:"w="+k,x:av("x")+30*Math.cos(q*2.4),y:av("y")+30*Math.sin(q*2.4),r:size(k)+(m?5:9)})});
+ const S=[];T.forEach(t=>t.m.forEach(k=>S.push([ix["t="+t.id],ix["w="+k],m?52:98,.05])));E.forEach(e=>S.push([ix["w="+e[0]],ix["w="+e[1]],m?52:100,.03]));
+ for(let n=0;n<600;n++){const d=1-n/700;S.forEach(([a,b,l,k])=>{const A=I[a],B=I[b],x=B.x-A.x,y=B.y-A.y,q=Math.hypot(x,y)||1,f=(q-l)/q*k*d;A.x+=x*f;A.y+=y*f;B.x-=x*f;B.y-=y*f});
+  for(let i=0;i<I.length;i++)for(let j=i+1;j<I.length;j++){const A=I[i],B=I[j],x=B.x-A.x,y=B.y-A.y,q=Math.hypot(x,y)||1,mn=A.r+B.r;if(q>mn*2.4)continue;let f=(mn*2.4-q)/q*.022*d;if(q<mn)f+=(mn-q)/q*.5;A.x-=x*f;A.y-=y*f;B.x+=x*f;B.y+=y*f}
+  I.forEach(o=>{o.x+=(w/2-o.x)*(m?.013:.006);o.y+=(h/2-o.y)*.009;o.x=Math.max(x0,Math.min(x1,o.x));o.y=Math.max(y0,Math.min(y1,o.y))})}
+ const fit=(c,lo,hi)=>{const v=I.map(o=>o[c]),a=Math.min(...v),b=Math.max(...v);I.forEach(o=>o[c]=lo+(o[c]-a)/(b-a)*(hi-lo))};fit("x",m?x0:Math.max(x0,w*.1),m?x1:Math.min(x1,w*.9));fit("y",y0,y1);
+ for(let n=0;n<200;n++){for(let i=0;i<I.length;i++)for(let j=i+1;j<I.length;j++){const A=I[i],B=I[j],at=A.id[0]=="t",bt=B.id[0]=="t",x=B.x-A.x,y=B.y-A.y;
+   // 題材の字は縦長なので、縦長の楕円としてよける
+   const ky=at||bt?(m?.62:.6):1,q=Math.hypot(x,y*ky)||1,mn=(at?(m?17:30):A.r)+(bt?(m?17:30):B.r)+(m?1:4);if(q<mn){const f=(mn-q)/q*.35;A.x-=x*f;A.y-=y*f;B.x+=x*f;B.y+=y*f}}
+  I.forEach(o=>{const t=o.id[0]=="t",e=t?(m?62:84):0;o.x=Math.max(x0,Math.min(x1,o.x));o.y=Math.max(y0+e*.5,Math.min(y1-e*.5,o.y));if(!m&&o.x<400&&o.y<150)o.y+=4})}
+ I.forEach(o=>all[o.id]=[o.x,o.y])}
+const size=k=>m?11+Math.min(deg[k]||0,6)*1.5:19+Math.min(deg[k]||0,6)*3.2;
+function ring(ids,cx,cy,rx,ry){const P=[],o={};let s=0,px,py;for(let i=0;i<=720;i++){const a=-Math.PI/2+i/720*2*Math.PI,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);if(i)s+=Math.hypot(x-px,y-py);P.push([x,y,s]);px=x;py=y}
+ ids.forEach((id,i)=>{const p=P.find(p=>p[2]>=s*i/ids.length);o[id]=[p[0],p[1]]});return o}
+/* 場面 */
+let foc=null,hot=null,near=new Set();
+const nb=id=>new Set(L.flatMap(l=>l.a.id==id?[l.b.id]:l.b.id==id?[l.a.id]:[]));
+function setHot(id){hot=id;const s=id?nb(id):null;st.classList.toggle("dim",!!id&&!foc);
+ for(const k in ND){const n=ND[k],on=foc?n.id==foc||near.has(k):id&&(k==id||s.has(k));n.b.classList.toggle("l",!!on&&!n.t);n.b.classList.toggle("h",!!on)}if(calm)frame(0)}
+function route(){const q=decodeURIComponent(location.hash.slice(1));foc=ND[q]?q:null;near=foc?nb(foc):new Set();document.body.classList.toggle("foc",!!foc);$("#back").hidden=!foc;pa.hidden=!foc;
+ let R={},cx=w/2,cy=h/2;
+ if(foc){cx=m?w/2:(w-350)/2;cy=m?h*.3+14:h/2-4;const ids=[...near].sort((a,b)=>ND[a].t-ND[b].t);R=ring(ids,cx,cy,m?w/2-48:Math.min(cx-76,400),m?h*.28-66:Math.min(h/2-92,300));R[foc]=[cx,cy]}
+ for(const k in ND){const n=ND[k],on=R[k],c=k==foc;if(foc&&!on){const [x,y]=all[k],dx=x-w/2,dy=y-h/2;n.tx=cx+dx*1.25;n.ty=cy+dy*1.25}else[n.tx,n.ty]=on||all[k];
+  n.tr=n.t?0:!foc?size(k.slice(2)):c?(m?50:96):on?(m?25:42):(m?6:12);n.ta=!foc||on?1:.13;n.b.classList.toggle("v",!foc||!!on);n.b.classList.toggle("c",c);n.b.tabIndex=!foc||on?0:-1;
+  n.b.style.setProperty("--d",2*n.tr+"px");if(!n.t&&c)loadBig(k)}
+ if(foc)panel();setHot(null)}
+function panel(){const [ty,k]=foc.split("=");let s;const li=(id,a,b)=>`<li><button data-g="${id}"><b>${esc(a)}</b><small>${esc(b)}</small></button></li>`;
+ if(ty=="t"){const t=T.find(t=>t.id==k);s=`<h2>${t.n}</h2><p>${t.m.length}の作品に出てくる題材。</p><ul>${t.m.map(x=>li("w="+x,W[x].s,KN[W[x].k]||"")).join("")}</ul>`}
+ else{const x=W[k],es=E.filter(e=>e[0]==k||e[1]==k).sort((a,b)=>b[2]-a[2]);s=`<span class="k" style="--c:${rgb(KC[x.k]||SEA)}">${x.yt?"アート・曲":KN[x.k]||""}</span><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p>${x.u?`<a class="go" href="${esc(x.u)}"${x.yt?` data-yt="${esc(x.yt)}" data-t="${esc(x.t)}"`:""}>${x.yt?"曲を聴く":"作品を開く"}</a>`:""}${es.length?`<ul>${es.map(e=>{const o=e[0]==k?e[1]:e[0];return li("w="+o,W[o].s,e[3]+(e[2]?"":"（見立て）"))}).join("")}</ul>`:"<p>まだ、どこにもつながっていません。</p>"}`}
+ pa.innerHTML=s;pa.scrollTop=0;pa.style.animation="none";pa.offsetWidth;pa.style.animation="";
+ pa.querySelectorAll("[data-g]").forEach(b=>{b.onclick=()=>go(b.dataset.g);b.onpointerenter=e=>{if(e.pointerType=="mouse")setHot(b.dataset.g)};b.onpointerleave=()=>setHot(null)})}
+/* 曲はこのページの中で再生。押すまで YouTube は読み込まない */
+(()=>{const d=$("#mv"),p=d.querySelector("p"),out=d.querySelector("a");if(!d.showModal)return;
+ pa.addEventListener("click",e=>{const a=e.target.closest("a[data-yt]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const f=document.createElement("iframe");f.title=a.dataset.t;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(a.dataset.yt)+"?autoplay=1&playsinline=1&rel=0";out.href=a.href;p.replaceChildren(f);d.showModal()});
+ const shut=()=>{p.replaceChildren();if(d.open)d.close()};d.querySelector("button").onclick=shut;d.onclick=e=>{if(e.target===d)shut()};d.onclose=shut;out.onclick=()=>setTimeout(shut)})();
+/* 描く */
+const mot=Array.from({length:90},()=>[Math.random(),Math.random(),.3+Math.random()*.7]);let mx=0,my=0,lt=0,born=0;
+addEventListener("pointermove",e=>{if(e.pointerType=="mouse"){mx=e.clientX/w-.5;my=e.clientY/h-.5}});
+function strata(t){ // 奥の地層：細い等高線がゆっくりうねる
+ g.lineWidth=1;const n=m?15:20;for(let i=0;i<n;i++){const y0=h*(i+.5)/n,f=i/n;g.beginPath();for(let x=-20;x<=w+20;x+=m?16:22){const u=x/Math.max(w,700);const y=y0+Math.sin(u*5+i*.42+t*.07)*26+Math.sin(u*11-i*.8+t*.05)*9-my*14*f;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.strokeStyle=`rgb(${60+f*120|0} ${150-f*40|0} ${185-f*90|0}/${i%5==0?.34:.13})`;g.stroke()}}
+function curve(l,o,t){const A=l.a,B=l.b,dx=B.X-A.X,dy=B.Y-A.Y,q=Math.hypot(dx,dy)||1,k=l.bend*Math.min(q,420)+o+Math.sin(t*.5+l.s+o)*Math.min(5,q*.04);return[(A.X+B.X)/2-dy/q*k,(A.Y+B.Y)/2+dx/q*k]}
+const at=(l,c,u)=>{const v=1-u;return[v*v*l.a.X+2*v*u*c[0]+u*u*l.b.X,v*v*l.a.Y+2*v*u*c[1]+u*u*l.b.Y]};
+function frame(ms){const t=ms/1000,dt=Math.max(0,Math.min(.06,t-lt));lt=t;if(!born)born=t;const ease=calm?1:1-Math.exp(-dt*4.2),hs=hot?nb(hot):null;
+ g.globalCompositeOperation="source-over";g.globalAlpha=1;const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#0b1c2b");bg.addColorStop(.55,"#090f19");bg.addColorStop(1,"#150d12");g.fillStyle=bg;g.fillRect(0,0,w,h);
+ g.globalCompositeOperation="lighter";strata(t);
+ const ms1=glow([150,215,230]);mot.forEach((p,i)=>{const x=((p[0]+t*.004*p[2])%1)*w-mx*26*p[2],y=p[1]*h+Math.sin(t*.3+i)*8-my*26*p[2];g.globalAlpha=.16+.14*Math.sin(t*.8+i*2);g.drawImage(ms1,x-4*p[2],y-4*p[2],8*p[2],8*p[2])});
+ let j=0;for(const k in ND){const n=ND[k],wait=calm||t-born>1.6||(t-born)*40>j++;if(wait){n.x+=(n.tx-n.x)*ease;n.y+=(n.ty-n.y)*ease;n.r+=(n.tr-n.r)*ease;let a=n.ta;if(hot&&!foc&&k!=hot&&!hs.has(k))a=.22;n.a+=(a-n.a)*ease}
+  const f=calm?0:k==foc?1.5:m?2:4,dp=k==foc?4:9;n.X=n.x+Math.sin(t*.45+n.s)*f-mx*dp;n.Y=n.y+Math.cos(t*.38+n.s*2)*f-my*dp;n.b.style.transform=`translate(${n.X.toFixed(1)}px,${n.Y.toFixed(1)}px)`}
+ g.lineCap="round";
+ for(const l of L){const A=l.a,B=l.b,on=foc?A.id==foc||B.id==foc:true,hh=hot&&(foc?on&&(A.id==hot||B.id==hot)&&hot!=foc:A.id==hot||B.id==hot);
+  let a=foc?(on?(l.ty?1:.5):.035):hot?(hh?1:.06):(l.ty==2?.95:l.ty?.75:.42);if(foc&&hot&&hot!=foc&&on&&!hh)a*=.3;l.al+=(a-l.al)*ease;const al=l.al*Math.min(A.a,1)*Math.min(B.a+.15,1);if(al<.012)continue;
+  const c1=A.c,c2=B.c,gr=g.createLinearGradient(A.X,A.Y,B.X,B.Y);gr.addColorStop(0,rgb(c1));gr.addColorStop(1,rgb(c2));g.strokeStyle=gr;
+  const sc=m?.6:1,wide=foc&&on?1.6:1;
+  if(l.ty==1){const c=curve(l,0,t);g.globalAlpha=al;g.lineWidth=(foc&&on?3:2.2)*(m?.75:1);g.setLineDash([.1,(foc&&on?10:7)*(m?.8:1)]);g.lineDashOffset=-t*9;path(l,c);g.setLineDash([]);g.globalAlpha=al*.16;g.lineWidth=1;path(l,c)}
+  else{const ns=l.ty?5:2;for(let i=0;i<ns;i++){const o=(i-(ns-1)/2)*(l.ty?6.5:9)*sc*wide,c=curve(l,o,t+i);g.globalAlpha=al*(l.ty?(i==2?1:.55):.42);g.lineWidth=l.ty&&i==2?(foc&&on?2:1.4):.8;path(l,c)}
+   if(l.ty){const c=curve(l,0,t+2),np=foc&&on?4:2;g.globalAlpha=al*.2;g.lineWidth=(m?7:12)*wide;path(l,c);for(let i=0;i<np;i++){const u=(t*.11+l.s*.37+i/np)%1,p=at(l,c,u),s=(m?9:15)*wide;g.globalAlpha=al*Math.sin(u*Math.PI);g.drawImage(glow([235,245,250]),p[0]-s/2,p[1]-s/2,s,s)}}}}
+ for(const k in ND){const n=ND[k],s=n.t?(k==foc?(m?230:420):(m?110:210)*(foc?.7:1)):n.r*(k==foc?4.4:5);g.globalAlpha=n.a*(n.t?.42:k==hot?.95:.5);g.drawImage(glow(n.c),n.X-s/2,n.Y-s/2,s,s)}
+ g.globalCompositeOperation="source-over";
+ for(const k of Object.keys(ND).sort((a,b)=>ND[a].a-ND[b].a||(a==foc)-(b==foc))){const n=ND[k];if(n.t||n.r<1)continue;const r=n.r*(k==hot&&!foc?1.18:1),im=((k==foc||!tile[k])&&big[k]!==1&&big[k])||tile[k];g.globalAlpha=Math.min(1,n.a*1.1);g.fillStyle="#0b1118";g.beginPath();g.arc(n.X,n.Y,r,0,7);g.fill();if(im)g.drawImage(im,n.X-r,n.Y-r,r*2,r*2);g.globalAlpha=n.a;g.strokeStyle=rgb(n.c);g.lineWidth=k==foc?2:1.3;g.beginPath();g.arc(n.X,n.Y,r,0,7);g.stroke();
+  if(k==foc){for(let i=1;i<4;i++){const q=calm?i/4:(t*.14+i/3)%1;g.globalAlpha=(1-q)*.4;g.lineWidth=1;g.beginPath();g.arc(n.X,n.Y,r+8+q*(m?26:60),0,7);g.stroke()}}}
+}
+function path(l,c){g.beginPath();g.moveTo(l.a.X,l.a.Y);g.quadraticCurveTo(c[0],c[1],l.b.X,l.b.Y);g.stroke()}
+$("#back").onclick=()=>go("");cv.onclick=()=>{if(foc)go("")};addEventListener("keydown",e=>{if(e.key=="Escape"&&foc&&!$("#mv").open)go("")});
+addEventListener("hashchange",route);addEventListener("popstate",route);let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();route()},120)});
+layout();for(const k in ND){const n=ND[k];n.x=w/2+(Math.random()-.5)*60;n.y=h*.62}route();
+if(calm){for(const k in ND){const n=ND[k];n.x=n.tx;n.y=n.ty;n.r=n.tr;n.a=n.ta}setInterval(()=>frame(0),400)}else requestAnimationFrame(function f(t){frame(t);requestAnimationFrame(f)});
+</script></body></html>
