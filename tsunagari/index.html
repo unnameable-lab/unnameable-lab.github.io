@@ -50,7 +50,7 @@ h1 small{display:block;font:400 14px/1.6 "Zen Kaku Gothic New",sans-serif;letter
 <section id="pa" aria-live="polite" hidden></section>
 <div id="lg"><span><u></u>ページに書いてあること</span><span><u class="g"></u>見立て</span></div>
 <dialog id="mv" aria-label="動画"><div><a target="_blank" rel="noopener">YouTube で開く</a><button>閉じる</button></div><p></p></dialog>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script>document.write('<script src="../works.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 /* 作品の一覧（works.js）に、線と題材（data.js）を重ねる。曲は1曲ずつ点にする */
@@ -75,7 +75,7 @@ T.forEach(t=>mk("t="+t.id,t.n,1,SEA));keys.forEach(k=>mk("w="+k,W[k].s,0,KC[W[k]
 const L=[];T.forEach(t=>t.m.forEach((k,i)=>L.push({a:ND["t="+t.id],b:ND["w="+k],ty:0,bend:(i%2?1:-1)*(.1+i%3*.05),al:0,s:i*1.7+t.m.length})));
 E.forEach((e,i)=>L.push({a:ND["w="+e[0]],b:ND["w="+e[1]],ty:e[2]?2:1,bend:(i%2?1:-1)*(.12+i%4*.035),al:0,s:i*2.3}));
 /* 絵：1枚にまとめた小さな札を、丸く切っておく。大きく見せるときだけ元の絵を読む */
-const SP=new Image(),tile={},big={};SP.onload=()=>keys.forEach(k=>{const i=W[k].n;if(i>=0)tile["w="+k]=disc(160,c=>c.drawImage(SP,i%8*160,(i>>3)*160,160,160,0,0,160,160))});SP.src="fuda-1.jpg";
+const SP=new Image(),tile={},big={};SP.onload=()=>keys.forEach(k=>{const i=W[k].n;if(i>=0)tile["w="+k]=disc(160,c=>c.drawImage(SP,i%8*160,(i>>3)*160,160,160,0,0,160,160))});SP.src="fuda-2.jpg";
 function disc(s,f){const c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d");x.beginPath();x.arc(s/2,s/2,s/2-1,0,7);x.clip();f(x);
  const v=x.createRadialGradient(s/2,s/2,s*.3,s/2,s/2,s/2);v.addColorStop(0,"#0000");v.addColorStop(1,"#03060acc");x.fillStyle=v;x.fillRect(0,0,s,s);return c}
 function loadBig(id){const u=W[id.slice(2)].i;if(big[id]||!u)return;big[id]=1;const m=new Image();m.onload=()=>big[id]=disc(480,c=>{const s=Math.min(m.width,m.height);c.drawImage(m,(m.width-s)*W[id.slice(2)].p,(m.height-s)/2,s,s,0,0,480,480)});m.src=u}

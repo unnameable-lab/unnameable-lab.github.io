@@ -1,5 +1,5 @@
 /* 「つながり」の線と題材。作品の題・説明・リンクは ../works.js から読むので、ここには書かない。
-   N：合言葉 → 題の先頭（"=" で始めると題とぴったり同じもの）。並び順は fuda-1.jpg の札の並び（8列）と同じなので、足すときは最後に足す。
+   N：合言葉 → 題の先頭（"=" で始めると題とぴったり同じもの）。並び順は fuda-2.jpg の札の並び（8列）と同じなので、足すときは最後に足す。
    N にない作品も、線のない点として自動で出る。線を引くときは N に1つ、E に1行、題材に入れるなら T にも足す。 */
 const N={hazaki:"沖の波では",berm:"Berm",nato:"波のあと",soujou:"波の遡上高",idou:"移動限界",muen:"=無縁塚",
 touryu:"等流計算",futouryu:"不等流計算",leak:"Liquid Leak",veil:"Liquid Veil",cosmos:"Liquid Cosmos",solid:"Solid Universe",grain:"Liquid Grain",hashi:"水の橋",ishi:"石と水の夜",sumi:"にじむ墨",
@@ -10,13 +10,13 @@ sekkai:"石灰の経路",enko:"円弧すべり",dodome:"自立式土留め",hone
 yu:"湯のまわりを解く",onsen:"温泉の偏見",tamago:"Opus 5.6",oroshi:"Oroshi",
 life:"Liquid Life",strata:"Liquid Strata",angular:"Angular",semi:"Semi",majo:"魔女と薬",
 kakeibo:"声の家計簿",nisa:"こどもNISA",shisan:"資産形成",
-bj:"午前零時",suzu:"すずしろ",tsuki:"月はひとつで",ringo:"りんごを半分"};
+bj:"午前零時",suzu:"すずしろ",tsuki:"月はひとつで",ringo:"りんごを半分",meji:"青の目地"};
 /* 短い名前（ないものは題のまま） */
 const SHORT={hazaki:"波崎の砂の研究",kawanishi:"川西町の3D地形",fly:"ハエの全脳",mushi:"虫から見た土木",spec:"計算機のスペック",tamago:"Opusとご飯",kensetsu:"建設投資の65年",bj:"零時のブラックジャック",soujou:"波の遡上高",renewal:"水力の工事費上限",enko:"円弧すべり",dodome:"自立式土留め",crane:"クレーン諸元帳",bousai:"みまもり隊",tsuki:"月はひとつで",tochi:"土地の答え合わせ"};
 /* 題材 */
 const T=[
 ["nami","波と砂","hazaki berm nato soujou idou"],
-["nagare","流れる水","touryu futouryu leak veil cosmos solid grain hashi ishi sumi"],
+["nagare","流れる水","touryu futouryu leak veil cosmos solid grain hashi meji ishi sumi"],
 ["kawa","川と土地","mogami samidare inazuma kawanishi ryuiki chizu tochi"],
 ["tamaru","雨とたまる水","machi bousai fly tochi ryuiki maru"],
 ["denki","水の力と電気","toki renewal chizu mushi spec"],
@@ -36,6 +36,8 @@ const E=[
 ["hashi","touryu",0,"石の水路を流れる水。等流計算で流量を出せる"],
 ["hashi","toki",0,"人が積んだ水路が、作った人より長く残る"],
 ["hashi","sekai",0,"人の渡れない橋と、川に置いていかれた橋"],
+["meji","hashi",0,"ばらばらの欠片と、積んだ石。どちらも、ひとつの橋になる"],
+["meji","ishi",0,"目地を走る水のひかりと、石のそばを流れる水"],
 ["touryu","futouryu",1,"水深が一定なら等流、場所で変わるなら不等流"],
 ["ryuiki","futouryu",0,"水の集まる広さの次は、その水が流れる深さ"],
 ["cosmos","leak",1,"どちらも、LEDの光る柱を見たところから始まった"],

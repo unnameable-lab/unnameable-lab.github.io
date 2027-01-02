@@ -1,4 +1,4 @@
-// 札の絵（fuda-*.jpg）を作り直す：node tsunagari/fuda.mjs fuda-2.jpg
+// 札の絵（fuda-*.jpg）を作り直す：node tsunagari/fuda.mjs fuda-3.jpg
 // data.js の N の順に、works.js のサムネを 160px 角・8列の1枚にまとめる（ffmpeg が要る）。できたら index.html の SP.src を新しい名前に直す
 import fs from "node:fs";import{execFileSync}from"node:child_process";import{fileURLToPath}from"node:url";
 const D=fileURLToPath(new URL(".",import.meta.url)),R=D+"../",B="https://unnameable-lab.github.io/",out=process.argv[2];
